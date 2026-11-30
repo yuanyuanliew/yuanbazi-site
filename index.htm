@@ -115,6 +115,12 @@ p{margin:0}
 .ic-cta{margin-top:22px;text-align:center}
 .ic-note{margin:14px 0 0;font-size:13px;color:rgba(255,246,230,.75);text-align:center}
 @media (max-width:420px){.yao{grid-template-columns:40px 140px 20px}.coin{width:68px;height:68px;font-size:13px}}
+.rv-shot{margin-top:10px;padding:0;background:none;border:0;color:var(--gold);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+dialog.shot{border:0;padding:0;background:transparent;width:min(92vw,720px);max-width:none}
+dialog.shot::backdrop{background:rgba(5,10,20,.86)}
+dialog.shot img{display:block;width:auto;max-width:100%;height:auto;margin:0 auto;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+dialog.shot p{margin:10px 0 0;text-align:center;font-size:13px;color:#C9C0B0}
+dialog.shot button{display:block;margin:14px auto 0;padding:10px 26px;border-radius:999px;border:1px solid rgba(217,183,106,.5);background:transparent;color:#F3EBDD;font:inherit;font-size:15px;cursor:pointer}
 /* header */
 header{position:sticky;top:0;z-index:50;background:var(--bar);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
@@ -346,6 +352,7 @@ footer{border-top:1px solid var(--line)}
       </div>
       <div class="rv-who"><b data-noconv>Mrs Tan</b><span>吉隆坡</span></div>
       <div class="rv-meta"><span>財運・生意</span><span>私訊</span></div>
+      <button class="rv-shot" type="button" data-shot="rv-tan.jpg">📷 查看原圖</button>
     </div>
     <div class="rv">
       <div data-noconv>
@@ -354,6 +361,7 @@ footer{border-top:1px solid var(--line)}
       </div>
       <div class="rv-who"><b data-noconv>Datin Koh</b><span>馬六甲</span></div>
       <div class="rv-meta"><span>事業・合夥運</span><span data-noconv>2026.09.20</span></div>
+      <button class="rv-shot" type="button" data-shot="rv-koh.jpg">📷 查看原圖</button>
     </div>
     <div class="rv">
       <div data-noconv>
@@ -362,6 +370,7 @@ footer{border-top:1px solid var(--line)}
       </div>
       <div class="rv-who"><b data-noconv>Ms Vivian</b><span>吉隆坡</span></div>
       <div class="rv-meta"><span>八字性格分析</span><span data-noconv>2026.02.04</span></div>
+      <button class="rv-shot" type="button" data-shot="rv-vivian.jpg">📷 查看原圖</button>
     </div>
     <div class="rv">
       <div data-noconv>
@@ -369,6 +378,7 @@ footer{border-top:1px solid var(--line)}
       </div>
       <div class="rv-who"><b data-noconv>Mr Voo</b><span>柔佛</span></div>
       <div class="rv-meta"><span>八字運程</span><span data-noconv>2026.04.03</span></div>
+      <button class="rv-shot" type="button" data-shot="rv-voo.jpg">📷 查看原圖</button>
     </div>
     <div class="rv">
       <div data-noconv>
@@ -377,6 +387,7 @@ footer{border-top:1px solid var(--line)}
       </div>
       <div class="rv-who"><b data-noconv>Mr Chiang</b><span>台灣</span></div>
       <div class="rv-meta"><span>八字諮詢</span><span data-noconv>Instagram</span></div>
+      <button class="rv-shot" type="button" data-shot="rv-chiang.jpg">📷 查看原圖</button>
     </div>
     <div class="rv">
       <div data-noconv>
@@ -384,6 +395,7 @@ footer{border-top:1px solid var(--line)}
       </div>
       <div class="rv-who"><b data-noconv>Mr Henry</b><span>雪蘭莪巴生</span></div>
       <div class="rv-meta"><span>事業・前途</span><span>私訊</span></div>
+      <button class="rv-shot" type="button" data-shot="rv-henry.jpg">📷 查看原圖</button>
     </div>
     <div class="rv">
       <div data-noconv>
@@ -392,6 +404,7 @@ footer{border-top:1px solid var(--line)}
       </div>
       <div class="rv-who"><b data-noconv>NN</b><span>吉隆坡</span></div>
       <div class="rv-meta"><span>奇門問事</span><span>私訊</span></div>
+      <button class="rv-shot" type="button" data-shot="rv-nn.jpg">📷 查看原圖</button>
     </div>
     <div class="rv">
       <div data-noconv>
@@ -402,6 +415,7 @@ footer{border-top:1px solid var(--line)}
       </div>
       <div class="rv-who"><b data-noconv>Ms Tsuey</b><span>台灣</span></div>
       <div class="rv-meta"><span>八字諮詢</span><span data-noconv>Instagram</span></div>
+      <button class="rv-shot" type="button" data-shot="rv-tsuey.jpg">📷 查看原圖</button>
     </div>
   </div>
 </section>
@@ -588,6 +602,11 @@ footer{border-top:1px solid var(--line)}
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.2 1.3 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.6-8.4z"/></svg>
 </a>
 
+<dialog class="shot" id="shotDlg">
+  <img id="shotImg" alt="客人傳來的原始訊息截圖">
+  <p>客人傳來的原始訊息（已隱去頭像等個人資料）</p>
+  <button type="button" id="shotClose">關閉</button>
+</dialog>
 <script>
 (function(){
 var WA_NUM='601116413143';
@@ -861,6 +880,12 @@ document.getElementById('navLinks').addEventListener('click',function(e){if(e.ta
 document.addEventListener('click',function(e){if(!h.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
 
+</script>
+<script>
+(function(){var d=document.getElementById('shotDlg'),img=document.getElementById('shotImg');
+document.addEventListener('click',function(e){var b=e.target.closest('.rv-shot');if(b){img.src=b.getAttribute('data-shot');d.showModal()}});
+document.getElementById('shotClose').onclick=function(){d.close()};
+d.addEventListener('click',function(e){if(e.target===d)d.close()});})();
 </script>
 </body>
 </html>
