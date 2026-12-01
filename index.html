@@ -304,6 +304,17 @@ footer{border-top:1px solid var(--line)}
 .fy-note .btn{margin-top:12px}
 .m-br{display:none}@media (max-width:520px){.m-br{display:inline}}
 @media (max-width:760px){.fy,.fy-sum{grid-template-columns:1fr}}
+/* 米白主題：蜜桃色暖光＋緩緩上升的火星（暗色主題用星空，不顯示） */
+.fire{display:none}
+[data-theme="light"] body{background:linear-gradient(180deg,#FBF4E8 0%,#F7F1E6 50%,#F3E9D8 100%)}
+[data-theme="light"] .fire{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.fire b{position:absolute;border-radius:50%;filter:blur(10px)}
+.fire .g1{width:70vmax;height:70vmax;right:-28vmax;top:-30vmax;background:radial-gradient(circle,rgba(242,140,40,.20),rgba(242,166,90,.08) 45%,transparent 70%)}
+.fire .g2{width:60vmax;height:60vmax;left:-30vmax;bottom:-32vmax;background:radial-gradient(circle,rgba(232,120,60,.14),transparent 65%)}
+.fire .g3{width:40vmax;height:40vmax;right:-12vmax;bottom:8vh;background:radial-gradient(circle,rgba(217,183,106,.10),transparent 65%)}
+.fire i{position:absolute;bottom:-12px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#FFD9A0,#F28C28 55%,rgba(200,50,42,0) 70%);box-shadow:0 0 6px 1px rgba(232,120,60,.35);opacity:0;animation:ember var(--d) linear var(--dl) infinite}
+@keyframes ember{0%{transform:translate(0,0);opacity:0}10%{opacity:.85}70%{opacity:.5}100%{transform:translate(var(--x),-105vh);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fire i{animation:none;opacity:.35;bottom:auto;top:calc(var(--s)*17%)}}
 /* 星空背景・月相進度・捲動淡入 */
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .band{background:color-mix(in srgb,var(--bg2) 80%,transparent)}
@@ -319,6 +330,7 @@ footer{border-top:1px solid var(--line)}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么时候付款？", "acceptedAnswer": {"@type": "Answer", "text": "先服务、后付款。服务完成后，元元会提供付款方式，不需要预先转账。"}}, {"@type": "Question", "name": "可以用哪些方式付款？", "acceptedAnswer": {"@type": "Answer", "text": "服务完成后，元元会依你所在地区提供付款方式：马来西亚：DuitNow；新加坡：PayNow → DuitNow；香港、台湾：Stripe 付款连结（信用卡／扣账卡）。"}}, {"@type": "Question", "name": "我在海外，也可以找元元吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。海外客人以线上咨询进行，网站上的价格可以切换成 RM、NT$、HK$ 或 S$ 参考。"}}, {"@type": "Question", "name": "需要提供什么资料？", "acceptedAnswer": {"@type": "Answer", "text": "出生日期、出生时间（尽量准确到分钟）与出生地点。预约时元元会再跟你确认。"}}, {"@type": "Question", "name": "不知道出生时辰可以看吗？", "acceptedAnswer": {"@type": "Answer", "text": "八字需要准确的出生时辰，才能排出完整命盘。如果不知道时辰，建议改用奇门遁甲问事，针对你想问的事情起局分析。详情可 WhatsApp 接洽元元。"}}, {"@type": "Question", "name": "阳宅风水可以上门到哪些地区？", "acceptedAnswer": {"@type": "Answer", "text": "RM1888 方案适用于吉隆坡与雪兰莪（包括八打灵再也、梳邦再也、蒲种、莎阿南、巴生等地区）、Built-up 2,000 sqft 以下的住宅，由元元亲自上门测量。其他地区或面积更大的房子，请 WhatsApp 另行接洽。"}}, {"@type": "Question", "name": "我的资料会保密吗？", "acceptedAnswer": {"@type": "Answer", "text": "会。你的出生资料与咨询内容，元元都会保密，不会对外透露。"}}]}</script>
 </head>
 <body>
+<div class="fire" aria-hidden="true"><b class="g1"></b><b class="g2"></b><b class="g3"></b><i style="left:33.1%;--d:10.4s;--dl:-11.7s;--s:2.2px;--x:3px"></i><i style="left:37.1%;--d:9.5s;--dl:-9.1s;--s:2.1px;--x:-5px"></i><i style="left:8.7%;--d:9.8s;--dl:-7.6s;--s:4.5px;--x:-30px"></i><i style="left:23.4%;--d:14.6s;--dl:-17.1s;--s:3.7px;--x:-8px"></i><i style="left:95.7%;--d:9.4s;--dl:-15.5s;--s:2.9px;--x:-28px"></i><i style="left:13.3%;--d:11.8s;--dl:-14.7s;--s:2.5px;--x:7px"></i><i style="left:63.3%;--d:12.4s;--dl:-9.9s;--s:2.2px;--x:-35px"></i><i style="left:21.8%;--d:15.1s;--dl:-7.7s;--s:2.9px;--x:7px"></i><i style="left:45.5%;--d:11.7s;--dl:-14.3s;--s:4.1px;--x:-20px"></i><i style="left:57.1%;--d:13.7s;--dl:-15.8s;--s:4.2px;--x:-17px"></i><i style="left:96.1%;--d:10.1s;--dl:-7.5s;--s:4.3px;--x:-28px"></i><i style="left:48.9%;--d:9.4s;--dl:-12.0s;--s:4.3px;--x:6px"></i><i style="left:86.0%;--d:11.8s;--dl:-12.5s;--s:3.8px;--x:6px"></i><i style="left:45.8%;--d:16.6s;--dl:-17.0s;--s:3.4px;--x:13px"></i><i style="left:7.8%;--d:15.3s;--dl:-11.6s;--s:5.0px;--x:26px"></i><i style="left:29.3%;--d:12.5s;--dl:-12.0s;--s:2.1px;--x:-3px"></i><i style="left:18.1%;--d:10.1s;--dl:-1.1s;--s:4.3px;--x:-30px"></i><i style="left:25.8%;--d:12.5s;--dl:-15.7s;--s:2.2px;--x:-4px"></i><i style="left:54.7%;--d:17.0s;--dl:-14.7s;--s:4.6px;--x:-18px"></i><i style="left:41.9%;--d:12.2s;--dl:-15.9s;--s:4.9px;--x:-28px"></i><i style="left:18.9%;--d:11.1s;--dl:-4.2s;--s:3.5px;--x:7px"></i><i style="left:27.2%;--d:9.0s;--dl:-7.5s;--s:3.1px;--x:5px"></i></div>
 <canvas id="sky" aria-hidden="true"></canvas>
 <svg class="moon" id="moon" viewBox="-16 -16 32 32" aria-hidden="true"><defs><clipPath id="moonClip"><circle r="14"/></clipPath></defs><circle r="14" fill="#1A2C4A" stroke="#D9B76A" stroke-width="1"/><g clip-path="url(#moonClip)"><circle r="14" fill="#F3DFA8"/><circle id="moonShade" r="14.5" cx="0" fill="#1A2C4A"/></g><circle r="14" fill="none" stroke="#D9B76A" stroke-width="1"/></svg>
 
