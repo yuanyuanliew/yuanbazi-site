@@ -59,6 +59,12 @@ p{margin:0 0 14px;color:var(--text2)}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);max-width:calc(100% - 40px);padding:12px 18px;border-radius:14px;background:rgba(11,22,40,.95);color:#F3EBDD;border:1px solid var(--line);font-size:14px;line-height:1.6;text-align:center;opacity:0;pointer-events:none;transition:.3s;z-index:70}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
+.order{margin:34px 0 6px;padding:24px 26px;border-radius:20px;background:linear-gradient(135deg,rgba(242,140,40,.14),rgba(200,50,42,.08));border:1px solid rgba(242,140,40,.45)}
+.order>b{display:block;font-family:'LXGW WenKai TC',serif;font-size:22px;color:var(--text);margin-bottom:12px}
+.order ol{list-style:none;counter-reset:o;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.order li{counter-increment:o;position:relative;padding-left:48px;color:var(--text2);font-size:16px;line-height:1.7}
+.order li::before{content:counter(o);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--or1),var(--or2));color:#FFF6E6;font-weight:700}
+.order strong{display:block;font-family:'LXGW WenKai TC',serif;font-size:19px;color:var(--text)}
 .toc{margin:30px 0 0;padding:18px 22px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
 .toc b{color:var(--gold);font-family:'LXGW WenKai TC',serif}.toc ol{margin:8px 0 0;padding-left:22px;columns:2;column-gap:28px;font-size:15px}
 .toc a{color:var(--text2);text-decoration:none}.toc a:hover{color:var(--gold)}
@@ -128,6 +134,13 @@ footer{margin-top:64px;border-top:1px solid var(--line)}.foot{display:flex;flex-
 <h2 id="chart">三、2027&nbsp;方位總覽</h2>
 <p>四個好運方位、四個宜靜方位，中宮照常使用。<br>下圖依傳統排法：上南、下北、左東、右西。</p>
 <div class="grid"><div class="c wang"><span class="d">東南</span><b>💰</b><span class="s">財運</span></div><div class="c wen"><span class="d">南</span><b>📚</b><span class="s">讀書</span></div><div class="c wang"><span class="d">西南</span><b>💼</b><span class="s">事業</span></div><div class="c hua"><span class="d">東</span><b>🤫</b><span class="s">宜靜</span></div><div class="c ok"><span class="d">中宮</span><b>🏠</b><span class="s">照常</span></div><div class="c hua"><span class="d">西</span><b>🤫</b><span class="s">宜靜</span></div><div class="c hua"><span class="d">東北</span><b>🤫</b><span class="s">宜靜</span></div><div class="c hua"><span class="d">北</span><b>🤫</b><span class="s">宜靜</span></div><div class="c wang"><span class="d">西北</span><b>🤝</b><span class="s">貴人</span></div></div>
+
+<div class="order"><b>開始之前，先記住這個順序</b>
+<ol>
+<li><strong>整齊、乾淨、無異味</strong>最基本，也最重要。<br>家裡雜亂、骯髒、有異味，再好的方位也旺不起來。</li>
+<li><strong>化解</strong>先把今年宜靜的方位照顧好，<br>比催旺更要緊。</li>
+<li><strong>催旺</strong>前兩步做好了，<br>好運方位才真正旺得起來。</li>
+</ol></div>
 
 <h2 id="good">四、四個好運方位</h2>
 <section class="box wang">
