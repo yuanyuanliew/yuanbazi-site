@@ -256,11 +256,22 @@ footer{border-top:1px solid var(--line)}
 .fs-big{margin-top:22px;padding:16px 18px;border:1px dashed var(--line2);border-radius:14px;font-size:14.5px;line-height:1.8;color:var(--muted)}
 .fs-big b{color:var(--gold)}
 @media (max-width:640px){.fs-price{text-align:left;width:100%}.fs .cta-row .btn{flex:1 1 100%}}
+
+/* 星空背景・月相進度・捲動淡入 */
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.band{background:color-mix(in srgb,var(--bg2) 80%,transparent)}
+.moon{position:fixed;right:max(14px,env(safe-area-inset-right));top:50%;z-index:55;width:30px;height:30px;margin-top:-15px;pointer-events:none;opacity:.85;filter:drop-shadow(0 0 6px rgba(217,183,106,.45))}
+.fx{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.fx.in{opacity:1;transform:none}
+@media (max-width:640px){.moon{width:24px;height:24px;margin-top:-12px;right:8px}}
+@media (prefers-reduced-motion:reduce){.fx{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什麼時候付款？", "acceptedAnswer": {"@type": "Answer", "text": "先服務、後付款。服務完成後，元元會提供付款方式，不需要預先轉帳。"}}, {"@type": "Question", "name": "可以用哪些方式付款？", "acceptedAnswer": {"@type": "Answer", "text": "服務完成後，元元會依你所在地區提供付款方式：馬來西亞：DuitNow；新加坡：PayNow → DuitNow；香港、台灣：Stripe 付款連結（信用卡／扣帳卡）。"}}, {"@type": "Question", "name": "我在海外，也可以找元元嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。海外客人以線上諮詢進行，網站上的價格可以切換成 RM、NT$、HK$ 或 S$ 參考。"}}, {"@type": "Question", "name": "需要提供什麼資料？", "acceptedAnswer": {"@type": "Answer", "text": "出生日期、出生時間（盡量準確到分鐘）與出生地點。預約時元元會再跟你確認。"}}, {"@type": "Question", "name": "不知道出生時辰可以看嗎？", "acceptedAnswer": {"@type": "Answer", "text": "八字需要準確的出生時辰，才能排出完整命盤。如果不知道時辰，建議改用奇門遁甲問事，針對你想問的事情起局分析。詳情可 WhatsApp 接洽元元。"}}, {"@type": "Question", "name": "陽宅風水可以上門到哪些地區？", "acceptedAnswer": {"@type": "Answer", "text": "RM1888 方案適用於雪蘭莪／吉隆坡、Built-up 2,000 sqft 以下的住宅，由元元親自上門測量。其他地區或面積更大的房子，請 WhatsApp 另行接洽。"}}, {"@type": "Question", "name": "我的資料會保密嗎？", "acceptedAnswer": {"@type": "Answer", "text": "會。你的出生資料與諮詢內容，元元都會保密，不會對外透露。"}}]}</script>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<svg class="moon" id="moon" viewBox="-16 -16 32 32" aria-hidden="true"><defs><clipPath id="moonClip"><circle r="14"/></clipPath></defs><circle r="14" fill="#1A2C4A" stroke="#D9B76A" stroke-width="1"/><g clip-path="url(#moonClip)"><circle r="14" fill="#F3DFA8"/><circle id="moonShade" r="14.5" cx="0" fill="#1A2C4A"/></g><circle r="14" fill="none" stroke="#D9B76A" stroke-width="1"/></svg>
 
 <header>
 <div class="wrap hbar">
@@ -896,6 +907,40 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 document.addEventListener('click',function(e){var b=e.target.closest('.rv-shot');if(b){img.src=b.getAttribute('data-shot');d.showModal()}});
 document.getElementById('shotClose').onclick=function(){d.close()};
 d.addEventListener('click',function(e){if(e.target===d)d.close()});})();
+</script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* 捲動淡入 */
+  var els=document.querySelectorAll('.sec h2,.sec .lead,.sec .eyebrow,.rv,.card,.pr,.step,.qa,.price,.coin,.wa-box');
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){if(el.closest('.hero'))return;var sib=el.parentElement?[].indexOf.call(el.parentElement.children,el):0;el.classList.add('fx');el.style.transitionDelay=Math.min(sib,5)*80+'ms';io.observe(el)});
+  }
+  /* 月相：捲動進度，由新月到滿月 */
+  var shade=document.getElementById('moonShade');
+  function moon(){var h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);shade.setAttribute('cx',(-p*30).toFixed(2))}
+  addEventListener('scroll',moon,{passive:true});moon();
+  /* 星空與星座連線 */
+  var cv=document.getElementById('sky'),cx=cv.getContext('2d'),W,H,dpr,stars=[],cons=[],t0=performance.now();
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function gold(){return document.documentElement.getAttribute('data-theme')==='light'?'176,132,52':'217,183,106'}
+  function mkCon(){var n=4+(Math.random()*4|0),x=rnd(.05,.95)*W,y=rnd(.05,.95)*H,pts=[];for(var i=0;i<n;i++){pts.push([x,y]);x+=rnd(-1,1)*90;y+=rnd(-1,1)*70}return{pts:pts,born:performance.now()+rnd(0,6000),life:rnd(9000,14000)}}
+  function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+    stars=[];var n=Math.round(W*H/9000);for(var i=0;i<n;i++)stars.push({x:rnd(0,W),y:rnd(0,H*1.6),r:rnd(.4,1.5),ph:rnd(0,6.28),sp:rnd(.6,1.8),z:rnd(.05,.25)});
+    cons=[];var m=W<700?2:4;for(i=0;i<m;i++)cons.push(mkCon())}
+  function draw(now){
+    var c=gold(),sy=scrollY,tt=(now-t0)/1000;cx.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){var s=stars[i],y=((s.y-sy*s.z)%(H*1.6)+H*1.6)%(H*1.6);if(y>H)continue;var a=reduce?.6:.35+.45*Math.sin(tt*s.sp+s.ph);cx.fillStyle='rgba('+c+','+a.toFixed(3)+')';cx.beginPath();cx.arc(s.x,y,s.r,0,6.283);cx.fill()}
+    cons.forEach(function(k,j){var age=now-k.born;if(age<0)return;if(age>k.life){cons[j]=mkCon();cons[j].born=now+rnd(500,3000);return}
+      var fade=Math.min(1,age/1500,(k.life-age)/1500),grow=Math.min(1,age/3500)*(k.pts.length-1),off=-sy*.12;
+      cx.strokeStyle='rgba('+c+','+(.45*fade).toFixed(3)+')';cx.lineWidth=.8;cx.beginPath();cx.moveTo(k.pts[0][0],k.pts[0][1]+off);
+      for(var i=1;i<=Math.ceil(grow);i++){var f=Math.min(1,grow-(i-1)),a=k.pts[i-1],b=k.pts[i];cx.lineTo(a[0]+(b[0]-a[0])*f,a[1]+off+(b[1]-a[1])*f)}cx.stroke();
+      k.pts.forEach(function(p,i){if(i>grow+.01)return;cx.fillStyle='rgba('+c+','+(.9*fade).toFixed(3)+')';cx.beginPath();cx.arc(p[0],p[1]+off,1.9,0,6.283);cx.fill()})});
+    if(!reduce)requestAnimationFrame(draw)}
+  addEventListener('resize',function(){size();if(reduce)draw(performance.now())});
+  size();if(reduce){cons.forEach(function(k){k.born=-1e9;k.life=1e12});draw(performance.now());addEventListener('scroll',function(){draw(performance.now())},{passive:true})}else requestAnimationFrame(draw);
+})();
 </script>
 </body>
 </html>
