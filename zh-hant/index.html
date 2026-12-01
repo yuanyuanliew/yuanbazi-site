@@ -839,7 +839,6 @@ function applyLang(l){
   [].forEach.call(document.querySelectorAll('.js-wa'),function(a){var m=WA_PLAN[a.getAttribute('data-wa')]||WA_MSG;a.href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(sc?t2s(m):m)});
   updateLabels();
   if(window.icRender)icRender();
-  store.set('yy-lang',l);
 }
 
 /* ---------- theme ---------- */
@@ -906,13 +905,14 @@ function toggleMusic(on){
 document.getElementById('themeBtn').onclick=function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light')};
 var PAGE_HANS=false;
 // 繁簡各有獨立網址（簡體 / 、繁體 /zh-hant/），切換時換頁，讓 Google 兩個版本都收錄得到。
-document.getElementById('langBtn').onclick=function(){var to=PAGE_HANS?'hant':'hans';store.set('yy-lang',to);location.href=(PAGE_HANS?'zh-hant/':'../')+location.hash};
+document.getElementById('langBtn').onclick=function(){var to=PAGE_HANS?'hant':'hans';store.set('yy-script',to);location.href=(PAGE_HANS?'zh-hant/':'../')+location.hash};
 document.getElementById('musicBtn').onclick=function(){toggleMusic(!playing)};
 
 var savedTheme=store.get('yy-theme')||'dark';
 applyTheme(savedTheme);
 if(!PAGE_HANS)applyLang('hant');
-else if((store.get('yy-lang')||(/^zh-(tw|hk|mo|hant)/i.test(navigator.language||'')?'hant':'hans'))==='hant')location.replace('zh-hant/'+location.hash);
+// 只認訪客親手按過的選擇（yy-script）；舊版自動寫入的 yy-lang 不算，預設一律簡體。
+else if(store.get('yy-script')==='hant')location.replace('zh-hant/'+location.hash);
 else applyLang('hans');
 // Browsers block autoplay; if the visitor chose music before, resume on their first tap.
 if(store.get('yy-music')==='1'){var once=function(){document.removeEventListener('pointerdown',once);if(!playing)toggleMusic(true)};document.addEventListener('pointerdown',once)}
