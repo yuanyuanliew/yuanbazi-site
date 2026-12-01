@@ -260,6 +260,10 @@ footer{border-top:1px solid var(--line)}
 .totop{display:none}
 @media (max-width:760px){.totop{display:grid;place-items:center;position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;width:46px;height:46px;border-radius:50%;background:var(--card2);border:1px solid var(--line);color:var(--gold);box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,transform .3s,visibility .3s}
 .totop.show{opacity:1;visibility:visible;transform:none}.totop svg{width:22px;height:22px}}
+.ck{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;width:min(560px,calc(100% - 32px));display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:var(--card2);border:1px solid var(--line);box-shadow:0 12px 36px rgba(0,0,0,.35);font-size:14px;line-height:1.6;color:var(--text2)}
+.ck[hidden]{display:none}.ck p{flex:1;margin:0}.ck button{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.ck button.ok{background:var(--gold);border-color:var(--gold);color:#0B1628;font-weight:600}
+@media (max-width:760px){.ck{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 140px);flex-wrap:wrap}.ck p{flex-basis:100%}}
 /* 星空背景・月相進度・捲動淡入 */
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .band{background:color-mix(in srgb,var(--bg2) 80%,transparent)}
@@ -626,6 +630,7 @@ footer{border-top:1px solid var(--line)}
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.2 1.3 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.6-8.4z"/></svg>
 </a>
 
+<div class="ck" id="ckBar" role="region" aria-label="Cookie 提示" hidden><p>本網站使用 cookie，匿名了解訪客如何使用網站，用來改善內容。</p><button type="button" id="ckNo">不用了</button><button type="button" class="ok" id="ckOk">接受</button></div>
 <dialog class="shot" id="shotDlg">
   <img id="shotImg" alt="客人傳來的原始訊息截圖">
   <p>客人傳來的原始訊息（已隱去頭像等個人資料）</p>
@@ -947,5 +952,31 @@ d.addEventListener('click',function(e){if(e.target===d)d.close()});})();
   size();if(reduce){cons.forEach(function(k){k.born=-1e9;k.life=1e12});draw(performance.now());addEventListener('scroll',function(){draw(performance.now())},{passive:true})}else requestAnimationFrame(draw);
 })();
 </script>
+<script>
+/* Microsoft Clarity：訪客同意 cookie 後才載入，並記錄按鈕點擊 */
+(function(){
+  var CLARITY_ID='zm3zpt7go7';
+  if(!CLARITY_ID)return;
+  var bar=document.getElementById('ckBar'),KEY='yy-ck';
+  function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  function load(){
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script',CLARITY_ID);
+    clarity('consent');
+    document.addEventListener('click',function(e){
+      var el=e.target.closest('a,button');if(!el)return;
+      var h=el.getAttribute('href')||'',sec=(el.closest('section')||{}).id||(el.classList.contains('fab')?'floating':'page'),ev=null;
+      if(h.indexOf('wa.me')>-1)ev='whatsapp';else if(/ig\.me|instagram\.com/.test(h))ev='instagram';else if(el.id==='icToss')ev='iching_toss';
+      if(ev){clarity('event',ev);clarity('event',ev+'_'+sec)}
+    },true);
+  }
+  var c=get();
+  if(c==='yes')load();
+  else if(c!=='no'){bar.hidden=false;
+    document.getElementById('ckOk').onclick=function(){set('yes');bar.hidden=true;load()};
+    document.getElementById('ckNo').onclick=function(){set('no');bar.hidden=true}}
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a3dc8f7870ef46ef8627fcdc8419d2c6"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
