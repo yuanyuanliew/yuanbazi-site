@@ -265,6 +265,38 @@ footer{border-top:1px solid var(--line)}
 .ck[hidden]{display:none}.ck p{flex:1;margin:0}.ck button{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
 .ck button.ok{background:var(--gold);border-color:var(--gold);color:#0B1628;font-weight:600}
 @media (max-width:760px){.ck{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 140px);flex-wrap:wrap}.ck p{flex-basis:100%}}
+.fy{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
+.fy-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px;border-radius:20px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent)}
+.fy-c{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;--fy:var(--gold)}
+.fy-c:hover{transform:translateY(-2px)}
+.fy-c.on{border-color:var(--fy);box-shadow:0 0 0 2px var(--fy) inset,0 10px 24px -12px var(--fy)}
+.fy-wang{--fy:#D9B76A}.fy-ok{--fy:#B8C2D6}.fy-wen{--fy:#7FC4B4}.fy-hua{--fy:#E8838C}
+.fy-c::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--fy);opacity:.08;pointer-events:none}
+.fy-d{font-size:13px;color:var(--muted);letter-spacing:.1em}
+.fy-n{font-family:'LXGW WenKai TC',serif;font-weight:700;font-size:clamp(28px,6vw,40px);line-height:1.1;color:var(--fy)}
+.fy-s{font-size:12px;color:var(--text2)}
+.fy-t{margin-top:2px;font-size:11px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--fy) 18%,transparent);color:var(--fy)}
+.fy-x{position:absolute;top:6px;right:6px;font-size:10px;padding:0 5px;border-radius:6px;border:1px solid #E8838C;color:#E8838C}
+.fy-key{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:14px;font-size:13px;color:var(--faint)}
+.fy-key span{display:inline-flex;align-items:center;gap:6px}
+.fy-key i{width:10px;height:10px;border-radius:50%;background:var(--fy)}
+.fy-pane{min-height:100%}
+.fy-h{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.fy-h h3{font-family:'LXGW WenKai TC',serif;font-size:clamp(22px,3.6vw,28px)}
+.fy-h small{font-size:.6em;color:var(--muted);font-weight:400}
+.fy-badge{font-size:13px;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--fy) 18%,transparent);color:var(--fy);border:1px solid var(--fy)}
+.fy-p dl{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:14px 18px;padding-top:18px;border-top:1px solid var(--line)}
+.fy-p dt{font-family:'LXGW WenKai TC',serif;font-weight:700;color:var(--gold);white-space:nowrap}
+.fy-p dd{margin:0;color:var(--text2);line-height:1.7}
+.fy-sum{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fy-sum h4{font-family:'LXGW WenKai TC',serif;font-size:20px;color:var(--gold);margin:0 0 8px}
+.fy-sum h4.no{color:#E8838C}.fy-sum h4.ok{color:#B8C2D6}
+.fy-sum p{margin:0;color:var(--text2);line-height:1.7}
+.fy-note{margin-top:28px;text-align:center;color:var(--muted);line-height:1.8}
+.fy-note p{margin:0 0 10px}.fy-note b{color:var(--gold);font-weight:600;margin-right:6px}
+.fy-note .btn{margin-top:12px}
+.m-br{display:none}@media (max-width:520px){.m-br{display:inline}}
+@media (max-width:760px){.fy,.fy-sum{grid-template-columns:1fr}}
 /* 星空背景・月相進度・捲動淡入 */
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .band{background:color-mix(in srgb,var(--bg2) 80%,transparent)}
@@ -472,7 +504,7 @@ footer{border-top:1px solid var(--line)}
       <div style="display:flex;flex-direction:column;gap:12px">
         <div class="li">本命性格與天賦</div><div class="li">感情、事業與財運</div><div class="li">人生大運／流年批算</div><div class="li">專屬五行增運法</div><div class="li">個人流年居家催吉方位</div>
       </div>
-      <a href="#contact" class="btn" style="margin-top:auto">預約線上分析</a>
+      <a href="#contact" class="btn js-wa" data-wa="online" target="_blank" rel="noopener" style="margin-top:auto">預約線上分析</a>
     </div>
     <div class="card hot qm">
       <div class="fs-bg" aria-hidden="true"><div class="qmp" id="qimen" data-noconv></div></div>
@@ -484,7 +516,7 @@ footer{border-top:1px solid var(--line)}
       <div style="display:flex;flex-direction:column;gap:12px">
         <div class="li">包含整體八字運程分析</div><div class="li">奇門遁甲開盤問事</div><div class="li">60 分鐘面談批命服務</div>
       </div>
-      <a href="#contact" class="btn solid" style="margin-top:auto">預約面談</a>
+      <a href="#contact" class="btn solid js-wa" data-wa="meet" target="_blank" rel="noopener" style="margin-top:auto">預約面談</a>
     </div>
   </div>
 </div>
@@ -507,8 +539,36 @@ footer{border-top:1px solid var(--line)}
         <div class="li">流年十二個月運程逐月解析</div><div class="li">當年居家風水佈局與催吉方位</div><div class="li">開運貼士</div>
       </div>
       <div style="font-size:14px;color:var(--faint)">＊適用於已完成 <span class="pr" data-rm="288" data-noconv>RM288</span> 或 <span class="pr" data-rm="388" data-noconv>RM388</span> 初次諮詢的客人</div>
+      <a href="#contact" class="btn solid js-wa" data-wa="yearly" target="_blank" rel="noopener" style="align-self:flex-start">預約今年流年</a>
     </div>
   </div>
+</section>
+
+<section id="flystar" class="band">
+<div class="wrap sec">
+  <div style="text-align:center">
+    <div class="eyebrow">2027 丁未年</div>
+    <h2 style="margin-top:16px">流年九宮飛星</h2>
+    <p class="lead" style="margin:16px auto 0;max-width:640px">每年九顆星會飛到家中不同方位，有的帶來好運，有的帶來麻煩。<br>點一下每個方位，看看今年它代表什麼、該催旺還是化解。</p>
+  </div>
+  <div class="fy">
+    <div>
+      <div class="fy-g" role="group" aria-label="2027 九宮飛星"><button type="button" class="fy-c fy-wang" data-k="se" aria-pressed="false"><span class="fy-d">東南</span><span class="fy-n">八</span><span class="fy-s">八白</span><span class="fy-t">可催旺</span></button><button type="button" class="fy-c fy-wen" data-k="s" aria-pressed="false"><span class="fy-d">南</span><span class="fy-n">四</span><span class="fy-s">四綠</span><span class="fy-t">文昌</span></button><button type="button" class="fy-c fy-wang" data-k="sw" aria-pressed="false"><span class="fy-d">西南</span><span class="fy-n">六</span><span class="fy-s">六白</span><span class="fy-t">可催旺</span><span class=fy-x>太歲</span></button><button type="button" class="fy-c fy-hua" data-k="e" aria-pressed="false"><span class="fy-d">東</span><span class="fy-n">七</span><span class="fy-s">七赤</span><span class="fy-t">需化解</span></button><button type="button" class="fy-c fy-ok on" data-k="c" aria-pressed="true"><span class="fy-d">中宮</span><span class="fy-n">九</span><span class="fy-s">九紫</span><span class="fy-t">照常使用</span></button><button type="button" class="fy-c fy-hua" data-k="w" aria-pressed="false"><span class="fy-d">西</span><span class="fy-n">二</span><span class="fy-s">二黑</span><span class="fy-t">需化解</span><span class=fy-x>三煞</span></button><button type="button" class="fy-c fy-hua" data-k="ne" aria-pressed="false"><span class="fy-d">東北</span><span class="fy-n">三</span><span class="fy-s">三碧</span><span class="fy-t">需化解</span><span class=fy-x>歲破</span></button><button type="button" class="fy-c fy-hua" data-k="n" aria-pressed="false"><span class="fy-d">北</span><span class="fy-n">五</span><span class="fy-s">五黃</span><span class="fy-t">需化解</span></button><button type="button" class="fy-c fy-wang" data-k="nw" aria-pressed="false"><span class="fy-d">西北</span><span class="fy-n">一</span><span class="fy-s">一白</span><span class="fy-t">可催旺</span></button></div>
+      <div class="fy-key"><span>上南・下北・左東・右西</span><span><i class="fy-wang"></i>可催旺</span><span><i class="fy-wen"></i>文昌</span><span><i class="fy-hua"></i>需化解</span><span><i class="fy-ok"></i>照常使用</span></div>
+    </div>
+    <div class="card fy-pane" aria-live="polite"><div class="fy-p" data-k="se" hidden><div class="fy-h"><span class="fy-badge fy-wang">可催旺</span><h3>東南<small>（巽）</small>・八白・左輔</h3></div><dl><dt>宮位代表</dt><dd>長女；財運、文書往來。</dd><dt>今年飛星</dt><dd>財星。主正財、貴人、買房置業。</dd><dt>建議</dt><dd>可催旺。適合放在客廳或常待的地方。</dd></dl></div><div class="fy-p" data-k="s" hidden><div class="fy-h"><span class="fy-badge fy-wen">文昌</span><h3>南<small>（離）</small>・四綠・文曲</h3></div><dl><dt>宮位代表</dt><dd>中女；名聲、人緣、眼光。</dd><dt>今年飛星</dt><dd>文昌星。主讀書、考試、創作與思考。</dd><dt>建議</dt><dd>家有考生，或需要專心工作的人，可把書桌設在這裡。</dd></dl></div><div class="fy-p" data-k="sw" hidden><div class="fy-h"><span class="fy-badge fy-wang">可催旺</span><h3>西南<small>（坤）</small>・六白・武曲</h3></div><dl><dt>宮位代表</dt><dd>母親、女主人；家庭、人際關係。</dd><dt>今年飛星</dt><dd>事業星。主事業、升職、權力與合作。</dd><dt>建議</dt><dd>可催旺，但今年是太歲方，不要動土裝修。</dd></dl></div><div class="fy-p" data-k="e" hidden><div class="fy-h"><span class="fy-badge fy-hua">需化解</span><h3>東<small>（震）</small>・七赤・破軍</h3></div><dl><dt>宮位代表</dt><dd>長男；健康、行動力。</dd><dt>今年飛星</dt><dd>破財星。主破財、被偷、口角。</dd><dt>建議</dt><dd>需要化解。收好刀剪，不放魚缸與流水擺設。</dd></dl></div><div class="fy-p" data-k="c"><div class="fy-h"><span class="fy-badge fy-ok">照常使用</span><h3>中宮<small>（家中央）</small>・九紫・右弼</h3></div><dl><dt>宮位代表</dt><dd>全家整體運勢。</dd><dt>今年飛星</dt><dd>喜慶星，也是現在最旺的星。主喜事、名氣、人緣。</dd><dt>建議</dt><dd>照常使用，維持整潔、通暢即可。</dd></dl></div><div class="fy-p" data-k="w" hidden><div class="fy-h"><span class="fy-badge fy-hua">需化解</span><h3>西<small>（兌）</small>・二黑・病符</h3></div><dl><dt>宮位代表</dt><dd>少女；子女、口才、喜悅。</dd><dt>今年飛星</dt><dd>病符星。主生病、長期病痛、麻煩事。</dd><dt>建議</dt><dd>需要化解。今年也是三煞方，不要大裝修。</dd></dl></div><div class="fy-p" data-k="ne" hidden><div class="fy-h"><span class="fy-badge fy-hua">需化解</span><h3>東北<small>（艮）</small>・三碧・祿存</h3></div><dl><dt>宮位代表</dt><dd>少男；學業、穩定、置產。</dd><dt>今年飛星</dt><dd>是非星。主口角、爭吵、官非。</dd><dt>建議</dt><dd>需要化解。今年也是歲破方，不要動土。</dd></dl></div><div class="fy-p" data-k="n" hidden><div class="fy-h"><span class="fy-badge fy-hua">需化解</span><h3>北<small>（坎）</small>・五黃・廉貞</h3></div><dl><dt>宮位代表</dt><dd>中男；事業、智慧。</dd><dt>今年飛星</dt><dd>五黃煞，九顆星中最兇。主意外、受傷、阻礙。</dd><dt>建議</dt><dd>最需要化解。不要裝修、打洞、動土。</dd></dl></div><div class="fy-p" data-k="nw" hidden><div class="fy-h"><span class="fy-badge fy-ok">照常使用</span><h3>西北<small>（乾）</small>・一白・貪狼</h3></div><dl><dt>宮位代表</dt><dd>父親、男主人；貴人、領導。</dd><dt>今年飛星</dt><dd>人緣星。主人緣、貴人、新機會。</dd><dt>建議</dt><dd>可催旺。適合想拓展人脈、找機會的人。</dd></dl></div></div>
+  </div>
+  <div class="fy-sum">
+    <div class="card"><h4>可催旺</h4><p>東南八白、西北一白、西南六白；<br>南方四綠利讀書考試。</p></div>
+    <div class="card"><h4 class="no">需化解</h4><p>北方五黃、西方二黑、東北三碧、東方七赤。</p></div>
+    <div class="card"><h4 class="ok">照常使用</h4><p>中宮九紫：維持整潔、通暢即可。</p></div>
+  </div>
+  <div class="fy-note">
+    <p><b>怎麼找方位？</b>站在家裡正中央，用手機指南針看方向。</p>
+    <p>以上是今年的大方向。<br>每間房子的坐向、門口位置、<br class="m-br"><span style="white-space:nowrap">周圍環境（巒頭）都不同，</span><br>最合適的佈局，<br class="m-br">仍要以整間陽宅的坐向與巒頭來做最終判斷。</p>
+    <a href="#contact" class="btn solid js-wa" data-wa="flystar" target="_blank" rel="noopener">請元元看我家的佈局</a>
+  </div>
+</div>
 </section>
 
 <section class="wrap" style="padding-bottom:clamp(64px,9vw,96px)">
@@ -556,8 +616,8 @@ footer{border-top:1px solid var(--line)}
     </div>
 
     <div class="cta-row" style="margin-top:8px;justify-content:flex-start">
-      <a href="#contact" class="btn solid">預約風水方案</a>
-      <a href="#contact" class="btn">其他地區／2,000 sqft 以上・另行接洽</a>
+      <a href="#contact" class="btn solid js-wa" data-wa="fengshui" target="_blank" rel="noopener">預約風水方案</a>
+      <a href="#contact" class="btn js-wa" data-wa="fsother" target="_blank" rel="noopener">其他地區／2,000 sqft 以上・另行接洽</a>
     </div>
   </div>
 </section>
@@ -620,7 +680,7 @@ footer{border-top:1px solid var(--line)}
 
 <footer>
 <div class="wrap foot">
-  <div>元元・八字命理研究生</div>
+  <div data-noconv>BaZi&nbsp;·&nbsp;Feng&nbsp;Shui&nbsp;·&nbsp;Qi&nbsp;Men&nbsp;Dun&nbsp;Jia</div>
   <div>©&nbsp;<span id="yr">2026</span>&nbsp;<span data-noconv>Yuan&nbsp;Yuan&nbsp;Metaphysics</span>・版權所有</div>
 </div>
 </footer>
@@ -641,6 +701,14 @@ footer{border-top:1px solid var(--line)}
 (function(){
 var WA_NUM='601116413143';
 var WA_MSG='元元妳好，我想諮詢關於 八字命理/風水/奇門遁甲 服務';
+var WA_PLAN={
+  online:'元元妳好，我想預約「線上八字運程分析」。\n出生日期：\n出生時間：\n出生地點：',
+  meet:'元元妳好，我想預約「八字運程面談」，想了解可預約的時間。\n出生日期：\n出生時間：\n出生地點：',
+  yearly:'元元妳好，我之前做過八字分析，想預約今年的「流年運程＋流年風水佈局」。',
+  fengshui:'元元妳好，我想預約「八字風水增運」方案。\n房子所在地區：\n房子面積（sqft）：',
+  flystar:'元元妳好，我看了 2027 流年飛星，想請你看看我家的風水佈局。\n房子所在地區：\n房子坐向（如知道）：',
+  fsother:'元元妳好，我想了解風水方案，我的房子在其他地區或超過 2,000 sqft。\n房子所在地區：\n房子面積（sqft）：'
+};
 var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var root=document.documentElement;
 
@@ -759,8 +827,7 @@ function applyLang(l){
   document.title=sc?t2s(origTitle):origTitle;
   root.lang=sc?'zh-Hans':'zh-Hant';
   document.getElementById('langBtn').textContent=sc?'繁':'简';
-  var href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(sc?t2s(WA_MSG):WA_MSG);
-  [].forEach.call(document.querySelectorAll('.js-wa'),function(a){a.href=href});
+  [].forEach.call(document.querySelectorAll('.js-wa'),function(a){var m=WA_PLAN[a.getAttribute('data-wa')]||WA_MSG;a.href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(sc?t2s(m):m)});
   updateLabels();
   if(window.icRender)icRender();
   store.set('yy-lang',l);
@@ -921,11 +988,17 @@ d.addEventListener('click',function(e){if(e.target===d)d.close()});})();
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   /* 捲動淡入 */
-  var els=document.querySelectorAll('.sec h2,.sec .lead,.sec .eyebrow,.rv,.card,.pr,.step,.qa,.price,.coin,.wa-box');
+  var els=document.querySelectorAll('.sec h2,.sec .lead,.sec .eyebrow,.fy,.fy-sum .card,.rv,.card,.pr,.step,.qa,.price,.coin,.wa-box');
   if('IntersectionObserver' in window&&!reduce){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
     els.forEach(function(el){if(el.closest('.hero'))return;var sib=el.parentElement?[].indexOf.call(el.parentElement.children,el):0;el.classList.add('fx');el.style.transitionDelay=Math.min(sib,5)*80+'ms';io.observe(el)});
   }
+  /* 流年飛星：點方位看說明 */
+  var fyBtns=document.querySelectorAll('.fy-c'),fyPanes=document.querySelectorAll('.fy-p');
+  [].forEach.call(fyBtns,function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-k');
+    [].forEach.call(fyBtns,function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+    [].forEach.call(fyPanes,function(p){p.hidden=p.getAttribute('data-k')!==k});
+    if(innerWidth<=760){var pane=document.querySelector('.fy-pane');var r=pane.getBoundingClientRect();if(r.top>innerHeight-120||r.top<0)pane.scrollIntoView({behavior:'smooth',block:'nearest'})}})});
   document.getElementById('yr').textContent=new Date().getFullYear();
   var tt=document.getElementById('toTop');addEventListener('scroll',function(){tt.classList.toggle('show',scrollY>innerHeight*.8)},{passive:true});
   tt.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
@@ -969,7 +1042,7 @@ d.addEventListener('click',function(e){if(e.target===d)d.close()});})();
       var el=e.target.closest('a,button');if(!el)return;
       var h=el.getAttribute('href')||'',sec=(el.closest('section')||{}).id||(el.classList.contains('fab')?'floating':'page'),ev=null;
       if(h.indexOf('wa.me')>-1)ev='whatsapp';else if(/ig\.me|instagram\.com/.test(h))ev='instagram';else if(el.id==='icToss')ev='iching_toss';
-      if(ev){clarity('event',ev);clarity('event',ev+'_'+sec)}
+      if(ev){clarity('event',ev);clarity('event',ev+'_'+(el.getAttribute('data-wa')||sec))}
     },true);
   }
   var c=get();
