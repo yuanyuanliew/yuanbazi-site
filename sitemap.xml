@@ -28,4 +28,18 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/2027-feixing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/2027-feixing/"/>
   </url>
+  <url>
+    <loc>https://yuanbazi.com/fuqi-xiangchu/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/fuqi-xiangchu/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/fuqi-xiangchu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/fuqi-xiangchu/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/zh-hant/fuqi-xiangchu/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/fuqi-xiangchu/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/fuqi-xiangchu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/fuqi-xiangchu/"/>
+  </url>
 </urlset>
