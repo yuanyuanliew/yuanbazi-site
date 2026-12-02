@@ -165,6 +165,16 @@ section[id],[id="top"]{scroll-margin-top:72px}
 header.open .burger i{background:transparent}
 header.open .burger i::before{transform:translateY(5px) rotate(45deg)}
 header.open .burger i::after{transform:translateY(-5px) rotate(-45deg)}
+@media (min-width:1241px){nav.links{align-items:center;gap:6px}nav.links .nv-m{display:none}
+nav.links>a,nav.links .dd>a{display:inline-block;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+nav.links>a:hover,nav.links .dd>a:hover,nav.links .dd:focus-within>a{background:rgba(217,183,106,.10)}
+nav.links a.on{text-decoration:none;background:rgba(217,183,106,.12)}
+.dd{position:relative}.dd>a::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.dd::before{content:"";position:absolute;left:0;right:0;top:100%;height:12px}
+.dd-p{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);min-width:390px;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 16px 36px rgba(0,0,0,.25);display:none;flex-direction:column}
+.dd:hover .dd-p,.dd:focus-within .dd-p{display:flex}
+.dd-p a{padding:9px 12px;border-radius:10px;font-size:14px;line-height:1.5;color:var(--text2)}.dd-p a:hover{background:rgba(217,183,106,.10);color:var(--gold)}
+.dd-p a.all{color:var(--gold);border-top:1px solid var(--line);border-radius:0 0 10px 10px;margin-top:4px}}
 @media (max-width:1240px){
   .burger{display:inline-flex}
   nav.links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:6px 16px 14px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.18)}
@@ -384,10 +394,10 @@ footer{border-top:1px solid var(--line)}
     <a href="#reviews">客人回馈</a>
     <a href="#first">初次咨询</a>
     <a href="#yearly">每年流年</a>
-    <a href="#steps">预约流程</a>
-    <a href="#iching">易经起卦</a>
-    <a href="#articles" class="nv-art">文章</a>
-    <details class="msub"><summary>文章</summary><div class="sub"><a href="lichun-kaiyun/">立春前要做的 5 件开运小事</a><a href="2027-fantaisui/">2027 犯太岁怎么办？4 个生肖一次看懂</a><a href="2027-shengxiao-shang/">2027 生肖运程（上）：鼠、牛、虎、兔、龙、蛇</a><a href="2027-shengxiao-xia/">2027 生肖运程（下）：马、羊、猴、鸡、狗、猪</a><a href="2027-feixing/">2027 九宫飞星：你家哪个角落最旺？</a><a href="fuqi-xiangchu/">玄学其实不玄：一对夫妻的相处个案</a><a class="all" href="#articles">看全部文章 →</a></div></details>
+    <a href="#steps" class="nv-m">预约流程</a>
+    <a href="#iching" class="nv-m">易经起卦</a>
+    <div class="dd nv-art"><a href="#articles" aria-haspopup="true">玄学专栏</a><div class="dd-p"><a href="lichun-kaiyun/">立春前要做的 5 件开运小事</a><a href="2027-fantaisui/">2027 犯太岁怎么办？4 个生肖一次看懂</a><a href="2027-shengxiao-shang/">2027 生肖运程（上）：鼠、牛、虎、兔、龙、蛇</a><a href="2027-shengxiao-xia/">2027 生肖运程（下）：马、羊、猴、鸡、狗、猪</a><a href="2027-feixing/">2027 九宫飞星：你家哪个角落最旺？</a><a href="fuqi-xiangchu/">玄学其实不玄：一对夫妻的相处个案</a><a class="all" href="#articles">看全部文章 →</a></div></div>
+    <details class="msub"><summary>玄学专栏</summary><div class="sub"><a href="lichun-kaiyun/">立春前要做的 5 件开运小事</a><a href="2027-fantaisui/">2027 犯太岁怎么办？4 个生肖一次看懂</a><a href="2027-shengxiao-shang/">2027 生肖运程（上）：鼠、牛、虎、兔、龙、蛇</a><a href="2027-shengxiao-xia/">2027 生肖运程（下）：马、羊、猴、鸡、狗、猪</a><a href="2027-feixing/">2027 九宫飞星：你家哪个角落最旺？</a><a href="fuqi-xiangchu/">玄学其实不玄：一对夫妻的相处个案</a><a class="all" href="#articles">看全部文章 →</a></div></details>
     <a href="#faq">常见问题</a>
     <a href="#contact">联络元元</a>
   </nav>
@@ -1135,7 +1145,7 @@ d.addEventListener('click',function(e){if(e.target===d)d.close()});})();
     [].forEach.call(fyPanes,function(p){p.hidden=p.getAttribute('data-k')!==k});
     if(innerWidth<=760){var pane=document.querySelector('.fy-pane');var r=pane.getBoundingClientRect();if(r.top>innerHeight-120||r.top<0)pane.scrollIntoView({behavior:'smooth',block:'nearest'})}})});
   /* 選單：標出目前所在的區塊 */
-  var navA=[].slice.call(document.querySelectorAll('nav.links a[href^="#"]')),secs=navA.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  var navA=[].slice.call(document.querySelectorAll('nav.links > a[href^="#"], nav.links .dd > a')),secs=navA.map(function(a){return document.querySelector(a.getAttribute('href'))});
   function navOn(){var y=scrollY+120,cur=-1,best=-1;secs.forEach(function(s,k){if(s&&s.offsetTop<=y&&s.offsetTop>best){best=s.offsetTop;cur=k}});navA.forEach(function(a,k){a.classList.toggle('on',k===cur)})}
   addEventListener('scroll',navOn,{passive:true});navOn();
   document.getElementById('yr').textContent=new Date().getFullYear();
