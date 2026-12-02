@@ -141,6 +141,20 @@ footer{margin-top:64px;border-top:1px solid var(--line)}.foot{display:flex;flex-
 .ztag .g{color:#7FC4B4;border-color:#7FC4B4}.ztag .w{color:#E8838C;border-color:#E8838C}
 [data-theme="light"] .ztag .g{color:#2E8B78;border-color:#2E8B78}[data-theme="light"] .ztag .w{color:#C0505C;border-color:#C0505C}
 .zo .order{margin:18px 0 0}
+.when{margin:16px 0 0;padding:14px 16px;border-radius:14px;border:1px dashed var(--gold);display:grid;gap:8px;font-size:15px;line-height:1.6}
+.when div{display:flex;gap:10px;align-items:baseline}.when b{flex:none;min-width:5.5em;font-family:'LXGW WenKai TC',serif;color:var(--gold)}
+.when .m{display:flex;flex-wrap:wrap;gap:4px 8px}.when .m span{white-space:nowrap}
+.yj{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}
+.yj>div{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card2)}
+.yj b{display:block;font-family:'LXGW WenKai TC',serif;font-size:17px;margin-bottom:6px}
+.yj .y b{color:#7FC4B4}.yj .j b{color:#E8838C}[data-theme="light"] .yj .y b{color:#2E8B78}[data-theme="light"] .yj .j b{color:#C0505C}
+.yj ul{margin:0;padding-left:1.1em;font-size:15px;line-height:1.7}
+@media (max-width:560px){.yj{grid-template-columns:1fr}}
+.sum{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:14px}
+.sum th,.sum td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.sum th{color:var(--gold);font-weight:500;font-size:13px}.sum td:first-child{font-family:'LXGW WenKai TC',serif;font-size:17px;white-space:nowrap}
+.sum .st{color:#F2A65A;letter-spacing:1px;white-space:nowrap}
+
 .tai{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
 .tai div{padding:12px 14px;border-radius:14px;border:1px solid rgba(232,131,140,.5);background:color-mix(in srgb,#E8838C 8%,var(--card))}
 .tai b{font-family:'LXGW WenKai TC',serif;font-size:18px;color:var(--text)}.tai span{display:block;font-size:14px;color:var(--muted)}
@@ -169,6 +183,11 @@ footer{margin-top:64px;border-top:1px solid var(--line)}.foot{display:flex;flex-
 <div class="tai"><div><b>羊</b><span>值太歲（本命年）</span></div><div><b>牛</b><span>沖太歲</span></div><div><b>狗</b><span>刑、破太歲</span></div><div><b>鼠</b><span>害太歲</span></div></div>
 <p>犯太歲不代表一定不好，而是今年<mark class="hl">變動較多，凡事多一分謹慎就好。</mark></p>
 
+<h2 id="sum">一張表看懂（建議收藏）</h2>
+<p>旺月適合推進計劃、談合作；要留意的月，重大決定多想一步。<br><mark class="hl">貴人生肖，是今年特別適合一起合作、多來往的朋友。</mark></p>
+<table class="sum"><tr><th>生肖</th><th>運勢</th><th>旺月</th><th>貴人生肖</th></tr><tr><td>馬</td><td class="st">★★★★★</td><td>2/4–3/5<br>7/7–8/7<br>10/8–11/7</td><td>羊、虎、狗</td></tr><tr><td>羊</td><td class="st">★★</td><td>3/6–4/4<br>6/6–7/6<br>11/8–12/6</td><td>馬、豬、兔</td></tr><tr><td>猴</td><td class="st">★★★★</td><td>4/5–5/5<br>5/6–6/5<br>12/7–1/4</td><td>蛇、鼠、龍</td></tr><tr><td>雞</td><td class="st">★★★</td><td>4/5–5/5<br>5/6–6/5<br>1/5–2/3（2028）</td><td>龍、蛇、牛</td></tr><tr><td>狗</td><td class="st">★★</td><td>2/4–3/5<br>3/6–4/4<br>6/6–7/6</td><td>兔、虎、馬</td></tr><tr><td>豬</td><td class="st">★★★★</td><td>2/4–3/5<br>3/6–4/4<br>7/7–8/7</td><td>虎、兔、羊</td></tr></table>
+<p class="tip">日期以節氣為準，前後可能差一天；每個月的詳細日期，寫在各生肖的段落裡。</p>
+
 <h2 id="list">本篇六個生肖</h2>
 <div class="zidx"><a href="#z-ma"><span class="seal"><img src="/img/zodiac/ma.jpg" alt="生肖馬插畫" width="400" height="400" loading="lazy"><i>午</i></span><b>馬</b></a><a href="#z-yang"><span class="seal"><img src="/img/zodiac/yang.jpg" alt="生肖羊插畫" width="400" height="400" loading="lazy"><i>未</i></span><b>羊</b></a><a href="#z-hou"><span class="seal"><img src="/img/zodiac/hou.jpg" alt="生肖猴插畫" width="400" height="400" loading="lazy"><i>申</i></span><b>猴</b></a><a href="#z-ji"><span class="seal"><img src="/img/zodiac/ji.jpg" alt="生肖雞插畫" width="400" height="400" loading="lazy"><i>酉</i></span><b>雞</b></a><a href="#z-gou"><span class="seal"><img src="/img/zodiac/gou.jpg" alt="生肖狗插畫" width="400" height="400" loading="lazy"><i>戌</i></span><b>狗</b></a><a href="#z-zhu"><span class="seal"><img src="/img/zodiac/zhu.jpg" alt="生肖豬插畫" width="400" height="400" loading="lazy"><i>亥</i></span><b>豬</b></a></div>
 
@@ -177,37 +196,43 @@ footer{margin-top:64px;border-top:1px solid var(--line)}.foot{display:flex;flex-
 <p class="key"><mark class="hl">午未六合，和今年最合拍；又有<span style="white-space:nowrap">「祿」</span>到，財祿與人緣都旺。唯一要留意<span style="white-space:nowrap">「病符」</span>，小病別拖。</mark></p>
 <div class="zo-g"><div><b>事業</b><p>天時地利，適合合作、拓展、升職或開新局。</p></div><div><b>財運</b><p>正財穩定增加，合作帶財。</p></div><div><b>感情</b><p>人緣佳，單身有好姻緣，有伴侶的感情升溫。</p></div><div><b>健康</b><p>注意小病小痛，別逞強。</p></div></div>
 <div class="ztag"><span class="g">吉星：六合、祿</span><span class="w">留意：病符</span></div>
-<div class="order"><b>元元建議</b><ol><li>想做的計劃，今年積極推進。</li><li>結交良師益友，保持謙虛低調，成果更持久。</li><li>多陪家人；身體不適及早看醫生。</li></ol></div>
+<div class="when"><div><b>旺月</b><span class="m"><span>2/4–3/5</span><span>7/7–8/7</span><span>10/8–11/7</span></span></div><div><b>要留意的月</b><span class="m"><span>12/7–1/4</span></span></div><div><b>貴人生肖</b><span>羊、虎、狗</span></div></div>
+<div class="yj"><div class="y"><b>宜：元元建議</b><ul><li>想做的計劃，今年積極推進。</li><li>結交良師益友，保持謙虛低調，成果更持久。</li><li>多陪家人；身體不適及早看醫生。</li></ul></div><div class="j"><b>忌：盡量避免</b><ul><li>驕傲自滿、鋒芒太露</li><li>小病硬撐、不看醫生</li><li>應酬太多、飲食無度</li></ul></div></div>
 </section><section class="zo" id="z-yang">
 <div class="zo-h"><span class="seal"><img src="/img/zodiac/yang.jpg" alt="生肖羊插畫" width="400" height="400" loading="lazy"><i>未</i></span><div><h2>生肖羊<small>值太歲年・靜心修持</small></h2><p class="yrs">1955・1967・1979・1991・2003・2015&nbsp;年出生</p><p class="stars">整體運勢 <b>★★☆☆☆</b></p></div></div>
 <p class="key"><mark class="hl">本命年<span style="white-space:nowrap">「值太歲」</span>，又逢<span style="white-space:nowrap">「華蓋」</span>，容易心思重、覺得孤單，也容易有變動。</mark></p>
 <div class="zo-g"><div><b>事業</b><p>宜守不宜攻，保持原有節奏，不宜大開大合。</p></div><div><b>財運</b><p>守財為主，避免衝動消費與投資。</p></div><div><b>感情</b><p>多溝通，別把情緒悶在心裡。</p></div><div><b>健康</b><p>留意情緒與睡眠。</p></div></div>
 <div class="ztag"><span class="g">吉星：華蓋</span><span class="w">留意：值太歲</span></div>
-<div class="order"><b>元元建議</b><ol><li>適合內省、復盤、學一門技能，把精力收回自己身上。</li><li>換工作、大額投資等決定，盡量延後或多方諮詢。</li><li>規律作息、溫和運動；想求心安，可在立春後安太歲。</li></ol></div>
+<div class="when"><div><b>旺月</b><span class="m"><span>3/6–4/4</span><span>6/6–7/6</span><span>11/8–12/6</span></span></div><div><b>要留意的月</b><span class="m"><span>1/5–2/3（2028）</span></span></div><div><b>貴人生肖</b><span>馬、豬、兔</span></div></div>
+<div class="yj"><div class="y"><b>宜：元元建議</b><ul><li>適合內省、復盤、學一門技能，把精力收回自己身上。</li><li>換工作、大額投資等決定，盡量延後或多方諮詢。</li><li>規律作息、溫和運動；想求心安，可在立春後安太歲。</li></ul></div><div class="j"><b>忌：盡量避免</b><ul><li>衝動換工作、大額投資</li><li>一個人悶著不說</li><li>把別人的情緒攬上身</li></ul></div></div>
 </section><section class="zo" id="z-hou">
 <div class="zo-h"><span class="seal"><img src="/img/zodiac/hou.jpg" alt="生肖猴插畫" width="400" height="400" loading="lazy"><i>申</i></span><div><h2>生肖猴<small>財星暗動・專注實幹</small></h2><p class="yrs">1968・1980・1992・2004・2016&nbsp;年出生</p><p class="stars">整體運勢 <b>★★★★☆</b></p></div></div>
 <p class="key"><mark class="hl">今年有<span style="white-space:nowrap">「太陽」</span>與<span style="white-space:nowrap">「紅鸞」</span>，貴人（尤其是男性貴人）主動相助，桃花也旺。</mark></p>
 <div class="zo-g"><div><b>事業</b><p>曝光度提高，以行動代替空談，深耕業務必有回報。</p></div><div><b>財運</b><p>偏財暗藏，多勞多得。</p></div><div><b>感情</b><p>紅鸞星動，單身容易遇到對的人。</p></div><div><b>健康</b><p>注意腰頸，適時犒勞自己。</p></div></div>
 <div class="ztag"><span class="g">吉星：太陽、紅鸞</span></div>
-<div class="order"><b>元元建議</b><ol><li>少說多做，用作品和成績說話，遠離口舌之爭。</li><li>把握被看見的機會：主動爭取專案、上台分享。</li><li>保持運動，久坐每小時起身伸展。</li></ol></div>
+<div class="when"><div><b>旺月</b><span class="m"><span>4/5–5/5</span><span>5/6–6/5</span><span>12/7–1/4</span></span></div><div><b>要留意的月</b><span class="m"><span>2/4–3/5</span></span></div><div><b>貴人生肖</b><span>蛇、鼠、龍</span></div></div>
+<div class="yj"><div class="y"><b>宜：元元建議</b><ul><li>少說多做，用作品和成績說話，遠離口舌之爭。</li><li>把握被看見的機會：主動爭取專案、上台分享。</li><li>保持運動，久坐每小時起身伸展。</li></ul></div><div class="j"><b>忌：盡量避免</b><ul><li>口舌之爭、在網上筆戰</li><li>只說不做、空談計劃</li><li>久坐不動、忽略腰頸</li></ul></div></div>
 </section><section class="zo" id="z-ji">
 <div class="zo-h"><span class="seal"><img src="/img/zodiac/ji.jpg" alt="生肖雞插畫" width="400" height="400" loading="lazy"><i>酉</i></span><div><h2>生肖雞<small>順時借力・斂藏養元</small></h2><p class="yrs">1969・1981・1993・2005・2017&nbsp;年出生</p><p class="stars">整體運勢 <b>★★★☆☆</b></p></div></div>
 <p class="key"><mark class="hl">今年有<span style="white-space:nowrap">「文昌」</span>與<span style="white-space:nowrap">「天乙貴人」</span>，讀書考試、進修特別有利；但逢<span style="white-space:nowrap">「喪門」</span>，要多關心家人健康與情緒。</mark></p>
 <div class="zo-g"><div><b>事業</b><p>遇阻換個角度或延後再推，比硬碰硬更省力。</p></div><div><b>財運</b><p>平穩，量入為出。</p></div><div><b>感情</b><p>把能量留給值得的人與事。</p></div><div><b>健康</b><p>留意呼吸道與情緒。</p></div></div>
 <div class="ztag"><span class="g">吉星：文昌、天乙貴人</span><span class="w">留意：喪門</span></div>
-<div class="order"><b>元元建議</b><ol><li>今年報考證照、進修，事半功倍。</li><li>辨清輕重緩急，學會有所不為。</li><li>少去喪事、醫院等場合；必須去時，回家好好休息。</li></ol></div>
+<div class="when"><div><b>旺月</b><span class="m"><span>4/5–5/5</span><span>5/6–6/5</span><span>1/5–2/3（2028）</span></span></div><div><b>要留意的月</b><span class="m"><span>3/6–4/4</span></span></div><div><b>貴人生肖</b><span>龍、蛇、牛</span></div></div>
+<div class="yj"><div class="y"><b>宜：元元建議</b><ul><li>今年報考證照、進修，事半功倍。</li><li>辨清輕重緩急，學會有所不為。</li><li>少去喪事、醫院等場合；必須去時，回家好好休息。</li></ul></div><div class="j"><b>忌：盡量避免</b><ul><li>和人硬碰硬</li><li>同時開太多戰線</li><li>情緒悶在心裡</li></ul></div></div>
 </section><section class="zo" id="z-gou">
 <div class="zo-h"><span class="seal"><img src="/img/zodiac/gou.jpg" alt="生肖狗插畫" width="400" height="400" loading="lazy"><i>戌</i></span><div><h2>生肖狗<small>刑破之年・退一步寬</small></h2><p class="yrs">1970・1982・1994・2006・2018&nbsp;年出生</p><p class="stars">整體運勢 <b>★★☆☆☆</b></p></div></div>
 <p class="key"><mark class="hl">戌未相刑又相破，容易有口舌是非、合約糾紛；好在有<span style="white-space:nowrap">「太陰」</span>，女性貴人會幫忙。</mark></p>
 <div class="zo-g"><div><b>事業</b><p>不爭一時輸贏，以寬容化解人際拉扯。</p></div><div><b>財運</b><p>謹慎防範大額借貸與投機，管好錢袋子。</p></div><div><b>感情</b><p>多與家人溝通、互相體諒。</p></div><div><b>健康</b><p>留意情緒與睡眠。</p></div></div>
 <div class="ztag"><span class="g">吉星：太陰</span><span class="w">留意：刑太歲、破太歲</span></div>
-<div class="order"><b>元元建議</b><ol><li>簽合約、文件前多看一次，口頭承諾要留文字。</li><li>不借錢給人、不做擔保。</li><li>多陪家人，為家營造溫馨氣氛。</li></ol></div>
+<div class="when"><div><b>旺月</b><span class="m"><span>2/4–3/5</span><span>3/6–4/4</span><span>6/6–7/6</span></span></div><div><b>要留意的月</b><span class="m"><span>4/5–5/5</span></span></div><div><b>貴人生肖</b><span>兔、虎、馬</span></div></div>
+<div class="yj"><div class="y"><b>宜：元元建議</b><ul><li>簽合約、文件前多看一次，口頭承諾要留文字。</li><li>不借錢給人、不做擔保。</li><li>多陪家人，為家營造溫馨氣氛。</li></ul></div><div class="j"><b>忌：盡量避免</b><ul><li>借錢、作保</li><li>意氣之爭、逞口舌</li><li>簽內容不清楚的合約</li></ul></div></div>
 </section><section class="zo" id="z-zhu">
 <div class="zo-h"><span class="seal"><img src="/img/zodiac/zhu.jpg" alt="生肖豬插畫" width="400" height="400" loading="lazy"><i>亥</i></span><div><h2>生肖豬<small>三合拱照・順勢而為</small></h2><p class="yrs">1971・1983・1995・2007・2019&nbsp;年出生</p><p class="stars">整體運勢 <b>★★★★☆</b></p></div></div>
 <p class="key"><mark class="hl">亥未半三合，今年合作運、轉型運佳，又有<span style="white-space:nowrap">「天乙貴人」</span>；但逢<span style="white-space:nowrap">「官符」</span>，文件與法規要小心。</mark></p>
 <div class="zo-g"><div><b>事業</b><p>結伴同行、借力使力，容易見成效。</p></div><div><b>財運</b><p>順勢而為，良性機緣自然推展。</p></div><div><b>感情</b><p>保持樂天心態，人緣好。</p></div><div><b>健康</b><p>多關照脾胃與睡眠。</p></div></div>
 <div class="ztag"><span class="g">吉星：三合、天乙貴人</span><span class="w">留意：官符</span></div>
-<div class="order"><b>元元建議</b><ol><li>想轉型或跨界，今年找夥伴一起做。</li><li>合約、稅務、證件都按規定辦理，避免官非。</li><li>三餐規律，少吃生冷。</li></ol></div>
+<div class="when"><div><b>旺月</b><span class="m"><span>2/4–3/5</span><span>3/6–4/4</span><span>7/7–8/7</span></span></div><div><b>要留意的月</b><span class="m"><span>5/6–6/5</span></span></div><div><b>貴人生肖</b><span>虎、兔、羊</span></div></div>
+<div class="yj"><div class="y"><b>宜：元元建議</b><ul><li>想轉型或跨界，今年找夥伴一起做。</li><li>合約、稅務、證件都按規定辦理，避免官非。</li><li>三餐規律，少吃生冷。</li></ul></div><div class="j"><b>忌：盡量避免</b><ul><li>走法律灰色地帶</li><li>拖延報稅、文件、證件</li><li>常吃生冷、宵夜</li></ul></div></div>
 </section>
 
 <h2 id="more">生肖運程，只是大方向</h2>
