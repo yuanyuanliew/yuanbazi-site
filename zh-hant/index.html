@@ -131,6 +131,8 @@ dialog.shot button{display:block;margin:14px auto 0;padding:10px 26px;border-rad
 /* header */
 header{position:sticky;top:0;z-index:50;background:var(--bar);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.logo i{font-style:normal;width:32px;height:32px;margin-right:10px;border-radius:8px;display:inline-grid;place-items:center;vertical-align:middle;background:linear-gradient(135deg,#F28C28,#C8322A);color:#FFF6E6;font-size:19px;letter-spacing:0}
+@media (min-width:901px) and (max-width:1080px){nav.links>a,nav.links .dd>a{padding:8px 7px!important;font-size:13.5px}.logo{font-size:17px}}
 .logo{font-family:'LXGW WenKai TC','Noto Serif TC','Noto Serif SC',serif;font-size:clamp(18px,3vw,22px);font-weight:700;letter-spacing:.08em;color:var(--gold);white-space:nowrap;text-decoration:none}
 nav.links{display:flex;gap:24px;font-size:15px}
 nav.links a{color:var(--text2);text-decoration:none;white-space:nowrap}
@@ -165,7 +167,7 @@ section[id],[id="top"]{scroll-margin-top:72px}
 header.open .burger i{background:transparent}
 header.open .burger i::before{transform:translateY(5px) rotate(45deg)}
 header.open .burger i::after{transform:translateY(-5px) rotate(-45deg)}
-@media (min-width:1241px){nav.links{align-items:center;gap:6px}nav.links .nv-m{display:none}
+@media (min-width:901px){nav.links{align-items:center;gap:2px;font-size:14.5px;margin:0 auto 0 18px}nav.links .nv-m{display:none}
 nav.links>a,nav.links .dd>a{display:inline-block;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
 nav.links>a:hover,nav.links .dd>a:hover,nav.links .dd:focus-within>a{background:rgba(217,183,106,.10)}
 nav.links a.on{text-decoration:none;background:rgba(217,183,106,.12)}
@@ -175,7 +177,7 @@ nav.links a.on{text-decoration:none;background:rgba(217,183,106,.12)}
 .dd:hover .dd-p,.dd:focus-within .dd-p{display:flex}
 .dd-p a{padding:9px 12px;border-radius:10px;font-size:14px;line-height:1.5;color:var(--text2)}.dd-p a:hover{background:rgba(217,183,106,.10);color:var(--gold)}
 .dd-p a.all{color:var(--gold);border-top:1px solid var(--line);border-radius:0 0 10px 10px;margin-top:4px}}
-@media (max-width:1240px){
+@media (max-width:900px){
   .burger{display:inline-flex}
   nav.links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:6px 16px 14px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.18)}
   header.open nav.links{display:flex}
@@ -184,7 +186,7 @@ nav.links a.on{text-decoration:none;background:rgba(217,183,106,.12)}
   nav.links a:last-child{border-bottom:0}
 }
 .chip{white-space:nowrap}
-@media (max-width:1240px){.chip .lbl{display:none}.chip{width:38px;padding:0;justify-content:center}.ctrls{gap:6px}}
+.chip .lbl{display:none}.ctrls .chip{width:38px;padding:0;justify-content:center}.ctrls{gap:6px}
 
 /* music bars animation */
 #musicBtn .ic-on,#musicBtn.playing .ic-off{display:none}
@@ -255,11 +257,11 @@ footer{border-top:1px solid var(--line)}
 .quote{margin:56px auto 0;max-width:720px;text-align:center;font-family:'Noto Serif TC','Noto Serif SC',serif;font-size:clamp(20px,3.2vw,26px);line-height:1.7;color:var(--text)}
 .quote::before,.quote::after{content:"";display:block;width:60px;height:1px;background:var(--gold);margin:0 auto 22px;opacity:.7}
 .quote::after{margin:22px auto 0}
-.qcard{position:relative;max-width:780px;margin:56px auto 0;aspect-ratio:1536/1024;background:url(/img/art/card-sage.jpg) center/cover;border-radius:20px;border:1px solid var(--line);display:grid;place-items:center;padding:12% 18%;box-shadow:0 18px 40px rgba(0,0,0,.18)}
-.qcard .quote{position:relative;margin:0;color:#3A3226;font-size:clamp(19px,2.6vw,26px)}
-.qcard .quote::before,.qcard .quote::after{background:#9A7430}
-.qcard .quote span{display:block;margin-top:12px;font-size:15px;color:#7D7262;letter-spacing:.1em}
-@media (max-width:640px){.qcard{aspect-ratio:auto;padding:48px 40px}.qcard::before{content:"";position:absolute;inset:18px;border-radius:6px;background:#F7F2E7;box-shadow:0 6px 18px rgba(60,40,20,.18)}}
+.qcard{position:relative;max-width:780px;margin:56px auto 0;aspect-ratio:1536/1024;background:url(/img/art/card-sage.jpg) center/cover;border-radius:20px;border:1px solid var(--line);display:grid;place-items:center;padding:12% 20% 12% 14%;container-type:inline-size;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.qcard .quote{position:relative;margin:0;max-width:none;font-family:'LXGW WenKai TC',serif;font-weight:400;font-size:5.8cqw;line-height:1.75;letter-spacing:.04em;color:#26324A;transform:rotate(-1.2deg);mix-blend-mode:multiply;opacity:.9;text-shadow:0 0 .6px rgba(38,50,74,.55)}
+.qcard .quote::before,.qcard .quote::after{display:none}
+.qcard .quote span{display:block;margin-top:18px;text-align:right;font-size:.8em;letter-spacing:.12em;color:#26324A;transform:rotate(-2deg);transform-origin:right}
+@media (max-width:640px){.qcard{aspect-ratio:auto;padding:46px 34px}.qcard .quote{font-size:18px;letter-spacing:.02em}.qcard::before{content:"";position:absolute;inset:18px;border-radius:6px;background:#F7F2E7;box-shadow:0 6px 18px rgba(60,40,20,.18)}}
 .fs-ph{position:relative;margin:0 0 22px}.fs-ph img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:50% 60%;border-radius:22px;border:1px solid var(--line)}
 .fs-ph figcaption{position:absolute;left:18px;bottom:16px;padding:6px 14px;border-radius:999px;background:rgba(11,22,40,.72);color:#F3EBDD;font-size:14px;backdrop-filter:blur(6px)}
 @media (max-width:640px){.fs-ph img{aspect-ratio:4/3}}
@@ -388,7 +390,7 @@ footer{border-top:1px solid var(--line)}
 
 <header>
 <div class="wrap hbar">
-  <a class="logo" href="#top">元元・八字命理</a>
+  <a class="logo" href="#top"><i>元</i>元元・八字命理</a>
   <nav class="links" id="navLinks">
     <a href="#about">關於元元</a>
     <a href="#reviews">客人回饋</a>
