@@ -150,6 +150,14 @@ section[id],[id="top"]{scroll-margin-top:72px}
 .chip{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--text2);font:inherit;font-size:14px;cursor:pointer;transition:border-color .2s,color .2s}
 .chip:hover,.chip[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
 .chip svg{width:16px;height:16px;flex:none}
+.msub{display:none}
+.msub summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.msub summary::-webkit-details-marker{display:none}
+.msub summary::after{content:"";width:8px;height:8px;margin-right:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+.msub[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.msub .sub{display:flex;flex-direction:column;padding:0 0 8px 14px;border-left:2px solid var(--line);margin:0 0 6px 4px}
+.msub .sub a{padding:10px 4px;font-size:14.5px;line-height:1.5;border-bottom:0;color:var(--muted)}
+.msub .sub a.all{color:var(--gold)}
 .burger{display:none;width:38px;padding:0;justify-content:center}
 .burger i,.burger i::before,.burger i::after{display:block;width:16px;height:1.5px;background:currentColor;border-radius:2px;position:relative;transition:transform .25s,background .25s}
 .burger i::before,.burger i::after{content:"";position:absolute;left:0}
@@ -161,6 +169,7 @@ header.open .burger i::after{transform:translateY(-5px) rotate(-45deg)}
   .burger{display:inline-flex}
   nav.links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:6px 16px 14px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.18)}
   header.open nav.links{display:flex}
+  nav.links .nv-art{display:none}nav.links .msub{display:block;border-bottom:1px solid var(--line)}nav.links .msub summary{padding:14px 4px;font-size:16px;color:var(--text2)}
   nav.links a{padding:14px 4px;font-size:16px;border-bottom:1px solid var(--line)}
   nav.links a:last-child{border-bottom:0}
 }
@@ -244,6 +253,20 @@ footer{border-top:1px solid var(--line)}
 .rv::before{content:"\201C";position:absolute;top:6px;right:18px;font-family:'Noto Serif TC','Noto Serif SC',serif;font-size:64px;line-height:1;color:var(--gold);opacity:.25}
 .bubble{background:color-mix(in srgb,var(--gold) 9%,transparent);border-radius:4px 16px 16px 16px;padding:12px 16px;font-size:16px;line-height:1.7;color:var(--text);margin-bottom:10px;width:fit-content;max-width:100%}
 .rv-meta{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12.5px;color:var(--faint)}
+.rv-h{margin:0 40px 14px 0;font-family:'LXGW WenKai TC',serif;font-size:19px;font-weight:700;line-height:1.5;color:var(--text)}
+.rv-h::before{content:"";display:block;width:28px;height:3px;border-radius:2px;margin-bottom:10px;background:linear-gradient(90deg,var(--or1),var(--or2))}
+.reviews .rv.more{display:none}.reviews.all .rv.more{display:block}
+.rv-morebtn{margin-top:8px}.reviews.all~p .rv-morebtn{display:none}
+.rv-nav{display:none}
+@media (max-width:640px){
+.reviews{display:flex;align-items:stretch;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:36px calc(-1*clamp(16px,4vw,32px)) 0;padding:0 clamp(16px,4vw,32px) 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.reviews::-webkit-scrollbar{display:none}
+.reviews .rv,.reviews .rv.more{display:block;flex:0 0 86%;margin:0;scroll-snap-align:center}
+.rv-morebtn{display:none}
+.rv-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
+.rv-dots{display:flex;gap:7px}.rv-dots i{width:7px;height:7px;border-radius:50%;background:var(--line2,var(--line));transition:width .25s,background .25s;cursor:pointer}
+.rv-dots i.on{width:20px;border-radius:4px;background:var(--gold)}
+.rv-count{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}}
 .rv-who{display:flex;align-items:baseline;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .rv-who b{color:var(--gold);font-family:'Noto Serif TC','Noto Serif SC',serif;font-size:17px;font-weight:700}
 .rv-who span{font-size:13px;color:var(--muted)}
@@ -355,7 +378,8 @@ footer{border-top:1px solid var(--line)}
     <a href="#yearly">每年流年</a>
     <a href="#steps">预约流程</a>
     <a href="#iching">易经起卦</a>
-    <a href="#articles">文章</a>
+    <a href="#articles" class="nv-art">文章</a>
+    <details class="msub"><summary>文章</summary><div class="sub"><a href="2027-shengxiao-shang/">2027 生肖运程（上）：鼠、牛、虎、兔、龙、蛇</a><a href="2027-shengxiao-xia/">2027 生肖运程（下）：马、羊、猴、鸡、狗、猪</a><a href="2027-feixing/">2027 九宫飞星：你家哪个角落最旺？</a><a href="fuqi-xiangchu/">玄学其实不玄：一对夫妻的相处个案</a><a class="all" href="#articles">看全部文章 →</a></div></details>
     <a href="#faq">常见问题</a>
     <a href="#contact">联络元元</a>
   </nav>
@@ -429,16 +453,9 @@ footer{border-top:1px solid var(--line)}
     <h2 style="margin-top:16px">拨开云雾，找到自己的路</h2>
     <p class="lead" style="margin:16px auto 0;max-width:640px">准，只是开始。<br>八字命理最珍贵的，是帮你拨开云雾、突破盲点，找到最适合自己的那条路。<br><br>以下为客人在 WhatsApp／Instagram 传来的真实讯息。<br><span style="display:inline-block;margin-top:6px;font-size:.85em;font-style:italic;color:var(--faint)">（已隐去个人资料，保留原文）</span></p>
   </div>
-  <div class="reviews">
+  <div class="reviews" id="rvList">
     <div class="rv">
-      <div data-noconv>
-        <div class="bubble">老师老师 我们根据你的方法做了后 这个月我老公的生意真的要用突飞猛进来形容 🤣💪 谢谢你 真的幸好有遇到你啊</div>
-      </div>
-      <div class="rv-who"><b data-noconv>Mrs Tan</b><span>吉隆坡</span></div>
-      <div class="rv-meta"><span>财运・生意</span><span>私讯</span></div>
-      <button class="rv-shot" type="button" data-shot="rv-tan.jpg">📷 查看原图</button>
-    </div>
-    <div class="rv">
+      <p class="rv-h">开张第三个月，业绩 12k+</p>
       <div data-noconv>
         <div class="bubble">元元姐 你帮我布局店后 开张后不需要做什么广告 顾客都是自动上门 或在 wa 预约 好神奇呀<br>真的很感激元元姐 第一次做门市生意尽然有这样的业绩 真的很感激 🙏</div>
         <div class="bubble">不到半年 第三个月就有 12k+ 业绩了</div>
@@ -449,6 +466,16 @@ footer{border-top:1px solid var(--line)}
       <button class="rv-shot" type="button" data-shot="rv-e.jpg">📷 查看原图</button>
     </div>
     <div class="rv">
+      <p class="rv-h">老公的生意「突飞猛进」</p>
+      <div data-noconv>
+        <div class="bubble">老师老师 我们根据你的方法做了后 这个月我老公的生意真的要用突飞猛进来形容 🤣💪 谢谢你 真的幸好有遇到你啊</div>
+      </div>
+      <div class="rv-who"><b data-noconv>Mrs Tan</b><span>吉隆坡</span></div>
+      <div class="rv-meta"><span>财运・生意</span><span>私讯</span></div>
+      <button class="rv-shot" type="button" data-shot="rv-tan.jpg">📷 查看原图</button>
+    </div>
+    <div class="rv">
+      <p class="rv-h">合伙人变得积极、有冲劲</p>
       <div data-noconv>
         <div class="bubble">Hi，元元，跟你报告好消息，我的 partner 最近非常积极，非常有冲劲，谢谢你 ❤️❤️❤️</div>
         <div class="bubble">你真有方法 👍👍👍</div>
@@ -458,32 +485,7 @@ footer{border-top:1px solid var(--line)}
       <button class="rv-shot" type="button" data-shot="rv-koh.jpg">📷 查看原图</button>
     </div>
     <div class="rv">
-      <div data-noconv>
-        <div class="bubble">Thank you so much for the information ❤️❤️❤️ 😘😘 very accurate 🤣🤣</div>
-        <div class="bubble">True that I’m so easily overthink.. need to look for an exit for this</div>
-      </div>
-      <div class="rv-who"><b data-noconv>Ms Vivian</b><span>吉隆坡</span></div>
-      <div class="rv-meta"><span>八字性格分析</span><span data-noconv>2026.02.04</span></div>
-      <button class="rv-shot" type="button" data-shot="rv-vivian.jpg">📷 查看原图</button>
-    </div>
-    <div class="rv">
-      <div data-noconv>
-        <div class="bubble">哇 神准啊 元元姐</div>
-      </div>
-      <div class="rv-who"><b data-noconv>Mr Voo</b><span>柔佛</span></div>
-      <div class="rv-meta"><span>八字运程</span><span data-noconv>2026.04.03</span></div>
-      <button class="rv-shot" type="button" data-shot="rv-voo.jpg">📷 查看原图</button>
-    </div>
-    <div class="rv">
-      <div data-noconv>
-        <div class="bubble">是</div>
-        <div class="bubble">您說的非常正確</div>
-      </div>
-      <div class="rv-who"><b data-noconv>Mr Chiang</b><span>台湾</span></div>
-      <div class="rv-meta"><span>八字咨询</span><span data-noconv>Instagram</span></div>
-      <button class="rv-shot" type="button" data-shot="rv-chiang.jpg">📷 查看原图</button>
-    </div>
-    <div class="rv">
+      <p class="rv-h">点出盲点，前途明确多了</p>
       <div data-noconv>
         <div class="bubble">谢谢元元老师的详细讲解<br>也谢谢您点出我的盲点<br>现在我觉得前途明确多了 🤣<br>心里也没有之前那样lost的感觉了<br>我会继续努力了！！！💪💪</div>
       </div>
@@ -492,6 +494,7 @@ footer{border-top:1px solid var(--line)}
       <button class="rv-shot" type="button" data-shot="rv-soo.jpg">📷 查看原图</button>
     </div>
     <div class="rv">
+      <p class="rv-h">每一次聊完，都有收获</p>
       <div data-noconv>
         <div class="bubble">谢谢元元姐，每一次跟你聊了都有收获</div>
         <div class="bubble">今天就开始吧</div>
@@ -501,6 +504,17 @@ footer{border-top:1px solid var(--line)}
       <button class="rv-shot" type="button" data-shot="rv-nn.jpg">📷 查看原图</button>
     </div>
     <div class="rv">
+      <p class="rv-h">性格分析「very accurate」</p>
+      <div data-noconv>
+        <div class="bubble">Thank you so much for the information ❤️❤️❤️ 😘😘 very accurate 🤣🤣</div>
+        <div class="bubble">True that I’m so easily overthink.. need to look for an exit for this</div>
+      </div>
+      <div class="rv-who"><b data-noconv>Ms Vivian</b><span>吉隆坡</span></div>
+      <div class="rv-meta"><span>八字性格分析</span><span data-noconv>2026.02.04</span></div>
+      <button class="rv-shot" type="button" data-shot="rv-vivian.jpg">📷 查看原图</button>
+    </div>
+    <div class="rv more">
+      <p class="rv-h">会再三详阅元元的建议</p>
       <div data-noconv>
         <div class="bubble">非常感謝</div>
         <div class="bubble">我會再三詳閱您的建議</div>
@@ -511,7 +525,28 @@ footer{border-top:1px solid var(--line)}
       <div class="rv-meta"><span>八字咨询</span><span data-noconv>Instagram</span></div>
       <button class="rv-shot" type="button" data-shot="rv-tsuey.jpg">📷 查看原图</button>
     </div>
+    <div class="rv more">
+      <p class="rv-h">「神准啊」</p>
+      <div data-noconv>
+        <div class="bubble">哇 神准啊 元元姐</div>
+      </div>
+      <div class="rv-who"><b data-noconv>Mr Voo</b><span>柔佛</span></div>
+      <div class="rv-meta"><span>八字运程</span><span data-noconv>2026.04.03</span></div>
+      <button class="rv-shot" type="button" data-shot="rv-voo.jpg">📷 查看原图</button>
+    </div>
+    <div class="rv more">
+      <p class="rv-h">「您说的非常正确」</p>
+      <div data-noconv>
+        <div class="bubble">是</div>
+        <div class="bubble">您說的非常正確</div>
+      </div>
+      <div class="rv-who"><b data-noconv>Mr Chiang</b><span>台湾</span></div>
+      <div class="rv-meta"><span>八字咨询</span><span data-noconv>Instagram</span></div>
+      <button class="rv-shot" type="button" data-shot="rv-chiang.jpg">📷 查看原图</button>
+    </div>
   </div>
+  <div class="rv-nav" aria-hidden="true"><span class="rv-dots"><i data-i="0"></i><i data-i="1"></i><i data-i="2"></i><i data-i="3"></i><i data-i="4"></i><i data-i="5"></i><i data-i="6"></i><i data-i="7"></i><i data-i="8"></i></span><span class="rv-count">1 / 9</span></div>
+  <p style="text-align:center"><button class="btn rv-morebtn" type="button" id="rvMore">查看更多回馈（3）</button></p>
   <p style="margin-top:34px;text-align:center"><a href="fuqi-xiangchu/" style="color:var(--gold);text-underline-offset:4px">阅读个案：玄学其实不玄，一对夫妻看懂八字就和好了 →</a></p>
 </section>
 
@@ -891,7 +926,7 @@ else{
 /* ---------- 繁 → 简 (page characters only) ---------- */
 // ponytail: hand map covering this page's text; add pairs here if new copy adds traditional-only characters.
 var T='',S='';
-var extra={'欄':'栏','皺':'皱','雞':'鸡','豬':'猪','誰':'谁','侶':'侣','話':'话','狀':'状','係':'系','傷':'伤','兇':'凶','宮':'宫','巒':'峦','廳':'厅','捲':'卷','暢':'畅','權':'权','沖':'冲','潔':'洁','綠':'绿','脈':'脉','訪':'访','貪':'贪','軍':'军','錄':'录','頂':'顶','顆':'颗','騰':'腾','霧':'雾','亂':'乱','備':'备','僅':'仅','兌':'兑','則':'则','剝':'剥','厲':'厉','啞':'哑','喪':'丧','圓':'圆','壯':'壮','廟':'庙','恆':'恒','悅':'悦','慣':'惯','捨':'舍','揚':'扬','損':'损','撥':'拨','擲':'掷','晉':'晋','晝':'昼','棟':'栋','橈':'桡','渙':'涣','漸':'渐','澤':'泽','濟':'济','瀆':'渎','獄':'狱','眾':'众','礙':'碍','緩':'缓','羈':'羁','臨':'临','薈':'荟','薦':'荐','蠱':'蛊','訟':'讼','諸':'诸','謙':'谦','豐':'丰','貞':'贞','賁':'贲','辭':'辞','遜':'逊','銅':'铜','錫':'锡','閡':'阂','韜':'韬','頓':'顿','頤':'颐','顒':'颙','飾':'饰','養':'养','亞':'亚','帳':'账','積':'积','莪':'莪','羅':'罗','擺':'摆','臥':'卧','複':'复','驟':'骤','顏':'颜','際':'际','況':'况','較':'较','幣':'币','夥':'伙','蘭':'兰','灣':'湾','饋':'馈','陸':'陆','師':'师','帶':'带','懼':'惧','溝':'沟','獨':'独','粵':'粤','艱':'艰','製':'制','謹':'谨','並':'并','問':'问','報':'报','當':'当','盡':'尽','訴':'诉','詢':'询','賦':'赋','臺':'台','裡':'里','佈':'布','夠':'够','滿':'满','麗':'丽','長':'长','經':'经','歸':'归','劃':'划','願':'愿','終':'终','驗':'验','誠':'诚','緣':'缘','網':'网','頁':'页','費':'费','收':'收','準':'准','確':'确','於':'于','妳':'妳','貼':'贴','幣':'币','轉':'转','壽':'寿','職':'职','總':'总','種':'种','學':'学','術':'术','議':'议','復':'复','遠':'远','錢':'钱','鬆':'松','聽':'听','導':'导','覽':'览','換':'换','語':'语','電':'电','腦':'脑','機':'机','區':'区','處':'处','難':'难','側':'侧','麼':'么','嗎':'吗','記':'记','論':'论','設':'设','計':'计','團':'团','壓':'压','紹':'绍','級':'级','鄉':'乡','東':'东','車':'车','門':'门','開':'开','間':'间','閱':'阅','關':'关','頭':'头','題':'题','類':'类','願':'愿','顧':'顾','飛':'飞','餘':'余','馬':'马','鳥':'鸟','點':'点','齊':'齐','龍':'龙','龜':'龟','歲':'岁','華':'华','萬':'万','優':'优','會':'会','傳':'传','價':'价','儀':'仪','兒':'儿','內':'内','兩':'两','冊':'册','剛':'刚','創':'创','勞':'劳','勵':'励','協':'协','單':'单','卻':'却','參':'参','叢':'丛','啟':'启','嚴':'严','園':'园','圍':'围','執':'执','堅':'坚','墊':'垫','壞':'坏','夢':'梦','奧':'奥','婦':'妇','寧':'宁','實':'实','寶':'宝','對':'对','將':'将','尋':'寻','導':'导','屆':'届','幾':'几','廣':'广','張':'张','強':'强','彈':'弹','徵':'征','後':'后','從':'从','愛':'爱','態':'态','慶':'庆','憂':'忧','應':'应','戀':'恋','戰':'战','擁':'拥','據':'据','擔':'担','擇':'择','數':'数','斷':'断','時':'时','書':'书','條':'条','極':'极','樂':'乐','標':'标','樹':'树','橫':'横','歡':'欢','氣':'气','決':'决','沒':'没','測':'测','溫':'温','滿':'满','演':'演','漢':'汉','為':'为','無':'无','煩':'烦','燈':'灯','營':'营','爭':'争','獎':'奖','現':'现','產':'产','畫':'画','異':'异','發':'发','盤':'盘','礎':'础','神':'神','祿':'禄','禮':'礼','穩':'稳','節':'节','範':'范','簡':'简','約':'约','紀':'纪','紅':'红','納':'纳','純':'纯','細':'细','組':'组','結':'结','絕':'绝','給':'给','統':'统','維':'维','緒':'绪','線':'线','練':'练','縣':'县','績':'绩','繼':'继','續':'续','罰':'罚','義':'义','習':'习','聖':'圣','聞':'闻','聯':'联','聲':'声','肅':'肃','脅':'胁','腳':'脚','興':'兴','舊':'旧','藝':'艺','藥':'药','虛':'虚','號':'号','衛':'卫','補':'补','裝':'装','見':'见','規':'规','視':'视','親':'亲','覺':'觉','觀':'观','訂':'订','認':'认','討':'讨','訓':'训','許':'许','診':'诊','詞':'词','試':'试','詩':'诗','該':'该','詳':'详','誌':'志','語':'语','說':'说','課':'课','調':'调','談':'谈','請':'请','諮':'咨','講':'讲','謝':'谢','證':'证','識':'识','護':'护','讀':'读','變':'变','讓':'让','貝':'贝','負':'负','責':'责','貨':'货','貴':'贵','買':'买','資':'资','賞':'赏','賣':'卖','質':'质','購':'购','贈':'赠','趕':'赶','趨':'趋','跡':'迹','蹤':'踪','軟':'软','載':'载','輕':'轻','輔':'辅','輩':'辈','輪':'轮','輸':'输','辦':'办','農':'农','這':'这','連':'连','進':'进','運':'运','過':'过','達':'达','違':'违','選':'选','遺':'遗','還':'还','邊':'边','鄰':'邻','醫':'医','釋':'释','針':'针','鈕':'钮','銷':'销','鎮':'镇','長':'长','閉':'闭','開':'开','陽':'阳','陰':'阴','陳':'陈','陸':'陆','隨':'随','險':'险','隱':'隐','雙':'双','雜':'杂','離':'离','雲':'云','靈':'灵','靜':'静','響':'响','項':'项','順':'顺','預':'预','領':'领','頻':'频','顯':'显','風':'风','飲':'饮','館':'馆','驚':'惊','體':'体','鬥':'斗','魚':'鱼','麥':'麦','黃':'黄','階':'阶','鍵':'键','幫':'帮','訊':'讯','擊':'击','碼':'码','掃':'扫','寫':'写','級':'级','輸':'输','來':'来','樣':'样','劃':'划','臉':'脸','歷':'历','環':'环','確':'确','財':'财','場':'场','項':'项','鐘':'钟','務':'务','個':'个','專':'专','屬':'属','層':'层','門':'门','適':'适','圖':'图','戶':'户','動':'动','點':'点','詳':'详','傳':'传','覆':'复','絡':'络','送':'送','搬':'搬','調':'调','國':'国','實':'实','暗':'暗','體':'体','麼':'么','歲':'岁','願':'愿','趣':'趣','與':'与','業':'业','劃':'划','勢':'势','們':'们','擇':'择','啟':'启','進':'进','氣':'气','創':'创','嗎':'吗','貼':'贴','準':'准','佈':'布','夠':'够','錯':'错','優':'优','穫':'获','獲':'获','壬':'壬'};
+var extra={'衝':'冲','勁':'劲','欄':'栏','皺':'皱','雞':'鸡','豬':'猪','誰':'谁','侶':'侣','話':'话','狀':'状','係':'系','傷':'伤','兇':'凶','宮':'宫','巒':'峦','廳':'厅','捲':'卷','暢':'畅','權':'权','沖':'冲','潔':'洁','綠':'绿','脈':'脉','訪':'访','貪':'贪','軍':'军','錄':'录','頂':'顶','顆':'颗','騰':'腾','霧':'雾','亂':'乱','備':'备','僅':'仅','兌':'兑','則':'则','剝':'剥','厲':'厉','啞':'哑','喪':'丧','圓':'圆','壯':'壮','廟':'庙','恆':'恒','悅':'悦','慣':'惯','捨':'舍','揚':'扬','損':'损','撥':'拨','擲':'掷','晉':'晋','晝':'昼','棟':'栋','橈':'桡','渙':'涣','漸':'渐','澤':'泽','濟':'济','瀆':'渎','獄':'狱','眾':'众','礙':'碍','緩':'缓','羈':'羁','臨':'临','薈':'荟','薦':'荐','蠱':'蛊','訟':'讼','諸':'诸','謙':'谦','豐':'丰','貞':'贞','賁':'贲','辭':'辞','遜':'逊','銅':'铜','錫':'锡','閡':'阂','韜':'韬','頓':'顿','頤':'颐','顒':'颙','飾':'饰','養':'养','亞':'亚','帳':'账','積':'积','莪':'莪','羅':'罗','擺':'摆','臥':'卧','複':'复','驟':'骤','顏':'颜','際':'际','況':'况','較':'较','幣':'币','夥':'伙','蘭':'兰','灣':'湾','饋':'馈','陸':'陆','師':'师','帶':'带','懼':'惧','溝':'沟','獨':'独','粵':'粤','艱':'艰','製':'制','謹':'谨','並':'并','問':'问','報':'报','當':'当','盡':'尽','訴':'诉','詢':'询','賦':'赋','臺':'台','裡':'里','佈':'布','夠':'够','滿':'满','麗':'丽','長':'长','經':'经','歸':'归','劃':'划','願':'愿','終':'终','驗':'验','誠':'诚','緣':'缘','網':'网','頁':'页','費':'费','收':'收','準':'准','確':'确','於':'于','妳':'妳','貼':'贴','幣':'币','轉':'转','壽':'寿','職':'职','總':'总','種':'种','學':'学','術':'术','議':'议','復':'复','遠':'远','錢':'钱','鬆':'松','聽':'听','導':'导','覽':'览','換':'换','語':'语','電':'电','腦':'脑','機':'机','區':'区','處':'处','難':'难','側':'侧','麼':'么','嗎':'吗','記':'记','論':'论','設':'设','計':'计','團':'团','壓':'压','紹':'绍','級':'级','鄉':'乡','東':'东','車':'车','門':'门','開':'开','間':'间','閱':'阅','關':'关','頭':'头','題':'题','類':'类','願':'愿','顧':'顾','飛':'飞','餘':'余','馬':'马','鳥':'鸟','點':'点','齊':'齐','龍':'龙','龜':'龟','歲':'岁','華':'华','萬':'万','優':'优','會':'会','傳':'传','價':'价','儀':'仪','兒':'儿','內':'内','兩':'两','冊':'册','剛':'刚','創':'创','勞':'劳','勵':'励','協':'协','單':'单','卻':'却','參':'参','叢':'丛','啟':'启','嚴':'严','園':'园','圍':'围','執':'执','堅':'坚','墊':'垫','壞':'坏','夢':'梦','奧':'奥','婦':'妇','寧':'宁','實':'实','寶':'宝','對':'对','將':'将','尋':'寻','導':'导','屆':'届','幾':'几','廣':'广','張':'张','強':'强','彈':'弹','徵':'征','後':'后','從':'从','愛':'爱','態':'态','慶':'庆','憂':'忧','應':'应','戀':'恋','戰':'战','擁':'拥','據':'据','擔':'担','擇':'择','數':'数','斷':'断','時':'时','書':'书','條':'条','極':'极','樂':'乐','標':'标','樹':'树','橫':'横','歡':'欢','氣':'气','決':'决','沒':'没','測':'测','溫':'温','滿':'满','演':'演','漢':'汉','為':'为','無':'无','煩':'烦','燈':'灯','營':'营','爭':'争','獎':'奖','現':'现','產':'产','畫':'画','異':'异','發':'发','盤':'盘','礎':'础','神':'神','祿':'禄','禮':'礼','穩':'稳','節':'节','範':'范','簡':'简','約':'约','紀':'纪','紅':'红','納':'纳','純':'纯','細':'细','組':'组','結':'结','絕':'绝','給':'给','統':'统','維':'维','緒':'绪','線':'线','練':'练','縣':'县','績':'绩','繼':'继','續':'续','罰':'罚','義':'义','習':'习','聖':'圣','聞':'闻','聯':'联','聲':'声','肅':'肃','脅':'胁','腳':'脚','興':'兴','舊':'旧','藝':'艺','藥':'药','虛':'虚','號':'号','衛':'卫','補':'补','裝':'装','見':'见','規':'规','視':'视','親':'亲','覺':'觉','觀':'观','訂':'订','認':'认','討':'讨','訓':'训','許':'许','診':'诊','詞':'词','試':'试','詩':'诗','該':'该','詳':'详','誌':'志','語':'语','說':'说','課':'课','調':'调','談':'谈','請':'请','諮':'咨','講':'讲','謝':'谢','證':'证','識':'识','護':'护','讀':'读','變':'变','讓':'让','貝':'贝','負':'负','責':'责','貨':'货','貴':'贵','買':'买','資':'资','賞':'赏','賣':'卖','質':'质','購':'购','贈':'赠','趕':'赶','趨':'趋','跡':'迹','蹤':'踪','軟':'软','載':'载','輕':'轻','輔':'辅','輩':'辈','輪':'轮','輸':'输','辦':'办','農':'农','這':'这','連':'连','進':'进','運':'运','過':'过','達':'达','違':'违','選':'选','遺':'遗','還':'还','邊':'边','鄰':'邻','醫':'医','釋':'释','針':'针','鈕':'钮','銷':'销','鎮':'镇','長':'长','閉':'闭','開':'开','陽':'阳','陰':'阴','陳':'陈','陸':'陆','隨':'随','險':'险','隱':'隐','雙':'双','雜':'杂','離':'离','雲':'云','靈':'灵','靜':'静','響':'响','項':'项','順':'顺','預':'预','領':'领','頻':'频','顯':'显','風':'风','飲':'饮','館':'馆','驚':'惊','體':'体','鬥':'斗','魚':'鱼','麥':'麦','黃':'黄','階':'阶','鍵':'键','幫':'帮','訊':'讯','擊':'击','碼':'码','掃':'扫','寫':'写','級':'级','輸':'输','來':'来','樣':'样','劃':'划','臉':'脸','歷':'历','環':'环','確':'确','財':'财','場':'场','項':'项','鐘':'钟','務':'务','個':'个','專':'专','屬':'属','層':'层','門':'门','適':'适','圖':'图','戶':'户','動':'动','點':'点','詳':'详','傳':'传','覆':'复','絡':'络','送':'送','搬':'搬','調':'调','國':'国','實':'实','暗':'暗','體':'体','麼':'么','歲':'岁','願':'愿','趣':'趣','與':'与','業':'业','劃':'划','勢':'势','們':'们','擇':'择','啟':'启','進':'进','氣':'气','創':'创','嗎':'吗','貼':'贴','準':'准','佈':'布','夠':'够','錯':'错','優':'优','穫':'获','獲':'获','壬':'壬'};
 var map={};for(var i=0;i<T.length&&i<S.length;i++)map[T[i]]=S[i];for(var k in extra)map[k]=extra[k];
 function t2s(s){var o='';for(var j=0;j<s.length;j++){var c=s[j];o+=map[c]||c}return o}
 
@@ -1146,5 +1181,15 @@ d.addEventListener('click',function(e){if(e.target===d)d.close()});})();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a3dc8f7870ef46ef8627fcdc8419d2c6"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(function(){var L=document.getElementById('rvList'),m=document.getElementById('rvMore');if(!L)return;
+m.addEventListener('click',function(){L.classList.add('all')});
+var cs=[].slice.call(L.children),ds=[].slice.call(document.querySelectorAll('.rv-dots i')),n=document.querySelector('.rv-count'),cur=-1;
+function upd(){var c=L.scrollLeft+L.clientWidth/2,b=0,bd=1e9;cs.forEach(function(x,i){var d=Math.abs(x.offsetLeft+x.offsetWidth/2-c);if(d<bd){bd=d;b=i}});
+if(b!==cur){cur=b;ds.forEach(function(d,i){d.classList.toggle('on',i===b)});n.textContent=(b+1)+' / '+cs.length}}
+L.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
+ds.forEach(function(d,i){d.addEventListener('click',function(){L.scrollTo({left:cs[i].offsetLeft-(L.clientWidth-cs[i].offsetWidth)/2,behavior:'smooth'})})});
+upd();})();
+</script>
 </body>
 </html>
