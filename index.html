@@ -245,6 +245,14 @@ footer{border-top:1px solid var(--line)}
 .quote{margin:56px auto 0;max-width:720px;text-align:center;font-family:'Noto Serif TC','Noto Serif SC',serif;font-size:clamp(20px,3.2vw,26px);line-height:1.7;color:var(--text)}
 .quote::before,.quote::after{content:"";display:block;width:60px;height:1px;background:var(--gold);margin:0 auto 22px;opacity:.7}
 .quote::after{margin:22px auto 0}
+.qcard{position:relative;max-width:780px;margin:56px auto 0;aspect-ratio:1536/1024;background:url(/img/art/card-sage.jpg) center/cover;border-radius:20px;border:1px solid var(--line);display:grid;place-items:center;padding:12% 18%;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.qcard .quote{position:relative;margin:0;color:#3A3226;font-size:clamp(19px,2.6vw,26px)}
+.qcard .quote::before,.qcard .quote::after{background:#9A7430}
+.qcard .quote span{display:block;margin-top:12px;font-size:15px;color:#7D7262;letter-spacing:.1em}
+@media (max-width:640px){.qcard{aspect-ratio:auto;padding:48px 40px}.qcard::before{content:"";position:absolute;inset:18px;border-radius:6px;background:#F7F2E7;box-shadow:0 6px 18px rgba(60,40,20,.18)}}
+.fs-ph{position:relative;margin:0 0 22px}.fs-ph img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:50% 60%;border-radius:22px;border:1px solid var(--line)}
+.fs-ph figcaption{position:absolute;left:18px;bottom:16px;padding:6px 14px;border-radius:999px;background:rgba(11,22,40,.72);color:#F3EBDD;font-size:14px;backdrop-filter:blur(6px)}
+@media (max-width:640px){.fs-ph img{aspect-ratio:4/3}}
 .card-ico{width:56px;height:56px;color:var(--gold)}
 .cloud{display:block;width:100%;max-width:420px;height:28px;margin:0 auto 28px;color:var(--gold);opacity:.6}
 /* reviews */
@@ -379,7 +387,7 @@ footer{border-top:1px solid var(--line)}
     <a href="#steps">预约流程</a>
     <a href="#iching">易经起卦</a>
     <a href="#articles" class="nv-art">文章</a>
-    <details class="msub"><summary>文章</summary><div class="sub"><a href="2027-shengxiao-shang/">2027 生肖运程（上）：鼠、牛、虎、兔、龙、蛇</a><a href="2027-shengxiao-xia/">2027 生肖运程（下）：马、羊、猴、鸡、狗、猪</a><a href="2027-feixing/">2027 九宫飞星：你家哪个角落最旺？</a><a href="fuqi-xiangchu/">玄学其实不玄：一对夫妻的相处个案</a><a class="all" href="#articles">看全部文章 →</a></div></details>
+    <details class="msub"><summary>文章</summary><div class="sub"><a href="lichun-kaiyun/">立春前要做的 5 件开运小事</a><a href="2027-fantaisui/">2027 犯太岁怎么办？4 个生肖一次看懂</a><a href="2027-shengxiao-shang/">2027 生肖运程（上）：鼠、牛、虎、兔、龙、蛇</a><a href="2027-shengxiao-xia/">2027 生肖运程（下）：马、羊、猴、鸡、狗、猪</a><a href="2027-feixing/">2027 九宫飞星：你家哪个角落最旺？</a><a href="fuqi-xiangchu/">玄学其实不玄：一对夫妻的相处个案</a><a class="all" href="#articles">看全部文章 →</a></div></details>
     <a href="#faq">常见问题</a>
     <a href="#contact">联络元元</a>
   </nav>
@@ -443,7 +451,7 @@ footer{border-top:1px solid var(--line)}
       <p>华语、粤语、英语、马来语皆可沟通。不制造恐惧、不推销化解品，只给你真正用得上的方向。</p>
     </div>
   </div>
-  <p class="quote">命理不是宿命，<br>而是一张帮你看清方向的地图。</p>
+  <div class="qcard"><p class="quote">命理不是宿命，<br>而是一张帮你看清方向的地图。<span>— 元元</span></p></div>
 </div>
 </section>
 
@@ -675,6 +683,7 @@ footer{border-top:1px solid var(--line)}
 </section>
 
 <section id="fengshui" class="wrap" style="padding-bottom:clamp(64px,9vw,96px)">
+  <figure class="fs-ph"><img src="/img/art/entryway.jpg" alt="整齐明亮的玄关" width="1200" height="800" loading="lazy"><figcaption>好的风水，从整齐、通畅的玄关开始</figcaption></figure>
   <div class="card hot fs">
     <div class="fs-bg" aria-hidden="true"><div class="lp24" id="luopan24" data-noconv></div></div>
     <div class="tag">进阶方案</div>
@@ -760,6 +769,8 @@ footer{border-top:1px solid var(--line)}
     <h2 style="margin-top:16px">用白话，看懂命理与风水</h2>
   </div>
   <div class="arts">
+    <a class="art" href="lichun-kaiyun/"><img src="/lichun-kaiyun-og.jpg" alt="" width="1200" height="630" loading="lazy"><div class="art-b"><span class="art-t">流年开运</span><h3>立春前要做的 5 件开运小事</h3><p>2027 年 2 月 4 日立春，比新年早两天。大扫除、接春、写目标、整理钱包，人人都能做。</p><span class="art-more">阅读全文 →</span></div></a>
+    <a class="art" href="2027-fantaisui/"><img src="/2027-fantaisui-og.jpg" alt="" width="1200" height="630" loading="lazy"><div class="art-b"><span class="art-t">流年开运</span><h3>2027 犯太岁怎么办？4 个生肖一次看懂</h3><p>羊、牛、狗、鼠今年犯太岁。犯的是哪一种、要不要安太岁、可以怎么做，一次看懂。</p><span class="art-more">阅读全文 →</span></div></a>
     <a class="art" href="2027-shengxiao-shang/"><img src="/2027-shengxiao-shang-og.jpg" alt="" width="1200" height="630" loading="lazy"><div class="art-b"><span class="art-t">生肖运程</span><h3>2027 丁未年 12 生肖运程（上）：鼠、牛、虎、兔、龙、蛇</h3><p>谁犯太岁、有哪些吉星，事业、财运、感情、健康重点，以及每个生肖的具体建议。</p><span class="art-more">阅读全文 →</span></div></a>
     <a class="art" href="2027-shengxiao-xia/"><img src="/2027-shengxiao-xia-og.jpg" alt="" width="1200" height="630" loading="lazy"><div class="art-b"><span class="art-t">生肖运程</span><h3>2027 丁未年 12 生肖运程（下）：马、羊、猴、鸡、狗、猪</h3><p>马年六合最旺、羊年值太岁要静心，六个生肖的运势重点与元元的具体建议。</p><span class="art-more">阅读全文 →</span></div></a>
     <a class="art" href="2027-feixing/"><img src="/2027-feixing-og.jpg" alt="" width="1200" height="630" loading="lazy"><div class="art-b"><span class="art-t">流年风水</span><h3>2027 丁未年九宫飞星：你家哪个角落最旺？</h3><p>东南财运、西北贵人、西南事业、南方读书，各适合什么人、可以多做什么。</p><span class="art-more">阅读全文 →</span></div></a>
