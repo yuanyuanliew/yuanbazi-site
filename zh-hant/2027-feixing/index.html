@@ -207,14 +207,14 @@ footer{margin-top:64px;border-top:1px solid var(--line)}.foot{display:flex;flex-
 
 <div class="toast" id="toast" role="status"></div>
 <script>(function(){
-var url=location.origin+location.pathname,title=document.querySelector('h1').innerText.replace(/\n/g,''),t=document.getElementById('toast'),tm;
+var url=location.origin+location.pathname,title=document.querySelector('h1').innerText.replace(/\n/g,''),hook="",t=document.getElementById('toast'),tm;
 var mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 function toast(m){t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},4200)}
 function copy(){try{return navigator.clipboard.writeText(url)}catch(e){return Promise.reject(e)}}
 function open_(u){window.open(u,'_blank','noopener')}
 document.querySelectorAll('.sh').forEach(function(b){b.addEventListener('click',function(){
 var n=b.dataset.net,e=encodeURIComponent;
-if(n==='wa')open_('https://wa.me/?text='+e(title+'\n'+url));
+if(n==='wa')open_('https://wa.me/?text='+e((hook||title)+'\n'+url));
 else if(n==='fb')open_('https://www.facebook.com/sharer/sharer.php?u='+e(url));
 else if(n==='th')open_('https://www.threads.net/intent/post?text='+e(title+' '+url));
 else if(n==='ms'){if(mobile)location.href='fb-messenger://share/?link='+e(url);else copy().then(function(){toast('連結已複製，貼到 Messenger 對話即可。')},function(){toast(url)})}
