@@ -272,11 +272,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 .quote{margin:56px auto 0;max-width:720px;text-align:center;font-family:'Noto Serif TC','Noto Serif SC',serif;font-size:clamp(20px,3.2vw,26px);line-height:1.7;color:var(--text)}
 .quote::before,.quote::after{content:"";display:block;width:60px;height:1px;background:var(--gold);margin:0 auto 22px;opacity:.7}
 .quote::after{margin:22px auto 0}
-.qcard{position:relative;max-width:780px;margin:56px auto 0;aspect-ratio:1536/1024;background:url(/img/art/card-sage.jpg) center/cover;border-radius:20px;border:1px solid var(--line);display:grid;place-items:center;padding:12% 20% 12% 14%;container-type:inline-size;box-shadow:0 18px 40px rgba(0,0,0,.18)}
-.qcard .quote{position:relative;margin:0;max-width:none;font-family:'LXGW WenKai TC',serif;font-weight:400;font-size:5.8cqw;line-height:1.75;letter-spacing:.04em;color:#26324A;transform:rotate(-1.2deg);mix-blend-mode:multiply;opacity:.9;text-shadow:0 0 .6px rgba(38,50,74,.55)}
-.qcard .quote::before,.qcard .quote::after{display:none}
-.qcard .quote span{display:block;margin-top:18px;text-align:right;font-size:.8em;letter-spacing:.12em;color:#26324A;transform:rotate(-2deg);transform-origin:right}
-@media (max-width:640px){.qcard{aspect-ratio:auto;padding:46px 34px}.qcard .quote{font-size:18px;letter-spacing:.02em}.qcard::before{content:"";position:absolute;inset:18px;border-radius:6px;background:#F7F2E7;box-shadow:0 6px 18px rgba(60,40,20,.18)}}
+.qcard{max-width:780px;margin:56px auto 0;border-radius:20px;border:1px solid var(--line);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18)}.qcard img{display:block;width:100%;height:auto}
 .fs-ph{position:relative;margin:0 0 22px}.fs-ph img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:50% 60%;border-radius:22px;border:1px solid var(--line)}
 .fs-ph figcaption{position:absolute;left:18px;bottom:16px;padding:6px 14px;border-radius:999px;background:rgba(11,22,40,.72);color:#F3EBDD;font-size:14px;backdrop-filter:blur(6px)}
 @media (max-width:640px){.fs-ph img{aspect-ratio:4/3}}
@@ -486,7 +482,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
       <p>華語、粵語、英語、馬來語皆可溝通。不製造恐懼、不推銷化解品，只給你真正用得上的方向。</p>
     </div>
   </div>
-  <div class="qcard"><p class="quote">命理不是宿命，<br>而是一張幫你看清方向的地圖。<span>— 元元</span></p></div>
+  <div class="qcard"><img src="/img/art/card-sage-hant.jpg?v=2" width="1536" height="1024" loading="lazy" alt="命理不是宿命，而是一張幫你看清方向的地圖。— 元元"></div>
 <p class="more"><a href="about/">認識元元的師承與背景 →</a></p>
 </div>
 </section>
