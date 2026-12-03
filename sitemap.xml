@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://yuanbazi.com/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/"/>
   </url>
   <url>
     <loc>https://yuanbazi.com/zh-hant/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/"/>
@@ -97,5 +97,173 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/2027-shengxiao-xia/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/2027-shengxiao-xia/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/2027-shengxiao-xia/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/bazi/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/bazi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/bazi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/bazi/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/zh-hant/bazi/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/bazi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/bazi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/bazi/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/hepan/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/hepan/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/hepan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/hepan/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/zh-hant/hepan/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/hepan/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/hepan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/hepan/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/liunian/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/liunian/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/liunian/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/liunian/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/zh-hant/liunian/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/liunian/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/liunian/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/liunian/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/fengshui/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/fengshui/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/fengshui/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/fengshui/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/zh-hant/fengshui/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/fengshui/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/fengshui/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/fengshui/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/zeri/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/zeri/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/zeri/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/zeri/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/zh-hant/zeri/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/zeri/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/zeri/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/zeri/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/about/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/about/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/zh-hant/about/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/about/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/2024-feixing/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/2024-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/2024-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/2024-feixing/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/zh-hant/2024-feixing/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/2024-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/2024-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/2024-feixing/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/2025-feixing/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/2025-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/2025-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/2025-feixing/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/zh-hant/2025-feixing/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/2025-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/2025-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/2025-feixing/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/2026-feixing/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/2026-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/2026-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/2026-feixing/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/zh-hant/2026-feixing/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/2026-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/2026-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/2026-feixing/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/2028-feixing/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/2028-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/2028-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/2028-feixing/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/zh-hant/2028-feixing/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/2028-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/2028-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/2028-feixing/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/2029-feixing/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/2029-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/2029-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/2029-feixing/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/zh-hant/2029-feixing/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/2029-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/2029-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/2029-feixing/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/2030-feixing/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/2030-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/2030-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/2030-feixing/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/zh-hant/2030-feixing/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/2030-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/2030-feixing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/2030-feixing/"/>
   </url>
 </urlset>
