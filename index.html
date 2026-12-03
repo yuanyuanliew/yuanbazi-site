@@ -399,8 +399,9 @@ footer{border-top:1px solid var(--line)}
   <nav class="links" id="navLinks">
     <a href="#about">关于元元</a>
     <a href="#reviews">客人回馈</a>
-    <a href="#first">初次咨询</a>
-    <a href="#yearly">每年流年</a>
+    <div class="dd nv-art"><a href="#first" aria-haspopup="true">收费服务</a><div class="dd-p" style="min-width:180px"><a href="#first">初次咨询</a><a href="#hepan">两人合盘</a><a href="#yearly">流年吉凶</a><a href="#fengshui">风水布局</a></div></div>
+    <details class="msub"><summary>收费服务</summary><div class="sub"><a href="#first">初次咨询</a><a href="#hepan">两人合盘</a><a href="#yearly">流年吉凶</a><a href="#fengshui">风水布局</a></div></details>
+    <a href="#flystar">九宫飞星</a>
     <a href="#steps" class="nv-m">预约流程</a>
     <a href="#iching" class="nv-m">易经起卦</a>
     <div class="dd nv-art"><a href="#articles" aria-haspopup="true">玄学专栏</a><div class="dd-p"><a href="lichun-kaiyun/">立春前要做的 5 件开运小事</a><a href="2027-fantaisui/">2027 犯太岁怎么办？4 个生肖一次看懂</a><a href="2027-shengxiao-shang/">2027 生肖运程（上）：鼠、牛、虎、兔、龙、蛇</a><a href="2027-shengxiao-xia/">2027 生肖运程（下）：马、羊、猴、鸡、狗、猪</a><a href="2027-feixing/">2027 九宫飞星：你家哪个角落最旺？</a><a href="fuqi-xiangchu/">玄学其实不玄：一对夫妻的相处个案</a><a class="all" href="#articles">看全部文章 →</a></div></div>
@@ -1173,8 +1174,8 @@ d.addEventListener('click',function(e){if(e.target===d)d.close()});})();
     [].forEach.call(fyPanes,function(p){p.hidden=p.getAttribute('data-k')!==k});
     if(innerWidth<=760){var pane=document.querySelector('.fy-pane');var r=pane.getBoundingClientRect();if(r.top>innerHeight-120||r.top<0)pane.scrollIntoView({behavior:'smooth',block:'nearest'})}})});
   /* 選單：標出目前所在的區塊 */
-  var navA=[].slice.call(document.querySelectorAll('nav.links > a[href^="#"], nav.links .dd > a')),secs=navA.map(function(a){return document.querySelector(a.getAttribute('href'))});
-  function navOn(){var y=scrollY+120,cur=-1,best=-1;secs.forEach(function(s,k){if(s&&s.offsetTop<=y&&s.offsetTop>best){best=s.offsetTop;cur=k}});navA.forEach(function(a,k){a.classList.toggle('on',k===cur)})}
+  var navA=[].slice.call(document.querySelectorAll('nav.links > a[href^="#"], nav.links .dd > a, nav.links .dd-p a[href^="#"]')),secs=navA.map(function(a){return document.querySelector(a.getAttribute('href'))}),own=navA.map(function(a){return a.parentNode.classList.contains('dd-p')?a.closest('.dd').firstElementChild:a});
+  function navOn(){var y=scrollY+120,cur=null,best=-1;secs.forEach(function(s,k){if(s&&s.offsetTop<=y&&s.offsetTop>best){best=s.offsetTop;cur=own[k]}});own.forEach(function(a){a.classList.toggle('on',a===cur)})}
   addEventListener('scroll',navOn,{passive:true});navOn();
   document.getElementById('yr').textContent=new Date().getFullYear();
   var tt=document.getElementById('toTop');addEventListener('scroll',function(){tt.classList.toggle('show',scrollY>innerHeight*.8)},{passive:true});
