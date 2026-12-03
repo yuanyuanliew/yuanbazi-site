@@ -270,6 +270,7 @@ footer{border-top:1px solid var(--line)}
 .cloud{display:block;width:100%;max-width:420px;height:28px;margin:0 auto 28px;color:var(--gold);opacity:.6}
 /* reviews */
 .reviews{columns:3 280px;column-gap:24px;margin-top:48px}
+.rv-pair{display:contents}
 .rv{break-inside:avoid;margin:0 0 24px;background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:26px 24px 20px;position:relative}
 .rv::before{content:"\201C";position:absolute;top:6px;right:18px;font-family:'Noto Serif TC','Noto Serif SC',serif;font-size:64px;line-height:1;color:var(--gold);opacity:.25}
 .bubble{background:color-mix(in srgb,var(--gold) 9%,transparent);border-radius:4px 16px 16px 16px;padding:12px 16px;font-size:16px;line-height:1.7;color:var(--text);margin-bottom:10px;width:fit-content;max-width:100%}
@@ -282,7 +283,8 @@ footer{border-top:1px solid var(--line)}
 @media (max-width:640px){
 .reviews{display:flex;align-items:stretch;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:36px calc(-1*clamp(16px,4vw,32px)) 0;padding:0 clamp(16px,4vw,32px) 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .reviews::-webkit-scrollbar{display:none}
-.reviews .rv,.reviews .rv.more{display:block;flex:0 0 86%;min-width:0;overflow-wrap:anywhere;margin:0;scroll-snap-align:center}
+.reviews .rv,.reviews .rv.more,.reviews .rv-pair{display:block;flex:0 0 86%;min-width:0;overflow-wrap:anywhere;margin:0;scroll-snap-align:center}
+.reviews .rv-pair{display:flex;flex-direction:column;gap:14px}.reviews .rv-pair .rv{flex:none}
 .rv-h{font-size:18px;margin-right:30px}
 .rv-morebtn{display:none}
 .rv-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
@@ -500,6 +502,7 @@ footer{border-top:1px solid var(--line)}
       <div class="rv-meta"><span>八字・五行喜用</span><span>私讯</span></div>
       <button class="rv-shot" type="button" data-shot="rv-jin.jpg">📷 查看原图</button>
     </div>
+    <div class="rv-pair">
     <div class="rv">
       <p class="rv-h">老公的生意「突飞猛进」</p>
       <div data-noconv>
@@ -515,6 +518,7 @@ footer{border-top:1px solid var(--line)}
         <div class="bubble">Hi，元元，跟你报告好消息，我的 partner 最近非常积极，非常有冲劲，谢谢你 ❤️❤️❤️</div>
         <div class="bubble">你真有方法 👍👍👍</div>
       </div>
+    </div>
       <div class="rv-who"><b data-noconv>Datin Koh</b><span>马六甲</span></div>
       <div class="rv-meta"><span>事业・合伙运</span><span data-noconv>2026.09.20</span></div>
       <button class="rv-shot" type="button" data-shot="rv-koh.jpg">📷 查看原图</button>
@@ -528,6 +532,7 @@ footer{border-top:1px solid var(--line)}
       <div class="rv-meta"><span>事业・前途</span><span>私讯</span></div>
       <button class="rv-shot" type="button" data-shot="rv-soo.jpg">📷 查看原图</button>
     </div>
+    <div class="rv-pair">
     <div class="rv">
       <p class="rv-h">每一次聊完，都有收获</p>
       <div data-noconv>
@@ -548,6 +553,7 @@ footer{border-top:1px solid var(--line)}
       <div class="rv-meta"><span>八字性格分析</span><span data-noconv>2026.02.04</span></div>
       <button class="rv-shot" type="button" data-shot="rv-vivian.jpg">📷 查看原图</button>
     </div>
+    </div>
     <div class="rv more">
       <p class="rv-h">会再三详阅元元的建议</p>
       <div data-noconv>
@@ -560,6 +566,7 @@ footer{border-top:1px solid var(--line)}
       <div class="rv-meta"><span>八字咨询</span><span data-noconv>Instagram</span></div>
       <button class="rv-shot" type="button" data-shot="rv-tsuey.jpg">📷 查看原图</button>
     </div>
+    <div class="rv-pair">
     <div class="rv more">
       <p class="rv-h">「神准啊」</p>
       <div data-noconv>
@@ -579,8 +586,9 @@ footer{border-top:1px solid var(--line)}
       <div class="rv-meta"><span>八字咨询</span><span data-noconv>Instagram</span></div>
       <button class="rv-shot" type="button" data-shot="rv-chiang.jpg">📷 查看原图</button>
     </div>
+    </div>
   </div>
-  <div class="rv-nav" aria-hidden="true"><span class="rv-dots"><i data-i="0"></i><i data-i="1"></i><i data-i="2"></i><i data-i="3"></i><i data-i="4"></i><i data-i="5"></i><i data-i="6"></i><i data-i="7"></i><i data-i="8"></i></span><span class="rv-count">1 / 9</span></div>
+  <div class="rv-nav" aria-hidden="true"><span class="rv-dots"></span><span class="rv-count"></span></div>
   <p style="text-align:center"><button class="btn rv-morebtn" type="button" id="rvMore">查看更多回馈（3）</button></p>
   <p style="margin-top:34px;text-align:center"><a href="fuqi-xiangchu/" style="color:var(--gold);text-underline-offset:4px">阅读个案：玄学其实不玄，一对夫妻看懂八字就和好了 →</a></p>
 </section>
@@ -1223,7 +1231,7 @@ d.addEventListener('click',function(e){if(e.target===d)d.close()});})();
 <script>
 (function(){var L=document.getElementById('rvList'),m=document.getElementById('rvMore');if(!L)return;
 m.addEventListener('click',function(){L.classList.add('all')});
-var cs=[].slice.call(L.children),ds=[].slice.call(document.querySelectorAll('.rv-dots i')),n=document.querySelector('.rv-count'),cur=-1;
+var cs=[].slice.call(L.children),dw=document.querySelector('.rv-dots');dw.innerHTML=cs.map(function(){return '<i></i>'}).join('');var ds=[].slice.call(dw.children),n=document.querySelector('.rv-count'),cur=-1;
 function upd(){var c=L.scrollLeft+L.clientWidth/2,b=0,bd=1e9;cs.forEach(function(x,i){var d=Math.abs(x.offsetLeft+x.offsetWidth/2-c);if(d<bd){bd=d;b=i}});
 if(b!==cur){cur=b;ds.forEach(function(d,i){d.classList.toggle('on',i===b)});n.textContent=(b+1)+' / '+cs.length}}
 L.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
