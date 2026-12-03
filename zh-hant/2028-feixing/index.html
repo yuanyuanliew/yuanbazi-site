@@ -140,9 +140,23 @@ figcaption{margin-top:8px;text-align:center;font-size:13px;color:var(--faint)}
 .fab-ig{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 70px);width:50px;height:50px;right:calc(max(16px,env(safe-area-inset-right)) + 4px);background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF)}
 .fab-ig svg{width:24px;height:24px}
 @media (max-width:760px){.fab-ig{display:none}}
-footer{margin-top:64px;border-top:1px solid var(--line)}.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:24px;padding-bottom:150px;font-size:13px;color:var(--faint)}
-.soc a{color:inherit;text-underline-offset:3px}
-@media (max-width:560px){.foot{flex-direction:column;align-items:center;text-align:center}}
+
+footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin-top:64px}
+.foot-bg{position:absolute;right:-90px;bottom:-110px;width:440px;height:440px;color:var(--gold);opacity:.1;pointer-events:none}
+.fgrid{position:relative;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;padding-top:44px;padding-bottom:8px}
+.fbrand .logo{display:inline-flex;align-items:center;gap:10px;font-size:19px;color:var(--gold);text-decoration:none;font-weight:700}
+.fbrand .logo i{font-style:normal;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#FFF6E6;background:linear-gradient(135deg,var(--or1,#F28C28),var(--or2,#C8322A));font-size:19px;margin:0}
+.fbrand p{margin:14px 0;color:var(--muted);font-size:14.5px;line-height:1.8}
+.fbrand .soc{display:flex;flex-wrap:wrap;gap:8px}
+.fbrand .soc a{font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--text2);text-decoration:none}
+.fbrand .soc a:hover,.fcol a:hover{color:var(--gold)}
+.fbrand .soc .fch{border-color:#25D366;color:#25D366}
+.fcol{display:flex;flex-direction:column;gap:9px;font-size:14.5px}
+.fcol b{color:var(--gold);font-size:15px;margin-bottom:4px}
+.fcol a{color:var(--muted);text-decoration:none}
+.foot{position:relative;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;font-size:13px;color:var(--faint);margin-top:28px;padding-top:20px;padding-bottom:150px;border-top:1px solid var(--line)}
+@media (max-width:760px){.fgrid{grid-template-columns:1fr 1fr;gap:26px 18px}.fbrand{grid-column:1/-1}
+.foot{flex-direction:column;align-items:center;text-align:center;gap:6px;padding-bottom:160px}.foot-bg{width:320px;height:320px;right:-80px;bottom:auto;top:-60px}}
 </style>
 </head>
 <body>
@@ -188,7 +202,17 @@ footer{margin-top:64px;border-top:1px solid var(--line)}.foot{display:flex;flex-
 <p class="yrs">其他年份：<a href="/zh-hant/2024-feixing/">2024</a>、<a href="/zh-hant/2025-feixing/">2025</a>、<a href="/zh-hant/2026-feixing/">2026</a>、<a href="/zh-hant/2027-feixing/">2027</a>、<b>2028</b>、<a href="/zh-hant/2029-feixing/">2029</a>、<a href="/zh-hant/2030-feixing/">2030</a></p>
 </article>
 </main>
-<footer><div class="wrap foot"><span>Life&nbsp;Analysis&nbsp;(BaZi) · Space&nbsp;Harmony&nbsp;(Feng&nbsp;Shui) · Strategic&nbsp;Timing&nbsp;(Qi&nbsp;Men&nbsp;Dun&nbsp;Jia)</span><span>©&nbsp;2026&nbsp;Yuan&nbsp;Yuan&nbsp;Metaphysics・版權所有</span><span class="soc"><a href="https://www.instagram.com/yuanyuan_bazi/" target="_blank" rel="noopener">Instagram</a>&nbsp;·&nbsp;<a href="https://www.facebook.com/yuanyuan.bazi/" target="_blank" rel="noopener">Facebook</a></span></div></footer>
+<footer><svg class="foot-bg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="100" cy="100" r="97"/><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="38"/><circle cx="100" cy="100" r="12"/><line x1="100.0" y1="18.0" x2="100.0" y2="3.0"/><line x1="121.2" y1="20.8" x2="125.1" y2="6.3"/><line x1="141.0" y1="29.0" x2="148.5" y2="16.0"/><line x1="158.0" y1="42.0" x2="168.6" y2="31.4"/><line x1="171.0" y1="59.0" x2="184.0" y2="51.5"/><line x1="179.2" y1="78.8" x2="193.7" y2="74.9"/><line x1="182.0" y1="100.0" x2="197.0" y2="100.0"/><line x1="179.2" y1="121.2" x2="193.7" y2="125.1"/><line x1="171.0" y1="141.0" x2="184.0" y2="148.5"/><line x1="158.0" y1="158.0" x2="168.6" y2="168.6"/><line x1="141.0" y1="171.0" x2="148.5" y2="184.0"/><line x1="121.2" y1="179.2" x2="125.1" y2="193.7"/><line x1="100.0" y1="182.0" x2="100.0" y2="197.0"/><line x1="78.8" y1="179.2" x2="74.9" y2="193.7"/><line x1="59.0" y1="171.0" x2="51.5" y2="184.0"/><line x1="42.0" y1="158.0" x2="31.4" y2="168.6"/><line x1="29.0" y1="141.0" x2="16.0" y2="148.5"/><line x1="20.8" y1="121.2" x2="6.3" y2="125.1"/><line x1="18.0" y1="100.0" x2="3.0" y2="100.0"/><line x1="20.8" y1="78.8" x2="6.3" y2="74.9"/><line x1="29.0" y1="59.0" x2="16.0" y2="51.5"/><line x1="42.0" y1="42.0" x2="31.4" y2="31.4"/><line x1="59.0" y1="29.0" x2="51.5" y2="16.0"/><line x1="78.8" y1="20.8" x2="74.9" y2="6.3"/><line x1="104.6" y1="88.9" x2="123.0" y2="44.6"/><line x1="111.1" y1="95.4" x2="155.4" y2="77.0"/><line x1="111.1" y1="104.6" x2="155.4" y2="123.0"/><line x1="104.6" y1="111.1" x2="123.0" y2="155.4"/><line x1="95.4" y1="111.1" x2="77.0" y2="155.4"/><line x1="88.9" y1="104.6" x2="44.6" y2="123.0"/><line x1="88.9" y1="95.4" x2="44.6" y2="77.0"/><line x1="95.4" y1="88.9" x2="77.0" y2="44.6"/><g transform="translate(100 100) rotate(0)"><line x1="-9" y1="-76" x2="9" y2="-76"/><line x1="-9" y1="-70" x2="9" y2="-70"/><line x1="-9" y1="-64" x2="9" y2="-64"/></g><g transform="translate(100 100) rotate(45)"><line x1="-9" y1="-76" x2="-2.5" y2="-76"/><line x1="2.5" y1="-76" x2="9" y2="-76"/><line x1="-9" y1="-70" x2="9" y2="-70"/><line x1="-9" y1="-64" x2="9" y2="-64"/></g><g transform="translate(100 100) rotate(90)"><line x1="-9" y1="-76" x2="9" y2="-76"/><line x1="-9" y1="-70" x2="-2.5" y2="-70"/><line x1="2.5" y1="-70" x2="9" y2="-70"/><line x1="-9" y1="-64" x2="9" y2="-64"/></g><g transform="translate(100 100) rotate(135)"><line x1="-9" y1="-76" x2="-2.5" y2="-76"/><line x1="2.5" y1="-76" x2="9" y2="-76"/><line x1="-9" y1="-70" x2="-2.5" y2="-70"/><line x1="2.5" y1="-70" x2="9" y2="-70"/><line x1="-9" y1="-64" x2="9" y2="-64"/></g><g transform="translate(100 100) rotate(180)"><line x1="-9" y1="-76" x2="9" y2="-76"/><line x1="-9" y1="-70" x2="9" y2="-70"/><line x1="-9" y1="-64" x2="-2.5" y2="-64"/><line x1="2.5" y1="-64" x2="9" y2="-64"/></g><g transform="translate(100 100) rotate(225)"><line x1="-9" y1="-76" x2="-2.5" y2="-76"/><line x1="2.5" y1="-76" x2="9" y2="-76"/><line x1="-9" y1="-70" x2="9" y2="-70"/><line x1="-9" y1="-64" x2="-2.5" y2="-64"/><line x1="2.5" y1="-64" x2="9" y2="-64"/></g><g transform="translate(100 100) rotate(270)"><line x1="-9" y1="-76" x2="9" y2="-76"/><line x1="-9" y1="-70" x2="-2.5" y2="-70"/><line x1="2.5" y1="-70" x2="9" y2="-70"/><line x1="-9" y1="-64" x2="-2.5" y2="-64"/><line x1="2.5" y1="-64" x2="9" y2="-64"/></g><g transform="translate(100 100) rotate(315)"><line x1="-9" y1="-76" x2="-2.5" y2="-76"/><line x1="2.5" y1="-76" x2="9" y2="-76"/><line x1="-9" y1="-70" x2="-2.5" y2="-70"/><line x1="2.5" y1="-70" x2="9" y2="-70"/><line x1="-9" y1="-64" x2="-2.5" y2="-64"/><line x1="2.5" y1="-64" x2="9" y2="-64"/></g></svg>
+<div class="wrap fgrid">
+  <div class="fbrand"><a class="logo" href="/zh-hant/"><i>元</i>元元・八字命理</a>
+    <p>八字命理師元元，<br>以八字、風水與奇門遁甲，<br>陪你看清方向。</p>
+    <div class="soc"><a href="https://www.instagram.com/yuanyuan_bazi/" target="_blank" rel="noopener" data-noconv>Instagram</a><a href="https://www.facebook.com/yuanyuan.bazi/" target="_blank" rel="noopener" data-noconv>Facebook</a></div></div>
+  <div class="fcol"><b>收費服務</b><a href="/zh-hant/bazi/">初次諮詢</a><a href="/zh-hant/hepan/">兩人合盤</a><a href="/zh-hant/liunian/">流年運程</a><a href="/zh-hant/fengshui/">風水佈局</a><a href="/zh-hant/zeri/">入伙擇日</a></div>
+  <div class="fcol"><b>玄學專欄</b><a href="/zh-hant/2027-feixing/">2027&nbsp;九宮飛星</a><a href="/zh-hant/2027-fantaisui/">2027&nbsp;犯太歲</a><a href="/zh-hant/2027-shengxiao-shang/">2027&nbsp;生肖運程</a><a href="/zh-hant/lichun-kaiyun/">立春開運</a><a href="/zh-hant/#articles">全部文章</a></div>
+  <div class="fcol"><b>認識元元</b><a href="/zh-hant/about/">關於元元</a><a href="/zh-hant/#reviews">客人回饋</a><a href="/zh-hant/#steps">預約流程</a><a href="/zh-hant/#faq">常見問題</a><a href="/zh-hant/#contact">聯絡元元</a></div>
+</div>
+<div class="wrap foot"><span data-noconv>Life&nbsp;Analysis&nbsp;(BaZi) · Space&nbsp;Harmony&nbsp;(Feng&nbsp;Shui) · Strategic&nbsp;Timing&nbsp;(Qi&nbsp;Men&nbsp;Dun&nbsp;Jia)</span><span>©&nbsp;2026&nbsp;<span data-noconv>Yuan&nbsp;Yuan&nbsp;Metaphysics</span>・版權所有</span></div>
+</footer>
 
 <div class="toast" id="toast" role="status"></div>
 <script>(function(){var h=document.querySelector('.bar'),b=document.getElementById('menuBtn');
