@@ -77,11 +77,21 @@ h2{margin:56px 0 14px;font-family:'LXGW WenKai','LXGW WenKai TC',serif;font-size
 h3{margin:0 0 12px;font-family:'LXGW WenKai','LXGW WenKai TC',serif;font-size:21px}
 h3 small{margin-left:10px;font-size:13px;font-family:inherit;padding:2px 10px;border-radius:999px;vertical-align:3px;color:var(--fy);border:1px solid var(--fy)}
 p{margin:0 0 14px;color:var(--text2)}
-.share{margin:18px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.share b{font-size:13px;color:var(--faint);font-weight:500;letter-spacing:.08em}
-.sh-row{display:flex;gap:6px}
-.sh{width:30px;height:30px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;cursor:pointer;opacity:.85;transition:opacity .2s,transform .2s}
-.sh:hover{opacity:1;transform:translateY(-1px)}.sh svg{width:16px;height:16px}
-.sh span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.share{margin:16px 0 4px}
+.shbtn{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font:inherit}
+.shbtn svg{width:17px;height:17px;flex:none}
+.share>.shbtn{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:14px}
+.share>.shbtn:hover{color:var(--gold);border-color:var(--gold)}
+.share.end{margin:40px 0 8px;padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--card);text-align:center}
+.share.end p{margin:0 0 12px;color:var(--text2)}.share.end .btn{margin:0;border:0}
+.shdlg{border:0;padding:20px;border-radius:18px;background:var(--card);color:var(--text);width:min(340px,92vw)}
+.shdlg::backdrop{background:rgba(5,10,20,.7)}
+.shdlg b{display:block;margin-bottom:12px;font-size:16px;color:var(--gold)}
+.shdlg .opts{display:grid;gap:8px}
+.shdlg .opts button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.shdlg .opts button:hover{border-color:var(--gold)}
+.shdlg .opts i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}.shdlg .opts svg{width:16px;height:16px}
+.shdlg .x{margin-top:12px;width:100%;padding:9px;border:0;background:transparent;color:var(--muted);font:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);max-width:calc(100% - 40px);padding:12px 18px;border-radius:14px;background:rgba(11,22,40,.95);color:#F3EBDD;border:1px solid var(--line);font-size:14px;line-height:1.6;text-align:center;opacity:0;pointer-events:none;transition:.3s;z-index:70}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
@@ -215,7 +225,7 @@ figure.hero{margin:26px 0 8px}
 <div class="eyebrow">2027&nbsp;丁未年 ・ 流年开运</div>
 <h1>立春前要做的<br>5&nbsp;件开运小事</h1>
 <p class="meta">元元・八字命理 ・ 2026&nbsp;年&nbsp;12&nbsp;月 ・ 阅读约&nbsp;4&nbsp;分钟</p>
-<div class="share"><b>分享：</b><div class="sh-row"><button type="button" class="sh" data-net="wa" data-story="/lichun-kaiyun-story.jpg" aria-label="分享到 WhatsApp" title="分享到 WhatsApp" style="background:#25D366"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2zm5.6 13.9c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.7-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5l.9 2.2c.1.1.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.4 2.4 1.5.3.1.4.1.6-.1.1-.2.7-.9.9-1.2.2-.2.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.3z"/></svg><span>WhatsApp</span></button><button type="button" class="sh" data-net="fb" data-story="/lichun-kaiyun-story.jpg" aria-label="分享到 Facebook" title="分享到 Facebook" style="background:#1877F2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.6c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.8 2 14.7 2 12.4 2 10.8 3.4 10.8 6v2.5H8.2V12h2.6v10H14V12h2.7l.4-3.5H14z"/></svg><span>Facebook</span></button><button type="button" class="sh" data-net="ig" data-story="/lichun-kaiyun-story.jpg" aria-label="分享到 IG 限时动态" title="分享到 IG 限时动态" style="background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>IG 限时动态</span></button><button type="button" class="sh" data-net="th" data-story="/lichun-kaiyun-story.jpg" aria-label="分享到 Threads" title="分享到 Threads" style="background:#111"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16.5 11.2c-.3-2.6-2-3.9-4.3-3.9-2.6 0-4.1 1.8-4.1 4.3 0 2.7 1.8 4.4 4.3 4.4 2.3 0 3.6-1.3 3.6-3.1 0-2.4-2.6-2.6-4-2.3-1.3.3-2 1.1-2 2 0 1 .9 1.6 2 1.6 2.5 0 3.3-2.3 3.3-5.1C15.3 5.6 13.9 3 10.6 3 6.6 3 4 6.4 4 12s2.7 9 7 9c3.7 0 6.4-2.1 6.9-5"/></svg><span>Threads</span></button><button type="button" class="sh" data-net="ms" data-story="/lichun-kaiyun-story.jpg" aria-label="分享到 Messenger" title="分享到 Messenger" style="background:linear-gradient(45deg,#0099FF,#A033FF 60%,#FF5280)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.7c1.2.3 2.4.5 3.8.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9-2.5-2.7-4.9 2.7 5.4-5.8 2.6 2.7 4.8-2.7-5.4 5.8z"/></svg><span>Messenger</span></button></div></div>
+<div class="share"><button type="button" class="shbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>分享这篇</button></div>
 <figure class="ph hero"><img src="/img/art/calendar.jpg" alt="春天的窗边，翻开新的一页日历" width="1200" height="800" loading="lazy"></figure>
 <p class="lead">很多人以为，新的一年从大年初一开始。<br>其实在八字命理里，<br><mark class="hl">一年的运势，是从<span style="white-space:nowrap">「立春」</span>这一天开始转换的。</mark></p>
 <p>2027&nbsp;年的立春是 <b>2&nbsp;月&nbsp;4&nbsp;日（星期四）</b>，<br>比农历新年（2&nbsp;月&nbsp;6&nbsp;日）还早两天。<br>所以想为新的一年做准备，<br>立春前这几天，就是最好的时机。</p>
@@ -273,7 +283,7 @@ figure.hero{margin:26px 0 8px}
 <a class="btn solid" href="https://wa.me/601116413143?text=%E5%85%83%E5%85%83%E5%A6%B3%E5%A5%BD%EF%BC%8C%E6%88%91%E7%9C%8B%E4%BA%86%E3%80%8C%E7%AB%8B%E6%98%A5%E5%89%8D%E8%A6%81%E5%81%9A%E7%9A%84%205%20%E4%BB%B6%E5%BC%80%E8%BF%90%E5%B0%8F%E4%BA%8B%E3%80%8D%EF%BC%8C%E6%83%B3%E8%AF%B7%E4%BD%A0%E7%9C%8B%E7%9C%8B%E6%88%91%E7%9A%84%202027%20%E6%B5%81%E5%B9%B4%E3%80%82%0A%E6%88%91%E7%9A%84%E5%87%BA%E7%94%9F%E6%97%A5%E6%9C%9F%EF%BC%9A%0A%E5%87%BA%E7%94%9F%E6%97%B6%E9%97%B4%EF%BC%9A" target="_blank" rel="noopener">WhatsApp 预约流年分析</a><a class="btn" href="/liunian/">查看流年服务与收费</a></div>
 
 <p class="rel">延伸阅读：<br><a href="../2027-shengxiao-shang/">2027&nbsp;丁未年&nbsp;12&nbsp;生肖运程（上）：鼠、牛、虎、兔、龙、蛇</a><br><a href="../2027-shengxiao-xia/">2027&nbsp;丁未年&nbsp;12&nbsp;生肖运程（下）：马、羊、猴、鸡、狗、猪</a><br><a href="../2027-feixing/">2027&nbsp;丁未年九宫飞星：你家哪个角落最旺？</a></p>
-<div class="share"><b>分享：</b><div class="sh-row"><button type="button" class="sh" data-net="wa" data-story="/lichun-kaiyun-story.jpg" aria-label="分享到 WhatsApp" title="分享到 WhatsApp" style="background:#25D366"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2zm5.6 13.9c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.7-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5l.9 2.2c.1.1.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.4 2.4 1.5.3.1.4.1.6-.1.1-.2.7-.9.9-1.2.2-.2.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.3z"/></svg><span>WhatsApp</span></button><button type="button" class="sh" data-net="fb" data-story="/lichun-kaiyun-story.jpg" aria-label="分享到 Facebook" title="分享到 Facebook" style="background:#1877F2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.6c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.8 2 14.7 2 12.4 2 10.8 3.4 10.8 6v2.5H8.2V12h2.6v10H14V12h2.7l.4-3.5H14z"/></svg><span>Facebook</span></button><button type="button" class="sh" data-net="ig" data-story="/lichun-kaiyun-story.jpg" aria-label="分享到 IG 限时动态" title="分享到 IG 限时动态" style="background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>IG 限时动态</span></button><button type="button" class="sh" data-net="th" data-story="/lichun-kaiyun-story.jpg" aria-label="分享到 Threads" title="分享到 Threads" style="background:#111"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16.5 11.2c-.3-2.6-2-3.9-4.3-3.9-2.6 0-4.1 1.8-4.1 4.3 0 2.7 1.8 4.4 4.3 4.4 2.3 0 3.6-1.3 3.6-3.1 0-2.4-2.6-2.6-4-2.3-1.3.3-2 1.1-2 2 0 1 .9 1.6 2 1.6 2.5 0 3.3-2.3 3.3-5.1C15.3 5.6 13.9 3 10.6 3 6.6 3 4 6.4 4 12s2.7 9 7 9c3.7 0 6.4-2.1 6.9-5"/></svg><span>Threads</span></button><button type="button" class="sh" data-net="ms" data-story="/lichun-kaiyun-story.jpg" aria-label="分享到 Messenger" title="分享到 Messenger" style="background:linear-gradient(45deg,#0099FF,#A033FF 60%,#FF5280)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.7c1.2.3 2.4.5 3.8.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9-2.5-2.7-4.9 2.7 5.4-5.8 2.6 2.7 4.8-2.7-5.4 5.8z"/></svg><span>Messenger</span></button></div></div>
+<div class="share end"><p>觉得有用？转给家人朋友。</p><button type="button" class="btn solid shbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>分享给亲友</button></div>
 <h2 id="faq">常见问题</h2>
 <div class="faq"><details><summary>立春和农历新年，哪个才是新一年的开始？</summary><p>在八字命理里，以立春为一年的开始，生肖也是以立春为分界。农历新年是传统节日，两者日期不一定相同；2027&nbsp;年立春是&nbsp;2&nbsp;月&nbsp;4&nbsp;日，农历新年是&nbsp;2&nbsp;月&nbsp;6&nbsp;日。</p></details><details><summary>立春那天刚好要上班，还能接春吗？</summary><p>可以。出门前把窗户打开一会儿、把家里的灯打亮，回家后再好好整理一下就好。重点是心情愉快，不必拘泥形式。</p></details><details><summary>大扫除一定要在立春前做完吗？</summary><p>不一定。立春前做完最好，但不用勉强一天做完；一天清一个角落，慢慢来也可以。</p></details></div>
 </article>
@@ -298,23 +308,27 @@ b.addEventListener('click',function(e){e.stopPropagation();set(!h.classList.cont
 document.getElementById('mnav').addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 document.addEventListener('click',function(e){if(!h.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();</script>
+<dialog class="shdlg" id="shdlg"><b>分享这篇文章</b><div class="opts">
+<button type="button" data-net="copy"><i style="background:#8A7A5C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></i>复制连结</button>
+<button type="button" data-net="wa"><i style="background:#25D366"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2zm5.6 13.9c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.7-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5l.9 2.2c.1.1.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.4 2.4 1.5.3.1.4.1.6-.1.1-.2.7-.9.9-1.2.2-.2.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.3z"/></svg></i>WhatsApp</button>
+<button type="button" data-net="fb"><i style="background:#1877F2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.6c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.8 2 14.7 2 12.4 2 10.8 3.4 10.8 6v2.5H8.2V12h2.6v10H14V12h2.7l.4-3.5H14z"/></svg></i>Facebook</button>
+<button type="button" data-net="th"><i style="background:#111"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16.5 11.2c-.3-2.6-2-3.9-4.3-3.9-2.6 0-4.1 1.8-4.1 4.3 0 2.7 1.8 4.4 4.3 4.4 2.3 0 3.6-1.3 3.6-3.1 0-2.4-2.6-2.6-4-2.3-1.3.3-2 1.1-2 2 0 1 .9 1.6 2 1.6 2.5 0 3.3-2.3 3.3-5.1C15.3 5.6 13.9 3 10.6 3 6.6 3 4 6.4 4 12s2.7 9 7 9c3.7 0 6.4-2.1 6.9-5"/></svg></i>Threads</button>
+</div><button type="button" class="x">关闭</button></dialog>
 <script>(function(){
-var url=location.origin+location.pathname,title=document.querySelector('h1').innerText.replace(/\n/g,''),hook="2027 年 2 月 4 日立春，这 5 件开运小事，立春前做完✨",t=document.getElementById('toast'),tm;
+var url=location.origin+location.pathname,title=document.querySelector('h1').innerText.replace(/\n/g,''),hook="2027 年 2 月 4 日立春，这 5 件开运小事，立春前做完✨",t=document.getElementById('toast'),tm,d=document.getElementById('shdlg'),e=encodeURIComponent;
 var mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-function toast(m){t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},4200)}
-function copy(){try{return navigator.clipboard.writeText(url)}catch(e){return Promise.reject(e)}}
+function toast(m){t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},3000)}
 function open_(u){window.open(u,'_blank','noopener')}
-document.querySelectorAll('.sh').forEach(function(b){b.addEventListener('click',function(){
-var n=b.dataset.net,e=encodeURIComponent;
-if(n==='wa')open_('https://wa.me/?text='+e((hook||title)+'\n'+url));
+document.querySelectorAll('.shbtn').forEach(function(b){b.addEventListener('click',function(){
+if(mobile&&navigator.share){navigator.share({title:title,text:hook||title,url:url}).catch(function(){});return}
+d.showModal()})});
+d.addEventListener('click',function(ev){if(ev.target===d||ev.target.classList.contains('x'))d.close()});
+d.querySelectorAll('[data-net]').forEach(function(b){b.addEventListener('click',function(){
+var n=b.dataset.net;d.close();
+if(n==='copy'){try{navigator.clipboard.writeText(url).then(function(){toast('连结已复制')},function(){toast(url)})}catch(x){toast(url)}}
+else if(n==='wa')open_('https://wa.me/?text='+e((hook||title)+'\n'+url));
 else if(n==='fb')open_('https://www.facebook.com/sharer/sharer.php?u='+e(url));
 else if(n==='th')open_('https://www.threads.net/intent/post?text='+e(title+' '+url));
-else if(n==='ms'){if(mobile)location.href='fb-messenger://share/?link='+e(url);else copy().then(function(){toast('连结已复制，贴到 Messenger 对话即可。')},function(){toast(url)})}
-else if(n==='ig'){copy().catch(function(){});fetch(b.dataset.story).then(function(r){return r.blob()}).then(function(bl){
-var f=new File([bl],'lichun-kaiyun-story.jpg',{type:'image/jpeg'});
-if(navigator.canShare&&navigator.canShare({files:[f]})){toast('选 Instagram → 限时动态；连结已复制，可加上「连结」贴纸。');navigator.share({files:[f]}).catch(function(){})}
-else{var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='lichun-kaiyun-story.jpg';a.click();toast('已下载限时动态图片，用手机上传到 IG 限时动态，再加上「连结」贴纸。')}
-})}
 })});
 })();</script>
 <script>(function(){var r=document.documentElement,m=document.querySelector('meta[name=theme-color]');function set(t){r.setAttribute('data-theme',t);m.content=t==='light'?'#F7F1E6':'#0B1628';try{localStorage.setItem('yy-theme',t)}catch(e){}}if(r.getAttribute('data-theme')==='light')m.content='#F7F1E6';document.getElementById('themeBtn').addEventListener('click',function(){set(r.getAttribute('data-theme')==='light'?'dark':'light')})})();document.getElementById('langLink').addEventListener('click',function(){try{localStorage.setItem('yy-script','hant')}catch(e){}});</script>
