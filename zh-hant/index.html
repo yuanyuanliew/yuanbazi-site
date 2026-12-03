@@ -282,7 +282,8 @@ footer{border-top:1px solid var(--line)}
 @media (max-width:640px){
 .reviews{display:flex;align-items:stretch;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:36px calc(-1*clamp(16px,4vw,32px)) 0;padding:0 clamp(16px,4vw,32px) 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .reviews::-webkit-scrollbar{display:none}
-.reviews .rv,.reviews .rv.more{display:block;flex:0 0 86%;margin:0;scroll-snap-align:center}
+.reviews .rv,.reviews .rv.more{display:block;flex:0 0 86%;min-width:0;overflow-wrap:anywhere;margin:0;scroll-snap-align:center}
+.rv-h{font-size:18px;margin-right:30px}
 .rv-morebtn{display:none}
 .rv-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
 .rv-dots{display:flex;gap:7px}.rv-dots i{width:7px;height:7px;border-radius:50%;background:var(--line2,var(--line));transition:width .25s,background .25s;cursor:pointer}
@@ -487,7 +488,7 @@ footer{border-top:1px solid var(--line)}
       <button class="rv-shot" type="button" data-shot="../rv-e.jpg">📷 查看原圖</button>
     </div>
     <div class="rv">
-      <p class="rv-h">看到個性可加強的地方、對症下藥</p>
+      <p class="rv-h">八字對症下藥，<br>日常行為補五行</p>
       <div data-noconv>
         <div class="bubble">元元姐，你之前帮我看生辰八字后，你说我属木，五行缺金</div>
         <div class="bubble">之前的我比较 Active，也很擅长 Social 和沟通，跟人打交道完全没问题，但在细节、逻辑和深入理解事情方面比较弱。</div>
