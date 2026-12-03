@@ -158,6 +158,15 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 @media (max-width:760px){.fgrid{grid-template-columns:1fr 1fr;gap:26px 18px}.fbrand{grid-column:1/-1}
 .foot{flex-direction:column;align-items:center;text-align:center;gap:6px;padding-bottom:160px}.foot-bg{width:320px;height:320px;right:-80px;bottom:auto;top:-60px}}
 
+.zshare{margin:12px 0 0;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--gold) 9%,var(--card));display:flex;align-items:center;gap:16px}
+.zshare img{flex:none;width:96px;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.zshare b{font-family:'LXGW WenKai TC',serif;color:var(--gold);font-size:17px}.zshare p{margin:4px 0 10px;font-size:14.5px;color:var(--muted);line-height:1.7}
+.zshare .zb{display:flex;flex-wrap:wrap;gap:8px}.zshare .btn{margin:0;padding:8px 16px;font-size:14.5px}
+.zdlg{border:0;padding:16px;border-radius:18px;background:var(--card);color:var(--text);width:min(400px,92vw);max-height:94vh;text-align:center}
+.zdlg::backdrop{background:rgba(5,10,20,.8)}
+.zdlg img{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;border-radius:12px}
+.zdlg p{margin:10px 0;font-size:14.5px;color:var(--muted)}.zdlg .zb{display:flex;gap:8px;justify-content:center}.zdlg .btn{margin:0;padding:8px 18px;font-size:14.5px}
+
 figure.ph img{aspect-ratio:3/2;object-fit:cover}
 figure.hero{margin:26px 0 8px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}.pair figure{margin:0}
@@ -275,6 +284,15 @@ figure.hero{margin:26px 0 8px}
 <li><strong>大決定，慢一點</strong>換工作、投資、簽約前，多給自己幾天，<br>也多問一個人的意見。</li>
 </ol></div>
 <p><mark class="hl">化解比催旺重要；而整齊乾淨的家、穩定的心情，又比化解更重要。</mark></p>
+<div class="zshare"><img src="/img/zodiac-card/taisui-hant.jpg" alt="2027&nbsp;安太歲與化解字卡" width="1080" height="1350" loading="lazy"><div><b>轉發給犯太歲的親友</b><p>家裡有屬羊、牛、狗、鼠的人，<br>把這張安太歲字卡傳給他們。</p>
+<div class="zb"><button type="button" class="btn solid zcard" data-card="/img/zodiac-card/taisui-hant.jpg" data-a="do">收藏字卡</button><a class="btn zwa" href="https://wa.me/" target="_blank" rel="noopener" data-a="do" data-hook="2027&nbsp;犯太歲的朋友，安太歲和化解，一張卡看懂。">WhatsApp 轉發</a></div></div></div>
+<dialog id="zdlg" class="zdlg"><img alt="2027&nbsp;字卡" width="1080" height="1350"><p>手機長按圖片，就能存到相簿。</p><div class="zb"><a class="btn solid zdl" href="#">下載字卡</a><button type="button" class="btn zx">關閉</button></div></dialog>
+<script>(function(){var base=location.origin+location.pathname;
+document.querySelectorAll('.zwa').forEach(function(a){a.addEventListener('click',function(){a.href='https://wa.me/?text='+encodeURIComponent(a.dataset.hook+'\n'+base+'#'+a.dataset.a)})});
+var dl=document.getElementById('zdlg'),di=dl.querySelector('img'),da=dl.querySelector('.zdl');
+document.querySelectorAll('.zcard').forEach(function(b){b.addEventListener('click',function(){
+di.src=b.dataset.card;da.href=b.dataset.card;da.download='2027-'+b.dataset.card.split('/').pop();dl.showModal()})});
+dl.addEventListener('click',function(e){if(e.target===dl||e.target.classList.contains('zx'))dl.close()});})();</script>
 <p class="tip">有些人也會配戴<span style="white-space:nowrap">「六合生肖」</span>的吉祥飾物，象徵貴人相助：<br>羊配馬、牛配鼠、狗配兔、鼠配牛。<br>戴不戴都可以，心安最重要。</p>
 
 <h2 id="family">家人犯太歲，可以怎麼幫他？</h2>
