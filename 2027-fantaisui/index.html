@@ -159,7 +159,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 .foot{flex-direction:column;align-items:center;text-align:center;gap:6px;padding-bottom:160px}.foot-bg{width:320px;height:320px;right:-80px;bottom:auto;top:-60px}}
 
 .zshare{margin:12px 0 0;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--gold) 9%,var(--card));display:flex;align-items:center;gap:16px}
-.zshare img{flex:none;width:96px;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.zshare img{flex:none;width:96px;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
 .zshare b{font-family:'LXGW WenKai','LXGW WenKai TC',serif;color:var(--gold);font-size:17px}.zshare p{margin:4px 0 10px;font-size:14.5px;color:var(--muted);line-height:1.7}
 .zshare .zb{display:flex;flex-wrap:wrap;gap:8px}.zshare .btn{margin:0;padding:8px 16px;font-size:14.5px}
 .zdlg{border:0;padding:16px;border-radius:18px;background:var(--card);color:var(--text);width:min(400px,92vw);max-height:94vh;text-align:center}
@@ -293,6 +293,7 @@ document.querySelectorAll('.zwa').forEach(function(a){a.addEventListener('click'
 var dl=document.getElementById('zdlg'),di=dl.querySelector('img'),da=dl.querySelector('.zdl');
 document.querySelectorAll('.zcard').forEach(function(b){b.addEventListener('click',function(){
 di.src=b.dataset.card;da.href=b.dataset.card;da.download='2027-'+b.dataset.card.split('/').pop();dl.showModal()})});
+document.querySelectorAll('.zshare img').forEach(function(i){i.addEventListener('click',function(){i.parentNode.querySelector('.zcard').click()})});
 dl.addEventListener('click',function(e){if(e.target===dl||e.target.classList.contains('zx'))dl.close()});})();</script>
 <p class="tip">有些人也会配戴<span style="white-space:nowrap">「六合生肖」</span>的吉祥饰物，象征贵人相助：<br>羊配马、牛配鼠、狗配兔、鼠配牛。<br>戴不戴都可以，心安最重要。</p>
 
