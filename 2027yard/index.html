@@ -35,6 +35,12 @@
  .spot-bazi{left:25%;top:45%}.bazi-form{display:grid;gap:14px}.bazi-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px}.bazi-fields label{display:grid;gap:6px;font-weight:600}.bazi-fields input,.bazi-fields select{width:100%;min-width:0;min-height:45px;padding:9px;border-radius:9px;border:1px solid #bdbaa7;background:#fffdf6;color:var(--ink);font:inherit}.bazi-chart{isolation:isolate;position:relative;overflow:hidden;padding:clamp(14px,4vw,34px) clamp(12px,4vw,32px) 28px;background:#f8ecde url(courtyard.webp) center bottom/100% auto no-repeat;border:1px solid #d0ae93;border-radius:20px;margin:22px 0 0}.bazi-chart::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#fff6e9 14%,#fff6e9f2 56%,#fff6e977 85%)}.bazi-chart h3{color:var(--red);font-size:clamp(28px,4vw,38px);margin:.35em 0}.bazi-chart-head{text-align:center}.bazi-chart .seal{color:#fff;margin:0}.bazi-pillars{margin:18px 0 9px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pillar{background:#fffdf4ed;border:1px solid #d0ae93;border-radius:11px;padding:9px 3px;text-align:center;min-height:92px;color:#503631}.pillar.day{background:#e4ebdbf5;border-color:#9daa87}.pillar span,.pillar strong{display:block}.pillar strong{font-family:var(--serif);font-size:clamp(19px,4.4vw,38px);line-height:1.3;white-space:nowrap}.pillar span{font-size:14px}.pillar .pillar-alt{font-size:12px;font-weight:600}.bazi-brand{margin:145px 0 0;text-align:center;color:#542b28;background:#fff7e9e8;border-radius:99px;padding:4px 12px;width:max-content;max-width:100%;margin-inline:auto;font-size:14px}.bazi-note{margin:10px 0 0;padding:8px 10px;background:#fff8edec;border-radius:8px}.bazi-error{color:var(--red);margin:0} @media(max-width:500px){.bazi-brand{margin-top:90px}}
 .brand-logo{display:inline-block;width:35px;height:35px;border-radius:8px;vertical-align:middle;object-fit:contain}header .brand-logo{margin-right:10px}.bazi-chart .brand-logo{width:44px;height:44px;border-radius:11px}.pillar .pillar-alt{font-size:12px}
 #courtyard .destinations{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#courtyard .destination{display:flex;flex-direction:column;overflow:hidden;padding:0;background:#fffdf7;border-radius:16px}#courtyard .destination:hover{box-shadow:0 5px 15px #5a49351a}#courtyard .tile-picture{width:100%;height:auto;aspect-ratio:1.55;display:block;object-fit:cover;background:#dce8d6}#courtyard .tile-copy{display:block;padding:12px 13px 14px}#courtyard .tile-copy strong{font-size:17px;margin-bottom:2px}#courtyard .tile-copy small{line-height:1.45}@media(max-width:600px){#courtyard .destinations{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#courtyard .tile-copy{padding:9px 10px 12px}}@media(max-width:310px){#courtyard .destinations{grid-template-columns:1fr}}
+
+/* depth: the courtyard sits like a model on the page and tilts gently; labels float in front */
+.hero .art{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out;box-shadow:0 2px 0 #e9dfcd,0 10px 18px #4b655c1f,0 26px 44px #4b655c26,0 48px 70px -20px #3b2a2033;will-change:transform}
+.hero .art img{transform:translate(calc(var(--px,0) * -7px),calc(var(--py,0) * -7px)) scale(1.04);transition:transform .35s ease-out}
+.hero.entered .art img{transform:scale(1.10)}
+.hero .spot{transform:translate(calc(-50% + var(--px,0) * 9px),calc(-50% + var(--py,0) * 9px));transition:transform .35s ease-out,background .2s;box-shadow:0 3px 0 #dcc7ad,0 8px 16px #473c3540,0 16px 26px #473c3524}
 </style>
 <div class="shell">
 <header><button id="home" type="button"><img class="brand-logo" src="yuanbazi-logo.webp" alt="" width="35" height="35">元元的立春小院</button><span>2027 丁未年　<a href="/zh-hant/2027yard/" lang="zh-Hant">繁</a></span></header>
@@ -205,7 +211,10 @@ const wishes = [
  ['愿一家人常常有空坐下来，','好好吃顿饭。'],
  ['愿你把日子过得自在，','忙完了也记得休息。']
 ];
-const courtyardImage = document.querySelector('.art img');
+// Own Image object for the card: on some phones the hero <img> was not ready to draw (picture missing on the card).
+const courtyardImage = new Image();
+courtyardImage.src = document.querySelector('.art img').src;
+(courtyardImage.decode ? courtyardImage.decode() : Promise.reject()).then(paintWish, () => {});
 const brandImage = document.querySelector('header .brand-logo');
 const wishCanvas = byId('wish-art');
 let wishIndex = Math.floor(Math.random() * wishes.length);
@@ -243,7 +252,7 @@ function paintWish() {
   const height = Math.round(width * courtyardImage.naturalHeight / courtyardImage.naturalWidth);
   ctx.save();
   ctx.beginPath();
-  ctx.roundRect(105,623,width,height,26);
+  if (ctx.roundRect) ctx.roundRect(105,623,width,height,26); else ctx.rect(105,623,width,height);
   ctx.clip();
   ctx.drawImage(courtyardImage,105,623,width,height);
   ctx.restore();
@@ -388,6 +397,7 @@ byId('bazi-form').addEventListener('submit',event => {
 
 let entrance;
 function navigate(id) {
+ if (id === 'blessing') paintWish();
  clearTimeout(entrance);
  byId('welcome').classList.remove('entered','rippling');
  show(id);
@@ -410,5 +420,30 @@ byId('home').onclick = () => navigate('welcome');
 document.querySelectorAll('[data-return]').forEach(button => {
  button.onclick = () => navigate(button.dataset.return);
 });
+
+// Depth: tilt the courtyard toward the pointer (mouse, or a finger dragging over it); phones without a pointer get a slow sway.
+(() => {
+ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const art = document.querySelector('.hero .art');
+ const set = (x,y) => {
+  art.style.setProperty('--ry',(x * 6).toFixed(2) + 'deg');
+  art.style.setProperty('--rx',(-y * 5).toFixed(2) + 'deg');
+  art.style.setProperty('--px',x.toFixed(3));
+  art.style.setProperty('--py',y.toFixed(3));
+ };
+ let lastPointer = 0;
+ art.addEventListener('pointermove', e => {
+  const r = art.getBoundingClientRect();
+  lastPointer = Date.now();
+  set((e.clientX - r.left) / r.width * 2 - 1,(e.clientY - r.top) / r.height * 2 - 1);
+ });
+ art.addEventListener('pointerleave', () => set(0,0));
+ if (!matchMedia('(hover: none)').matches) return;
+ const sway = t => {
+  if (!byId('welcome').hidden && Date.now() - lastPointer > 1500) set(Math.sin(t / 2600) * .55,Math.sin(t / 3700) * .35);
+  requestAnimationFrame(sway);
+ };
+ requestAnimationFrame(sway);
+})();
 </script>
 </html>
