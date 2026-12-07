@@ -36,23 +36,30 @@
 .brand-logo{display:inline-block;width:35px;height:35px;border-radius:8px;vertical-align:middle;object-fit:contain}header .brand-logo{margin-right:10px}.bazi-chart .brand-logo{width:44px;height:44px;border-radius:11px}.pillar .pillar-alt{font-size:12px}
 #courtyard .destinations{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#courtyard .destination{display:flex;flex-direction:column;overflow:hidden;padding:0;background:#fffdf7;border-radius:16px}#courtyard .destination:hover{box-shadow:0 5px 15px #5a49351a}#courtyard .tile-picture{width:100%;height:auto;aspect-ratio:1.55;display:block;object-fit:cover;background:#dce8d6}#courtyard .tile-copy{display:block;padding:12px 13px 14px}#courtyard .tile-copy strong{font-size:17px;margin-bottom:2px}#courtyard .tile-copy small{line-height:1.45}@media(max-width:600px){#courtyard .destinations{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#courtyard .tile-copy{padding:9px 10px 12px}}@media(max-width:310px){#courtyard .destinations{grid-template-columns:1fr}}
 
-/* depth: the courtyard sits like a model on the page and tilts gently; labels float in front */
-.hero .art{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out;box-shadow:0 2px 0 #e9dfcd,0 10px 18px #4b655c1f,0 26px 44px #4b655c26,0 48px 70px -20px #3b2a2033;will-change:transform}
-.hero .art img{transform:translate(calc(var(--px,0) * -7px),calc(var(--py,0) * -7px)) scale(1.04);transition:transform .35s ease-out}
-.hero.entered .art img{transform:scale(1.10)}
-.hero .spot{transform:translate(calc(-50% + var(--px,0) * 9px),calc(-50% + var(--py,0) * 9px));transition:transform .35s ease-out,background .2s;box-shadow:0 3px 0 #dcc7ad,0 8px 16px #473c3540,0 16px 26px #473c3524}
 .site-foot{display:block;text-align:center;line-height:1.8}.site-foot a{font-family:var(--serif);font-weight:700;color:var(--red);text-decoration:none;font-size:16px}.site-foot a:hover{text-decoration:underline}.site-foot p{margin:4px 0 0}.site-foot small{display:block;font-size:13px;color:#7a7c6c}
-/* 3D courtyard: drag to turn it round; labels are pinned to the buildings */
-.hero .art model-viewer{position:absolute;inset:0;width:100%;height:100%;background:#d1e4d5;--poster-color:#d1e4d5;--progress-bar-color:#813d38}
-.hero .art model-viewer .spot{position:relative;left:auto;top:auto;transform:none;transition:opacity .25s,background .2s}
-.hero .art .turn-hint{position:absolute;left:12px;bottom:10px;z-index:2;padding:3px 10px;border-radius:99px;background:#fffdf2d9;color:#66332d;font-size:13px;pointer-events:none}
-.hero .art model-viewer.turned .spot{opacity:0;pointer-events:none}</style>
+
+/* the courtyard stays still; only small things in it move: petals drift, lanterns glow, the pond shimmers */
+.hero .art{box-shadow:0 2px 0 #e9dfcd,0 10px 18px #4b655c1f,0 26px 44px #4b655c26,0 48px 70px -20px #3b2a2033}
+.hero .spot{box-shadow:0 3px 0 #dcc7ad,0 8px 16px #473c3540,0 16px 26px #473c3524}
+.life{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.life .glow{position:absolute;width:9%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffd9a6cc 0,#ffb07a55 40%,#ffb07a00 70%);mix-blend-mode:screen;animation:glow 3.2s ease-in-out infinite}
+.life .l1{left:37.3%;top:66.5%}.life .l2{left:63.5%;top:66.5%;animation-delay:-1.6s}
+.life .shimmer{position:absolute;left:58.5%;top:38.5%;width:23%;height:15%;border-radius:50%;overflow:hidden;mix-blend-mode:screen}
+.life .shimmer::before,.life .shimmer::after{content:"";position:absolute;inset:-40% -60%;background:repeating-linear-gradient(115deg,#ffffff00 0 18px,#ffffff38 22px,#ffffff00 30px 52px);animation:shimmer 7s linear infinite}
+.life .shimmer::after{animation-duration:11s;animation-direction:reverse;opacity:.6}
+.life .petal{position:absolute;top:-4%;width:1.6%;aspect-ratio:1/1.3;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#ffd3dc,#f28aa0);opacity:0;animation:petal 9s linear infinite}
+.life .p1{left:86%;animation-delay:0s}.life .p2{left:93%;animation-delay:-2.2s;animation-duration:11s}.life .p3{left:79%;animation-delay:-4.1s}.life .p4{left:90%;animation-delay:-5.6s;animation-duration:12s}.life .p5{left:82%;animation-delay:-7.3s;animation-duration:10s}.life .p6{left:96%;animation-delay:-8.4s}
+@keyframes glow{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.9)}50%{opacity:.85;transform:translate(-50%,-50%) scale(1.08)}}
+@keyframes shimmer{from{transform:translateX(-18%)}to{transform:translateX(18%)}}
+@keyframes petal{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.95}80%{opacity:.85}100%{opacity:0;transform:translate(-220%,1700%) rotate(320deg)}}
+@media(prefers-reduced-motion:reduce){.life{display:none}}
+</style>
 <div class="shell">
 <header><button id="home" type="button"><img class="brand-logo" src="yuanbazi-logo.webp" alt="" width="35" height="35">元元的立春小院</button><span>2027 丁未年　<a href="/zh-hant/2027yard/" lang="zh-Hant">繁</a></span></header>
 <main>
 <section class="hero" id="welcome">
 <div><div class="eyebrow">立春・十二生肖</div><h1 tabindex="-1">新的一年，<br><em>先看懂自己。</em></h1><p class="intro">排八字、翻生肖流年卡、抽一张立春祝福，三分钟就好。</p><button type="button" class="primary" id="start">走进小院</button></div>
-<figure class="art"><model-viewer src="/2027yard/courtyard.glb" poster="/2027yard/courtyard.webp" alt="可以拖动旋转的 3D 春日小院" camera-controls touch-action="pan-y" disable-zoom disable-pan interaction-prompt="none" camera-target="0m 1.2m 0.3m" camera-orbit="0deg 58deg 15m" field-of-view="28deg" min-camera-orbit="auto 25deg 15m" max-camera-orbit="auto 82deg 15m" shadow-intensity="1" exposure="1.05"><button type="button" slot="hotspot-bazi" data-position="-3.2 3.6 -0.12" data-normal="0 1 0" class="spot spot-bazi" id="scene-bazi">八字亭</button><button type="button" slot="hotspot-star" data-position="0.3 3.75 -2.35" data-normal="0 1 0" class="spot spot-star" id="scene-stars">飞星亭</button><button type="button" slot="hotspot-pond" data-position="2.62 0.9 0.3" data-normal="0 1 0" class="spot spot-pond" id="scene-pond">锦鲤池</button><button type="button" slot="hotspot-gate" data-position="0 1.3 3.9" data-normal="0 1 0" class="spot spot-gate" id="scene-gate">月门</button></model-viewer><span class="turn-hint" aria-hidden="true">↻ 拖动转一圈看看</span></figure>
+<figure class="art"><img src="courtyard.webp" alt="有圆形月门、粉色花树与锦鲤池的春日小院"><div class="life" aria-hidden="true"><span class="glow l1"></span><span class="glow l2"></span><span class="shimmer"></span><span class="petal p1"></span><span class="petal p2"></span><span class="petal p3"></span><span class="petal p4"></span><span class="petal p5"></span><span class="petal p6"></span></div><button type="button" class="spot spot-bazi" id="scene-bazi">八字亭</button><button type="button" class="spot spot-star" id="scene-stars">飞星亭</button><button type="button" class="spot spot-pond" id="scene-pond">锦鲤池</button><button type="button" class="spot spot-gate" id="scene-gate">月门</button></figure>
 </section>
 <section class="stage" id="courtyard" hidden>
 <h2 tabindex="-1">来小院逛逛</h2>
@@ -135,7 +142,6 @@
 </main>
 <footer class="site-foot"><a href="/">元元・八字命理</a><p>Life Analysis (BaZi) · Space Harmony (Feng Shui) · Strategic Timing (Qi Men Dun Jia)</p><small>© 2026 Yuan Yuan Metaphysics・版权所有</small></footer>
 </div>
-<script type="module" src="/2027yard/vendor/model-viewer-4.0.0.min.js"></script>
 <script src="vendor/lunar-1.7.7.js"></script>
 <script src="bazi.js"></script>
 <script>
@@ -497,17 +503,5 @@ function readyChartDownload(date) {
  byId('bazi-save').hidden = false;
 }
 
-// 3D courtyard: labels are for the front view; they fade while the courtyard is turned away, so none shows through a building.
-(() => {
- const mv = document.querySelector('.hero model-viewer');
- if (!mv) return;
- // phones: step back so the whole courtyard fits the narrower frame
- if (mv.clientWidth < 520) { mv.cameraOrbit = '0deg 58deg 19m'; mv.minCameraOrbit = 'auto 25deg 19m'; mv.maxCameraOrbit = 'auto 82deg 19m'; }
- mv.addEventListener('camera-change', () => {
-  if (!mv.getCameraOrbit) return;
-  const t = Math.abs(Math.atan2(Math.sin(mv.getCameraOrbit().theta),Math.cos(mv.getCameraOrbit().theta)));
-  mv.classList.toggle('turned',t > 0.8);
- });
-})();
 </script>
 </html>
