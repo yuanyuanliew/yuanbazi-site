@@ -365,6 +365,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/jia-yuezhu-yuewang/"/>
   </url>
   <url>
+    <loc>https://yuanbazi.com/tongyang-bazi/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/tongyang-bazi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/tongyang-bazi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/tongyang-bazi/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/zh-hant/tongyang-bazi/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/tongyang-bazi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/tongyang-bazi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/tongyang-bazi/"/>
+  </url>
+  <url>
     <loc>https://yuanbazi.com/2027yard/</loc>
     <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/2027yard/"/>
