@@ -65,7 +65,7 @@
 <h2 tabindex="-1">來小院逛逛</h2>
 <div class="destinations">
 <button type="button" class="destination" id="garden"><img class="tile-picture" src="/2027yard/tiles/zodiac.webp" alt="" width="496" height="320"><span class="tile-copy"><strong>生肖花園</strong><small>選生肖，翻開流年卡</small></span></button>
-<button type="button" class="destination" id="bazi-pavilion"><img class="tile-picture" src="/2027yard/tiles/bazi.webp" alt="" width="496" height="320"><span class="tile-copy"><strong>八字亭</strong><small>用出生日期排出你的干支</small></span></button><button type="button" class="destination" id="pavilion"><img class="tile-picture" src="/2027yard/tiles/stars.webp" alt="" width="496" height="320"><span class="tile-copy"><strong>飛星亭</strong><small>點方位，看 2027 流年飛星</small></span></button>
+<button type="button" class="destination" id="bazi-pavilion"><img class="tile-picture" src="/2027yard/tiles/bazi.webp" alt="" width="496" height="320"><span class="tile-copy"><strong>八字亭</strong><small>看看你是大樹，還是大海</small></span></button><button type="button" class="destination" id="pavilion"><img class="tile-picture" src="/2027yard/tiles/stars.webp" alt="" width="496" height="320"><span class="tile-copy"><strong>飛星亭</strong><small>點方位，看 2027 流年飛星</small></span></button>
 <button type="button" class="destination" id="pond"><img class="tile-picture" src="/2027yard/tiles/koi.webp" alt="" width="496" height="320"><span class="tile-copy"><strong>錦鯉池</strong><small>收下一張立春祝福字卡</small></span></button>
 <button type="button" class="destination" id="seed-garden"><img class="tile-picture" src="/2027yard/tiles/seeds.webp" alt="" width="496" height="320"><span class="tile-copy"><strong>春日種子園</strong><small>挑一份長處，種下一件小事</small></span></button>
 </div>
@@ -140,6 +140,7 @@
 <div class="actions"><button class="secondary" type="button" id="again">選其他生肖</button><a class="primary" href="/zh-hant/">到元元八字命理</a></div>
 </section>
 </main>
+<div style="text-align:center;margin:24px 16px"><a class="primary" style="display:inline-block;text-decoration:none" href="https://wa.me/601116413143?text=%E5%85%83%E5%85%83%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E9%80%9B%E4%BA%86%E7%AB%8B%E6%98%A5%E5%B0%8F%E9%99%A2%EF%BC%8C%E6%83%B3%E5%95%8F%EF%BC%9A" target="_blank" rel="noopener">找元元問一問 ›</a></div>
 <footer class="site-foot"><a href="/zh-hant/">元元・八字命理</a><p>Life Analysis (BaZi) · Space Harmony (Feng Shui) · Strategic Timing (Qi Men Dun Jia)</p><small>© 2026 Yuan Yuan Metaphysics・版權所有</small></footer>
 </div>
 <script src="/2027yard/vendor/lunar-1.7.7.js"></script>
@@ -448,7 +449,7 @@ function animateEntrance(effect,id) {
 byId('start').onclick = byId('scene-gate').onclick = () => animateEntrance('entered','courtyard');
 byId('scene-pond').onclick = () => animateEntrance('rippling','blessing');
 byId('pavilion').onclick = byId('scene-stars').onclick = () => navigate('stars');
-byId('bazi-pavilion').onclick = byId('scene-bazi').onclick = () => navigate('bazi');
+byId('bazi-pavilion').onclick = byId('scene-bazi').onclick = () => window.open('https://app.yuanbazi.com/bazi?lang=hant', '_blank', 'noopener');
 byId('pond').onclick = () => navigate('blessing');
 byId('garden').onclick = byId('again').onclick = () => navigate('choose');
 byId('back').onclick = () => navigate('courtyard');
