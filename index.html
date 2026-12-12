@@ -438,6 +438,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css">
 <style>
 .wrap.hero{padding-top:28px}.hero h1{margin-top:8px}.hero .lead{margin-top:12px}.hero .ten{margin-top:18px}.hero .tenbtn,.hero .cta-row .btn{padding-top:12px;padding-bottom:12px}
+.ck{padding:8px 10px!important;gap:8px!important}.ck p{flex:1 1 0!important;font-size:12px;line-height:1.5}.ck button{padding:6px 11px;font-size:13px}@media(min-width:900px){.hero .ten{max-width:560px}.hero .ten img{aspect-ratio:4/3}}
 .ten{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:640px;margin:26px auto 0}
 .ten a{text-decoration:none;color:var(--text2);font-size:13px}
 .ten img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;border:1px solid rgba(217,183,106,.35);margin-bottom:4px}
@@ -450,6 +451,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 #allsv>summary{text-align:center;border:1px solid rgba(217,183,106,.5);border-radius:18px;padding:20px 16px;margin:40px 0;font-size:19px}
 #allsv>summary small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:4px}
 #allsv[open]{max-width:none;padding:0}
+@media(max-width:420px){.hbar{gap:6px}header .logo{font-size:16px;letter-spacing:0}header .logo i{width:28px;height:28px;margin-right:6px;font-size:17px}.ctrls{gap:4px}.ctrls .chip{width:34px}}
 </style></head>
 <body>
 <div class="fire" aria-hidden="true"><b class="g1"></b><b class="g2"></b><b class="g3"></b><i style="left:33.1%;--d:10.4s;--dl:-11.7s;--s:2.2px;--x:3px"></i><i style="left:37.1%;--d:9.5s;--dl:-9.1s;--s:2.1px;--x:-5px"></i><i style="left:8.7%;--d:9.8s;--dl:-7.6s;--s:4.5px;--x:-30px"></i><i style="left:23.4%;--d:14.6s;--dl:-17.1s;--s:3.7px;--x:-8px"></i><i style="left:95.7%;--d:9.4s;--dl:-15.5s;--s:2.9px;--x:-28px"></i><i style="left:13.3%;--d:11.8s;--dl:-14.7s;--s:2.5px;--x:7px"></i><i style="left:63.3%;--d:12.4s;--dl:-9.9s;--s:2.2px;--x:-35px"></i><i style="left:21.8%;--d:15.1s;--dl:-7.7s;--s:2.9px;--x:7px"></i><i style="left:45.5%;--d:11.7s;--dl:-14.3s;--s:4.1px;--x:-20px"></i><i style="left:57.1%;--d:13.7s;--dl:-15.8s;--s:4.2px;--x:-17px"></i><i style="left:96.1%;--d:10.1s;--dl:-7.5s;--s:4.3px;--x:-28px"></i><i style="left:48.9%;--d:9.4s;--dl:-12.0s;--s:4.3px;--x:6px"></i><i style="left:86.0%;--d:11.8s;--dl:-12.5s;--s:3.8px;--x:6px"></i><i style="left:45.8%;--d:16.6s;--dl:-17.0s;--s:3.4px;--x:13px"></i><i style="left:7.8%;--d:15.3s;--dl:-11.6s;--s:5.0px;--x:26px"></i><i style="left:29.3%;--d:12.5s;--dl:-12.0s;--s:2.1px;--x:-3px"></i><i style="left:18.1%;--d:10.1s;--dl:-1.1s;--s:4.3px;--x:-30px"></i><i style="left:25.8%;--d:12.5s;--dl:-15.7s;--s:2.2px;--x:-4px"></i><i style="left:54.7%;--d:17.0s;--dl:-14.7s;--s:4.6px;--x:-18px"></i><i style="left:41.9%;--d:12.2s;--dl:-15.9s;--s:4.9px;--x:-28px"></i><i style="left:18.9%;--d:11.1s;--dl:-4.2s;--s:3.5px;--x:7px"></i><i style="left:27.2%;--d:9.0s;--dl:-7.5s;--s:3.1px;--x:5px"></i></div>
@@ -1412,8 +1414,12 @@ ds.forEach(function(d,i){d.addEventListener('click',function(){L.scrollTo({left:
 upd();})();
 </script>
 <script>
-// 點到收起來的服務時，先打開再捲過去
-(function(){function go(){var t=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));var d=t&&t.closest('details');if(d&&!d.open){d.open=true;t.scrollIntoView()}}
-addEventListener('hashchange',go);document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a)setTimeout(go,0)});go()})();
+// 點到收起來的服務時，先打開再捲過去；圖片載完版面會移位，載完再對一次
+(function(){function hit(){return location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)))}
+function go(){var t=hit(),d=t&&t.closest('details');if(d&&!d.open){d.open=true;t.scrollIntoView()}}
+addEventListener('hashchange',go);document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a)setTimeout(go,0)});go();
+var moved=false;['wheel','touchstart','keydown'].forEach(function(k){addEventListener(k,function(){moved=true},{passive:true})});
+function again(){var t=hit();if(t&&!moved)t.scrollIntoView({behavior:'instant'})}
+addEventListener('load',function(){again();setTimeout(again,700);setTimeout(again,1800)})})();
 </script></body>
 </html>
