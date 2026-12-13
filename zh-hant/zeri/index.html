@@ -141,7 +141,7 @@ figcaption{margin-top:8px;text-align:center;font-size:13px;color:var(--faint)}
 .dots{padding-left:20px;color:var(--text2)}.dots b{color:var(--gold)}
 .cta{margin:36px 0 0;padding:26px 24px;border-radius:20px;text-align:center;background:linear-gradient(135deg,rgba(242,140,40,.16),rgba(200,50,42,.12));border:1px solid rgba(242,140,40,.4)}
 .cta b{font-family:'LXGW WenKai TC',serif;font-size:22px;color:var(--text)}.cta p{margin:8px 0 18px}
-.btn{display:inline-flex;align-items:center;justify-content:center;margin:6px;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-weight:600;font-size:15px}
+.btn{background:transparent;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin:6px;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-weight:600;font-size:15px}
 .btn.solid{background:var(--gold);color:var(--on-gold)}
 .rel{margin-top:28px;padding:16px 20px;border-radius:14px;border:1px dashed var(--line);font-size:15px}
 .faq details{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{cursor:pointer;font-weight:600;color:var(--text)}.faq p{margin:10px 0 0}
@@ -174,7 +174,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 .plan .k{font-size:13px;color:var(--muted)}.plan h3{margin:4px 0 2px}
 .plan .p{font-size:30px;font-weight:700;color:var(--gold);margin:6px 0 10px}.plan .p small{font-size:14px;color:var(--muted);font-weight:400}
 .plan ul{margin:0 0 14px;padding-left:20px}.plan li{margin:4px 0}
-.plan .btn{display:inline-flex;margin:0}
+.plan .btn{background:transparent;font-family:inherit;cursor:pointer;display:inline-flex;margin:0}
 .rvq{display:grid;gap:12px;margin:18px 0}@media (min-width:640px){.rvq{grid-template-columns:1fr 1fr}}
 .rvq div{border-left:3px solid var(--gold);padding:10px 14px;background:var(--card);border-radius:0 12px 12px 0}
 .rvq b{display:block;font-size:17px}.rvq span{font-size:13px;color:var(--muted)}
@@ -258,4 +258,5 @@ else if(n==='th')open_('https://www.threads.net/intent/post?text='+e(title+' '+u
 })();</script>
 <script>(function(){var r=document.documentElement,m=document.querySelector('meta[name=theme-color]');function set(t){r.setAttribute('data-theme',t);m.content=t==='light'?'#F7F1E6':'#0B1628';try{localStorage.setItem('yy-theme',t)}catch(e){}}if(r.getAttribute('data-theme')==='light')m.content='#F7F1E6';document.getElementById('themeBtn').addEventListener('click',function(){set(r.getAttribute('data-theme')==='light'?'dark':'light')})})();document.getElementById('langLink').addEventListener('click',function(){try{localStorage.setItem('yy-script','hans')}catch(e){}});</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a3dc8f7870ef46ef8627fcdc8419d2c6"}'></script><!-- End Cloudflare Web Analytics -->
+<script>/*cjkbr: Safari 在 keep-all 下不会在标点后换行*/(function(){var w=document.createTreeWalker(document.body,4),n;while(n=w.nextNode())if(!/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode.nodeName))n.nodeValue=n.nodeValue.replace(/([，。、；：！？）」』／])(?=.)/g,'$1\u200B')})();</script>
 </body></html>

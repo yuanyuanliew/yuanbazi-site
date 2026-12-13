@@ -55,7 +55,7 @@ h1,h2,h3{margin:0;font-family:'LXGW WenKai TC','Noto Serif TC','Noto Serif SC','
 h2{font-size:clamp(28px,5vw,42px);font-weight:700;line-height:1.35}
 p{margin:0}
 .lead{font-size:clamp(15px,2.2vw,17px);line-height:1.9;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;border:1px solid var(--gold);color:var(--gold);transition:transform .2s,background .2s,color .2s;min-height:48px}
+.btn{background:transparent;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;border:1px solid var(--gold);color:var(--gold);transition:transform .2s,background .2s,color .2s;min-height:48px}
 .btn:hover{transform:translateY(-1px)}
 .btn.solid{background:var(--gold);color:var(--on-gold)}
 .btn.solid:hover{background:var(--gold-h);color:var(--on-gold)}
@@ -1398,5 +1398,6 @@ addEventListener('hashchange',go);document.addEventListener('click',function(e){
 var moved=false;['wheel','touchstart','keydown'].forEach(function(k){addEventListener(k,function(){moved=true},{passive:true})});
 function again(){var t=hit();if(t&&!moved)t.scrollIntoView({behavior:'instant'})}
 addEventListener('load',function(){again();setTimeout(again,700);setTimeout(again,1800)})})();
-</script></body>
+</script><script>/*cjkbr: Safari 在 keep-all 下不会在标点后换行*/(function(){var w=document.createTreeWalker(document.body,4),n;while(n=w.nextNode())if(!/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode.nodeName))n.nodeValue=n.nodeValue.replace(/([，。、；：！？）」』／])(?=.)/g,'$1\u200B')})();</script>
+</body>
 </html>
