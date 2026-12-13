@@ -392,4 +392,8 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/2027yard/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/2027yard/"/>
   </url>
+  <url>
+    <loc>https://yuanbazi.com/en/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
 </urlset>
