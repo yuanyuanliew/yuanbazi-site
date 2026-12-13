@@ -43,7 +43,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans TC','Noto Sans SC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;transition:background .4s,color .4s;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans TC','Noto Sans SC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;overflow-x:clip}
 /* 中文只在標點或空格處換行；整句放不下時才強制斷開 */
 html{overflow-x:hidden}
 body{word-break:keep-all;overflow-wrap:break-word}
@@ -55,7 +55,7 @@ h1,h2,h3{margin:0;font-family:'LXGW WenKai TC','Noto Serif TC','Noto Serif SC','
 h2{font-size:clamp(28px,5vw,42px);font-weight:700;line-height:1.35}
 p{margin:0}
 .lead{font-size:clamp(15px,2.2vw,17px);line-height:1.9;color:var(--muted)}
-.btn{background:transparent;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;border:1px solid var(--gold);color:var(--gold);transition:transform .2s,background .2s,color .2s;min-height:48px}
+.btn{background:transparent;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;border:1px solid var(--gold);color:var(--gold);transition:transform .2s;min-height:48px}
 .btn:hover{transform:translateY(-1px)}
 .btn.solid{background:var(--gold);color:var(--on-gold)}
 .btn.solid:hover{background:var(--gold-h);color:var(--on-gold)}
@@ -80,48 +80,6 @@ p{margin:0}
 .qa[open] summary::after{transform:rotate(45deg)}
 .qa p{margin:0 4px 20px;color:var(--text2);line-height:1.8}
 
-/* 易經起卦 */
-.ic{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;padding:clamp(28px,5vw,56px) clamp(20px,5vw,56px);background:linear-gradient(135deg,#F28C28,#C8322A);color:#FFF6E6;text-align:center;box-shadow:0 30px 60px -30px rgba(200,50,42,.6)}
-.ic::before{content:"易";position:absolute;z-index:-1;right:-.08em;bottom:-.28em;font-family:'LXGW WenKai TC','Noto Serif TC',serif;font-weight:700;font-size:clamp(220px,40vw,420px);line-height:1;color:#FFF6E6;opacity:.07}
-.ic .eyebrow{color:#FFE2B8}
-.ic h2{color:#FFF6E6}
-.ic .lead{color:rgba(255,246,230,.9);max-width:560px;margin:16px auto 0}
-.ic-q{display:block;width:100%;max-width:420px;margin:24px auto 0;padding:12px 16px;border-radius:999px;border:1px solid rgba(255,246,230,.45);background:rgba(255,246,230,.12);color:#FFF6E6;font:inherit;font-size:16px;text-align:center;outline:none}
-.ic-q::placeholder{color:rgba(255,246,230,.7)}
-.ic-q:focus{border-color:#FFF6E6;background:rgba(255,246,230,.18)}
-.coins{display:flex;gap:16px;justify-content:center;margin:30px 0 6px;perspective:600px}
-.coin{position:relative;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFEDB8,#E6A93E 58%,#B6701A);box-shadow:inset 0 0 0 3px rgba(122,59,6,.35),inset 0 0 0 9px rgba(255,237,184,.25),0 8px 16px rgba(90,20,0,.35);color:#7A3B06;font-family:'LXGW WenKai TC','Noto Serif TC',serif;font-weight:700;font-size:15px;line-height:1}
-.coin::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;background:#D65A2B;box-shadow:inset 0 0 0 2px rgba(122,59,6,.45)}
-.coin span{position:absolute;line-height:1}
-.coin .t,.coin .b{left:0;right:0}.coin .t{top:12%}.coin .b{bottom:12%}
-.coin .l,.coin .r{top:50%;transform:translateY(-50%)}.coin .l{left:14%}.coin .r{right:14%}
-.coin.spin{animation:coinflip .65s ease-out}
-@keyframes coinflip{0%{transform:rotateY(0) translateY(0)}45%{transform:rotateY(900deg) translateY(-34px)}100%{transform:rotateY(1800deg) translateY(0)}}
-.ic-last{min-height:22px;font-size:14px;color:#FFE2B8}
-.gua{display:flex;flex-direction:column-reverse;gap:10px;align-items:center;margin:18px auto 22px}
-.yao{display:grid;grid-template-columns:44px 168px 24px;align-items:center;gap:10px;font-size:13px;color:#FFE2B8}
-.yao .bar{display:flex;justify-content:space-between;height:14px}
-.yao .bar i{display:block;height:100%;border-radius:3px;background:#FFF6E6;flex:1}
-.yao.yin .bar i{flex:0 0 44%}
-.yao.empty .bar i{background:transparent;border:1px dashed rgba(255,246,230,.45)}
-.yao .mk{font-size:15px;color:#FFF6E6}
-.yao .nm{text-align:right}
-.ic-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 30px;border:0;border-radius:999px;background:#FFF6E6;color:#B8371F;font:inherit;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 10px 20px -8px rgba(90,20,0,.5);transition:transform .15s}
-.ic-btn:hover{transform:translateY(-2px)}
-.ic-btn:disabled{opacity:.6;cursor:default;transform:none}
-.ic-link{display:inline-block;margin-top:14px;background:none;border:0;color:#FFE2B8;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
-.ic-res{max-width:620px;margin:6px auto 0;padding:clamp(20px,4vw,32px);border-radius:22px;background:rgba(255,246,230,.12);border:1px solid rgba(255,246,230,.3);text-align:left}
-.ic [hidden]{display:none!important}
-.ic-no{font-size:14px;color:#FFE2B8;letter-spacing:.1em}
-.ic-name{margin:6px 0 4px;font-family:'LXGW WenKai TC','Noto Serif TC',serif;font-size:clamp(30px,6vw,40px);font-weight:700;color:#FFF6E6}
-.ic-tri{font-size:14px;color:#FFE2B8}
-.ic-ci{margin:16px 0 10px;font-family:'LXGW WenKai TC','Noto Serif TC',serif;font-size:clamp(18px,3vw,21px);line-height:1.7}
-.ic-gist{display:inline-block;padding:4px 12px;border-radius:999px;background:#FFF6E6;color:#B8371F;font-size:14px;font-weight:700}
-.ic-bian{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(255,246,230,.4);font-size:15px;line-height:1.8}
-.ic-bian b{font-family:'LXGW WenKai TC','Noto Serif TC',serif;font-size:18px}
-.ic-cta{margin-top:22px;text-align:center}
-.ic-note{margin:14px 0 0;font-size:13px;color:rgba(255,246,230,.75);text-align:center}
-@media (max-width:420px){.yao{grid-template-columns:40px 140px 20px}.coin{width:68px;height:68px;font-size:13px}}
 .rv-shot{margin-top:10px;padding:0;background:none;border:0;color:var(--gold);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 dialog.shot{border:0;padding:0;background:transparent;width:min(92vw,720px);max-width:none}
 dialog.shot::backdrop{background:rgba(5,10,20,.86)}
@@ -137,7 +95,7 @@ header{position:sticky;top:0;z-index:50;background:var(--bar);backdrop-filter:bl
 nav.links{display:flex;gap:24px;font-size:15px}
 nav.links a{color:var(--text2);text-decoration:none;white-space:nowrap}
 .arts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
-.art{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:transform .25s,border-color .25s,box-shadow .25s}
+.art{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:transform .25s,box-shadow .25s}
 .art:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 30px -16px rgba(0,0,0,.5)}
 .art img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
 .art-b{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -149,7 +107,7 @@ nav.links a:hover,nav.links a.on{color:var(--gold)}
 nav.links a.on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
 section[id],[id="top"]{scroll-margin-top:72px}
 .ctrls{display:flex;gap:8px;align-items:center}
-.chip{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--text2);font:inherit;font-size:14px;cursor:pointer;transition:border-color .2s,color .2s}
+.chip{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--text2);font:inherit;font-size:14px;cursor:pointer;transition:none}
 .chip:hover,.chip[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
 .chip svg{width:16px;height:16px;flex:none}
 .msub{display:none}
@@ -161,14 +119,14 @@ section[id],[id="top"]{scroll-margin-top:72px}
 .msub .sub a{padding:10px 4px;font-size:14.5px;line-height:1.5;border-bottom:0;color:var(--muted)}
 .msub .sub a.all{color:var(--gold)}
 .burger{display:none;width:38px;padding:0;justify-content:center}
-.burger i,.burger i::before,.burger i::after{display:block;width:16px;height:1.5px;background:currentColor;border-radius:2px;position:relative;transition:transform .25s,background .25s}
+.burger i,.burger i::before,.burger i::after{display:block;width:16px;height:1.5px;background:currentColor;border-radius:2px;position:relative;transition:transform .25s}
 .burger i::before,.burger i::after{content:"";position:absolute;left:0}
 .burger i::before{top:-5px}.burger i::after{top:5px}
 header.open .burger i{background:transparent}
 header.open .burger i::before{transform:translateY(5px) rotate(45deg)}
 header.open .burger i::after{transform:translateY(-5px) rotate(-45deg)}
 @media (min-width:901px){nav.links{align-items:center;gap:2px;font-size:14.5px;margin:0 auto 0 18px}nav.links .nv-m{display:none}
-nav.links>a,nav.links .dd>a{display:inline-block;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+nav.links>a,nav.links .dd>a{display:inline-block;padding:8px 12px;border-radius:999px;transition:none}
 nav.links>a:hover,nav.links .dd>a:hover,nav.links .dd:focus-within>a{background:rgba(217,183,106,.10)}
 nav.links a.on{text-decoration:none;background:rgba(217,183,106,.12)}
 .dd{position:relative}.dd>a::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
@@ -298,7 +256,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 .rv-h{font-size:18px;margin-right:30px}
 .rv-morebtn{display:none}
 .rv-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
-.rv-dots{display:flex;gap:7px}.rv-dots i{width:7px;height:7px;border-radius:50%;background:var(--line2,var(--line));transition:width .25s,background .25s;cursor:pointer}
+.rv-dots{display:flex;gap:7px}.rv-dots i{width:7px;height:7px;border-radius:50%;background:var(--line2,var(--line));transition:width .25s;cursor:pointer}
 .rv-dots i.on{width:20px;border-radius:4px;background:var(--gold)}
 .rv-count{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}}
 .rv-who{display:flex;align-items:baseline;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
@@ -339,7 +297,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 @media (max-width:760px){.ck{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 140px);flex-wrap:wrap}.ck p{flex-basis:100%}}
 .fy{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
 .fy-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px;border-radius:20px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent)}
-.fy-c{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;--fy:var(--gold)}
+.fy-c{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s;--fy:var(--gold)}
 .fy-c:hover{transform:translateY(-2px)}
 .fy-c.on{border-color:var(--fy);box-shadow:0 0 0 2px var(--fy) inset,0 10px 24px -12px var(--fy)}
 .fy-wang{--fy:#D9B76A}.fy-ok{--fy:#B8C2D6}.fy-wen{--fy:#7FC4B4}.fy-hua{--fy:#E8838C}
@@ -392,7 +350,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .more{text-align:center;margin:22px 0 0}.more a{color:var(--gold);text-underline-offset:4px}
 .pick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
-.pick a{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:18px;border:1px solid var(--line2);background:var(--card);text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s}
+.pick a{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:18px;border:1px solid var(--line2);background:var(--card);text-decoration:none;color:var(--text);transition:transform .2s}
 .pick a:hover{border-color:var(--gold);transform:translateY(-2px)}
 .pick b{font-size:18px;color:var(--gold)}.pick span{font-size:14px;color:var(--muted);line-height:1.6}
 .pick b::after{content:" →";font-weight:400}
@@ -413,7 +371,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 .gs-n{text-align:center;font-size:13px;letter-spacing:.15em;color:var(--gold);margin:0}
 .gs-q{text-align:center;margin:8px 0 0;font-size:clamp(20px,3.4vw,24px)}
 .gs-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
-.gs-opt{font:inherit;text-align:left;display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:16px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);cursor:pointer;transition:border-color .2s,transform .2s}
+.gs-opt{font:inherit;text-align:left;display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:16px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);cursor:pointer;transition:transform .2s}
 .gs-opt:hover,.gs-opt:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
 .gs-opt b{font-size:17px;color:var(--gold)}.gs-opt b::after{content:"\00a0→";font-weight:400}
 .gs-q:focus{outline:none}
@@ -453,6 +411,8 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 #allsv>summary small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:4px}
 #allsv[open]{max-width:none;padding:0}
 @media(max-width:420px){.hbar{gap:6px}header .logo{font-size:16px;letter-spacing:0}header .logo i{width:28px;height:28px;margin-right:6px;font-size:17px}.ctrls{gap:4px}.ctrls .chip{width:34px}}
+/*ltfix*/[data-theme="light"] .fy-wang{--fy:#7E5E22}[data-theme="light"] .fy-ok{--fy:#4C5A78}[data-theme="light"] .fy-wen{--fy:#1F6F60}
+/*ltfix2*/[data-theme="light"] .fy-sum h4.ok{color:#4C5A78}
 </style></head>
 <body>
 <div class="fire" aria-hidden="true"><b class="g1"></b><b class="g2"></b><b class="g3"></b><i style="left:32.8%;--d:9.9s;--dl:-12.1s;--s:2.6px;--x:4px"></i><i style="left:10.9%;--d:12.5s;--dl:-16.5s;--s:2.9px;--x:-25px"></i><i style="left:43.2%;--d:9.4s;--dl:-2.5s;--s:3.3px;--x:22px"></i><i style="left:55.7%;--d:14.7s;--dl:-11.7s;--s:3.6px;--x:-27px"></i><i style="left:56.8%;--d:11.4s;--dl:-17.6s;--s:2.5px;--x:24px"></i><i style="left:14.7%;--d:11.5s;--dl:-10.2s;--s:3.6px;--x:5px"></i><i style="left:79.5%;--d:10.1s;--dl:-10.9s;--s:3.7px;--x:-7px"></i><i style="left:11.3%;--d:13.3s;--dl:-10.6s;--s:3.7px;--x:1px"></i><i style="left:33.1%;--d:10.4s;--dl:-11.7s;--s:2.2px;--x:3px"></i><i style="left:37.1%;--d:9.5s;--dl:-9.1s;--s:2.1px;--x:-5px"></i><i style="left:8.7%;--d:9.8s;--dl:-7.6s;--s:4.5px;--x:-30px"></i><i style="left:23.4%;--d:14.6s;--dl:-17.1s;--s:3.7px;--x:-8px"></i><i style="left:95.7%;--d:9.4s;--dl:-15.5s;--s:2.9px;--x:-28px"></i><i style="left:13.3%;--d:11.8s;--dl:-14.7s;--s:2.5px;--x:7px"></i><i style="left:63.3%;--d:12.4s;--dl:-9.9s;--s:2.2px;--x:-35px"></i><i style="left:21.8%;--d:15.1s;--dl:-7.7s;--s:2.9px;--x:7px"></i><i style="left:45.5%;--d:11.7s;--dl:-14.3s;--s:4.1px;--x:-20px"></i><i style="left:57.1%;--d:13.7s;--dl:-15.8s;--s:4.2px;--x:-17px"></i><i style="left:96.1%;--d:10.1s;--dl:-7.5s;--s:4.3px;--x:-28px"></i><i style="left:48.9%;--d:9.4s;--dl:-12.0s;--s:4.3px;--x:6px"></i><i style="left:86.0%;--d:11.8s;--dl:-12.5s;--s:3.8px;--x:6px"></i><i style="left:45.8%;--d:16.6s;--dl:-17.0s;--s:3.4px;--x:13px"></i><i style="left:7.8%;--d:15.3s;--dl:-11.6s;--s:5.0px;--x:26px"></i><i style="left:29.3%;--d:12.5s;--dl:-12.0s;--s:2.1px;--x:-3px"></i><i style="left:18.1%;--d:10.1s;--dl:-1.1s;--s:4.3px;--x:-30px"></i><i style="left:25.8%;--d:12.5s;--dl:-15.7s;--s:2.2px;--x:-4px"></i><i style="left:54.7%;--d:17.0s;--dl:-14.7s;--s:4.6px;--x:-18px"></i><i style="left:41.9%;--d:12.2s;--dl:-15.9s;--s:4.9px;--x:-28px"></i><i style="left:18.9%;--d:11.1s;--dl:-4.2s;--s:3.5px;--x:7px"></i><i style="left:27.2%;--d:9.0s;--dl:-7.5s;--s:3.1px;--x:5px"></i></div>
@@ -470,7 +430,6 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
     <div class="dd nv-art"><a href="#flystar" aria-haspopup="true">九宮飛星</a><div class="dd-p" style="min-width:160px"><a href="2024-feixing/">2024 流年飛星</a><a href="2025-feixing/">2025 流年飛星</a><a href="2026-feixing/">2026 流年飛星</a><a href="2027-feixing/">2027 流年飛星</a><a href="2028-feixing/">2028 流年飛星</a><a href="2029-feixing/">2029 流年飛星</a><a href="2030-feixing/">2030 流年飛星</a></div></div>
     <details class="msub"><summary>九宮飛星</summary><div class="sub"><a href="#flystar">本頁說明</a><a href="2024-feixing/">2024 流年飛星</a><a href="2025-feixing/">2025 流年飛星</a><a href="2026-feixing/">2026 流年飛星</a><a href="2027-feixing/">2027 流年飛星</a><a href="2028-feixing/">2028 流年飛星</a><a href="2029-feixing/">2029 流年飛星</a><a href="2030-feixing/">2030 流年飛星</a></div></details>
     <a href="#steps" class="nv-m">預約流程</a>
-    <a href="#iching" class="nv-m">易經起卦</a>
     <div class="dd nv-art"><a href="#articles" aria-haspopup="true">玄學專欄</a><div class="dd-p"><a href="lichun-kaiyun/">立春前要做的 5 件開運小事</a><a href="2027-fantaisui/">2027 犯太歲怎麼辦？4 個生肖一次看懂</a><a href="2027-shengxiao-shang/">2027 生肖運程（上）：鼠、牛、虎、兔、龍、蛇</a><a href="2027-shengxiao-xia/">2027 生肖運程（下）：馬、羊、猴、雞、狗、豬</a><a href="2027-feixing/">2027 九宮飛星：你家哪個角落最旺？</a><a href="fuqi-xiangchu/">玄學其實不玄：一對夫妻的相處個案</a><a href="xinnian-jinji/">2027 新年禁忌：初一到十五</a><a href="2027-zeri/">2027 結婚、入伙、開市擇日</a><a href="caiwei/">家裡財位在哪？6 個禁忌</a><a href="wuxing/">五行缺什麼？木火土金水</a><a href="bazi-shuomingshu/">八字是你的初始說明書</a><a href="ai-bazi/">AI 時代還要看八字嗎？</a><a href="jia-yuezhu-yuewang/">家越住越旺：5 個聚財習慣</a><a href="tongyang-bazi/">同樣的八字，人生不一樣？</a><a class="all" href="#articles">看全部文章 →</a></div></div>
     <details class="msub"><summary>玄學專欄</summary><div class="sub"><a href="lichun-kaiyun/">立春前要做的 5 件開運小事</a><a href="2027-fantaisui/">2027 犯太歲怎麼辦？4 個生肖一次看懂</a><a href="2027-shengxiao-shang/">2027 生肖運程（上）：鼠、牛、虎、兔、龍、蛇</a><a href="2027-shengxiao-xia/">2027 生肖運程（下）：馬、羊、猴、雞、狗、豬</a><a href="2027-feixing/">2027 九宮飛星：你家哪個角落最旺？</a><a href="fuqi-xiangchu/">玄學其實不玄：一對夫妻的相處個案</a><a href="xinnian-jinji/">2027 新年禁忌：初一到十五</a><a href="2027-zeri/">2027 結婚、入伙、開市擇日</a><a href="caiwei/">家裡財位在哪？6 個禁忌</a><a href="wuxing/">五行缺什麼？木火土金水</a><a href="bazi-shuomingshu/">八字是你的初始說明書</a><a href="ai-bazi/">AI 時代還要看八字嗎？</a><a href="jia-yuezhu-yuewang/">家越住越旺：5 個聚財習慣</a><a href="tongyang-bazi/">同樣的八字，人生不一樣？</a><a class="all" href="#articles">看全部文章 →</a></div></details>
     <a href="#faq">常見問題</a>
@@ -499,7 +458,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
     <a href="https://app.yuanbazi.com/bazi?lang=hant" target="_blank" rel="noopener" class="btn tenbtn">看我的出廠設定 ›</a>
     <p class="ynote">免費，不用登入</p>
     <div class="ybox"><b>透過生日，找到你的</b>🌱 長處，還有容易卡住的地方<br>🎨 適合的顏色和方向<br>🗓️ 今年、明年的事業、錢、感情、健康<small>想深入的，還有專業盤</small></div>
-    <a href="#menu" style="display:block;text-align:center;font-size:14px;color:var(--gold);padding:6px">看全部服務 ↓</a>
+    <a href="#menu" style="order:1;flex:0 0 100%;display:block;text-align:center;font-size:14px;color:var(--gold);padding:6px">看全部服務 ↓</a>
   </div>
   <p class="who"><img src="/img/yuanyuan.jpg" alt="命理師元元" width="760" height="760"><span>讀懂你的命盤，順勢而行。<br>八字命理師元元陪你看清方向。</span></p>
 </section>
@@ -709,7 +668,6 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 
 <!--qiming-->
 
-<!--iching-->
 
 
 
@@ -932,22 +890,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
   
 <p class="more"><a href="#reviews">看「改名補五行」的客人回饋 →</a></p>
 </section>
-<section id="iching" class="wrap" style="padding-bottom:clamp(64px,9vw,96px)">
-  <div class="ic">
-    <div class="eyebrow">易經占卜 ・ 金錢卦</div>
-    <h2 style="margin-top:14px">誠心一問，擲卦求指引</h2>
-    <p class="lead">心中默念一件想問的事（感情、事業、財運都可以），連擲六次銅錢，由下而上成卦。</p>
-    <input class="ic-q" id="icQ" type="text" maxlength="40" placeholder="想問的事（選填，只留在你的手機）">
-    <div class="coins" aria-hidden="true"><div class="coin"></div><div class="coin"></div><div class="coin"></div></div>
-    <div data-noconv>
-      <div class="ic-last" id="icLast" aria-live="polite"></div>
-      <div class="gua" id="icGua"></div>
-      <button class="ic-btn" id="icToss" type="button"></button>
-      <div><button class="ic-link" id="icReset" type="button" hidden></button></div>
-      <div class="ic-res" id="icRes" hidden></div>
-    </div>
-  </div>
-</section><section id="steps" class="band">
+<section id="steps" class="band">
 <div class="wrap sec">
   <h2 style="margin-bottom:48px;text-align:center">預約流程</h2>
   <div class="steps">
@@ -1228,71 +1171,7 @@ else if(store.get('yy-script')==='hant')location.replace('zh-hant/'+location.has
 else applyLang('hans');
 // Browsers block autoplay; if the visitor chose music before, resume on their first tap.
 if(store.get('yy-music')==='1'){var once=function(){document.removeEventListener('pointerdown',once);if(!playing)toggleMusic(true)};document.addEventListener('pointerdown',once)}
-/* ---------- 易經金錢卦 ---------- */
-(function(){
-  var NAMES=["乾", "坤", "屯", "蒙", "需", "訟", "師", "比", "小畜", "履", "泰", "否", "同人", "大有", "謙", "豫", "隨", "蠱", "臨", "觀", "噬嗑", "賁", "剝", "復", "无妄", "大畜", "頤", "大過", "坎", "離", "咸", "恒", "遯", "大壯", "晉", "明夷", "家人", "睽", "蹇", "解", "損", "益", "夬", "姤", "萃", "升", "困", "井", "革", "鼎", "震", "艮", "漸", "歸妹", "豐", "旅", "巽", "兌", "渙", "節", "中孚", "小過", "既濟", "未濟"], CI=["元亨。利貞。", "元亨。利牝馬之貞。君子有攸往，先迷後得主。利西南得朋，東北喪朋。安貞，吉。", "元亨，利貞。勿用有攸往，利建侯。", "亨。匪我求童蒙，童蒙求我。初筮告，再三瀆，瀆則不告。利貞。", "有孚，光亨。貞吉，利涉大川。", "有孚，窒，惕，中吉，終凶。利見大人，不利涉大川。", "貞丈人吉，无咎。", "吉。原筮元永貞，无咎。不寧方來，後夫凶。", "亨。密雲不雨，自我西郊。", "履虎尾，不咥人，亨。", "小往大來，吉亨。", "否之匪人，不利君子貞，大往小來。", "同人于野，亨。利涉大川，利君子貞。", "元亨。", "亨，君子有終。", "利建侯行師。", "元亨。利貞。无咎。", "元亨。利涉大川。先甲三日，後甲三日。", "元亨。利貞。至于八月有凶。", "盥而不薦，有孚顒若。", "亨。利用獄。", "亨。小利有攸往。", "不利有攸往。", "亨。出入无疾，朋來无咎。反復其道，七日來復，利有攸往。", "元亨。利貞。其匪正有眚，不利有攸往。", "利貞，不家食吉，利涉大川。", "貞吉。觀頤，自求口實。", "棟橈，利有攸往，亨。", "有孚，維心亨。行有尚。", "利貞。亨。畜牝牛，吉。", "亨。利貞。取女吉。", "亨，无咎。利貞，利有攸往。", "亨。小利貞。", "利貞。", "康侯用錫馬蕃庶，晝日三接。", "利艱貞。", "利女貞。", "小事吉。", "利西南，不利東北；利見大人，貞吉。", "利西南，无所往，其來復吉。有攸往，夙吉。", "有孚，元吉。无咎，可貞，利有攸往。曷之用？二簋可用享。", "利有攸往。利涉大川。", "揚于王庭，孚號，有厲，告自邑，不利即戎，利有攸往。", "女壯，勿用取女。", "王假有廟，利見大人，亨。利貞。用大牲吉，利有攸往。", "元亨，用見大人，勿恤，南征吉。", "亨，貞大人吉，无咎，有言不信。", "改邑不改井，无喪无得，往來井井。汔至亦未繘井。羸其瓶，凶。", "已日乃孚，元亨。利貞。悔亡。", "元吉，亨。", "亨。震來虩虩，笑言啞啞。震驚百里，不喪匕鬯。", "艮其背，不獲其身，行其庭，不見其人，无咎。", "女歸吉，利貞。", "征凶，无攸利。", "亨。王假之，勿憂，宜日中。", "小亨，旅貞吉。", "小亨。利有攸往。利見大人。", "亨。利貞。", "亨，王假有廟，利涉大川，利貞。", "亨。苦節不可貞。", "豚魚吉，利涉大川，利貞。", "亨。利貞。可小事，不可大事。飛鳥遺之音，不宜上宜下，大吉。", "亨小。利貞。初吉終亂。", "亨。小狐汔濟，濡其尾，无攸利。"], GIST=["剛健自強，時機正盛", "柔順包容，厚德載物", "萬事起頭難，宜守待時", "虛心求教，啟蒙開智", "耐心等待，時機將至", "爭執難免，宜和不宜爭", "統眾行事，宜得良師", "親近合作，得人相助", "小有積蓄，蓄勢待發", "謹慎行事，如履虎尾", "天地交泰，諸事亨通", "閉塞不通，守正待變", "志同道合，與人和同", "豐盛收穫，大有所得", "謙虛受益，終得善果", "安樂順利，預作準備", "隨順時勢，擇善而從", "整頓積弊，撥亂反正", "好運降臨，把握當下", "靜觀其變，以身作則", "排除障礙，明斷是非", "文飾修美，重在實質", "運勢剝落，宜靜不宜動", "一陽來復，否極泰來", "真誠無妄，不可妄動", "厚積實力，大有可為", "頤養身心，慎言節食", "負荷過重，非常應變", "重重險阻，誠心可渡", "光明依附，宜依正道", "感應相通，利於感情", "持之以恆，守常久遠", "適時退避，以退為進", "聲勢強盛，切忌躁進", "步步高升，前途光明", "光明受損，韜光養晦", "家和萬事興，各守其位", "意見相左，求同存異", "前路艱難，求援守正", "困難化解，及早行動", "先損後益，捨得之道", "增益得利，積極進取", "果斷決策，剛決去弊", "不期而遇，慎防小人", "群英薈萃，聚眾成事", "循序上升，積小成大", "身處困境，守正待時", "修身養德，源源不絕", "變革求新，順時而變", "鼎新立業，穩重有成", "雷動驚醒，臨危不亂", "適可而止，安守本分", "循序漸進，穩步發展", "時位不當，宜慎所求", "盛大豐盈，盛極防衰", "羈旅在外，謹慎守正", "柔順謙遜，順勢而入", "喜悅和樂，以誠待人", "渙散重聚，化解隔閡", "節制有度，適可而止", "誠信為本，感化人心", "小事可為，大事宜緩", "事已成就，慎防轉亂", "事未完成，仍有希望"];
-  // trigram bits (bottom line = 1) -> [name, nature]
-  var TRI={7:['乾','天'],3:['兌','澤'],5:['離','火'],1:['震','雷'],6:['巽','風'],2:['坎','水'],4:['艮','山'],0:['坤','地']};
-  var ORD=[7,1,2,4,0,6,5,3]; // 乾震坎艮坤巽離兌
-  // King Wen number: rows = lower trigram, cols = upper trigram, both in ORD order
-  var KW=[[1,34,5,26,11,9,14,43],[25,51,3,27,24,42,21,17],[6,40,29,4,7,59,64,47],[33,62,39,52,15,53,56,31],
-          [12,16,8,23,2,20,35,45],[44,32,48,18,46,57,50,28],[13,55,63,22,36,37,30,49],[10,54,60,41,19,61,38,58]];
-  function info(bits){
-    var lo=bits[0]+2*bits[1]+4*bits[2], up=bits[3]+2*bits[4]+4*bits[5];
-    var n=KW[ORD.indexOf(lo)][ORD.indexOf(up)], L1=TRI[lo], U=TRI[up], nm=NAMES[n-1];
-    return {n:n,name:nm,full:lo===up?nm+'為'+U[1]:U[1]+L1[1]+nm,tri:'上卦 '+U[0]+'（'+U[1]+'）・ 下卦 '+L1[0]+'（'+L1[1]+'）',ci:CI[n-1],gist:GIST[n-1]};
-  }
-  var POS=['初','二','三','四','五','上'], KIND={6:'老陰',7:'少陽',8:'少陰',9:'老陽'};
-  function yname(i,v){var y=v%2?'九':'六';return i===0?'初'+y:i===5?'上'+y:y+POS[i]}
-  var lines=[], busy=false, coins=document.querySelectorAll('.coin');
-  var $=function(id){return document.getElementById(id)};
-  function face(el,back){el.innerHTML=back?'':'<span class=t>乾</span><span class=b>隆</span><span class=r>通</span><span class=l>寶</span>'}
-  [].forEach.call(coins,function(c){face(c,false)});
-  function render(){
-    var g='';
-    for(var i=0;i<6;i++){
-      var v=lines[i];
-      if(v==null){g+='<div class="yao empty"><span class="nm"></span><span class="bar"><i></i></span><span class="mk"></span></div>';continue}
-      var yang=v%2===1;
-      g+='<div class="yao '+(yang?'yang':'yin')+'"><span class="nm">'+L(yname(i,v))+'</span><span class="bar"><i></i>'+(yang?'':'<i></i>')+'</span><span class="mk">'+(v===9?'○':v===6?'×':'')+'</span></div>';
-    }
-    $('icGua').innerHTML=g;
-    $('icQ').placeholder=L('想問的事（選填，只留在你的手機）');
-    var done=lines.length===6;
-    $('icToss').hidden=done;
-    $('icToss').textContent=L('擲銅錢（'+(lines.length+1)+'／6）');
-    $('icReset').hidden=!done;$('icReset').textContent=L('重新起卦');
-    if(lines.length){var v=lines[lines.length-1];$('icLast').textContent=L('第 '+lines.length+' 爻：'+KIND[v]+(v===6||v===9?'（動爻）':''))}
-    else $('icLast').textContent=L('準備好了，就擲第一次');
-    var r=$('icRes');
-    if(!done){r.hidden=true;r.innerHTML='';return}
-    var bits=lines.map(function(v){return v%2}), moving=lines.filter(function(v){return v===6||v===9}).length;
-    var b=info(bits), h='<div class="ic-no">'+L('第 '+b.n+' 卦')+'</div><div class="ic-name">'+L(b.full)+'</div><div class="ic-tri">'+L(b.tri)+'</div>'
-      +'<div class="ic-ci">'+L('卦辭：「'+b.ci+'」')+'</div><span class="ic-gist">'+L(b.gist)+'</span>';
-    var msg='元元妳好，我在網站用易經起卦'+($('icQ').value.trim()?'，問「'+$('icQ').value.trim()+'」':'')+'，得到第'+b.n+'卦 '+b.full;
-    if(moving){
-      var c=info(lines.map(function(v){return v===9?0:v===6?1:v%2}));
-      h+='<div class="ic-bian">'+L('有 '+moving+' 個動爻，變卦為')+' <b>'+L('第 '+c.n+' 卦 '+c.full)+'</b><br>'+L('卦辭：「'+c.ci+'」')+'<br>'+L('提示：'+c.gist)+'</div>';
-      msg+='，變卦第'+c.n+'卦 '+c.full;
-    }
-    msg+='，想請妳幫我詳細解卦。';
-    h+='<div class="ic-cta"><a class="ic-btn" target="_blank" rel="noopener" href="https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(L(msg))+'">'+L('請元元詳細解卦')+'</a></div>'
-      +'<p class="ic-note">'+L('網站起卦僅供參考與自我覺察；重要決定，建議請元元結合你的命盤與實際情況詳細解讀。')+'</p>';
-    r.innerHTML=h;r.hidden=false;
-  }
-  $('icToss').onclick=function(){
-    if(busy||lines.length>=6)return;busy=true;$('icToss').disabled=true;
-    [].forEach.call(coins,function(c){c.classList.remove('spin');void c.offsetWidth;c.classList.add('spin')});
-    setTimeout(function(){
-      var sum=0,u=new Uint8Array(3);crypto.getRandomValues(u);
-      [].forEach.call(coins,function(c,i){var back=u[i]%2===1;face(c,back);sum+=back?3:2}); // 背=3, 字=2
-      lines.push(sum);busy=false;$('icToss').disabled=false;render();
-      if(lines.length===6)$('icRes').scrollIntoView({behavior:'smooth',block:'nearest'});
-    },650);
-  };
-  $('icReset').onclick=function(){lines=[];[].forEach.call(coins,function(c){face(c,false)});render()};
-  window.icRender=render;render();
-})();
+
 })();
 
 (function(){var h=document.querySelector('header'),b=document.getElementById('menuBtn');
@@ -1368,7 +1247,7 @@ d.addEventListener('click',function(e){if(e.target===d)d.close()});})();
     document.addEventListener('click',function(e){
       var el=e.target.closest('a,button');if(!el)return;
       var h=el.getAttribute('href')||'',sec=(el.closest('section')||{}).id||(el.classList.contains('fab')?'floating':'page'),ev=null;
-      if(h.indexOf('app.yuanbazi.com')>-1)ev='paipan';else if(h.indexOf('wa.me')>-1)ev='whatsapp';else if(/ig\.me|instagram\.com/.test(h))ev='instagram';else if(el.id==='icToss')ev='iching_toss';
+      if(h.indexOf('app.yuanbazi.com')>-1)ev='paipan';else if(h.indexOf('wa.me')>-1)ev='whatsapp';else if(/ig\.me|instagram\.com/.test(h))ev='instagram';
       if(ev){clarity('event',ev);clarity('event',ev+'_'+(el.getAttribute('data-wa')||sec))}
     },true);
   }
