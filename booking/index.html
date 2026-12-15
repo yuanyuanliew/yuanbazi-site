@@ -15,8 +15,8 @@ h2{font-size:15px;color:#e8c374;margin:26px 0 10px}
 em{font-style:normal;font-size:11px;color:#e8c374;border:1px solid #e8c374;border-radius:99px;padding:0 8px;margin-left:8px;white-space:nowrap}
 footer{margin-top:24px}
 .next-box{margin-top:20px;text-align:center}
+.next-box[hidden]{display:none}
 .next-btn{display:block;width:100%;box-sizing:border-box;padding:14px 18px;border-radius:99px;background:#e8c374;color:#0f1a30;font-size:16px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
-.next-btn.ghost{background:transparent;color:#e8c374;border:1px solid #e8c37466;font-weight:600;font-size:15px}
 .pop-mask{position:fixed;inset:0;background:rgba(11,22,40,.78);display:flex;align-items:center;justify-content:center;padding:20px;z-index:99}
 .pop-mask[hidden]{display:none}
 .pop{max-width:380px;width:100%;background:#18243f;border:1px solid #e8c374;border-radius:20px;padding:26px 22px;text-align:center;box-shadow:0 18px 48px rgba(0,0,0,.5)}
@@ -34,8 +34,8 @@ footer{margin-top:24px}
 
 <h2>② 選日期和時間</h2>
 <div id="cal"></div>
-<div class="next-box">
-  <a id="nextBtn" class="next-btn ghost" href="https://info.yuanbazi.com/">預約完成後，點此填寫出生資料 ›</a>
+<div id="nextBox" class="next-box" hidden>
+  <a id="nextBtn" class="next-btn" href="https://info.yuanbazi.com/">下一步：去填寫出生資料 ›</a>
 </div>
 <div id="popMask" class="pop-mask" hidden>
   <div class="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle">
@@ -58,8 +58,7 @@ Cal("on", { action: "bookingSuccessfulV2", callback: (e) => {
   const url = start ? "https://info.yuanbazi.com/?t=" + encodeURIComponent(start) : "https://info.yuanbazi.com/";
   const nextBtn = document.getElementById("nextBtn");
   nextBtn.href = url;
-  nextBtn.classList.remove("ghost");
-  nextBtn.textContent = "下一步：去填寫出生資料 ›";
+  document.getElementById("nextBox").hidden = false;
   document.getElementById("popBtn").href = url;
   if (start && !isNaN(new Date(start))) {
     const dt = new Date(start);
