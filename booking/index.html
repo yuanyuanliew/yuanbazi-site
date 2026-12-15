@@ -14,6 +14,9 @@ h2{font-size:15px;color:#e8c374;margin:26px 0 10px}
 .way span{color:#aeb6c8;font-size:14px}
 em{font-style:normal;font-size:11px;color:#e8c374;border:1px solid #e8c374;border-radius:99px;padding:0 8px;margin-left:8px;white-space:nowrap}
 footer{margin-top:24px}
+footer .sub-links{margin-top:12px;font-size:13px}
+footer a{color:#e8c374;text-decoration:none}
+#cal:empty::before{content:"正在載入可預約時段…";display:block;text-align:center;padding:48px 0;color:#aeb6c8;font-size:14px}
 .next-box{margin-top:20px;text-align:center}
 .next-box[hidden]{display:none}
 .next-btn{display:block;width:100%;box-sizing:border-box;padding:14px 18px;border-radius:99px;background:#e8c374;color:#0f1a30;font-size:16px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
@@ -27,10 +30,10 @@ footer{margin-top:24px}
 </style></head><body><main>
 <header><img src="/yuanyuan.jpg" alt="元元"><div>元元・八字命理</div><h1>預約時間</h1><p>線上諮詢，每次一小時</p></header>
 
-<h2>① 三種方式</h2>
-<div class="way"><b>WhatsApp 文字＋語音<em>最多人選</em></b><span>預約時段內用語音講盤，<br>可隨時重聽</span></div>
-<div class="way"><b>WhatsApp Video</b><span>視訊面對面聊</span></div>
-<div class="way"><b>Zoom</b><span>連結會在諮詢前 發給你</span></div>
+<h2>① 三種方式（皆附命盤報告）</h2>
+<div class="way"><b>WhatsApp 文字＋語音<em>最多人選</em></b><span>命盤報告 + 語音講解 + 文字對答，<br>預約時段內進行，可隨時重聽</span></div>
+<div class="way"><b>WhatsApp Video</b><span>命盤報告 + 視訊面對面聊</span></div>
+<div class="way"><b>Zoom</b><span>命盤報告 + 線上視訊，連結會在諮詢前發給你</span></div>
 
 <h2>② 選日期和時間</h2>
 <div id="cal"></div>
@@ -71,5 +74,5 @@ Cal("on", { action: "bookingSuccessfulV2", callback: (e) => {
 } });
 </script>
 
-<footer><p>訂好後會收到確認信，<br>開始前 30 分鐘再提醒你一次。<br>諮詢後轉帳。</p></footer>
+<footer><p>訂好後會收到確認信，<br>開始前 30 分鐘再提醒你一次。<br>諮詢後轉帳。</p><p class="sub-links">時間都不合適？<a href="https://wa.me/601116413143?text=%E5%85%83%E5%85%83%E5%A6%B3%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E9%A0%90%E7%B4%84%E7%B7%9A%E4%B8%8A%E8%AB%AE%E8%A9%A2%EF%BC%8C%E4%BD%86%E6%99%82%E6%AE%B5%E4%B8%8D%E5%A4%AA%E5%90%88%E9%81%A9" target="_blank" rel="noopener">WhatsApp 聯繫元元</a>　·　<a href="https://yuanbazi.com/">回官網</a></p></footer>
 </main></body></html>
