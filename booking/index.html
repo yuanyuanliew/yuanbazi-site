@@ -14,6 +14,16 @@ h2{font-size:15px;color:#e8c374;margin:26px 0 10px}
 .way span{color:#aeb6c8;font-size:14px}
 em{font-style:normal;font-size:11px;color:#e8c374;border:1px solid #e8c374;border-radius:99px;padding:0 8px;margin-left:8px;white-space:nowrap}
 footer{margin-top:24px}
+.next-box{margin-top:20px;text-align:center}
+.next-btn{display:block;width:100%;box-sizing:border-box;padding:14px 18px;border-radius:99px;background:#e8c374;color:#0f1a30;font-size:16px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.next-btn.ghost{background:transparent;color:#e8c374;border:1px solid #e8c37466;font-weight:600;font-size:15px}
+.pop-mask{position:fixed;inset:0;background:rgba(11,22,40,.78);display:flex;align-items:center;justify-content:center;padding:20px;z-index:99}
+.pop-mask[hidden]{display:none}
+.pop{max-width:380px;width:100%;background:#18243f;border:1px solid #e8c374;border-radius:20px;padding:26px 22px;text-align:center;box-shadow:0 18px 48px rgba(0,0,0,.5)}
+.pop h3{margin:0 0 8px;color:#e8c374;font-size:22px;font-family:"Songti SC",serif}
+.pop p{margin:0 0 18px;color:#c3cadb;font-size:15px;line-height:1.6}
+.pop .pop-time{background:#0f1a30;border:1px solid #e8c37440;border-radius:12px;padding:10px 14px;margin-bottom:18px;color:#f3ead9;font-size:15px}
+.pop .pop-close{margin-top:12px;background:none;border:0;color:#aeb6c8;font-size:14px;cursor:pointer;padding:6px 12px}
 </style></head><body><main>
 <header><img src="/yuanyuan.jpg" alt="元元"><div>元元・八字命理</div><h1>預約時間</h1><p>線上諮詢，每次一小時</p></header>
 
@@ -24,13 +34,42 @@ footer{margin-top:24px}
 
 <h2>② 選日期和時間</h2>
 <div id="cal"></div>
+<div class="next-box">
+  <a id="nextBtn" class="next-btn ghost" href="https://info.yuanbazi.com/">預約完成後，點此填寫出生資料 ›</a>
+</div>
+<div id="popMask" class="pop-mask" hidden>
+  <div class="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+    <h3 id="popTitle">預約成功！</h3>
+    <p>請接著填寫你的出生資料，<br>我就能提前幫你排盤。</p>
+    <div id="popTime" class="pop-time" hidden></div>
+    <a id="popBtn" class="next-btn" href="https://info.yuanbazi.com/">下一步：去填寫出生資料 ›</a>
+    <button type="button" id="popClose" class="pop-close">先留在本頁確認時間</button>
+  </div>
+</div>
 <script>
 (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
 Cal("init", { origin: "https://cal.com" });
 Cal("inline", { elementOrSelector: "#cal", calLink: "yuanyuan-liew-frd35t/zixun", config: { layout: "month_view", theme: "dark" } });
 Cal("ui", { hideEventTypeDetails: true, theme: "dark" });
-// 訂好了就跳去填出生資料
-Cal("on", { action: "bookingSuccessfulV2", callback: () => setTimeout(() => location.href = "https://info.yuanbazi.com", 2000) });
+document.getElementById("popClose").onclick = () => { document.getElementById("popMask").hidden = true; };
+Cal("on", { action: "bookingSuccessfulV2", callback: (e) => {
+  const data = e && e.detail && e.detail.data;
+  const start = data && (data.startTime || data.date);
+  const url = start ? "https://info.yuanbazi.com/?t=" + encodeURIComponent(start) : "https://info.yuanbazi.com/";
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.href = url;
+  nextBtn.classList.remove("ghost");
+  nextBtn.textContent = "下一步：去填寫出生資料 ›";
+  document.getElementById("popBtn").href = url;
+  if (start && !isNaN(new Date(start))) {
+    const dt = new Date(start);
+    const label = new Intl.DateTimeFormat("zh-Hant", { year: "numeric", month: "long", day: "numeric", weekday: "short", hour: "numeric", minute: "2-digit" }).format(dt);
+    const popTime = document.getElementById("popTime");
+    popTime.textContent = "已預約：" + label;
+    popTime.hidden = false;
+  }
+  document.getElementById("popMask").hidden = false;
+} });
 </script>
 
 <footer><p>訂好後會收到確認信，<br>開始前 30 分鐘再提醒你一次。<br>服務完成後付款。</p></footer>
