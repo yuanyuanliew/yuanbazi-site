@@ -244,7 +244,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 .bubble{background:color-mix(in srgb,var(--gold) 9%,transparent);border-radius:4px 16px 16px 16px;padding:12px 16px;font-size:16px;line-height:1.7;color:var(--text);margin-bottom:10px;width:fit-content;max-width:100%}
 .rv-meta{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12.5px;color:var(--faint)}
 .rv-h{margin:0 40px 14px 0;font-family:'LXGW WenKai','LXGW WenKai TC',serif;font-size:19px;font-weight:700;line-height:1.5;color:var(--text)}
-.rv-h::before{content:"";display:block;width:28px;height:3px;border-radius:2px;margin-bottom:10px;background:linear-gradient(90deg,var(--or1),var(--or2))}
+.rv-h::before{content:"";display:block;width:28px;height:3px;border-radius:2px;margin-bottom:10px;background:linear-gradient(90deg,var(--or1,#F28C28),var(--or2))}
 .reviews .rv.more{display:none}.reviews.all .rv.more{display:block}
 .rv-morebtn{margin-top:8px}.reviews.all~p .rv-morebtn{display:none}
 .rv-nav{display:none}
@@ -364,15 +364,18 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 @media (max-width:480px){.letter{padding:22px 20px;font-size:16px}}
 .arts:not(.all) .art:nth-child(n+7){display:none}
 
-.gs{max-width:760px;margin:30px auto 0;padding:clamp(18px,3vw,28px);border-radius:22px;border:1px solid var(--line2);background:var(--card)}
+.gs{max-width:780px;margin:30px auto 0;padding:clamp(20px,3.5vw,32px);border-radius:24px;border:1px solid var(--line2);background:linear-gradient(160deg,rgba(19,35,61,.72),rgba(11,22,40,.88));backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+[data-theme="light"] .gs{background:linear-gradient(160deg,rgba(255,251,244,.92),rgba(247,241,230,.96));box-shadow:0 16px 40px rgba(80,50,20,.1)}
 .gs-top{display:flex;justify-content:space-between;min-height:8px}
 .gs-top button{font:inherit;font-size:14px;color:var(--muted);background:none;border:0;padding:4px 0;cursor:pointer}
 .gs-top button:hover{color:var(--gold)}
 .gs-n{text-align:center;font-size:13px;letter-spacing:.15em;color:var(--gold);margin:0}
 .gs-q{text-align:center;margin:8px 0 0;font-size:clamp(20px,3.4vw,24px)}
-.gs-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
-.gs-opt{font:inherit;text-align:left;display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:16px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);cursor:pointer;transition:transform .2s}
-.gs-opt:hover,.gs-opt:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
+.gs-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.gs-opt{font:inherit;text-align:left;display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:18px;border:1px solid rgba(217,183,106,.28);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015));backdrop-filter:blur(10px);color:var(--text);cursor:pointer;transition:transform .24s,border-color .24s,box-shadow .24s,background .24s}
+.gs-opt:hover,.gs-opt:focus-visible{border-color:var(--gold-h);transform:translateY(-4px);background:linear-gradient(145deg,rgba(217,183,106,.14),rgba(19,35,61,.78));box-shadow:0 12px 28px rgba(0,0,0,.3),0 0 20px rgba(217,183,106,.18)}
+[data-theme="light"] .gs-opt{background:linear-gradient(145deg,#FFFFFF,#FBF4E7);border-color:rgba(154,116,48,.28)}
+[data-theme="light"] .gs-opt:hover,[data-theme="light"] .gs-opt:focus-visible{background:linear-gradient(145deg,#FFF8EA,#FFFDF8);box-shadow:0 10px 24px rgba(154,116,48,.16)}
 .gs-opt b{font-size:17px;color:var(--gold)}.gs-opt b::after{content:"\00a0→";font-weight:400}
 .gs-q:focus{outline:none}
 .gs-opt span{font-size:14px;color:var(--muted);line-height:1.6}
@@ -403,6 +406,8 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 .ten a{text-decoration:none;color:var(--text2);font-size:13px}
 .ten img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;border:1px solid rgba(217,183,106,.35);margin-bottom:4px}
 .hero .cta-row{justify-content:center}
+.today-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--gold);letter-spacing:.03em;margin-bottom:14px}
+.today-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--or1,#F28C28);box-shadow:0 0 8px var(--or1,#F28C28)}
 .tenbtn{background:linear-gradient(160deg,#F28C28,#C8322A);color:#FFF6E6;border:0;font-size:18px}
 .who{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;text-align:left;font-size:14px;color:var(--muted)}
 .who img{width:52px;height:52px;border-radius:50%;object-fit:cover}
@@ -451,6 +456,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 
 <main id="top">
 <section class="wrap hero">
+  <div class="today-pill"><i></i><span id="todayStr">载入今日农历...</span></div>
   <div class="eyebrow">吉隆坡八字算命・风水・奇门遁甲</div>
   <h1>你是大树，<br>还是大海？</h1>
   <p class="lead">填生日，看看你的出厂设定</p>
@@ -1280,5 +1286,12 @@ var moved=false;['wheel','touchstart','keydown'].forEach(function(k){addEventLis
 function again(){var t=hit();if(t&&!moved)t.scrollIntoView({behavior:'instant'})}
 addEventListener('load',function(){again();setTimeout(again,700);setTimeout(again,1800)})})();
 </script><script>/*cjkbr: Safari 在 keep-all 下不会在标点后换行*/(function(){var w=document.createTreeWalker(document.body,4),n;while(n=w.nextNode())if(!/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode.nodeName))n.nodeValue=n.nodeValue.replace(/([，。、；：！？）」』／])(?=.)/g,'$1\u200B')})();</script>
+<script>
+(function(){
+  var now=new Date(),wk=['日','一','二','三','四','五','六'][now.getDay()],lunar='';
+  try{lunar='・农历 '+new Intl.DateTimeFormat('zh-Hans-CN-u-ca-chinese',{year:'numeric',month:'long',day:'numeric'}).format(now).replace(/^\d+/,'');}catch(e){}
+  var ts=document.getElementById('todayStr');if(ts)ts.textContent=now.getFullYear()+'年'+(now.getMonth()+1)+'月'+now.getDate()+'日・星期'+wk+lunar;
+})();
+</script>
 </body>
 </html>
