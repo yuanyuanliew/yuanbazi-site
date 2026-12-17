@@ -406,6 +406,23 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 .ten img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;border:1px solid rgba(217,183,106,.35);margin-bottom:4px}
 .hero .cta-row{justify-content:center}
 .hero-wm{position:absolute;left:50%;top:190px;transform:translate(-50%,-50%);width:min(680px,95vw);height:min(680px,95vw);pointer-events:none;z-index:-1;opacity:.085;color:var(--gold)}
+.wrap.hero{padding-top:16px!important;padding-bottom:36px!important}
+.today-pill{margin-bottom:8px!important;padding:4px 12px!important;font-size:12.5px!important}
+.hero h1{margin-top:4px!important;font-size:clamp(30px,5.2vw,48px)!important;line-height:1.18!important}
+.hero .lead{margin-top:8px!important;font-size:15.5px!important}
+.hero .ten{margin-top:12px!important;gap:8px!important}
+.hero .ten img{aspect-ratio:16/10!important}
+.hero .cta-row{margin-top:12px!important;gap:6px!important;flex-direction:column;align-items:center}
+.ten a.lit img{border-color:var(--gold-h);box-shadow:0 0 18px rgba(217,183,106,.45);transform:translateY(-3px);transition:all .25s}
+.dm-card{width:100%;max-width:540px;margin:4px auto 8px;padding:13px 18px;border-radius:18px;border:1px solid rgba(217,183,106,.55);background:linear-gradient(155deg,rgba(217,183,106,.12),rgba(19,35,61,.92));text-align:left;box-shadow:0 14px 36px rgba(0,0,0,.32)}
+[data-theme="light"] .dm-card{background:linear-gradient(155deg,#FFF9EC,#FFFDF8);box-shadow:0 12px 28px rgba(154,116,48,.14)}
+.dm-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.dm-sels{display:flex;gap:8px;align-items:center}
+.dm-sels select{appearance:none;-webkit-appearance:none;height:36px;padding:0 30px 0 14px;border-radius:999px;border:1px solid var(--line2);color:var(--text);font:inherit;font-size:13.5px;cursor:pointer;outline:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%23D9B76A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center}
+.dm-sels select:focus{border-color:var(--gold)}
+.dm-badge{font-size:12.5px;color:var(--gold);letter-spacing:.04em}
+.dm-card h3{margin:8px 0 4px;font-size:20px;color:var(--or1,#F28C28)}
+.dm-card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
 .today-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--gold);letter-spacing:.03em;margin-bottom:14px}
 .today-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--or1,#F28C28);box-shadow:0 0 8px var(--or1,#F28C28)}
 .tenbtn{background:linear-gradient(160deg,#F28C28,#C8322A);color:#FFF6E6;border:0;font-size:18px}
@@ -488,7 +505,19 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
   <p class="lead">填生日，看看你的出廠設定</p>
   <div class="ten"><a href="https://app.yuanbazi.com/bazi?lang=hant" target="_blank" rel="noopener"><img src="/img/ten/1.jpg" alt="" width="480" height="360"><span>大樹</span></a><a href="https://app.yuanbazi.com/bazi?lang=hant" target="_blank" rel="noopener"><img src="/img/ten/2.jpg" alt="" width="480" height="360"><span>藤蔓</span></a><a href="https://app.yuanbazi.com/bazi?lang=hant" target="_blank" rel="noopener"><img src="/img/ten/3.jpg" alt="" width="480" height="360"><span>太陽</span></a><a href="https://app.yuanbazi.com/bazi?lang=hant" target="_blank" rel="noopener"><img src="/img/ten/4.jpg" alt="" width="480" height="360"><span>燭光</span></a><a href="https://app.yuanbazi.com/bazi?lang=hant" target="_blank" rel="noopener"><img src="/img/ten/5.jpg" alt="" width="480" height="360"><span>高山</span></a><a href="https://app.yuanbazi.com/bazi?lang=hant" target="_blank" rel="noopener"><img src="/img/ten/6.jpg" alt="" width="480" height="360"><span>田園</span></a><a href="https://app.yuanbazi.com/bazi?lang=hant" target="_blank" rel="noopener"><img src="/img/ten/7.jpg" alt="" width="480" height="360"><span>鋼鐵</span></a><a href="https://app.yuanbazi.com/bazi?lang=hant" target="_blank" rel="noopener"><img src="/img/ten/8.jpg" alt="" width="480" height="360"><span>珠寶</span></a><a href="https://app.yuanbazi.com/bazi?lang=hant" target="_blank" rel="noopener"><img src="/img/ten/9.jpg" alt="" width="480" height="360"><span>大海</span></a><a href="https://app.yuanbazi.com/bazi?lang=hant" target="_blank" rel="noopener"><img src="/img/ten/10.jpg" alt="" width="480" height="360"><span>雨露</span></a></div>
   <div class="cta-row">
-    <a href="https://app.yuanbazi.com/bazi?lang=hant" target="_blank" rel="noopener" class="btn tenbtn">看我的出廠設定 ›</a>
+    <div class="dm-card">
+      <div class="dm-head">
+        <span class="dm-badge" id="icBadge">1985-12-04 ・ 日柱 丁丑</span>
+        <div class="dm-sels">
+          <select id="selY" aria-label="年"></select>
+          <select id="selM" aria-label="月"></select>
+          <select id="selD" aria-label="日"></select>
+        </div>
+      </div>
+      <h3 id="icTitle">你是丁火・夜裡燭光</h3>
+      <p id="icDesc">心思細膩、有原則、有同理心，擅長照亮別人，也別忘了先顧好自己的界線。</p>
+    </div>
+    <a id="dmGoBtn" href="https://app.yuanbazi.com/bazi?lang=hant&amp;date=1985-12-04" target="_blank" rel="noopener" class="btn tenbtn">看我的出廠設定 ›</a>
     <p class="ynote">免費，不用登入</p>
     <div class="ybox"><b>透過生日，找到你的</b><span style="display:table;margin:0 auto">🌱 長處，還有容易卡住的地方<br>🎨 適合的顏色和方向<br>🗓️ 今年、明年的事業、錢、感情、健康</span><small>想深入的，還有專業盤</small></div>
   </div>
@@ -1317,6 +1346,37 @@ addEventListener('load',function(){again();setTimeout(again,700);setTimeout(agai
   var now=new Date(),wk=['日','一','二','三','四','五','六'][now.getDay()],lunar='';
   try{lunar='・農曆 '+new Intl.DateTimeFormat('zh-Hant-TW-u-ca-chinese',{year:'numeric',month:'long',day:'numeric'}).format(now).replace(/^\d+/,'');}catch(e){}
   var ts=document.getElementById('todayStr');if(ts)ts.textContent=now.getFullYear()+'年'+(now.getMonth()+1)+'月'+now.getDate()+'日・星期'+wk+lunar;
+  var S=[
+    ['甲','你是甲木・參天大樹','正直有原則、扛得起責任，需要陽光與空間慢慢長成參天大樹。'],
+    ['乙','你是乙木・柔韌藤蔓','身段柔軟、適應力強，懂得借力與配合，在團隊裡最容易長出好人緣。'],
+    ['丙','你是丙火・溫暖太陽','熱情直接、有感染力，走到哪都自帶光芒，記得留時間給自己充電。'],
+    ['丁','你是丁火・夜裡燭光','心思細膩、有原則、有同理心，擅長照亮別人，也別忘了先顧好自己的界線。'],
+    ['戊','你是戊土・厚實高山','穩重踏實、值得託付，習慣默默扛事，偶爾也要把重心還給自己。'],
+    ['己','你是己土・沃土田園','包容細心、善於照顧人與整理資源，適合把複雜的事情慢慢梳理清楚。'],
+    ['庚','你是庚金・鍛造鋼鐵','果斷講義氣、重視效率，越經過歷練越能顯出鋒芒與實力。'],
+    ['辛','你是辛金・溫潤珠寶','審美敏銳、重視質感與原則，慢工出細活，在對的舞台最容易發光。'],
+    ['壬','你是壬水・奔騰大海','點子多、視野廣、學習快，順著目標流動時，氣勢最難擋。'],
+    ['癸','你是癸水・細雨清泉','直覺敏銳、觀察入微，擅長靜靜看懂局勢，適合用巧勁破局。']
+  ];
+  var sy=document.getElementById('selY'),sm=document.getElementById('selM'),sd=document.getElementById('selD'),go=document.getElementById('dmGoBtn');
+  if(sy&&sm&&sd){
+    for(var y=2015;y>=1945;y--)sy.add(new Option(y+'年',y,false,y===1985));
+    for(var m=1;m<=12;m++)sm.add(new Option(m+'月',m,false,m===12));
+    for(var d=1;d<=31;d++)sd.add(new Option(d+'日',d,false,d===4));
+    function upd(){
+      var yy=+sy.value,mm=+sm.value,dd=+sd.value;
+      var ds=yy+'-'+String(mm).padStart(2,'0')+'-'+String(dd).padStart(2,'0');
+      var diff=Math.round((Date.UTC(yy,mm-1,dd)-Date.UTC(2000,0,1))/86400000);
+      var idx=((54+diff)%60+60)%60,si=idx%10,bi=idx%12,s=S[si];
+      document.getElementById('icBadge').textContent=ds+' ・ 日柱 '+s[0]+'子丑寅卯辰巳午未申酉戌亥'[bi];
+      document.getElementById('icTitle').textContent=s[1];
+      document.getElementById('icDesc').textContent=s[2];
+      if(go)go.href='https://app.yuanbazi.com/bazi?lang=hant&date='+ds;
+      document.querySelectorAll('.ten a').forEach(function(a,i){a.classList.toggle('lit',i===si)});
+    }
+    [sy,sm,sd].forEach(function(el){el.onchange=upd});
+    upd();
+  }
 })();
 </script>
 </body>
