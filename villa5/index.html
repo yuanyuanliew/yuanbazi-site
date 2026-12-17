@@ -68,7 +68,7 @@ body.mode-radial .bagua,body.mode-radial .fb{display:none}body.mode-grid .radial
 <p class="sub">按设计师图纸的真实尺寸重画（7.2 米 × 16 米，每层对齐）。楼梯、电梯、厕所、挑空的位置取自设计图；装修后的改动取自你的照片和 Antigravity 的记录。屋前在上。</p>
 <div class="ctl">
 <span class="deg"><label for="deg">大门朝向（度）</label><input id="deg" type="number" min="0" max="359" step="0.5" placeholder="例 225"></span>
-<button id="bg" class="on" onclick="setMode('grid')">九宫格版</button><button id="br" onclick="setMode('radial')">放射罗盘版</button><button id="bt" onclick="TEA.toggle()">老师布局</button>
+<button id="bg" class="on" onclick="setMode('grid')">九宫格版</button><button id="br" onclick="setMode('radial')">放射罗盘版</button><button id="bt" onclick="TEA.toggle('1')">老师布局</button><button id="bj" onclick="TEA.toggle('j')">Jacky 逐层退运</button>
 <button class="on" onclick="tog('hide-mk',this)">风水标记</button>
 <button onclick="window.print()">打印 / 存 PDF</button>
 <span class="hint">点上面「九宫格版 / 放射罗盘版」一键切换。填了度数，宫位会跟着转，每层下面会列出各宫里有什么。实测 333° 到 335°，目前按 335° 计算（亥山）。</span></div></header><div class="check tea-box" id="teabox"></div>
@@ -201,7 +201,8 @@ const FIX={'斗牛煞':'红色通关（灯罩、桌布、床品），最好不�
 const pair=(a,b)=>a!==b&&PAIR[Math.min(a,b)+','+Math.max(a,b)];
 const tag=(n,y)=>n===y?'旺':(n===wrap(y+1)||n===wrap(y+2))?'生':n===wrap(y-1)?'退':'';
 const $=id=>document.getElementById(id);
-let yun=+localStorage.getItem('villa_yun')||9,yr=0;
+let yun=+localStorage.getItem('villa_yun')||9,yr=0,tea=localStorage.getItem('villa_tea')||'0';
+const FY={GF:9,'1F':8,'2F':7,'3F':6,RF:5},FN={GF:'底层 Family Room','1F':'一楼 厨房、饭厅、客厅','2F':'二楼','3F':'三楼 主卧、儿童房',RF:'天台'};
 function autoYear(){const d=new Date(),y=d.getFullYear();return (d.getMonth()<1||(d.getMonth()===1&&d.getDate()<4))?y-1:y;}
 function yearCenter(y){let s=String(y).split('').reduce((a,b)=>a+ +b,0);while(s>9)s=String(s).split('').reduce((a,b)=>a+ +b,0);return wrap(11-s);}
 const dv=(c,th)=>{const r=(c-th)*Math.PI/180;return [Math.sin(r),-Math.cos(r)];};
@@ -242,12 +243,19 @@ function read(pn,ch,ys,marks){
 }
 function render(){
   const th=theta(),ch=chart(th,yun),ys=yearCenter(yr),yf=fly(ys,true),sec=ch.fk,okdeg=true;
-  document.body.classList.toggle('show-teacher',localStorage.getItem('villa_tea')==='1');
-  $('bt').classList.toggle('on',document.body.classList.contains('show-teacher'));
+  document.body.classList.toggle('show-teacher',tea!=='0');
+  $('bt').classList.toggle('on',tea==='1');$('bj').classList.toggle('on',tea==='j');
+  const Y0=yun;
   const T=(n)=>{const g=tag(n,yun);return n+(g?'<small>'+g+'</small>':'');};
   const gd=ch.xhe?'向星合十（每宫向星加运星=10），外局相符时双倍有效，只管本运。':'';
   const sh=ch.shes?'山星合十。':'';
   const out={旺山旺向:'',到山到向:'后面有山、前面有水，最好。',双星到向:'前面要先见水、再见山。',双星到坐:'后面要有山也有水。',上山下水:'最差，除非地势也反（前山后水）。',其他:''}[ch.pat.slice(0,4)]||'';
+  if(tea==='j'){$('teabox').innerHTML='<h2>Jacky 看法：每一层退一运（'+MT[ch.sk]+'山'+MT[ch.fk]+'向，'+th+'°）</h2>'
+   +'<div class="ctl"><label>流年 <select id="tyr"><option>2026</option><option>2027</option><option>2028</option></select></label><span class="hint">Jacky 家传：底层用九运盘，往上每层退一运，一直到天台。</span></div>'
+   +'<ol>'+Object.keys(FY).map(k=>{const c=chart(th,FY[k]);return '<li><b>'+FY[k]+'运　'+FN[k]+'</b>　'+c.pat+(c.xhe?'，向星合十':'')+'</li>';}).join('')
+   +'<li><b>注意</b>　这是 Jacky 的看法，和罗老师（整栋一个运）不同，笔记里没有，没有对过案例。下面每层的星、宜忌用那一层自己的运排。</li></ol>';
+  $('tyr').value=yr;$('tyr').onchange=e=>{yr=+e.target.value;render();};}
+  else{
   $('teabox').innerHTML='<h2>老师版：玄空飞星（'+MT[ch.sk]+'山'+MT[ch.fk]+'向，'+th+'°）</h2>'
    +'<div class="ctl"><label>运 <select id="tyun"><option value="9">九运（2024–2043）</option><option value="8">八运（2004–2023）</option></select></label>'
    +'<label>流年 <select id="tyr"><option>2026</option><option>2027</option><option>2028</option></select></label><span class="hint">运看入住那年，不是房子落成那年。</span></div>'
@@ -258,7 +266,9 @@ function render(){
   $('tyun').value=yun;$('tyr').value=yr;
   $('tyun').onchange=e=>{yun=+e.target.value;localStorage.setItem('villa_yun',yun);render();};
   $('tyr').onchange=e=>{yr=+e.target.value;render();};
+  }
   document.querySelectorAll('svg.fl').forEach(svg=>{
+    yun=tea==='j'?FY[svg.id.slice(4)]:Y0;const ch=chart(th,yun);
     svg.querySelectorAll('.tea').forEach(e=>e.remove());
     const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','tea');let h='';
     const by={};svg.querySelectorAll('.mk').forEach(m=>{const i=cellIdx(+m.dataset.a,+m.dataset.d,th);(by[i]=by[i]||[]).push({k:(m.getAttribute('class').match(/mk-(\w+)/)||[])[1],n:m.dataset.n});});
@@ -269,12 +279,14 @@ function render(){
       r.html='<div class="tt"><b>'+pn+'　'+T(r.s).replace(/^/,'山')+' '+T(r.x).replace(/^/,'向')+' '+T(r.y).replace(/^/,'运')+'　流年'+yf[pn]+'</b>'
         +(r.ok.length?'<br>宜：'+r.ok.join('；'):'')+(r.no.length?'<br><span class="bd">忌／化：'+r.no.join('；')+'</span>':'')+(r.th.length?'<br>物件：'+r.th.join('；'):'')+(r.w.length?'<br>此宫有：'+r.w.join('；'):'')+'</div>';
       by[i]=r;}
+    h+='<text x="0.1" y="-0.45" font-size=".32" font-weight="700" fill="#8c2d19">'+({9:'九',8:'八',7:'七',6:'六',5:'五'})[yun]+'运盘</text>';
     g.innerHTML=h;svg.appendChild(g);svg._r=by;
   });
+  yun=Y0;
   document.querySelectorAll('.cells').forEach(box=>{const by=document.getElementById(box.dataset.svg)._r;box.querySelectorAll('.cell').forEach((c,i)=>{c.querySelector('.tt')&&c.querySelector('.tt').remove();if(by[i]&&by[i].html)c.insertAdjacentHTML('beforeend',by[i].html);});});
 }
 yr=autoYear();if(yr<2026||yr>2028)yr=2027;
-window.TEA={toggle(){localStorage.setItem('villa_tea',document.body.classList.contains('show-teacher')?'0':'1');render();},render};
+window.TEA={toggle(m){tea=tea===m?'0':m;localStorage.setItem('villa_tea',tea);render();},render};
 const o=window.setMode;window.setMode=function(m){o(m);render();};
 window.addEventListener('DOMContentLoaded',()=>{$('deg').addEventListener('input',render);render();});
 })();
