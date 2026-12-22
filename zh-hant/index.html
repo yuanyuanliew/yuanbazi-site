@@ -1375,12 +1375,12 @@ addEventListener('hashchange',go);document.addEventListener('click',function(e){
 var moved=false;['wheel','touchstart','keydown'].forEach(function(k){addEventListener(k,function(){moved=true},{passive:true})});
 function again(){var t=hit();if(t&&!moved)t.scrollIntoView({behavior:'instant'})}
 addEventListener('load',function(){again();setTimeout(again,700);setTimeout(again,1800)})})();
-</script><script>/*cjkbr: Safari 在 keep-all 下不会在标点后换行*/(function(){var w=document.createTreeWalker(document.body,4),n;while(n=w.nextNode())if(!/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode.nodeName))n.nodeValue=n.nodeValue.replace(/([，。、；：！？）」』／])(?=.)/g,'$1\u200B')})();</script>
+</script><script>/*cjkbr: Safari 在 keep-all 下不会在标点后换行，也不让左括号单独留在行尾*/(function(){var w=document.createTreeWalker(document.body,4),n;while(n=w.nextNode())if(!/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode.nodeName))n.nodeValue=n.nodeValue.replace(/([，。、；：！？）」』／])(?=.)/g,'$1\u200B').replace(/(.)([（「『])/g,'$1\u200B$2').replace(/([（「『])(?=.)/g,'$1\u2060')})();</script>
 <script>
 (function(){
   var now=new Date(),wk=['日','一','二','三','四','五','六'][now.getDay()],lunar='';
   var ld=['','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
-  try{lunar='・農曆 '+new Intl.DateTimeFormat('zh-Hant-TW-u-ca-chinese',{year:'numeric',month:'long',day:'numeric'}).format(now).replace(/^\d+/,'').replace(/(\d+)$/,function(_,d){return (ld[+d]||d)+'日'});}catch(e){}
+  try{lunar='・農曆 '+new Intl.DateTimeFormat('zh-Hant-TW-u-ca-chinese',{year:'numeric',month:'long',day:'numeric'}).format(now).replace(/^\d+/,'').replace(/(\d+)日?$/,function(_,d){return (ld[+d]||d)+'日'});}catch(e){}
   var ts=document.getElementById('todayStr');if(ts)ts.textContent=now.getFullYear()+'年'+(now.getMonth()+1)+'月'+now.getDate()+'日・星期'+wk+lunar;
   var S=[
     ['甲','你是甲木・參天大樹','正直有原則、扛得起責任，需要陽光與空間慢慢長成參天大樹。'],
