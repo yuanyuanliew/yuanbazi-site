@@ -79,14 +79,14 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .altar-sunbeam{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(255,244,214,.28),rgba(255,220,150,.08) 55%,transparent 80%);mix-blend-mode:screen}
 .altar-glow{position:absolute;inset:0;pointer-events:none;opacity:.35;transition:opacity 1s ease;background:radial-gradient(circle at 50% 56%,rgba(255,214,130,.38),rgba(242,160,60,.12) 48%,transparent 74%)}
 .altar-wrap.lit .altar-glow{opacity:1;animation:haloPulse 4s ease-in-out infinite}
-.altar-desk{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2.2vw,22px);pointer-events:none;max-width:92%}
-.desk-item{display:flex;flex-direction:column;align-items:center;gap:4px;animation:deskPop .45s cubic-bezier(.22,1,.36,1)}
+.altar-desk{position:absolute;left:50%;bottom:5.5%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(3px,.9vw,10px);pointer-events:none;width:40%;max-width:40%}
+.desk-item{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;animation:deskPop .45s cubic-bezier(.22,1,.36,1)}
 .desk-item[hidden]{display:none}
-.desk-item img{height:clamp(58px,8.8vw,94px);width:auto;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.68))}
-#deskLamp img{height:clamp(72px,10.5vw,112px);filter:drop-shadow(0 0 18px rgba(255,215,130,.48)) drop-shadow(0 10px 14px rgba(0,0,0,.68))}
-.desk-lbl{padding:2px 8px;border-radius:999px;background:rgba(15,24,42,.82);border:1px solid rgba(240,210,143,.55);color:#FFF8EC;font-size:clamp(10px,1.4vw,11.5px);white-space:nowrap;backdrop-filter:blur(6px)}
+.desk-item img{height:clamp(28px,5.2vw,66px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.68))}
+#deskLamp img{height:clamp(34px,6.2vw,76px);filter:drop-shadow(0 0 14px rgba(255,215,130,.48)) drop-shadow(0 8px 12px rgba(0,0,0,.68))}
+.desk-lbl{padding:1px 6px;border-radius:999px;background:rgba(15,24,42,.82);border:1px solid rgba(240,210,143,.55);color:#FFF8EC;font-size:10px;white-space:nowrap;backdrop-filter:blur(6px)}
 @keyframes deskPop{from{opacity:0;transform:translateY(10px) scale(.86)}to{opacity:1;transform:none}}
-@media(max-width:600px){.altar-desk{bottom:22%;gap:8px}.desk-item img{height:clamp(38px,11vw,50px)}#deskLamp img{height:clamp(46px,13vw,60px)}.desk-lbl{display:none}.altar-caption{bottom:8px;left:10px;right:10px}.altar-tag{padding:4px 10px;font-size:11.5px}}
+@media(max-width:760px){.altar-desk{bottom:22%;width:44%;max-width:44%;gap:4px}.desk-item img{height:clamp(26px,7vw,42px)}#deskLamp img{height:clamp(32px,8.2vw,48px)}.desk-lbl{display:none}.altar-caption{bottom:8px;left:10px;right:10px}.altar-tag{padding:4px 10px;font-size:11.5px}}
 @keyframes haloPulse{0%,100%{opacity:.82}50%{opacity:1}}
 .altar-motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .altar-motes i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,#FFE4A8,#D9B76A 60%,transparent);box-shadow:0 0 10px 2px rgba(217,183,106,.55);opacity:0;animation:moteFloat var(--d,9s) linear var(--dl,0s) infinite}
@@ -277,10 +277,11 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
     <div class="altar-motes" aria-hidden="true"><i style="left:16%;--d:8s;--dl:-2s;--dx:12px"></i><i style="left:28%;--d:10s;--dl:-5s;--dx:-14px"></i><i style="left:42%;--d:9s;--dl:-1s;--dx:18px"></i><i style="left:58%;--d:11s;--dl:-6s;--dx:-10px"></i><i style="left:72%;--d:8.5s;--dl:-3s;--dx:15px"></i><i style="left:84%;--d:10.5s;--dl:-4s;--dx:-16px"></i></div>
     <div class="altar-incense"><span></span><span></span><span></span></div>
     <div class="altar-desk" id="altarDesk" aria-live="polite">
+      <div class="desk-item" id="deskCandleL" hidden></div>
       <div class="desk-item" id="deskLamp" hidden></div>
-      <div class="desk-item" id="deskCandle" hidden></div>
-      <div class="desk-item" id="deskFlower" hidden></div>
       <div class="desk-item" id="deskFruit" hidden></div>
+      <div class="desk-item" id="deskFlower" hidden></div>
+      <div class="desk-item" id="deskCandleR" hidden></div>
     </div>
     <div class="altar-caption">
       <span class="altar-tag">丁未年值年太歲・繆丙星君</span>
@@ -757,9 +758,9 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
     '合和人緣燈':'../../img/art/offerings/lamp-love.png'
   };
   var OFFER_IMG={
-    '🕯️ 赤金蓮花燭台':'../../img/art/offerings/candle-1.png',
-    '🏮 白玉琉璃燭台':'../../img/art/offerings/candle-2.png',
-    '✨ 朱紅龍紋燭台':'../../img/art/offerings/candle-3.png',
+    '🕯️ 赤金蓮花燭台':'../../img/art/offerings/candle-1-s.png',
+    '🏮 白玉琉璃燭台':'../../img/art/offerings/candle-2-s.png',
+    '✨ 朱紅龍紋燭台':'../../img/art/offerings/candle-3-s.png',
     '🪷 清雅白粉蓮花':'../../img/art/offerings/flower-1.png',
     '🌼 金色萬壽菊':'../../img/art/offerings/flower-2.png',
     '🌸 招財蝴蝶蘭':'../../img/art/offerings/flower-3.png',
@@ -777,14 +778,15 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 
   function renderDeskOfferings(){
     var items=[
-      {id:'deskCandle',val:state.candle},
+      {id:'deskCandleL',val:state.candle,noLbl:true},
+      {id:'deskFruit',val:state.fruit},
       {id:'deskFlower',val:state.flower},
-      {id:'deskFruit',val:state.fruit}
+      {id:'deskCandleR',val:state.candle,noLbl:true}
     ];
     items.forEach(function(it){
       var el=document.getElementById(it.id),src=OFFER_IMG[it.val]||'';
       el.hidden=false;
-      el.innerHTML='<img src="'+src+'" alt="'+it.val+'"><span class="desk-lbl">'+it.val.replace(/^[^\s]+\s/,'')+'</span>';
+      el.innerHTML='<img src="'+src+'" alt="'+it.val+'">'+(it.noLbl?'':'<span class="desk-lbl">'+it.val.replace(/^[^\s]+\s/,'')+'</span>');
     });
   }
 
@@ -859,7 +861,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
     var st=document.getElementById('altarStage');
     st.classList.remove('lit','incensed','bow-pulse');
     st.removeAttribute('data-tone');
-    ['deskLamp','deskCandle','deskFlower','deskFruit'].forEach(function(id){document.getElementById(id).hidden=true});
+    ['deskLamp','deskCandleL','deskCandleR','deskFlower','deskFruit'].forEach(function(id){document.getElementById(id).hidden=true});
     document.getElementById('altarStatus').textContent='為下一位家人祈福';
     [].forEach.call(document.querySelectorAll('#lampGrid .lamp-card'),function(x){x.classList.remove('on')});
     document.getElementById('lampStatus').textContent='請點選上方一盞燈，即可在殿前點亮。';
