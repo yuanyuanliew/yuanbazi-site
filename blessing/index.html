@@ -149,6 +149,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .lamp-card:hover,.lamp-card.on{border-color:var(--gold);background:rgba(217,183,106,.14);box-shadow:0 0 0 1px var(--gold) inset}
 .lamp-card b{display:block;font-size:15.5px;color:var(--gold);margin-bottom:3px}
 .lamp-card span{display:block;font-size:13.5px;color:var(--muted)}
+.lamp-card .o-seg,.lamp-card .o-sep{display:inline;white-space:nowrap}
 .o-thumb{width:38px;height:38px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
 .offer-group{margin-bottom:16px}
 .offer-group label{display:block;font-size:14px;color:var(--gold);font-weight:600;margin-bottom:8px}
@@ -173,8 +174,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
   .lamp-card span{font-size:12.5px;line-height:1.45}
   .o-chip{font-size:13px}
   .o-chip small{font-size:12px}
-  .o-sep{display:none}
-  .o-seg{display:block}
+  .lamp-card .o-sep,.o-sep{display:none}
+  .lamp-card .o-seg,.o-seg{display:block}
   html[data-big="1"] .o-sep{display:inline}
   html[data-big="1"] .o-seg{display:inline;white-space:nowrap}
   .o-thumb{width:34px;height:34px}
@@ -312,7 +313,7 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
       <img src="../img/art/wp-lotus-thumb.jpg" alt="平安符手机壁纸" width="52" height="113">
       <span><b>生成你的专属平安符，<br>保一整年的平安。</b><small>按你的生肖和心愿生成，<br>免费存成手机壁纸 →</small></span>
     </button>
-    <p style="margin:12px auto 0;max-width:560px;font-size:13.5px;color:var(--muted)">🗓️ <strong>什么时候安／谢太岁？</strong>立春（2027/2/4）后至正月宜<strong>安太岁</strong>祈福；冬至后至立春前宜先<strong>谢太岁</strong>答谢旧年护佑 → <a href="../gratitude/" style="color:var(--gold);text-decoration:underline;text-underline-offset:4px">前往 2026 丙午年谢太岁 →</a></p>
+    <p style="margin:12px auto 0;max-width:680px;font-size:13.5px;color:var(--muted)">🗓️ <strong>什么时候安／谢太岁？</strong>冬至后至立春前宜先<strong>谢太岁</strong>答谢旧年护佑 → <a href="../gratitude/" style="color:var(--gold);text-decoration:underline;text-underline-offset:4px">前往 2026 丙午年谢太岁 →</a><br>立春（2027/2/4）后至正月宜<strong>安太岁</strong>祈福迎新。</p>
   </section>
 
   <div class="steps-bar" id="stepsBar" role="tablist" aria-label="安太岁仪轨步骤">

@@ -144,6 +144,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .lamp-card:hover,.lamp-card.on{border-color:var(--gold);background:rgba(217,183,106,.14);box-shadow:0 0 0 1px var(--gold) inset}
 .lamp-card b{display:block;font-size:15.5px;color:var(--gold);margin-bottom:3px}
 .lamp-card span{display:block;font-size:13.5px;color:var(--muted)}
+.lamp-card .o-seg,.lamp-card .o-sep{display:inline;white-space:nowrap}
 .o-thumb{width:38px;height:38px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
 .offer-group{margin-bottom:16px}
 .offer-group label{display:block;font-size:14px;color:var(--gold);font-weight:600;margin-bottom:8px}
@@ -168,8 +169,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
   .lamp-card span{font-size:12.5px;line-height:1.45}
   .o-chip{font-size:13px}
   .o-chip small{font-size:12px}
-  .o-sep{display:none}
-  .o-seg{display:block}
+  .lamp-card .o-sep,.o-sep{display:none}
+  .lamp-card .o-seg,.o-seg{display:block}
   html[data-big="1"] .o-sep{display:inline}
   html[data-big="1"] .o-seg{display:inline;white-space:nowrap}
   .o-thumb{width:34px;height:34px}
@@ -288,7 +289,7 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
 <div class="eyebrow">2026 丙午年・歲末謝太歲</div>
 <h1>謝過這一年的護佑</h1>
 <p>年頭求平安，年尾道一聲謝。<br>回望這一年，向值年太歲文哲大將軍說一聲感恩，<br>再從容迎接丁未年。</p>
-<p style="margin:12px auto 0;max-width:560px;font-size:13.5px;color:var(--muted)">🗓️ <strong>什麼時候謝／安太歲？</strong>冬至後至立春前宜<strong>謝太歲</strong>，感念這一年護佑；立春（2027/2/4）後至正月再<strong>安太歲</strong>迎新 → <a href="../blessing/" style="color:var(--gold);text-decoration:underline;text-underline-offset:4px">前往 2027 丁未年安太歲 →</a></p>
+<p style="margin:12px auto 0;max-width:680px;font-size:13.5px;color:var(--muted)">🗓️ <strong>什麼時候謝／安太歲？</strong>冬至後至立春前宜<strong>謝太歲</strong>，感念這一年護佑；<br>立春（2027/2/4）後至正月再<strong>安太歲</strong>迎新 → <a href="../blessing/" style="color:var(--gold);text-decoration:underline;text-underline-offset:4px">前往 2027 丁未年安太歲 →</a></p>
 </section>
 <div class="steps-bar" id="bar" style="grid-template-columns:repeat(3,1fr)">
 <button class="st-pill active" data-step="1"><b>1</b><span>點燈上香</span></button>
