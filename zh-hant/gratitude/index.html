@@ -136,18 +136,37 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .ritual-icon{font-size:44px;line-height:1.1;margin-bottom:10px}
 .ritual-status{font-size:15px;color:var(--gold);font-weight:600;margin-top:10px}
 .lamp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
-@media(max-width:520px){.lamp-grid{grid-template-columns:1fr}}
-.lamp-card{text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;cursor:pointer;transition:all .2s}
+.lamp-card{display:flex;align-items:center;gap:10px;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;cursor:pointer;transition:all .2s}
 .lamp-card:hover,.lamp-card.on{border-color:var(--gold);background:rgba(217,183,106,.14);box-shadow:0 0 0 1px var(--gold) inset}
 .lamp-card b{display:block;font-size:15.5px;color:var(--gold);margin-bottom:3px}
 .lamp-card span{display:block;font-size:13.5px;color:var(--muted)}
+.o-thumb{width:38px;height:38px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
 .offer-group{margin-bottom:16px}
 .offer-group label{display:block;font-size:14px;color:var(--gold);font-weight:600;margin-bottom:8px}
 .offer-chips{display:flex;flex-wrap:wrap;gap:8px}
-.o-chip{padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text2);font:inherit;font-size:13.5px;cursor:pointer;text-align:left;transition:all .2s}
+.o-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text2);font:inherit;font-size:13.5px;cursor:pointer;text-align:left;transition:all .2s}
 .o-chip small{display:block;font-size:11.5px;color:var(--faint)}
 .o-chip.on{border-color:var(--gold);background:rgba(217,183,106,.16);color:var(--gold)}
 .o-chip.on small{color:var(--text2)}
+.altar-stage-inner{position:relative;width:100%;height:100%;transition:transform .45s cubic-bezier(.22,1,.36,1);transform-origin:50% 82%}
+.altar-zoom-btn,.sticky-offer-bar{display:none}
+@media(max-width:760px){
+  .altar-wrap.m-zoom .altar-img{aspect-ratio:4/3;object-position:50% 60%}
+  .altar-wrap.m-zoom .altar-stage-inner{transform:scale(1.56)}
+  .altar-zoom-btn{display:inline-flex;align-items:center;gap:4px;position:absolute;right:10px;top:10px;z-index:8;padding:5px 11px;border-radius:999px;background:rgba(13,19,34,.82);border:1px solid rgba(240,210,143,.58);color:#F0D28F;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(8px)}
+  .lamp-grid,.offer-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .lamp-card,.o-chip{padding:8px;gap:6px}
+  .lamp-card b{font-size:13px;margin-bottom:1px}
+  .lamp-card span{font-size:11px;line-height:1.35}
+  .o-chip{font-size:12.5px}
+  .o-chip small{font-size:10.5px}
+  .o-thumb{width:34px;height:34px}
+  .sticky-offer-bar{position:sticky;top:64px;z-index:30;margin:10px 0 0;padding:7px 11px;border-radius:14px;background:rgba(13,19,34,.92);border:1px solid rgba(240,210,143,.45);backdrop-filter:blur(10px);align-items:center;justify-content:space-between;gap:8px;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+  .sticky-offer-bar.show{display:flex}
+  .sticky-offer-thumbs{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#E9D4A2}
+  .sticky-offer-thumbs img{width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+  .sticky-back-btn{padding:4px 10px;border-radius:999px;border:1px solid rgba(240,210,143,.6);background:transparent;color:#F0D28F;font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+}
 .altar-tray{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);display:none;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(19,35,61,.78);border:1px solid rgba(240,210,143,.5);color:#FFF8EC;font-size:13.5px;backdrop-filter:blur(10px);white-space:nowrap;pointer-events:none}
 .altar-wrap.incensed .altar-tray{display:inline-flex;animation:fadeIn .4s ease}
 
@@ -248,7 +267,9 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 <button class="st-pill" data-step="2"><b>2</b><span>感恩留名</span></button>
 <button class="st-pill" data-step="3"><b>3</b><span>領感恩卡</span></button>
 </div>
-<div class="altar-wrap" id="altarStage">
+<div class="altar-wrap m-zoom" id="altarStage">
+<button type="button" class="altar-zoom-btn" id="altarZoomBtn">🔭 切回全景</button>
+<div class="altar-stage-inner">
 <img class="altar-img" src="../../img/art/wenzhe-dian.jpg?v=3" alt="太歲殿 文哲大將軍" width="1280" height="720">
 <div class="altar-desk" id="altarDesk" aria-live="polite">
   <div class="desk-item" id="deskCandleL" hidden></div>
@@ -257,8 +278,10 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
   <div class="desk-item" id="deskFlower" hidden></div>
   <div class="desk-item" id="deskCandleR" hidden></div>
 </div>
+</div>
 <div class="altar-caption"><span class="altar-tag">丙午年值年太歲・文哲大將軍</span><span class="altar-tag" id="altarStatus">歲末謝太歲</span></div>
 </div>
+<div class="sticky-offer-bar" id="stickyOfferBar"><div class="sticky-offer-thumbs" id="stickyOfferThumbs"></div><button type="button" class="sticky-back-btn" onclick="document.getElementById('altarStage').scrollIntoView({behavior:'smooth',block:'center'})">↑ 看神案</button></div>
 <section class="panel">
 <div class="step-pane active" id="pane1">
 <h2>第一步：點燈供奉・上香三拜</h2>
@@ -347,6 +370,18 @@ function renderDesk(){
     var el=$(it.id);el.hidden=false;el.innerHTML='<img src="'+(OFFER_IMG[it.v]||'')+'" alt="'+it.v+'">'+(it.n?'':'<span class="desk-lbl">'+it.v.replace(/^[^\s]+\s/,'')+'</span>');
   });
   $('altarStatus').textContent=ofr.lamp+' · '+ofr.fruit.replace(/^[^\s]+\s/,'');
+  var st=$('stickyOfferThumbs');if(st){st.innerHTML=[LAMP_IMG[ofr.lamp],OFFER_IMG[ofr.candle],OFFER_IMG[ofr.flower],OFFER_IMG[ofr.fruit]].map(function(s){return '<img src="'+s+'" alt="">'}).join('')+'<span>已供奉</span>';}
+}
+[].forEach.call(document.querySelectorAll('#lampGrid .lamp-card'),function(b){
+  var s=LAMP_IMG[b.dataset.lamp];if(s){b.innerHTML='<img class="o-thumb" src="'+s+'" alt=""><div>'+b.innerHTML+'</div>';}
+});
+[].forEach.call(document.querySelectorAll('.offer-chips .o-chip'),function(b){
+  var s=OFFER_IMG[b.dataset.val];if(s){b.innerHTML='<img class="o-thumb" src="'+s+'" alt=""><div>'+b.innerHTML+'</div>';}
+});
+var zb=$('altarZoomBtn'),stEl=$('altarStage');
+if(zb&&stEl){zb.onclick=function(){var z=stEl.classList.toggle('m-zoom');zb.textContent=z?'🔭 切回全景':'🔍 近看供桌';};}
+if('IntersectionObserver' in window&&stEl&&$('stickyOfferBar')){
+  new IntersectionObserver(function(es){$('stickyOfferBar').classList.toggle('show',!es[0].isIntersecting);},{threshold:0.1}).observe(stEl);
 }
 function renderWen(){
   var ot=ofr.candle.replace(/^[^\s]+\s/,'')+'、'+ofr.flower.replace(/^[^\s]+\s/,'')+'、'+ofr.fruit.replace(/^[^\s]+\s/,'');
