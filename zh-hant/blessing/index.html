@@ -160,10 +160,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
   .lamp-grid,.offer-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .lamp-card{gap:6px;padding:10px 8px}.lamp-card span{overflow-wrap:anywhere}
   .lamp-card,.o-chip{padding:8px;gap:6px}
-  .lamp-card b{font-size:13px;margin-bottom:1px}
-  .lamp-card span{font-size:11px;line-height:1.35}
-  .o-chip{font-size:12.5px}
-  .o-chip small{font-size:10.5px}
+  .lamp-card b{font-size:14px;margin-bottom:2px}
+  .lamp-card span{font-size:12.5px;line-height:1.45}
+  .o-chip{font-size:13px}
+  .o-chip small{font-size:12px}
   .o-thumb{width:34px;height:34px}
   .pinned-altar{display:block;position:fixed;top:62px;left:0;right:0;z-index:40;background:rgba(11,22,40,.96);border-bottom:1px solid rgba(217,183,106,.45);box-shadow:0 12px 28px rgba(0,0,0,.55);padding:6px 12px 8px;transform:translateY(-120%);opacity:0;pointer-events:none;transition:transform .28s ease,opacity .22s ease;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   .pinned-altar.show{transform:translateY(0);opacity:1;pointer-events:auto}
@@ -263,6 +263,13 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 }
 .priv-note{margin-bottom:0}
 .foot{padding-bottom:40px}
+
+html[data-big="1"]{--muted:#ECE4D6;--faint:#D5CCBE}
+html[data-big="1"][data-theme="light"]{--muted:#3A3226;--faint:#524838}
+html[data-big="1"] main p,html[data-big="1"] main li,html[data-big="1"] main dd,html[data-big="1"] main dt,html[data-big="1"] main .sub,html[data-big="1"] main .lead{font-size:18.5px!important;line-height:1.8!important}
+html[data-big="1"] main .o-chip,html[data-big="1"] main .lamp-card span,html[data-big="1"] main .o-chip small,html[data-big="1"] main .z-note,html[data-big="1"] main .t-card p,html[data-big="1"] main .ynote{font-size:15.5px!important;line-height:1.65!important}
+html[data-big="1"] main .lamp-card b,html[data-big="1"] main .t-card b,html[data-big="1"] main .field label{font-size:17.5px!important}
+html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-columns:1fr!important}
 </style>
 </head>
 <body>
@@ -998,5 +1005,5 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
   (function(){var m=document.querySelector('main');if(!m||!document.createTreeWalker)return;var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT,null),ns=[],n;while(n=w.nextNode()){var p=n.parentNode;if(p&&p.nodeName!=='SCRIPT'&&p.nodeName!=='STYLE'&&p.nodeName!=='OPTION'&&p.nodeName!=='TEXTAREA'&&!(p.style&&p.style.whiteSpace==='nowrap')&&n.nodeValue.indexOf('（')>=0)ns.push(n)}ns.forEach(function(t){var f=document.createDocumentFragment();t.nodeValue.split(/(（[^）]{1,10}）|（[^）\s]{1,4})/g).forEach(function(s){if(!s)return;if(s[0]==='（'){var sp=document.createElement('span');sp.style.whiteSpace='nowrap';sp.textContent=s;f.appendChild(sp)}else{f.appendChild(document.createTextNode(s))}});t.parentNode.replaceChild(f,t)})})();
 })();
 </script>
-</body>
+<script>/*ybz-bigfont*/(function(){var r=document.documentElement,k="ybz_big";function sync(on){r.setAttribute("data-big",on?"1":"0");var b=document.getElementById("bigFontBtn");if(b){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"A 標準":"A+ 大字";}}if(localStorage.getItem(k)==="1")r.setAttribute("data-big","1");var tb=document.getElementById("themeBtn"),ct=document.querySelector("header .ctrls, header nav:not(.dnav)");if(tb||ct){var b=document.createElement("button");b.type="button";b.id="bigFontBtn";b.className="chip";b.title="切換標準／大字";b.onclick=function(){var on=r.getAttribute("data-big")!=="1";localStorage.setItem(k,on?"1":"0");sync(on);};if(tb&&tb.parentNode)tb.parentNode.insertBefore(b,tb);else if(ct)ct.insertBefore(b,ct.firstChild);sync(r.getAttribute("data-big")==="1");}})();</script></body>
 </html>
