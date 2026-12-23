@@ -81,9 +81,6 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .altar-sunbeam{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(255,244,214,.28),rgba(255,220,150,.08) 55%,transparent 80%);mix-blend-mode:screen}
 .altar-glow{position:absolute;inset:0;pointer-events:none;opacity:.35;transition:opacity 1s ease;background:radial-gradient(circle at 50% 56%,rgba(255,214,130,.38),rgba(242,160,60,.12) 48%,transparent 74%)}
 .altar-wrap.lit .altar-glow{opacity:1;animation:haloPulse 4s ease-in-out infinite}
-.altar-wrap[data-tone="wenchang"] .altar-glow{background:radial-gradient(circle at 50% 56%,rgba(127,220,190,.42),rgba(80,180,160,.14) 48%,transparent 74%)}
-.altar-wrap[data-tone="wealth"] .altar-glow{background:radial-gradient(circle at 50% 56%,rgba(255,220,90,.48),rgba(235,170,40,.16) 48%,transparent 74%)}
-.altar-wrap[data-tone="love"] .altar-glow{background:radial-gradient(circle at 50% 56%,rgba(255,155,165,.42),rgba(220,90,110,.14) 48%,transparent 74%)}
 .altar-desk{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2.2vw,20px);pointer-events:none;max-width:94%}
 .desk-item{display:flex;flex-direction:column;align-items:center;gap:4px;animation:deskPop .45s cubic-bezier(.22,1,.36,1)}
 .desk-item svg{width:clamp(50px,7.2vw,72px);height:clamp(50px,7.2vw,72px);filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
