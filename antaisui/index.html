@@ -84,9 +84,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .altar-wrap[data-tone="wenchang"] .altar-glow{background:radial-gradient(circle at 50% 56%,rgba(127,220,190,.42),rgba(80,180,160,.14) 48%,transparent 74%)}
 .altar-wrap[data-tone="wealth"] .altar-glow{background:radial-gradient(circle at 50% 56%,rgba(255,220,90,.48),rgba(235,170,40,.16) 48%,transparent 74%)}
 .altar-wrap[data-tone="love"] .altar-glow{background:radial-gradient(circle at 50% 56%,rgba(255,155,165,.42),rgba(220,90,110,.14) 48%,transparent 74%)}
-.altar-desk{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.8vw,16px);pointer-events:none;max-width:94%}
-.desk-item{display:flex;flex-direction:column;align-items:center;gap:3px;animation:deskPop .45s cubic-bezier(.22,1,.36,1)}
-.desk-item svg{width:clamp(36px,5.6vw,54px);height:clamp(36px,5.6vw,54px);filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+.altar-desk{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2.2vw,20px);pointer-events:none;max-width:94%}
+.desk-item{display:flex;flex-direction:column;align-items:center;gap:4px;animation:deskPop .45s cubic-bezier(.22,1,.36,1)}
+.desk-item svg{width:clamp(50px,7.2vw,72px);height:clamp(50px,7.2vw,72px);filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
+#deskLamp svg{width:clamp(66px,9.5vw,94px);height:clamp(66px,9.5vw,94px);filter:drop-shadow(0 0 18px rgba(255,215,130,.6)) drop-shadow(0 8px 16px rgba(0,0,0,.55))}
 .desk-lbl{padding:2px 8px;border-radius:999px;background:rgba(15,24,42,.82);border:1px solid rgba(240,210,143,.55);color:#FFF8EC;font-size:clamp(10px,1.4vw,11.5px);white-space:nowrap;backdrop-filter:blur(6px)}
 @keyframes deskPop{from{opacity:0;transform:translateY(10px) scale(.86)}to{opacity:1;transform:none}}
 @media(max-width:520px){.altar-desk{bottom:11%;gap:5px}.desk-lbl{padding:1px 6px}}
@@ -177,7 +178,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 
 /* Talisman Preview & Offering */
 .talisman-wrap{text-align:center;margin:10px 0 24px}
-.talisman-wrap canvas{max-width:300px;width:100%;height:auto;border-radius:18px;border:1px solid var(--line2);box-shadow:0 16px 44px rgba(0,0,0,.4),0 0 34px rgba(217,183,106,.22);transition:transform .4s ease,box-shadow .4s ease;animation:talismanIn .7s cubic-bezier(.2,.8,.2,1)}
+.wp-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.wp-tab{padding:8px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--text2);font:inherit;font-size:13.5px;cursor:pointer;transition:all .2s}
+.wp-tab.on{background:var(--gold);border-color:var(--gold);color:var(--on-gold);font-weight:700}
+.talisman-wrap canvas{max-width:280px;width:100%;height:auto;border-radius:22px;border:1px solid var(--line2);box-shadow:0 16px 44px rgba(0,0,0,.4),0 0 34px rgba(217,183,106,.22);transition:transform .4s ease,box-shadow .4s ease;animation:talismanIn .7s cubic-bezier(.2,.8,.2,1)}
 .talisman-wrap canvas:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 22px 54px rgba(0,0,0,.48),0 0 46px rgba(217,183,106,.35)}
 @keyframes talismanIn{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.altar-motes,.altar-incense span{animation:none!important}.altar-img,.talisman-wrap canvas{transition:none!important;animation:none!important}}
@@ -234,13 +238,12 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
     <div class="altar-glow"></div>
     <div class="altar-motes" aria-hidden="true"><i style="left:16%;--d:8s;--dl:-2s;--dx:12px"></i><i style="left:28%;--d:10s;--dl:-5s;--dx:-14px"></i><i style="left:42%;--d:9s;--dl:-1s;--dx:18px"></i><i style="left:58%;--d:11s;--dl:-6s;--dx:-10px"></i><i style="left:72%;--d:8.5s;--dl:-3s;--dx:15px"></i><i style="left:84%;--d:10.5s;--dl:-4s;--dx:-16px"></i></div>
     <div class="altar-incense"><span></span><span></span><span></span></div>
-    <div class="altar-desk" id="altarDesk" aria-live="polite">
+    <div class="altar-desk" id="altarDesk" aria-live="polite" style="display:none">
       <div class="desk-item" id="deskLamp" hidden></div>
       <div class="desk-item" id="deskCandle" hidden></div>
       <div class="desk-item" id="deskFlower" hidden></div>
       <div class="desk-item" id="deskFruit" hidden></div>
     </div>
-    <div class="altar-tray" id="altarTray" style="display:none"></div>
     <div class="altar-caption">
       <span class="altar-tag">丁未年值年太岁・缪丙星君</span>
       <span class="altar-tag" id="altarStatus">仪轨准备就绪</span>
@@ -401,12 +404,17 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 
     <!-- Step 8 -->
     <div class="step-pane" id="pane8">
-      <h2>礼成：领取你的 2027 平安守护符</h2>
-      <p class="sub">愿缪丙大将军护佑你 2027 丁未年逢凶化吉、出入平安、心定神安。你可以下载保存下方平安符作为手机壁纸或纪念。</p>
+      <h2>礼成：领取你的 2027 专属壁纸与平安符</h2>
+      <p class="sub">愿缪丙大将军护佑你 2027 丁未年逢凶化吉、出入平安。挑选你喜欢的 24K 金箔款式，免费下载设为手机锁屏壁纸（上方已为你留出时钟空间）。</p>
       <div class="talisman-wrap">
-        <canvas id="talismanCanvas" width="600" height="960"></canvas>
+        <div class="wp-tabs" id="wpTabs">
+          <button type="button" class="wp-tab on" data-wp="lotus">🪷 玄夜金莲壁纸</button>
+          <button type="button" class="wp-tab" data-wp="koi">🐟 朱砂金山锦鲤</button>
+          <button type="button" class="wp-tab" data-wp="card">📜 典藏平安符卡</button>
+        </div>
+        <canvas id="talismanCanvas" width="1080" height="2340"></canvas>
         <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
-          <button class="btn solid" type="button" onclick="downloadTalisman()">⬇ 保存平安符图片（PNG）</button>
+          <button class="btn solid" id="dlBtn" type="button" onclick="downloadTalisman()">⬇ 保存手机锁屏壁纸（PNG）</button>
           <button class="btn" type="button" onclick="resetForFamily()">👨‍👩‍👧 帮家人再安一次</button>
           <button class="btn" type="button" id="shareBtn" onclick="copyShare()">🔗 复制链接分享给亲友</button>
         </div>
@@ -493,7 +501,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
      habits:['主动分享自己的近况与专长，让人知道你在做什么','重要事情定下时间表，避免拖延','多孝顺陪伴长辈，家和自然万事兴'],
      months:'农历二月、六月贵人运旺；农历四月（巳月）行程多，注意精力分配。'}
   ];
-  var state={step:1,zodiac:'羊',zStatus:'值太岁',lamp:false,lampName:'莲花平安灯',candle:'🕯️ 赤金莲花烛台',flower:'🪷 清雅白粉莲花',fruit:'🍊 大吉大利（金柑）',incense:false,sealed:false,bows:0,sound:true};
+  var state={step:1,zodiac:'羊',zStatus:'值太岁',lamp:false,lampName:'莲花平安灯',candle:'🕯️ 赤金莲花烛台',flower:'🪷 清雅白粉莲花',fruit:'🍊 大吉大利（金柑）',incense:false,sealed:false,bows:0,sound:true,wp:'lotus'};
 
   // Web Audio gentle temple bell
   var actx=null;
@@ -575,50 +583,125 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
       '<ul class="guide-list">'+z.habits.map(function(h){return '<li>'+h+'</li>'}).join('')+'</ul>'+
       '<div class="guide-months"><strong style="color:var(--gold)">留意月份：</strong>'+z.months+'</div>';
   }
+  var WP_IMGS={lotus:null,koi:null};
   function drawTalisman(){
     var c=document.getElementById('talismanCanvas'),x=c.getContext('2d'),d=getFormSummary(),z=getZodiacObj();
+    if(state.wp==='card'){
+      c.width=600;c.height=960;
+      drawCardTalisman(c,x,d,z);
+      return;
+    }
+    c.width=1080;c.height=2340;
+    var src=state.wp==='koi'?'../img/art/wp-koi.jpg':'../img/art/wp-lotus.jpg';
+    var img=WP_IMGS[state.wp];
+    if(!img){
+      img=new Image();img.onload=function(){WP_IMGS[state.wp]=img;drawWallpaper(c,x,d,z,img)};img.src=src;
+      x.fillStyle=state.wp==='koi'?'#240C10':'#0B1628';x.fillRect(0,0,1080,2340);
+    }else{
+      drawWallpaper(c,x,d,z,img);
+    }
+  }
+  function drawWallpaper(c,x,d,z,img){
+    var sc=Math.max(1080/img.width,2340/img.height),w=img.width*sc,h=img.height*sc;
+    x.drawImage(img,(1080-w)/2,(2340-h)/2,w,h);
+    // Frosted luxury medallion plaque positioned cleanly below phone lockscreen clock
+    var bx=130,by=660,bw=820,bh=450,r=36;
+    x.save();
+    x.beginPath();x.moveTo(bx+r,by);x.arcTo(bx+bw,by,bx+bw,by+bh,r);x.arcTo(bx+bw,by+bh,bx,by+bh,r);x.arcTo(bx,by+bh,bx,by,r);x.arcTo(bx,by,bx+bw,by,r);x.closePath();
+    x.fillStyle=state.wp==='koi'?'rgba(28,10,14,0.72)':'rgba(11,22,40,0.72)';x.fill();
+    x.strokeStyle='rgba(217,183,106,0.75)';x.lineWidth=3;x.stroke();
+    x.restore();
+    // Gold emblem circle
+    x.strokeStyle='rgba(217,183,106,0.85)';x.lineWidth=2.5;
+    x.beginPath();x.arc(540,762,54,0,Math.PI*2);x.stroke();
+    x.fillStyle='#F0D28F';x.font='bold 52px "LXGW WenKai", "Noto Serif SC", serif';x.textAlign='center';
+    x.fillText('安',540,781);
+    x.fillStyle='#D9B76A';x.font='bold 30px "Noto Serif SC", serif';
+    x.fillText('2027 丁未年・缪丙大将军护佑',540,860);
+    x.fillStyle='#FFF6E6';x.font='28px "Noto Sans SC", sans-serif';
+    x.fillText('福主：'+d.name+'  ·  属'+state.zodiac+'（'+state.zStatus+'）',540,916);
+    x.fillStyle='#E9D4A2';x.font='bold 28px "LXGW WenKai", "Noto Serif SC", serif';
+    x.fillText('心法：'+z.motto,540,968);
+    // Mini 2x2 Seal: 元亨利贞
+    x.strokeStyle='#D84A3E';x.lineWidth=2.5;x.strokeRect(496,996,88,88);
+    x.fillStyle='#D84A3E';x.font='bold 24px "Noto Serif SC", serif';
+    x.fillText('元  亨',540,1032);x.fillText('利  贞',540,1068);
+    // Subtle footer
+    x.fillStyle='rgba(240,210,143,0.72)';x.font='22px "Noto Sans SC", sans-serif';
+    x.fillText('yuanbazi.com ・ 元元八字命理',540,2260);
+  }
+  function drawCardTalisman(c,x,d,z){
     var g=x.createLinearGradient(0,0,0,960);
-    g.addColorStop(0,'#1B0D0E');g.addColorStop(0.5,'#2C1214');g.addColorStop(1,'#140B0C');
+    g.addColorStop(0,'#1D0E10');g.addColorStop(0.45,'#2E1418');g.addColorStop(1,'#140A0C');
     x.fillStyle=g;x.fillRect(0,0,600,960);
-    // Gold borders
+    // Subtle low-opacity Luopan / star-chart watermark pattern
+    x.save();x.translate(300,340);
+    x.strokeStyle='rgba(217,183,106,0.07)';x.lineWidth=1.5;
+    [135,175,218,258].forEach(function(r){x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.stroke()});
+    for(var i=0;i<24;i++){var a=i*Math.PI/12;x.beginPath();x.moveTo(Math.cos(a)*135,Math.sin(a)*135);x.lineTo(Math.cos(a)*258,Math.sin(a)*258);x.stroke()}
+    x.restore();
+    // Soft golden radial aura behind emblem
+    var rg=x.createRadialGradient(300,285,10,300,285,190);
+    rg.addColorStop(0,'rgba(217,183,106,0.20)');rg.addColorStop(1,'rgba(217,183,106,0)');
+    x.fillStyle=rg;x.fillRect(60,80,480,420);
+    // Gold borders + traditional corner ornaments
     x.strokeStyle='#D9B76A';x.lineWidth=4;x.strokeRect(24,24,552,912);
-    x.lineWidth=1.5;x.strokeRect(36,36,528,888);
+    x.lineWidth=1.2;x.strokeRect(36,36,528,888);
+    [[44,44,1,1],[556,44,-1,1],[44,916,1,-1],[556,916,-1,-1]].forEach(function(pt){
+      x.save();x.translate(pt[0],pt[1]);x.scale(pt[2],pt[3]);
+      x.strokeStyle='rgba(217,183,106,0.75)';x.lineWidth=2;
+      x.beginPath();x.moveTo(0,22);x.lineTo(0,0);x.lineTo(22,0);x.moveTo(8,22);x.lineTo(8,8);x.lineTo(22,8);x.stroke();
+      x.restore();
+    });
     // Top badge
     x.fillStyle='#D9B76A';x.font='bold 24px "Noto Serif SC", serif';x.textAlign='center';
-    x.fillText('2027 丁未年・安太岁平安符',300,96);
-    x.font='18px "Noto Sans SC", sans-serif';x.fillStyle='#E9D4A2';
-    x.fillText('值年太岁 缪丙大将军 护佑',300,134);
+    x.fillText('2027 丁未年・安太岁平安符',300,92);
+    x.font='17px "Noto Sans SC", sans-serif';x.fillStyle='#E9D4A2';
+    x.fillText('值年太岁 缪丙大将军 护佑',300,128);
     // Sacred emblem circle
-    x.strokeStyle='rgba(217,183,106,0.55)';x.lineWidth=2;
-    x.beginPath();x.arc(300,290,104,0,Math.PI*2);x.stroke();
-    x.beginPath();x.arc(300,290,88,0,Math.PI*2);x.stroke();
-    x.fillStyle='#D9B76A';x.font='bold 78px "LXGW WenKai", "Noto Serif SC", serif';
-    x.fillText('安',300,316);
+    x.strokeStyle='rgba(217,183,106,0.65)';x.lineWidth=2;
+    x.beginPath();x.arc(300,278,96,0,Math.PI*2);x.stroke();
+    x.strokeStyle='rgba(217,183,106,0.35)';x.lineWidth=1.2;
+    x.beginPath();x.arc(300,278,80,0,Math.PI*2);x.stroke();
+    x.fillStyle='#F0D28F';x.font='bold 76px "LXGW WenKai", "Noto Serif SC", serif';
+    x.fillText('安',300,304);
     // Blessing callout
     x.font='bold 34px "LXGW WenKai", "Noto Serif SC", serif';x.fillStyle='#FFF6E6';
-    x.fillText('岁岁平安・万事顺遂',300,468);
+    x.fillText('岁岁平安・万事顺遂',300,442);
     // Divider
-    x.strokeStyle='rgba(217,183,106,0.35)';x.beginPath();x.moveTo(90,508);x.lineTo(510,508);x.stroke();
+    x.strokeStyle='rgba(217,183,106,0.38)';x.beginPath();x.moveTo(90,480);x.lineTo(510,480);x.stroke();
     // User info
-    x.fillStyle='#E9D4A2';x.font='22px "Noto Sans SC", sans-serif';
-    x.fillText('福主：'+d.name,300,564);
-    x.fillText('生肖：属'+state.zodiac+'（'+state.zStatus+'）',300,608);
-    x.fillStyle='#D9B76A';x.font='20px "Noto Sans SC", sans-serif';
-    x.fillText('祈愿：'+d.wishes,300,656);
+    x.fillStyle='#E9D4A2';x.font='21px "Noto Sans SC", sans-serif';
+    x.fillText('福主：'+d.name,300,530);
+    x.fillText('生肖：属'+state.zodiac+'（'+state.zStatus+'）',300,570);
+    x.fillText('点灯：'+state.lampName,300,610);
+    x.fillStyle='#D9B76A';x.font='19px "Noto Sans SC", sans-serif';
+    x.fillText('祈愿：'+d.wishes,300,650);
     x.fillStyle='#FFF6E6';x.font='bold 20px "LXGW WenKai", "Noto Serif SC", serif';
-    x.fillText('心法：'+z.motto,300,694);
-    // Seal
-    x.strokeStyle='#D84A3E';x.lineWidth=3;x.strokeRect(245,726,110,110);
-    x.fillStyle='#D84A3E';x.font='bold 22px "Noto Serif SC", serif';
-    x.fillText('太岁护佑',300,774);x.fillText('元元敬礼',300,808);
+    x.fillText('心法：'+z.motto,300,690);
+    // Traditional 2x2 Seal: 元亨利贞
+    x.strokeStyle='#D84A3E';x.lineWidth=3.5;x.strokeRect(248,726,104,104);
+    x.lineWidth=1;x.strokeRect(253,731,94,94);
+    x.fillStyle='#D84A3E';x.font='bold 30px "Noto Serif SC", serif';
+    x.fillText('元  亨',300,768);x.fillText('利  贞',300,810);
     // Footer
-    x.fillStyle='rgba(233,212,162,0.65)';x.font='16px "Noto Sans SC", sans-serif';
-    x.fillText('yuanbazi.com ・ 元元八字命理',300,892);
+    x.fillStyle='rgba(233,212,162,0.68)';x.font='16px "Noto Sans SC", sans-serif';
+    x.fillText('yuanbazi.com ・ 元元八字命理',300,894);
   }
+
+  [].forEach.call(document.querySelectorAll('#wpTabs .wp-tab'),function(b){
+    b.onclick=function(){
+      [].forEach.call(document.querySelectorAll('#wpTabs .wp-tab'),function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      state.wp=b.getAttribute('data-wp');
+      document.getElementById('dlBtn').textContent=state.wp==='card'?'⬇ 保存平安符图片（PNG）':'⬇ 保存手机锁屏壁纸（PNG）';
+      drawTalisman();
+    };
+  });
 
   window.downloadTalisman=function(){
     var c=document.getElementById('talismanCanvas'),a=document.createElement('a');
-    a.download='2027-丁未年-安太岁平安符.png';
+    a.download=state.wp==='card'?'2027-丁未年-安太岁平安符.png':'2027-丁未年-太岁护佑锁屏壁纸.png';
     a.href=c.toDataURL('image/png');a.click();
   };
 
@@ -641,10 +724,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
   });
 
   var LAMP_SVG={
-    '莲花平安灯':{tone:'lotus',svg:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="54" rx="16" ry="4" fill="#B8862D"/><path d="M24 48h16l-3 6H27z" fill="#D9B76A"/><path d="M32 14c-8 10-12 20-6 30h12c6-10 2-20-6-30z" fill="#FFD1DC"/><path d="M20 26c-7 6-6 18 4 22l4-10c-2-5-4-9-8-12z" fill="#FF9EB5"/><path d="M44 26c7 6 6 18-4 22l-4-10c2-5 4-9 8-12z" fill="#FF9EB5"/><circle cx="32" cy="30" r="5" fill="#FFF7D6"/></svg>'},
-    '文昌智慧灯':{tone:'wenchang',svg:'<svg viewBox="0 0 64 64"><rect x="20" y="50" width="24" height="5" rx="2" fill="#D9B76A"/><path d="M24 36h16l-2 14H26z" fill="#46B89A"/><path d="M20 36h24l-4-8H24z" fill="#D9B76A"/><path d="M26 20h12l-2 8H28z" fill="#6FE0C2"/><path d="M22 20h20l-10-10z" fill="#F0D28F"/><circle cx="32" cy="34" r="4" fill="#FFFBE6"/></svg>'},
-    '琉璃招财灯':{tone:'wealth',svg:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="52" rx="18" ry="5" fill="#9A6B1A"/><path d="M14 34c4 12 32 12 36 0l-6-4c-6 4-18 4-24 0z" fill="#F5C443"/><ellipse cx="32" cy="30" rx="12" ry="7" fill="#FFE885"/><circle cx="32" cy="24" r="6" fill="#FFF9D6"/></svg>'},
-    '合和人缘灯':{tone:'love',svg:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="53" rx="16" ry="4" fill="#D9B76A"/><path d="M32 46C18 36 14 26 20 20c5-5 10-1 12 3 2-4 7-8 12-3 6 6 2 16-12 26z" fill="#E85A6B"/><circle cx="32" cy="31" r="5" fill="#FFE6B3"/></svg>'}
+    '莲花平安灯':{tone:'lotus',svg:'<svg viewBox="0 0 80 80"><defs><radialGradient id="lg1" cx="50%" cy="45%" r="50%"><stop offset="0%" stop-color="#FFFDF0"/><stop offset="55%" stop-color="#FFB7C5"/><stop offset="100%" stop-color="#D96B84"/></radialGradient><linearGradient id="lb1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9A6B1A"/><stop offset="50%" stop-color="#F5D78E"/><stop offset="100%" stop-color="#8C5E14"/></linearGradient></defs><ellipse cx="40" cy="70" rx="22" ry="5" fill="url(#lb1)"/><path d="M27 60h26l-4 10H31z" fill="url(#lb1)"/><path d="M16 44c-6 8-2 18 12 18l4-12c-4-4-10-6-16-6z" fill="#E87A90"/><path d="M64 44c6 8 2 18-12 18l-4-12c4-4 10-6 16-6z" fill="#E87A90"/><path d="M23 32c-6 10-4 22 9 28l6-16c-3-6-8-10-15-12z" fill="#FFA6B8"/><path d="M57 32c6 10 4 22-9 28l-6-16c3-6 8-10 15-12z" fill="#FFA6B8"/><path d="M40 14c-11 12-14 28-8 44h16c6-16 3-32-8-44z" fill="url(#lg1)"/><circle cx="40" cy="36" r="7" fill="#FFFDF5"/></svg>'},
+    '文昌智慧灯':{tone:'wenchang',svg:'<svg viewBox="0 0 80 80"><defs><linearGradient id="wg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B8FFF0"/><stop offset="50%" stop-color="#48C9A9"/><stop offset="100%" stop-color="#1E7A65"/></linearGradient><linearGradient id="wb1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#A67C2E"/><stop offset="50%" stop-color="#FCE59C"/><stop offset="100%" stop-color="#8A6218"/></linearGradient></defs><rect x="18" y="66" width="44" height="7" rx="3" fill="url(#wb1)"/><path d="M25 46h30l-3 20H28z" fill="url(#wg1)"/><path d="M19 46h42l-6-9H25z" fill="url(#wb1)"/><path d="M28 28h24l-2 9H30z" fill="url(#wg1)"/><path d="M22 28h36l-18-13z" fill="url(#wb1)"/><circle cx="40" cy="12" r="4" fill="#FCE59C"/><rect x="36" y="51" width="8" height="12" rx="2" fill="#FFFBE6"/><rect x="37" y="30" width="6" height="6" rx="1" fill="#FFFBE6"/></svg>'},
+    '琉璃招财灯':{tone:'wealth',svg:'<svg viewBox="0 0 80 80"><defs><radialGradient id="cg1" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#FFFDF0"/><stop offset="50%" stop-color="#FFD452"/><stop offset="100%" stop-color="#C88A16"/></radialGradient><linearGradient id="cb1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7A4E0D"/><stop offset="50%" stop-color="#D9A441"/><stop offset="100%" stop-color="#6B4208"/></linearGradient></defs><ellipse cx="40" cy="68" rx="24" ry="6" fill="url(#cb1)"/><path d="M26 58h28l-3 10H29z" fill="url(#cb1)"/><path d="M12 38c6 20 50 20 56 0l-9-6c-8 6-30 6-38 0z" fill="url(#cg1)"/><ellipse cx="40" cy="34" rx="18" ry="11" fill="#FFE680"/><circle cx="40" cy="27" r="9" fill="#FFFBE0"/></svg>'},
+    '合和人缘灯':{tone:'love',svg:'<svg viewBox="0 0 80 80"><defs><radialGradient id="hg1" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#FFE6EB"/><stop offset="50%" stop-color="#F0566E"/><stop offset="100%" stop-color="#9E1B32"/></radialGradient><linearGradient id="hb1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9A6B1A"/><stop offset="50%" stop-color="#F5D78E"/><stop offset="100%" stop-color="#8C5E14"/></linearGradient></defs><path d="M40 6v8" stroke="#F5D78E" stroke-width="3"/><rect x="26" y="14" width="28" height="6" rx="3" fill="url(#hb1)"/><ellipse cx="40" cy="38" rx="22" ry="19" fill="url(#hg1)" stroke="#F5D78E" stroke-width="2"/><path d="M40 19v38M25 23c-5 10-5 20 0 30M55 23c5 10 5 20 0 30" stroke="rgba(245,215,142,.6)" stroke-width="1.5" fill="none"/><rect x="28" y="56" width="24" height="6" rx="3" fill="url(#hb1)"/><path d="M35 62l-2 12M40 62v14M45 62l2 12" stroke="#E84A5F" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="38" r="7" fill="#FFF5D6"/></svg>'}
   };
   var OFFER_SVG={
     '🕯️ 赤金莲花烛台':'<svg viewBox="0 0 64 64"><rect x="14" y="50" width="12" height="5" rx="2" fill="#D9B76A"/><rect x="38" y="50" width="12" height="5" rx="2" fill="#D9B76A"/><rect x="17" y="28" width="6" height="22" rx="2" fill="#C8322A"/><rect x="41" y="28" width="6" height="22" rx="2" fill="#C8322A"/><path d="M20 14c-3 5-3 10 0 12 3-2 3-7 0-12z" fill="#FFD166"/><path d="M44 14c-3 5-3 10 0 12 3-2 3-7 0-12z" fill="#FFD166"/></svg>',
@@ -696,7 +779,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 
   function updateOfferPreview(){
     document.getElementById('offerPreview').textContent='供桌组合：'+state.candle+' ＋ '+state.flower+' ＋ '+state.fruit;
-    renderDeskOfferings();
+    document.getElementById('altarStatus').textContent=state.lampName+' · '+state.fruit.replace(/^[^\s]+\s/,'');
   }
   [].forEach.call(document.querySelectorAll('.offer-chips'),function(grp){
     var k=grp.getAttribute('data-kind');
