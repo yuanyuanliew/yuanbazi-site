@@ -81,7 +81,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .altar-sunbeam{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(255,244,214,.28),rgba(255,220,150,.08) 55%,transparent 80%);mix-blend-mode:screen}
 .altar-glow{position:absolute;inset:0;pointer-events:none;opacity:.35;transition:opacity 1s ease;background:radial-gradient(circle at 50% 56%,rgba(255,214,130,.38),rgba(242,160,60,.12) 48%,transparent 74%)}
 .altar-wrap.lit .altar-glow{opacity:1;animation:haloPulse 4s ease-in-out infinite}
-.altar-desk{position:absolute;left:50%;bottom:8.8%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(3px,.85vw,10px);pointer-events:none;width:36%;max-width:36%}
+.altar-desk{position:absolute;left:50%;bottom:6.2%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(3px,.85vw,10px);pointer-events:none;width:36%;max-width:36%}
 .desk-item{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;animation:deskPop .45s cubic-bezier(.22,1,.36,1)}
 .desk-item[hidden]{display:none}
 .desk-item img{height:clamp(28px,5.2vw,66px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.68))}
@@ -468,8 +468,12 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
       </div>
       <div class="talisman-wrap">
         <div class="wp-tabs" id="wpTabs">
-          <button type="button" class="wp-tab on" data-wp="lotus">🪷 玄夜金莲壁纸</button>
-          <button type="button" class="wp-tab" data-wp="koi">🐟 朱砂金山锦鲤</button>
+          <button type="button" class="wp-tab on" data-wp="lotus">🪷 玄夜金莲</button>
+          <button type="button" class="wp-tab" data-wp="koi">🐟 朱砂锦鲤</button>
+          <button type="button" class="wp-tab" data-wp="mountain">⛰️ 日照金山</button>
+          <button type="button" class="wp-tab" data-wp="peony">🌸 墨韵牡丹</button>
+          <button type="button" class="wp-tab" data-wp="pine">🌲 金叶迎松</button>
+          <button type="button" class="wp-tab" data-wp="sail">⛵ 一帆风顺</button>
           <button type="button" class="wp-tab" data-wp="card">📜 典藏平安符卡</button>
         </div>
         <canvas id="talismanCanvas" width="1080" height="2340"></canvas>
@@ -654,7 +658,15 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
       '<ul class="guide-list">'+z.habits.map(function(h){return '<li>'+h+'</li>'}).join('')+'</ul>'+
       '<div class="guide-months"><strong style="color:var(--gold)">留意月份：</strong>'+z.months+'</div>';
   }
-  var WP_IMGS={lotus:null,koi:null};
+  var WP_CONF={
+    lotus:{src:'../img/art/wp-lotus.jpg',bg:'#0B1628',plaque:'rgba(11,22,40,0.72)'},
+    koi:{src:'../img/art/wp-koi.jpg',bg:'#240C10',plaque:'rgba(28,10,14,0.72)'},
+    mountain:{src:'../img/art/wp-mountain.jpg',bg:'#141518',plaque:'rgba(18,18,22,0.74)'},
+    peony:{src:'../img/art/wp-peony.jpg',bg:'#200B14',plaque:'rgba(32,11,20,0.74)'},
+    pine:{src:'../img/art/wp-pine.jpg',bg:'#0D1D18',plaque:'rgba(13,29,24,0.74)'},
+    sail:{src:'../img/art/wp-sail.jpg',bg:'#0B1828',plaque:'rgba(11,24,40,0.74)'}
+  };
+  var WP_IMGS={};
   function drawTalisman(){
     var c=document.getElementById('talismanCanvas'),x=c.getContext('2d'),d=getFormSummary(),z=getZodiacObj();
     if(state.wp==='card'){
@@ -663,23 +675,24 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
       return;
     }
     c.width=1080;c.height=2340;
-    var src=state.wp==='koi'?'../img/art/wp-koi.jpg':'../img/art/wp-lotus.jpg';
+    var cfg=WP_CONF[state.wp]||WP_CONF.lotus;
     var img=WP_IMGS[state.wp];
     if(!img){
-      var k=state.wp;img=new Image();img.onload=function(){WP_IMGS[k]=img;if(state.wp===k)drawWallpaper(c,x,d,z,img)};img.src=src;
-      x.fillStyle=state.wp==='koi'?'#240C10':'#0B1628';x.fillRect(0,0,1080,2340);
+      var k=state.wp;img=new Image();img.onload=function(){WP_IMGS[k]=img;if(state.wp===k)drawWallpaper(c,x,d,z,img)};img.src=cfg.src;
+      x.fillStyle=cfg.bg;x.fillRect(0,0,1080,2340);
     }else{
       drawWallpaper(c,x,d,z,img);
     }
   }
   function drawWallpaper(c,x,d,z,img){
+    var cfg=WP_CONF[state.wp]||WP_CONF.lotus;
     var sc=Math.max(1080/img.width,2340/img.height),w=img.width*sc,h=img.height*sc;
     x.drawImage(img,(1080-w)/2,(2340-h)/2,w,h);
     // Frosted luxury medallion plaque positioned cleanly below phone lockscreen clock
     var bx=130,by=660,bw=820,bh=450,r=36;
     x.save();
     x.beginPath();x.moveTo(bx+r,by);x.arcTo(bx+bw,by,bx+bw,by+bh,r);x.arcTo(bx+bw,by+bh,bx,by+bh,r);x.arcTo(bx,by+bh,bx,by,r);x.arcTo(bx,by,bx+bw,by,r);x.closePath();
-    x.fillStyle=state.wp==='koi'?'rgba(28,10,14,0.72)':'rgba(11,22,40,0.72)';x.fill();
+    x.fillStyle=cfg.plaque;x.fill();
     x.strokeStyle='rgba(217,183,106,0.75)';x.lineWidth=3;x.stroke();
     x.restore();
     // Gold emblem circle
