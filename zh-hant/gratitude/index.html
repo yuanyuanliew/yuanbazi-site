@@ -402,12 +402,12 @@ function renderDesk(){
 });
 var zb=$('altarZoomBtn'),stEl=$('altarStage'),paEl=$('pinnedAltar'),altarOut=false;
 if(zb&&stEl){zb.onclick=function(){var z=stEl.classList.toggle('m-zoom');zb.textContent=z?'🔭 切回全景':'🔍 近看供桌';};}
-function syncPinned(){if(!paEl)return;var hd=document.querySelector('header');if(hd)paEl.style.top=hd.offsetHeight+'px';var onStep1=$('pane1').classList.contains('active');paEl.classList.toggle('show',altarOut&&onStep1);}
+function syncPinned(){if(!paEl||!stEl)return;var hd=document.querySelector('header'),hh=hd?hd.offsetHeight:62;paEl.style.top=hh+'px';var out=stEl.getBoundingClientRect().bottom<=hh+8;var onStep1=$('pane1').classList.contains('active');paEl.classList.toggle('show',out&&onStep1);}
 if($('pinCollapseBtn'))$('pinCollapseBtn').onclick=function(){paEl.classList.add('collapsed');};
 if($('pinExpandBtn'))$('pinExpandBtn').onclick=function(){paEl.classList.remove('collapsed');};
-if('IntersectionObserver' in window&&stEl&&paEl){
-  new IntersectionObserver(function(es){altarOut=!es[0].isIntersecting;syncPinned();},{threshold:0.05}).observe(stEl);
-}
+window.addEventListener('scroll',syncPinned,{passive:true});
+window.addEventListener('resize',syncPinned);
+syncPinned();
 function renderWen(){
   var ot=ofr.candle.replace(/^[^\s]+\s/,'')+'、'+ofr.flower.replace(/^[^\s]+\s/,'')+'、'+ofr.fruit.replace(/^[^\s]+\s/,'');
   $('wen').textContent='福主'+who()+(zod?'，屬'+zod:'')+'。丙午年蒙文哲大將軍護佑，今歲末敬設'+ot+'並點亮「'+ofr.lamp+'」，誠心拜謝：感恩'+thanks().join('、')+'。願善念常在，從容迎接丁未年。';

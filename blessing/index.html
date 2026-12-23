@@ -926,13 +926,13 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
   });
   var zb=document.getElementById('altarZoomBtn'),stEl=document.getElementById('altarStage'),paEl=document.getElementById('pinnedAltar'),altarOut=false;
   if(zb&&stEl){zb.onclick=function(){var z=stEl.classList.toggle('m-zoom');zb.textContent=z?'🔭 切回全景':'🔍 近看供桌';};}
-  function syncPinned(){if(!paEl)return;var hd=document.querySelector('header');if(hd)paEl.style.top=hd.offsetHeight+'px';paEl.classList.toggle('show',altarOut&&(state.step===4||state.step===5));}
+  function syncPinned(){if(!paEl||!stEl)return;var hd=document.querySelector('header'),hh=hd?hd.offsetHeight:62;paEl.style.top=hh+'px';var out=stEl.getBoundingClientRect().bottom<=hh+8;paEl.classList.toggle('show',out&&(state.step===4||state.step===5));}
   var cBtn=document.getElementById('pinCollapseBtn'),eBtn=document.getElementById('pinExpandBtn');
   if(cBtn)cBtn.onclick=function(){paEl.classList.add('collapsed');};
   if(eBtn)eBtn.onclick=function(){paEl.classList.remove('collapsed');};
-  if('IntersectionObserver' in window&&stEl&&paEl){
-    new IntersectionObserver(function(es){altarOut=!es[0].isIntersecting;syncPinned();},{threshold:0.05}).observe(stEl);
-  }
+  window.addEventListener('scroll',syncPinned,{passive:true});
+  window.addEventListener('resize',syncPinned);
+  syncPinned();
   renderPinnedDesk();
 
   [].forEach.call(document.querySelectorAll('#lampGrid .lamp-card'),function(b){
