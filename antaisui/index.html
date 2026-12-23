@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="元元・八字命理">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:description" content="没空亲自去庙里？依循传统仪轨在线敬奉缪丙大将军：净心入殿、点平安灯、敬奉清香、生成专属疏文、三拜太岁并领取 2027 平安守护符与生肖行事锦囊。完全免费，纯结缘不收香油。">
-<meta property="og:image" content="https://yuanbazi.com/antaisui-og.jpg?v=2">
+<meta property="og:image" content="https://yuanbazi.com/antaisui-og.jpg?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -64,9 +64,9 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .hero-hd p{margin:10px auto 0;max-width:620px;font-size:15.5px;color:var(--muted)}
 
 /* Stepper */
-.steps-bar{display:flex;gap:8px;overflow-x:auto;padding:8px 0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.steps-bar::-webkit-scrollbar{display:none}
-.st-pill{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:78px;padding:9px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;transition:all .2s}
+.steps-bar{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;padding:8px 0 16px}
+@media(max-width:680px){.steps-bar{grid-template-columns:repeat(4,1fr);gap:6px}}
+.st-pill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;padding:10px 4px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;transition:all .2s}
 .st-pill b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(217,183,106,.14);color:var(--gold)}
 .st-pill.done{border-color:rgba(217,183,106,.45);color:var(--text2)}
 .st-pill.done b{background:rgba(217,183,106,.28)}
@@ -75,9 +75,9 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 
 /* Altar Stage */
 .altar-wrap{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(217,183,106,.48);background:#121826;box-shadow:0 24px 60px rgba(0,0,0,.4),0 0 48px rgba(217,183,106,.16)}
-.altar-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;filter:brightness(1.18) contrast(1.05) saturate(1.14);transition:filter .9s ease,transform 1.4s cubic-bezier(.2,.7,.2,1);transform:scale(1.01)}
-.altar-wrap.lit .altar-img{filter:brightness(1.26) contrast(1.06) saturate(1.18);transform:scale(1.03)}
-.altar-wrap.bow-pulse .altar-img{filter:brightness(1.34) saturate(1.22)}
+.altar-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;filter:brightness(1.02) contrast(1.02);transition:filter .9s ease,transform 1.4s cubic-bezier(.2,.7,.2,1);transform:scale(1.01)}
+.altar-wrap.lit .altar-img{filter:brightness(1.08) saturate(1.08);transform:scale(1.03)}
+.altar-wrap.bow-pulse .altar-img{filter:brightness(1.14) saturate(1.12)}
 .altar-sunbeam{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(255,244,214,.28),rgba(255,220,150,.08) 55%,transparent 80%);mix-blend-mode:screen}
 .altar-glow{position:absolute;inset:0;pointer-events:none;opacity:.35;transition:opacity 1s ease;background:radial-gradient(circle at 50% 56%,rgba(255,214,130,.38),rgba(242,160,60,.12) 48%,transparent 74%)}
 .altar-wrap.lit .altar-glow{opacity:1;animation:haloPulse 4s ease-in-out infinite}
@@ -132,6 +132,21 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .ritual-box{text-align:center;padding:24px 16px;border-radius:18px;border:1px dashed var(--line2);background:rgba(217,183,106,.05);margin-bottom:20px}
 .ritual-icon{font-size:44px;line-height:1.1;margin-bottom:10px}
 .ritual-status{font-size:15px;color:var(--gold);font-weight:600;margin-top:10px}
+.lamp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:520px){.lamp-grid{grid-template-columns:1fr}}
+.lamp-card{text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;cursor:pointer;transition:all .2s}
+.lamp-card:hover,.lamp-card.on{border-color:var(--gold);background:rgba(217,183,106,.14);box-shadow:0 0 0 1px var(--gold) inset}
+.lamp-card b{display:block;font-size:15.5px;color:var(--gold);margin-bottom:3px}
+.lamp-card span{display:block;font-size:13.5px;color:var(--muted)}
+.offer-group{margin-bottom:16px}
+.offer-group label{display:block;font-size:14px;color:var(--gold);font-weight:600;margin-bottom:8px}
+.offer-chips{display:flex;flex-wrap:wrap;gap:8px}
+.o-chip{padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text2);font:inherit;font-size:13.5px;cursor:pointer;text-align:left;transition:all .2s}
+.o-chip small{display:block;font-size:11.5px;color:var(--faint)}
+.o-chip.on{border-color:var(--gold);background:rgba(217,183,106,.16);color:var(--gold)}
+.o-chip.on small{color:var(--text2)}
+.altar-tray{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);display:none;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(19,35,61,.78);border:1px solid rgba(240,210,143,.5);color:#FFF8EC;font-size:13.5px;backdrop-filter:blur(10px);white-space:nowrap;pointer-events:none}
+.altar-wrap.incensed .altar-tray{display:inline-flex;animation:fadeIn .4s ease}
 
 /* Scroll / Shuwen */
 .shuwen{position:relative;max-width:600px;margin:0 auto 22px;padding:28px 24px;border-radius:16px;border:2px solid var(--gold);background:linear-gradient(160deg,rgba(217,183,106,.12),rgba(19,35,61,.92));color:var(--text);font-family:'LXGW WenKai','Noto Serif SC',serif}
@@ -205,11 +220,12 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
   </div>
 
   <div class="altar-wrap" id="altarStage">
-    <img class="altar-img" src="../img/art/taisui-dian.jpg" alt="2027 丁未年太岁殿 缪丙大将军" width="1280" height="720">
+    <img class="altar-img" src="../img/art/taisui-dian.jpg?v=7" alt="2027 丁未年太岁殿 缪丙大将军" width="1280" height="720">
     <div class="altar-sunbeam" aria-hidden="true"></div>
     <div class="altar-glow"></div>
     <div class="altar-motes" aria-hidden="true"><i style="left:16%;--d:8s;--dl:-2s;--dx:12px"></i><i style="left:28%;--d:10s;--dl:-5s;--dx:-14px"></i><i style="left:42%;--d:9s;--dl:-1s;--dx:18px"></i><i style="left:58%;--d:11s;--dl:-6s;--dx:-10px"></i><i style="left:72%;--d:8.5s;--dl:-3s;--dx:15px"></i><i style="left:84%;--d:10.5s;--dl:-4s;--dx:-16px"></i></div>
     <div class="altar-incense"><span></span><span></span><span></span></div>
+    <div class="altar-tray" id="altarTray"></div>
     <div class="altar-caption">
       <span class="altar-tag">丁未年值年太岁・缪丙星君</span>
       <span class="altar-tag" id="altarStatus">仪轨准备就绪</span>
@@ -282,27 +298,54 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 
     <!-- Step 4 -->
     <div class="step-pane" id="pane4">
-      <h2>第四步：点亮平安莲灯</h2>
-      <p class="sub">一灯能破千年暗。点击下方按钮，在太岁殿前为你点亮 2027 丁未年的平安光明灯。</p>
-      <div class="ritual-box">
-        <div class="ritual-icon">🪷</div>
-        <button class="btn crimson" id="lampBtn" type="button" onclick="lightLamp()">点击点亮平安灯</button>
-        <div class="ritual-status" id="lampStatus">尚未点灯</div>
+      <h2>第四步：点亮你的专属平安灯</h2>
+      <p class="sub">一灯能破千年暗。点选一盏今年最契合你心愿的灯，看看它的好寓意，并在太岁殿前点亮它。</p>
+      <div class="lamp-grid" id="lampGrid">
+        <button type="button" class="lamp-card" data-lamp="莲花平安灯" data-msg="清净自在・化烦解忧（少内耗、睡得安稳）"><b>🪷 莲花平安灯</b><span>清净自在・化烦解忧，适合想少内耗、睡得安稳的人</span></button>
+        <button type="button" class="lamp-card" data-lamp="文昌智慧灯" data-msg="思路清明・考运事业顺（做决定更稳、灵感清晰）"><b>🌟 文昌智慧灯</b><span>思路清明・考运事业顺，适合升学、转职或创业决策</span></button>
+        <button type="button" class="lamp-card" data-lamp="琉璃招财灯" data-msg="正财稳健・贵人相助（守财库、业绩稳步成长）"><b>💎 琉璃招财灯</b><span>正财稳健・贵人相助，适合冲业绩、谈合作与守财库</span></button>
+        <button type="button" class="lamp-card" data-lamp="合和人缘灯" data-msg="家和万事兴・遇良缘贵人（沟通柔和、贵人缘旺）"><b>❤️ 合和人缘灯</b><span>家和万事兴・遇良缘贵人，适合祈求感情与家庭和睦</span></button>
       </div>
+      <div class="z-note" id="lampStatus">请点选上方一盏灯，即可在殿前点亮。</div>
       <div class="btn-row">
         <button class="btn" type="button" onclick="goStep(3)">← 上一步</button>
-        <button class="btn solid" id="nextFrom4" type="button" onclick="goStep(5)" disabled style="opacity:.5">下一步：敬奉清香 →</button>
+        <button class="btn solid" id="nextFrom4" type="button" onclick="goStep(5)" disabled style="opacity:.5">下一步：敬奉花果香烛 →</button>
       </div>
     </div>
 
     <!-- Step 5 -->
     <div class="step-pane" id="pane5">
-      <h2>第五步：敬奉三炷清香</h2>
-      <p class="sub">一敬天地顺时，二敬缪丙太岁星君，三敬自己本心清明。</p>
-      <div class="ritual-box">
-        <div class="ritual-icon">🕯️</div>
-        <button class="btn crimson" id="incenseBtn" type="button" onclick="offerIncense()">诚心上三炷清香</button>
-        <div class="ritual-status" id="incenseStatus">请静心上香</div>
+      <h2>第五步：敬奉花果香烛</h2>
+      <p class="sub">挑一对烛台、一束鲜花与一盘吉祥果供奉在太岁案前（每种都有不同的好寓意），再诚心上三炷清香。</p>
+      <div class="offer-group">
+        <label>① 选一对烛台</label>
+        <div class="offer-chips" data-kind="candle">
+          <button type="button" class="o-chip on" data-val="🕯️ 赤金莲花烛台">🕯️ 赤金莲花烛台<small>步步生莲・照亮前程</small></button>
+          <button type="button" class="o-chip" data-val="🏮 白玉琉璃烛台">🏮 白玉琉璃烛台<small>温润平安・心定神安</small></button>
+          <button type="button" class="o-chip" data-val="✨ 朱红龙纹烛台">✨ 朱红龙纹烛台<small>阳气充足・护身镇宅</small></button>
+        </div>
+      </div>
+      <div class="offer-group">
+        <label>② 选一束鲜花</label>
+        <div class="offer-chips" data-kind="flower">
+          <button type="button" class="o-chip on" data-val="🪷 清雅白粉莲花">🪷 清雅白粉莲花<small>净心除烦・平安吉祥</small></button>
+          <button type="button" class="o-chip" data-val="🌼 金色万寿菊">🌼 金色万寿菊<small>长寿安康・诸事圆满</small></button>
+          <button type="button" class="o-chip" data-val="🌸 招财蝴蝶兰">🌸 招财蝴蝶兰<small>贵人上门・花开富贵</small></button>
+        </div>
+      </div>
+      <div class="offer-group">
+        <label>③ 选一盘吉祥果</label>
+        <div class="offer-chips" data-kind="fruit">
+          <button type="button" class="o-chip on" data-val="🍊 大吉大利（金柑）">🍊 大吉大利（金柑）<small>吉祥如意・财运亨通</small></button>
+          <button type="button" class="o-chip" data-val="🍎 平平安安（红苹果）">🍎 平平安安（红苹果）<small>出入平安・稳妥顺遂</small></button>
+          <button type="button" class="o-chip" data-val="🍍 旺来招福（黄梨）">🍍 旺来招福（黄梨）<small>好运旺来・事业兴旺</small></button>
+          <button type="button" class="o-chip" data-val="🍑 福寿安康（寿桃）">🍑 福寿安康（寿桃）<small>健康长寿・阖家安康</small></button>
+        </div>
+      </div>
+      <div class="ritual-box" style="margin-top:14px">
+        <div id="offerPreview" style="font-size:14px;color:var(--text2);margin-bottom:12px">供桌组合：🕯️ 赤金莲花烛台 ＋ 🪷 清雅白粉莲花 ＋ 🍊 大吉大利（金柑）</div>
+        <button class="btn crimson" id="incenseBtn" type="button" onclick="offerIncense()">摆上供桌，诚心上三炷清香</button>
+        <div class="ritual-status" id="incenseStatus">选好花果烛台后，点击上香供奉</div>
       </div>
       <div class="btn-row">
         <button class="btn" type="button" onclick="goStep(4)">← 上一步</button>
@@ -435,7 +478,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
      habits:['主动分享自己的近况与专长，让人知道你在做什么','重要事情定下时间表，避免拖延','多孝顺陪伴长辈，家和自然万事兴'],
      months:'农历二月、六月贵人运旺；农历四月（巳月）行程多，注意精力分配。'}
   ];
-  var state={step:1,zodiac:'羊',zStatus:'值太岁',lamp:false,incense:false,sealed:false,bows:0,sound:true};
+  var state={step:1,zodiac:'羊',zStatus:'值太岁',lamp:false,lampName:'莲花平安灯',candle:'🕯️ 赤金莲花烛台',flower:'🪷 清雅白粉莲花',fruit:'🍊 大吉大利（金柑）',incense:false,sealed:false,bows:0,sound:true};
 
   // Web Audio gentle temple bell
   var actx=null;
@@ -497,9 +540,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
     var d=getFormSummary(),now=new Date();
     var ds=now.getFullYear()+' 年 '+(now.getMonth()+1)+' 月 '+now.getDate()+' 日';
     var loc=d.city?'（居于 '+d.city+'）':'';
+    var offerTxt=state.candle.replace(/^[^\s]+\s/,'')+'、'+state.flower.replace(/^[^\s]+\s/,'')+'、'+state.fruit.replace(/^[^\s]+\s/,'');
     document.getElementById('shuwenText').innerHTML=
       '伏以<br>岁次丁未（2027），值年太岁 <strong>缪丙大将军</strong> 圣前：<br><br>'+
-      '今有善信 <strong>'+d.name+'</strong>'+loc+'，生肖属 <strong>'+state.zodiac+'</strong>（'+state.zStatus+'），于 '+ds+' 诚心净念，敬设清香莲灯，禀明心愿。<br><br>'+
+      '今有善信 <strong>'+d.name+'</strong>'+loc+'，生肖属 <strong>'+state.zodiac+'</strong>（'+state.zStatus+'），于 '+ds+' 诚心净念，敬设'+offerTxt+'，并点亮「<strong>'+state.lampName+'</strong>」，禀明心愿。<br><br>'+
       '弟子／善信愿于丁未年中，谨守本心、孝亲行善、处事沉稳，唯愿太岁星君垂慈护佑：<strong>'+d.wishes+'</strong>，岁岁平安，诸事顺遂。<br><br>'+
       '谨此诚心奉呈。';
   }
@@ -580,21 +624,42 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
     b.onclick=function(){goStep(+b.getAttribute('data-step'))};
   });
 
-  window.lightLamp=function(){
-    state.lamp=true;chime(587);
-    document.getElementById('altarStage').classList.add('lit');
-    document.getElementById('altarStatus').textContent='平安莲灯已点亮';
-    document.getElementById('lampStatus').textContent='✓ 平安莲灯已点亮，愿前路清明';
-    document.getElementById('lampBtn').textContent='平安灯已亮起 🪷';
-    var nx=document.getElementById('nextFrom4');nx.disabled=false;nx.style.opacity=1;
-  };
+  [].forEach.call(document.querySelectorAll('#lampGrid .lamp-card'),function(b){
+    b.onclick=function(){
+      [].forEach.call(document.querySelectorAll('#lampGrid .lamp-card'),function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      state.lamp=true;
+      state.lampName=b.getAttribute('data-lamp');
+      chime(587);
+      document.getElementById('altarStage').classList.add('lit');
+      document.getElementById('altarStatus').textContent='已点亮：'+state.lampName;
+      document.getElementById('lampStatus').innerHTML='✓ 已点亮「<strong>'+state.lampName+'</strong>」：'+b.getAttribute('data-msg');
+      var nx=document.getElementById('nextFrom4');nx.disabled=false;nx.style.opacity=1;
+    };
+  });
+
+  function updateOfferPreview(){
+    document.getElementById('offerPreview').textContent='供桌组合：'+state.candle+' ＋ '+state.flower+' ＋ '+state.fruit;
+    document.getElementById('altarTray').textContent=state.candle+' · '+state.flower+' · '+state.fruit;
+  }
+  [].forEach.call(document.querySelectorAll('.offer-chips'),function(grp){
+    var k=grp.getAttribute('data-kind');
+    [].forEach.call(grp.children,function(b){
+      b.onclick=function(){
+        [].forEach.call(grp.children,function(x){x.classList.remove('on')});
+        b.classList.add('on');
+        state[k]=b.getAttribute('data-val');
+        updateOfferPreview();
+      };
+    });
+  });
 
   window.offerIncense=function(){
-    state.incense=true;chime(528);
+    state.incense=true;chime(528);updateOfferPreview();
     document.getElementById('altarStage').classList.add('incensed');
-    document.getElementById('altarStatus').textContent='清香袅袅・敬奉太岁';
-    document.getElementById('incenseStatus').textContent='✓ 已敬奉三炷清香，心念上达';
-    document.getElementById('incenseBtn').textContent='清香已奉上 🕯️';
+    document.getElementById('altarStatus').textContent='花果已供・清香袅袅';
+    document.getElementById('incenseStatus').textContent='✓ 已摆上供品并敬奉三炷清香，心念上达';
+    document.getElementById('incenseBtn').textContent='已诚心供奉 🕯️';
     var nx=document.getElementById('nextFrom5');nx.disabled=false;nx.style.opacity=1;
   };
 
@@ -626,11 +691,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
     var st=document.getElementById('altarStage');
     st.classList.remove('lit','incensed','bow-pulse');
     document.getElementById('altarStatus').textContent='为下一位家人祈福';
-    document.getElementById('lampStatus').textContent='尚未点灯';
-    document.getElementById('lampBtn').textContent='点击点亮平安灯';
+    [].forEach.call(document.querySelectorAll('#lampGrid .lamp-card'),function(x){x.classList.remove('on')});
+    document.getElementById('lampStatus').textContent='请点选上方一盏灯，即可在殿前点亮。';
     document.getElementById('nextFrom4').disabled=true;document.getElementById('nextFrom4').style.opacity=.5;
-    document.getElementById('incenseStatus').textContent='请静心上香';
-    document.getElementById('incenseBtn').textContent='诚心上三炷清香';
+    document.getElementById('incenseStatus').textContent='选好花果烛台后，点击上香供奉';
+    document.getElementById('incenseBtn').textContent='摆上供桌，诚心上三炷清香';
     document.getElementById('nextFrom5').disabled=true;document.getElementById('nextFrom5').style.opacity=.5;
     document.getElementById('shuwenSeal').classList.remove('stamped');
     document.getElementById('sealBtn').style.display='inline-flex';
