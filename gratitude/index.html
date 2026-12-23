@@ -416,7 +416,7 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
 var $=function(i){return document.getElementById(i)};
 var Z='鼠牛虎兔龙蛇马羊猴鸡狗猪'.split(''),T={'马':'值太岁','鼠':'冲太岁','牛':'害太岁','兔':'破太岁'},zod='',bows=0;
 var ofr={lamp:'莲花平安灯',candle:'🕯️ 赤金莲花烛台',flower:'🪷 清雅白粉莲花',fruit:'🍊 大吉大利（金柑）',cake:'🥮 金玉发糕'};
-var LAMP_IMG={'莲花平安灯':'../img/art/offerings/lamp-lotus.png','文昌智慧灯':'../img/art/offerings/lamp-wenchang.png','琉璃招财灯':'../img/art/offerings/lamp-wealth.png','合和人缘灯':'../img/art/offerings/lamp-love.png?v=2'};
+var LAMP_IMG={'莲花平安灯':'../img/art/offerings/lamp-lotus.png?v=2','文昌智慧灯':'../img/art/offerings/lamp-wenchang.png?v=2','琉璃招财灯':'../img/art/offerings/lamp-wealth.png?v=2','合和人缘灯':'../img/art/offerings/lamp-love.png?v=2'};
 var OFFER_IMG={'🕯️ 赤金莲花烛台':'../img/art/offerings/candle-1-s.png','🏮 白玉琉璃烛台':'../img/art/offerings/candle-2-s.png','✨ 朱红龙纹烛台':'../img/art/offerings/candle-3-s.png','🪷 清雅白粉莲花':'../img/art/offerings/flower-1.png','🌼 金色万寿菊':'../img/art/offerings/flower-2.png','🌸 招财蝴蝶兰':'../img/art/offerings/flower-3.png','🍊 大吉大利（金柑）':'../img/art/offerings/fruit-1.png','🍎 平平安安（红苹果）':'../img/art/offerings/fruit-2.png','🍍 旺来招福（黄梨）':'../img/art/offerings/fruit-3.png','🍑 福寿安康（寿桃）':'../img/art/offerings/fruit-4.png',"🥮 金玉发糕":"../img/art/offerings/cake-1.png","🪙 金元宝酥":"../img/art/offerings/cake-2.png","🧧 红枣年糕":"../img/art/offerings/cake-3.png","🍑 福禄寿饼":"../img/art/offerings/cake-4.png"};
 function renderDesk(){
   var dl=$('deskLamp');dl.hidden=false;dl.innerHTML='<img src="'+(LAMP_IMG[ofr.lamp]||LAMP_IMG['莲花平安灯'])+'" alt="'+ofr.lamp+'"><span class="desk-lbl">'+ofr.lamp+'</span>';
