@@ -521,7 +521,7 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
         <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
           <button class="btn solid" id="dlBtn" type="button" onclick="downloadTalisman()">⬇ 保存手機鎖屏桌布（PNG）</button>
           <button class="btn" type="button" onclick="resetForFamily()">👨‍👩‍👧 幫家人再安一次</button>
-          <button class="btn" type="button" id="shareBtn" onclick="copyShare()">🔗 複製連結分享給親友</button>
+          <button class="btn" type="button" id="shareBtn" onclick="copyShare()">📤 傳給家人朋友</button>
         </div>
       </div>
 
@@ -1003,14 +1003,16 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
     goStep(2);
   };
 
-  window.copyShare=function(){
-    var b=document.getElementById('shareBtn'),u=location.href;
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(u).then(function(){b.textContent='✓ 已複製連結，快轉發給親友吧';setTimeout(function(){b.textContent='🔗 複製連結分享給親友'},2600)});
-    }else{prompt('複製以下連結分享給親友：',u)}
-  };
   (function(){var m=document.querySelector('main');if(!m||!document.createTreeWalker)return;var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT,null),ns=[],n;while(n=w.nextNode()){var p=n.parentNode;if(p&&p.nodeName!=='SCRIPT'&&p.nodeName!=='STYLE'&&p.nodeName!=='OPTION'&&p.nodeName!=='TEXTAREA'&&!(p.style&&p.style.whiteSpace==='nowrap')&&/[（）」』]/.test(n.nodeValue))ns.push(n)}ns.forEach(function(t){var f=document.createDocumentFragment();t.nodeValue.split(/(（[^）]{1,10}）|（[^）\s]{1,4}|[）」』][，。、；：！？])/g).forEach(function(s){if(!s)return;if(s[0]==='（'||/[）」』][，。、；：！？]/.test(s)){var sp=document.createElement('span');sp.style.whiteSpace='nowrap';sp.textContent=s;f.appendChild(sp)}else{f.appendChild(document.createTextNode(s))}});t.parentNode.replaceChild(f,t)})})();
 })();
 </script>
-<script>/*ybz-bigfont*/(function(){var r=document.documentElement,k="ybz_big";function sync(on){r.setAttribute("data-big",on?"1":"0");var b=document.getElementById("bigFontBtn");if(b){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"A-":"A+";}}if(localStorage.getItem(k)==="1")r.setAttribute("data-big","1");var tb=document.getElementById("themeBtn"),ct=document.querySelector("header .ctrls, header nav:not(.dnav)");if(tb||ct){var b=document.createElement("button");b.type="button";b.id="bigFontBtn";b.className="chip";b.title="切換標準／大字";b.onclick=function(){var on=r.getAttribute("data-big")!=="1";localStorage.setItem(k,on?"1":"0");sync(on);};if(tb&&tb.parentNode)tb.parentNode.insertBefore(b,tb);else if(ct)ct.insertBefore(b,ct.firstChild);sync(r.getAttribute("data-big")==="1");}})();</script></body>
+<script>/*ybz-bigfont*/(function(){var r=document.documentElement,k="ybz_big";function sync(on){r.setAttribute("data-big",on?"1":"0");var b=document.getElementById("bigFontBtn");if(b){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"A-":"A+";}}if(localStorage.getItem(k)==="1")r.setAttribute("data-big","1");var tb=document.getElementById("themeBtn"),ct=document.querySelector("header .ctrls, header nav:not(.dnav)");if(tb||ct){var b=document.createElement("button");b.type="button";b.id="bigFontBtn";b.className="chip";b.title="切換標準／大字";b.onclick=function(){var on=r.getAttribute("data-big")!=="1";localStorage.setItem(k,on?"1":"0");sync(on);};if(tb&&tb.parentNode)tb.parentNode.insertBefore(b,tb);else if(ct)ct.insertBefore(b,ct.firstChild);sync(r.getAttribute("data-big")==="1");}})();</script><script>window.copyShare=function(){var btn=document.getElementById('shareBtn'),old=btn.textContent,u=location.origin+location.pathname,t='我在線上安了丁未年太歲，你也可以：';
+var copy=function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t+' '+u).then(function(){btn.textContent='✓ 已複製，快傳給親友吧';setTimeout(function(){btn.textContent=old},2600)})}else{prompt('複製以下連結分享給親友：',u)}};
+if(!navigator.share){copy();return}
+var b=atob(document.getElementById('talismanCanvas').toDataURL('image/jpeg',.9).split(',')[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
+var d={files:[new File([a],'yuanbazi.jpg',{type:'image/jpeg'})],text:t+' '+u};
+if(!(navigator.canShare&&navigator.canShare(d)))d={text:t,url:u};
+navigator.share(d).catch(function(e){if(e.name!=='AbortError')copy()})};</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a3dc8f7870ef46ef8627fcdc8419d2c6"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
 </html>

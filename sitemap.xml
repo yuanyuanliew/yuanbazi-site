@@ -396,4 +396,32 @@
     <loc>https://yuanbazi.com/en/</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
+  <url>
+    <loc>https://yuanbazi.com/gratitude/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/gratitude/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/gratitude/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/gratitude/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/zh-hant/gratitude/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/gratitude/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/gratitude/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/gratitude/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/blessing/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/blessing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/blessing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/blessing/"/>
+  </url>
+  <url>
+    <loc>https://yuanbazi.com/zh-hant/blessing/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/blessing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/blessing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuanbazi.com/blessing/"/>
+  </url>
 </urlset>
