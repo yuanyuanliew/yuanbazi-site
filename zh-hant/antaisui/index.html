@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="元元・八字命理">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:description" content="沒空親自去廟裡？依循傳統儀軌在線敬奉繆丙大將軍：淨心入殿、點平安燈、敬奉清香、生成專屬疏文、三拜太歲並領取 2027 平安守護符與生肖行事錦囊。完全免費，純結緣不收香油。">
-<meta property="og:image" content="https://yuanbazi.com/antaisui-og.jpg?v=7">
+<meta property="og:image" content="https://yuanbazi.com/antaisui-og.jpg?v=9">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -79,6 +79,15 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .altar-sunbeam{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(255,244,214,.28),rgba(255,220,150,.08) 55%,transparent 80%);mix-blend-mode:screen}
 .altar-glow{position:absolute;inset:0;pointer-events:none;opacity:.35;transition:opacity 1s ease;background:radial-gradient(circle at 50% 56%,rgba(255,214,130,.38),rgba(242,160,60,.12) 48%,transparent 74%)}
 .altar-wrap.lit .altar-glow{opacity:1;animation:haloPulse 4s ease-in-out infinite}
+.altar-wrap[data-tone="wenchang"] .altar-glow{background:radial-gradient(circle at 50% 56%,rgba(127,220,190,.42),rgba(80,180,160,.14) 48%,transparent 74%)}
+.altar-wrap[data-tone="wealth"] .altar-glow{background:radial-gradient(circle at 50% 56%,rgba(255,220,90,.48),rgba(235,170,40,.16) 48%,transparent 74%)}
+.altar-wrap[data-tone="love"] .altar-glow{background:radial-gradient(circle at 50% 56%,rgba(255,155,165,.42),rgba(220,90,110,.14) 48%,transparent 74%)}
+.altar-desk{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.8vw,16px);pointer-events:none;max-width:94%}
+.desk-item{display:flex;flex-direction:column;align-items:center;gap:3px;animation:deskPop .45s cubic-bezier(.22,1,.36,1)}
+.desk-item svg{width:clamp(36px,5.6vw,54px);height:clamp(36px,5.6vw,54px);filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+.desk-lbl{padding:2px 8px;border-radius:999px;background:rgba(15,24,42,.82);border:1px solid rgba(240,210,143,.55);color:#FFF8EC;font-size:clamp(10px,1.4vw,11.5px);white-space:nowrap;backdrop-filter:blur(6px)}
+@keyframes deskPop{from{opacity:0;transform:translateY(10px) scale(.86)}to{opacity:1;transform:none}}
+@media(max-width:520px){.altar-desk{bottom:11%;gap:5px}.desk-lbl{padding:1px 6px}}
 @keyframes haloPulse{0%,100%{opacity:.82}50%{opacity:1}}
 .altar-motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .altar-motes i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,#FFE4A8,#D9B76A 60%,transparent);box-shadow:0 0 10px 2px rgba(217,183,106,.55);opacity:0;animation:moteFloat var(--d,9s) linear var(--dl,0s) infinite}
@@ -211,12 +220,18 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
   </div>
 
   <div class="altar-wrap" id="altarStage">
-    <img class="altar-img" src="../../img/art/taisui-dian.jpg?v=7" alt="2027 丁未年太歲殿 繆丙大將軍" width="1280" height="720">
+    <img class="altar-img" src="../../img/art/taisui-dian.jpg?v=9" alt="2027 丁未年太歲殿 繆丙大將軍" width="1280" height="720">
     <div class="altar-sunbeam" aria-hidden="true"></div>
     <div class="altar-glow"></div>
     <div class="altar-motes" aria-hidden="true"><i style="left:16%;--d:8s;--dl:-2s;--dx:12px"></i><i style="left:28%;--d:10s;--dl:-5s;--dx:-14px"></i><i style="left:42%;--d:9s;--dl:-1s;--dx:18px"></i><i style="left:58%;--d:11s;--dl:-6s;--dx:-10px"></i><i style="left:72%;--d:8.5s;--dl:-3s;--dx:15px"></i><i style="left:84%;--d:10.5s;--dl:-4s;--dx:-16px"></i></div>
     <div class="altar-incense"><span></span><span></span><span></span></div>
-    <div class="altar-tray" id="altarTray"></div>
+    <div class="altar-desk" id="altarDesk" aria-live="polite">
+      <div class="desk-item" id="deskLamp" hidden></div>
+      <div class="desk-item" id="deskCandle" hidden></div>
+      <div class="desk-item" id="deskFlower" hidden></div>
+      <div class="desk-item" id="deskFruit" hidden></div>
+    </div>
+    <div class="altar-tray" id="altarTray" style="display:none"></div>
     <div class="altar-caption">
       <span class="altar-tag">丁未年值年太歲・繆丙星君</span>
       <span class="altar-tag" id="altarStatus">儀軌準備就緒</span>
@@ -587,6 +602,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
       b.classList.toggle('active',s===n);
       b.classList.toggle('done',s<n);
     });
+    if(n===5)renderDeskOfferings();
     if(n===6)renderShuwen();
     if(n===8){drawTalisman();renderGuide();}
     document.getElementById('altarStage').scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -596,6 +612,45 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
     b.onclick=function(){goStep(+b.getAttribute('data-step'))};
   });
 
+  var LAMP_SVG={
+    '蓮花平安燈':{tone:'lotus',svg:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="54" rx="16" ry="4" fill="#B8862D"/><path d="M24 48h16l-3 6H27z" fill="#D9B76A"/><path d="M32 14c-8 10-12 20-6 30h12c6-10 2-20-6-30z" fill="#FFD1DC"/><path d="M20 26c-7 6-6 18 4 22l4-10c-2-5-4-9-8-12z" fill="#FF9EB5"/><path d="M44 26c7 6 6 18-4 22l-4-10c2-5 4-9 8-12z" fill="#FF9EB5"/><circle cx="32" cy="30" r="5" fill="#FFF7D6"/></svg>'},
+    '文昌智慧燈':{tone:'wenchang',svg:'<svg viewBox="0 0 64 64"><rect x="20" y="50" width="24" height="5" rx="2" fill="#D9B76A"/><path d="M24 36h16l-2 14H26z" fill="#46B89A"/><path d="M20 36h24l-4-8H24z" fill="#D9B76A"/><path d="M26 20h12l-2 8H28z" fill="#6FE0C2"/><path d="M22 20h20l-10-10z" fill="#F0D28F"/><circle cx="32" cy="34" r="4" fill="#FFFBE6"/></svg>'},
+    '琉璃招財燈':{tone:'wealth',svg:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="52" rx="18" ry="5" fill="#9A6B1A"/><path d="M14 34c4 12 32 12 36 0l-6-4c-6 4-18 4-24 0z" fill="#F5C443"/><ellipse cx="32" cy="30" rx="12" ry="7" fill="#FFE885"/><circle cx="32" cy="24" r="6" fill="#FFF9D6"/></svg>'},
+    '合和人緣燈':{tone:'love',svg:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="53" rx="16" ry="4" fill="#D9B76A"/><path d="M32 46C18 36 14 26 20 20c5-5 10-1 12 3 2-4 7-8 12-3 6 6 2 16-12 26z" fill="#E85A6B"/><circle cx="32" cy="31" r="5" fill="#FFE6B3"/></svg>'}
+  };
+  var OFFER_SVG={
+    '🕯️ 赤金蓮花燭台':'<svg viewBox="0 0 64 64"><rect x="14" y="50" width="12" height="5" rx="2" fill="#D9B76A"/><rect x="38" y="50" width="12" height="5" rx="2" fill="#D9B76A"/><rect x="17" y="28" width="6" height="22" rx="2" fill="#C8322A"/><rect x="41" y="28" width="6" height="22" rx="2" fill="#C8322A"/><path d="M20 14c-3 5-3 10 0 12 3-2 3-7 0-12z" fill="#FFD166"/><path d="M44 14c-3 5-3 10 0 12 3-2 3-7 0-12z" fill="#FFD166"/></svg>',
+    '🏮 白玉琉璃燭台':'<svg viewBox="0 0 64 64"><rect x="14" y="50" width="12" height="5" rx="2" fill="#D9B76A"/><rect x="38" y="50" width="12" height="5" rx="2" fill="#D9B76A"/><rect x="17" y="28" width="6" height="22" rx="2" fill="#E8F3EE"/><rect x="41" y="28" width="6" height="22" rx="2" fill="#E8F3EE"/><path d="M20 14c-3 5-3 10 0 12 3-2 3-7 0-12z" fill="#FFE28A"/><path d="M44 14c-3 5-3 10 0 12 3-2 3-7 0-12z" fill="#FFE28A"/></svg>',
+    '✨ 朱紅龍紋燭台':'<svg viewBox="0 0 64 64"><rect x="13" y="50" width="14" height="5" rx="2" fill="#B8332A"/><rect x="37" y="50" width="14" height="5" rx="2" fill="#B8332A"/><rect x="17" y="26" width="6" height="24" rx="2" fill="#D9B76A"/><rect x="41" y="26" width="6" height="24" rx="2" fill="#D9B76A"/><path d="M20 12c-3 5-3 10 0 12 3-2 3-7 0-12z" fill="#FFD166"/><path d="M44 12c-3 5-3 10 0 12 3-2 3-7 0-12z" fill="#FFD166"/></svg>',
+    '🪷 清雅白粉蓮花':'<svg viewBox="0 0 64 64"><path d="M24 34c-2 8 0 18 4 20h8c4-2 6-12 4-20z" fill="#D4E8E0"/><path d="M32 12c-6 7-8 14-4 22h8c4-8 2-15-4-22z" fill="#FFB3C6"/><path d="M22 20c-5 4-4 12 4 14l3-6z" fill="#FFE5EC"/><path d="M42 20c5 4 4 12-4 14l-3-6z" fill="#FFE5EC"/></svg>',
+    '🌼 金色萬壽菊':'<svg viewBox="0 0 64 64"><path d="M24 34c-2 8 0 18 4 20h8c4-2 6-12 4-20z" fill="#D9B76A"/><circle cx="26" cy="24" r="7" fill="#FFB703"/><circle cx="38" cy="24" r="7" fill="#FB8500"/><circle cx="32" cy="17" r="8" fill="#FFD166"/></svg>',
+    '🌸 招財蝴蝶蘭':'<svg viewBox="0 0 64 64"><path d="M24 36c-2 8 0 16 4 18h8c4-2 6-10 4-18z" fill="#E8E2D5"/><path d="M32 36V14" stroke="#4D8B55" stroke-width="2.5"/><circle cx="25" cy="22" r="6" fill="#F284B6"/><circle cx="39" cy="18" r="6" fill="#F7A8CB"/><circle cx="34" cy="28" r="5.5" fill="#E56B9F"/></svg>',
+    '🍊 大吉大利（金柑）':'<svg viewBox="0 0 64 64"><path d="M14 44h36l-5 9H19z" fill="#D9B76A"/><circle cx="24" cy="39" r="7" fill="#FB8500"/><circle cx="40" cy="39" r="7" fill="#F77F00"/><circle cx="32" cy="31" r="7.5" fill="#FFB703"/><path d="M32 23c2-3 5-4 7-3-1 3-4 4-7 3z" fill="#52B788"/></svg>',
+    '🍎 平平安安（紅蘋果）':'<svg viewBox="0 0 64 64"><path d="M14 44h36l-5 9H19z" fill="#D9B76A"/><circle cx="24" cy="38" r="7.5" fill="#D62828"/><circle cx="40" cy="38" r="7.5" fill="#C1121F"/><circle cx="32" cy="30" r="8" fill="#E63946"/></svg>',
+    '🍍 旺來招福（黃梨）':'<svg viewBox="0 0 64 64"><path d="M14 46h36l-5 8H19z" fill="#D9B76A"/><ellipse cx="32" cy="36" rx="10" ry="12" fill="#F4A261"/><path d="M32 24l-6-10 6 4 6-4z" fill="#2A9D8F"/><path d="M24 26l-6-7 7 3zM40 26l6-7-7 3z" fill="#40916C"/></svg>',
+    '🍑 福壽安康（壽桃）':'<svg viewBox="0 0 64 64"><path d="M14 44h36l-5 9H19z" fill="#D9B76A"/><path d="M24 44c-6-4-7-12-2-16 3 2 5 2 6 0 5 4 4 12-4 16z" fill="#FF8FA3"/><path d="M40 44c-6-4-7-12-2-16 3 2 5 2 6 0 5 4 4 12-4 16z" fill="#FF758F"/><path d="M32 39c-7-4-8-13-2-17 3 2 5 2 6 0 6 4 5 13-4 17z" fill="#FFB3C1"/></svg>'
+  };
+
+  function renderDeskLamp(){
+    var el=document.getElementById('deskLamp'),cfg=LAMP_SVG[state.lampName]||LAMP_SVG['蓮花平安燈'];
+    el.hidden=false;
+    el.innerHTML=cfg.svg+'<span class="desk-lbl">'+state.lampName+'</span>';
+    document.getElementById('altarStage').setAttribute('data-tone',cfg.tone);
+  }
+
+  function renderDeskOfferings(){
+    var items=[
+      {id:'deskCandle',val:state.candle},
+      {id:'deskFlower',val:state.flower},
+      {id:'deskFruit',val:state.fruit}
+    ];
+    items.forEach(function(it){
+      var el=document.getElementById(it.id);
+      el.hidden=false;
+      el.innerHTML=(OFFER_SVG[it.val]||'')+'<span class="desk-lbl">'+it.val.replace(/^[^\s]+\s/,'')+'</span>';
+    });
+  }
+
   [].forEach.call(document.querySelectorAll('#lampGrid .lamp-card'),function(b){
     b.onclick=function(){
       [].forEach.call(document.querySelectorAll('#lampGrid .lamp-card'),function(x){x.classList.remove('on')});
@@ -604,6 +659,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
       state.lampName=b.getAttribute('data-lamp');
       chime(587);
       document.getElementById('altarStage').classList.add('lit');
+      renderDeskLamp();
       document.getElementById('altarStatus').textContent='已點亮：'+state.lampName;
       document.getElementById('lampStatus').innerHTML='✓ 已點亮「<strong>'+state.lampName+'</strong>」：'+b.getAttribute('data-msg');
       var nx=document.getElementById('nextFrom4');nx.disabled=false;nx.style.opacity=1;
@@ -612,7 +668,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 
   function updateOfferPreview(){
     document.getElementById('offerPreview').textContent='供桌組合：'+state.candle+' ＋ '+state.flower+' ＋ '+state.fruit;
-    document.getElementById('altarTray').textContent=state.candle+' · '+state.flower+' · '+state.fruit;
+    renderDeskOfferings();
   }
   [].forEach.call(document.querySelectorAll('.offer-chips'),function(grp){
     var k=grp.getAttribute('data-kind');
@@ -662,6 +718,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
     document.getElementById('fName').value='';
     var st=document.getElementById('altarStage');
     st.classList.remove('lit','incensed','bow-pulse');
+    st.removeAttribute('data-tone');
+    ['deskLamp','deskCandle','deskFlower','deskFruit'].forEach(function(id){document.getElementById(id).hidden=true});
     document.getElementById('altarStatus').textContent='為下一位家人祈福';
     [].forEach.call(document.querySelectorAll('#lampGrid .lamp-card'),function(x){x.classList.remove('on')});
     document.getElementById('lampStatus').textContent='請點選上方一盞燈，即可在殿前點亮。';
