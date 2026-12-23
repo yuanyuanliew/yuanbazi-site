@@ -164,6 +164,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
   .lamp-card span{font-size:12.5px;line-height:1.45}
   .o-chip{font-size:13px}
   .o-chip small{font-size:12px}
+  .o-sep{display:none}
+  .o-seg{display:block}
+  html[data-big="1"] .o-sep{display:inline}
+  html[data-big="1"] .o-seg{display:inline;white-space:nowrap}
   .o-thumb{width:34px;height:34px}
   .pinned-altar{display:block;position:fixed;top:62px;left:0;right:0;z-index:40;background:rgba(11,22,40,.96);border-bottom:1px solid rgba(217,183,106,.45);box-shadow:0 12px 28px rgba(0,0,0,.55);padding:6px 12px 8px;transform:translateY(-120%);opacity:0;pointer-events:none;transition:transform .28s ease,opacity .22s ease;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   .pinned-altar.show{transform:translateY(0);opacity:1;pointer-events:auto}
@@ -896,6 +900,9 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
   [].forEach.call(document.querySelectorAll('.offer-chips .o-chip'),function(b){
     var s=OFFER_IMG[b.getAttribute('data-val')];
     if(s){b.innerHTML='<img class="o-thumb" src="'+s+'" alt=""><div>'+b.innerHTML+'</div>';}
+  });
+  [].forEach.call(document.querySelectorAll('#lampGrid .lamp-card span,.offer-chips .o-chip small'),function(el){
+    el.innerHTML=el.textContent.replace(/([^・，。、\s]+)・([^・，。、\s]+)/g,'<span class="o-seg">$1</span><span class="o-sep">・</span><span class="o-seg">$2</span>');
   });
   var zb=document.getElementById('altarZoomBtn'),stEl=document.getElementById('altarStage'),paEl=document.getElementById('pinnedAltar'),altarOut=false;
   if(zb&&stEl){zb.onclick=function(){var z=stEl.classList.toggle('m-zoom');zb.textContent=z?'🔭 切回全景':'🔍 近看供桌';};}
