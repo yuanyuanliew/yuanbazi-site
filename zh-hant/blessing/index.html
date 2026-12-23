@@ -86,7 +86,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 #deskLamp img{height:clamp(72px,10.5vw,112px);filter:drop-shadow(0 0 18px rgba(255,215,130,.48)) drop-shadow(0 10px 14px rgba(0,0,0,.68))}
 .desk-lbl{padding:2px 8px;border-radius:999px;background:rgba(15,24,42,.82);border:1px solid rgba(240,210,143,.55);color:#FFF8EC;font-size:clamp(10px,1.4vw,11.5px);white-space:nowrap;backdrop-filter:blur(6px)}
 @keyframes deskPop{from{opacity:0;transform:translateY(10px) scale(.86)}to{opacity:1;transform:none}}
-@media(max-width:520px){.altar-desk{bottom:11%;gap:5px}.desk-lbl{padding:1px 6px}}
+@media(max-width:600px){.altar-desk{bottom:22%;gap:8px}.desk-item img{height:clamp(38px,11vw,50px)}#deskLamp img{height:clamp(46px,13vw,60px)}.desk-lbl{display:none}.altar-caption{bottom:8px;left:10px;right:10px}.altar-tag{padding:4px 10px;font-size:11.5px}}
 @keyframes haloPulse{0%,100%{opacity:.82}50%{opacity:1}}
 .altar-motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .altar-motes i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,#FFE4A8,#D9B76A 60%,transparent);box-shadow:0 0 10px 2px rgba(217,183,106,.55);opacity:0;animation:moteFloat var(--d,9s) linear var(--dl,0s) infinite}

@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="元元・八字命理">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:description" content="年頭求平安，年尾記得道謝。線上向 2026 丙午年值年太歲文哲大將軍謝太歲，回望這一年，領一張專屬感恩卡。">
-<meta property="og:image" content="https://yuanbazi.com/gratitude-og-hant.jpg?v=2">
+<meta property="og:image" content="https://yuanbazi.com/gratitude-og-hant.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -249,7 +249,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 <button class="st-pill" data-step="4"><b>4</b><span>領感恩卡</span></button>
 </div>
 <div class="altar-wrap">
-<img class="altar-img" src="../../img/art/wenzhe-dian.jpg?v=2" alt="太歲殿 文哲大將軍" width="1280" height="720">
+<img class="altar-img" src="../../img/art/wenzhe-dian.jpg?v=3" alt="太歲殿 文哲大將軍" width="1280" height="720">
 <div class="altar-caption"><span class="altar-tag">丙午年值年太歲・文哲大將軍</span></div>
 </div>
 <section class="panel">
@@ -280,7 +280,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 <div class="step-pane" id="pane4">
 <h2>禮成：你的丙午年感恩卡</h2>
 <p class="sub">這一年辛苦了。<br>把這份感恩存進手機，帶著它走進丁未年。</p>
-<div class="talisman-wrap"><canvas id="cv" width="1080" height="2340"></canvas>
+<div class="talisman-wrap"><p class="sub" style="margin-bottom:8px">選一個喜歡的顏色</p><div id="colors" style="margin-bottom:14px"><button type="button" class="chip" data-c="" data-bg="14,16,26" aria-pressed="true" style="background:#1d2b4a;color:#FFF3E0;min-width:58px;margin:0 3px;border:2px solid #F0D28F">藍</button><button type="button" class="chip" data-c="-green" data-bg="10,28,18" aria-pressed="false" style="background:#1c4a31;color:#FFF3E0;min-width:58px;margin:0 3px;border:2px solid transparent">綠</button><button type="button" class="chip" data-c="-red" data-bg="36,10,14" aria-pressed="false" style="background:#6a2029;color:#FFF3E0;min-width:58px;margin:0 3px;border:2px solid transparent">紅</button><button type="button" class="chip" data-c="-yellow" data-bg="38,28,8" aria-pressed="false" style="background:#6e561d;color:#FFF3E0;min-width:58px;margin:0 3px;border:2px solid transparent">黃</button></div><canvas id="cv" width="1080" height="2340"></canvas>
 <div style="margin-top:14px"><button class="btn solid" type="button" id="dl">⬇ 保存手機鎖屏壁紙（PNG）</button></div></div>
 <div class="offering-box"><h3>謝舊，迎新</h3><p style="font-size:14.5px;color:var(--muted)">立春（2027 年 2 月 4 日）之後，記得回來安丁未年的太歲。</p><div style="margin-top:14px"><a class="btn" href="../blessing/">看丁未年安太歲 →</a></div></div>
 </div>
@@ -315,11 +315,13 @@ if(n===3)$('wen').textContent='福主'+who()+'，屬'+zod+'。丙午年蒙文哲
 if(n===4)draw();if(window.innerWidth<=680)document.querySelector('.panel').scrollIntoView()}
 [].forEach.call(document.querySelectorAll('.st-pill'),function(p){p.onclick=function(){var n=+p.dataset.step;go(n===4&&bows<3?3:n)}});
 $('bow').onclick=function(){if(bows>=3)return;bows++;this.textContent=bows<3?'誠心一拜（'+bows+' / 3）':'三拜圓滿';$('bs').textContent=['一拜謝護佑','二拜謝身邊人','三拜謝自己'][bows-1];if(bows===3){$('n4').disabled=false;$('n4').style.opacity=1}};
-function draw(){var x=$('cv').getContext('2d'),img=new Image();img.onload=function(){x.drawImage(img,0,0,1080,2340);
-x.fillStyle='rgba(14,16,26,.84)';x.strokeStyle='#D9B76A';x.lineWidth=4;x.beginPath();x.roundRect(120,620,840,620,36);x.fill();x.stroke();
+var col='',bg='14,16,26';
+$('colors').onclick=function(e){var b=e.target.closest('button');if(!b)return;col=b.dataset.c;bg=b.dataset.bg;[].forEach.call(this.children,function(k){var on=k===b;k.setAttribute('aria-pressed',on);k.style.borderColor=on?'#F0D28F':'transparent'});draw()};
+function draw(){var want=col,x=$('cv').getContext('2d'),img=new Image();img.onload=function(){if(want!==col)return;x.drawImage(img,0,0,1080,2340);
+x.fillStyle='rgba('+bg+',.84)';x.strokeStyle='#D9B76A';x.lineWidth=4;x.beginPath();x.roundRect(120,620,840,620,36);x.fill();x.stroke();
 x.textAlign='center';function t(s,y,px,c){x.font='700 '+px+"px 'LXGW WenKai','Noto Serif SC',serif";x.fillStyle=c||'#FFF3E0';x.fillText(s,540,y,760)}
 t('感恩',800,130,'#F0D28F');t('丙午年 謝太歲',900,58);t('福主：'+who()+'・屬'+zod,990,44);
-var a=thanks();t('感恩 '+a.slice(0,3).join('・'),1080,40,'#E9D4A2');if(a.length>3)t(a.slice(3).join('・'),1140,40,'#E9D4A2');t('謝舊迎新・從容向前',1200,36,'#D9B76A')};img.src='../../img/art/wp-lotus.jpg'}
+var a=thanks();t('感恩 '+a.slice(0,3).join('・'),1080,40,'#E9D4A2');if(a.length>3)t(a.slice(3).join('・'),1140,40,'#E9D4A2');t('謝舊迎新・從容向前',1200,36,'#D9B76A')};img.src='../../img/art/wp-lotus'+col+'.jpg'}
 $('dl').onclick=function(){var a=document.createElement('a');a.download='2026-丙午年-感恩卡.png';a.href=$('cv').toDataURL('image/png');a.click()};
 </script>
 </body>
