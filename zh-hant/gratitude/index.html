@@ -83,15 +83,15 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 @keyframes haloSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes haloBreath{0%,100%{opacity:.48;transform:translate(-50%,-50%) scale(.96)}50%{opacity:.86;transform:translate(-50%,-50%) scale(1.06)}}
 .altar-wrap.lit .altar-glow{opacity:1;animation:haloPulse 4s ease-in-out infinite}
-.altar-desk{position:absolute;left:50%;bottom:6.2%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(3px,.85vw,10px);pointer-events:none;width:36%;max-width:36%}
+.altar-desk{position:absolute;left:50%;bottom:6.2%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,.9vw,12px);pointer-events:none;width:44%;max-width:44%}
 .desk-item{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;animation:deskPop .45s cubic-bezier(.22,1,.36,1)}
 .desk-item[hidden]{display:none}
 .desk-item img{height:clamp(28px,5.2vw,66px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.68))}
 #deskLamp img{height:clamp(34px,6.2vw,76px);filter:drop-shadow(0 0 14px rgba(255,215,130,.48)) drop-shadow(0 8px 12px rgba(0,0,0,.68))}
-#deskFruit img{height:clamp(34px,6.2vw,76px)}
+#deskFruit img,#deskCake img{height:clamp(34px,6.2vw,76px)}
 .desk-lbl{padding:1px 6px;border-radius:999px;background:rgba(15,24,42,.82);border:1px solid rgba(240,210,143,.55);color:#FFF8EC;font-size:10px;white-space:nowrap;backdrop-filter:blur(6px)}
 @keyframes deskPop{from{opacity:0;transform:translateY(10px) scale(.86)}to{opacity:1;transform:none}}
-@media(max-width:760px){.altar-desk{bottom:6.5%;width:58%;max-width:58%;gap:10px}.desk-item img{height:clamp(46px,13vw,60px)}#deskFruit img{height:clamp(50px,14vw,66px)}#deskLamp img{height:clamp(54px,15vw,70px)}.desk-lbl{display:none}}
+@media(max-width:760px){.altar-desk{bottom:6.5%;width:66%;max-width:66%;gap:8px}.desk-item img{height:clamp(46px,13vw,60px)}#deskFruit img,#deskCake img{height:clamp(48px,13vw,64px)}#deskLamp img{height:clamp(54px,15vw,70px)}.desk-lbl{display:none}}
 @keyframes haloPulse{0%,100%{opacity:.82}50%{opacity:1}}
 .altar-motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .altar-motes i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,#FFE4A8,#D9B76A 60%,transparent);box-shadow:0 0 10px 2px rgba(217,183,106,.55);opacity:0;animation:moteFloat var(--d,9s) linear var(--dl,0s) infinite}
@@ -307,6 +307,7 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
 <div class="altar-desk" id="altarDesk" aria-live="polite">
   <div class="desk-item" id="deskLamp" hidden></div>
   <div class="desk-item" id="deskFruit" hidden></div>
+      <div class="desk-item" id="deskCake" hidden></div>
   <div class="desk-item" id="deskFlower" hidden></div>
 </div>
 </div>
@@ -353,6 +354,16 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
     <button type="button" class="o-chip" data-val="🍑 福壽安康（壽桃）">🍑 福壽安康<span style="white-space:nowrap">（壽桃）</span><small>闔家安康・福壽綿長</small></button>
   </div>
 </div>
+
+<div class="offer-group">
+  <label>④ 選一盤招財糕點</label>
+  <div class="offer-chips" data-kind="cake">
+    <button type="button" class="o-chip on" data-val="🥮 金玉發糕">🥮 金玉發糕<small>發財高升・財源廣進</small></button>
+    <button type="button" class="o-chip" data-val="🪙 金元寶酥">🪙 金元寶酥<small>金玉滿堂・招財進寶</small></button>
+    <button type="button" class="o-chip" data-val="🧧 紅棗年糕">🧧 紅棗年糕<small>年年高升・甜甜蜜蜜</small></button>
+    <button type="button" class="o-chip" data-val="🍑 福祿壽餅">🍑 福祿壽餅<small>福壽雙全・富貴吉祥</small></button>
+  </div>
+</div>
 <div class="ritual-box"><div class="ritual-icon">🙏</div><button class="btn crimson" id="bow" type="button">誠心一拜（0 / 3）</button><div class="ritual-status" id="bs">請依序完成三拜</div></div>
 <div class="btn-row" style="justify-content:flex-end"><button class="btn" id="n3" type="button" onclick="go(3)" disabled style="opacity:.5">直接領感恩卡 →</button><button class="btn solid" id="n2" type="button" onclick="go(2)" disabled style="opacity:.5">下一步：回望感恩與留名 →</button></div>
 </div>
@@ -395,16 +406,16 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
 <script>
 var $=function(i){return document.getElementById(i)};
 var Z='鼠牛虎兔龍蛇馬羊猴雞狗豬'.split(''),T={'馬':'值太歲','鼠':'衝太歲','牛':'害太歲','兔':'破太歲'},zod='',bows=0;
-var ofr={lamp:'蓮花平安燈',candle:'🕯️ 赤金蓮花燭台',flower:'🪷 清雅白粉蓮花',fruit:'🍊 大吉大利（金柑）'};
+var ofr={lamp:'蓮花平安燈',candle:'🕯️ 赤金蓮花燭台',flower:'🪷 清雅白粉蓮花',fruit:'🍊 大吉大利（金柑）',cake:'🥮 金玉發糕'};
 var LAMP_IMG={'蓮花平安燈':'../../img/art/offerings/lamp-lotus.png','文昌智慧燈':'../../img/art/offerings/lamp-wenchang.png','琉璃招財燈':'../../img/art/offerings/lamp-wealth.png','合和人緣燈':'../../img/art/offerings/lamp-love.png?v=2'};
-var OFFER_IMG={'🕯️ 赤金蓮花燭台':'../../img/art/offerings/candle-1-s.png','🏮 白玉琉璃燭台':'../../img/art/offerings/candle-2-s.png','✨ 朱紅龍紋燭台':'../../img/art/offerings/candle-3-s.png','🪷 清雅白粉蓮花':'../../img/art/offerings/flower-1.png','🌼 金色萬壽菊':'../../img/art/offerings/flower-2.png','🌸 招財蝴蝶蘭':'../../img/art/offerings/flower-3.png','🍊 大吉大利（金柑）':'../../img/art/offerings/fruit-1.png','🍎 平平安安（紅蘋果）':'../../img/art/offerings/fruit-2.png','🍍 旺來招福（黃梨）':'../../img/art/offerings/fruit-3.png','🍑 福壽安康（壽桃）':'../../img/art/offerings/fruit-4.png'};
+var OFFER_IMG={'🕯️ 赤金蓮花燭台':'../../img/art/offerings/candle-1-s.png','🏮 白玉琉璃燭台':'../../img/art/offerings/candle-2-s.png','✨ 朱紅龍紋燭台':'../../img/art/offerings/candle-3-s.png','🪷 清雅白粉蓮花':'../../img/art/offerings/flower-1.png','🌼 金色萬壽菊':'../../img/art/offerings/flower-2.png','🌸 招財蝴蝶蘭':'../../img/art/offerings/flower-3.png','🍊 大吉大利（金柑）':'../../img/art/offerings/fruit-1.png','🍎 平平安安（紅蘋果）':'../../img/art/offerings/fruit-2.png','🍍 旺來招福（黃梨）':'../../img/art/offerings/fruit-3.png','🍑 福壽安康（壽桃）':'../../img/art/offerings/fruit-4.png',"🥮 金玉發糕":"../../img/art/offerings/cake-1.png","🪙 金元寶酥":"../../img/art/offerings/cake-2.png","🧧 紅棗年糕":"../../img/art/offerings/cake-3.png","🍑 福祿壽餅":"../../img/art/offerings/cake-4.png"};
 function renderDesk(){
   var dl=$('deskLamp');dl.hidden=false;dl.innerHTML='<img src="'+(LAMP_IMG[ofr.lamp]||LAMP_IMG['蓮花平安燈'])+'" alt="'+ofr.lamp+'"><span class="desk-lbl">'+ofr.lamp+'</span>';
-  [{id:'deskFruit',v:ofr.fruit},{id:'deskFlower',v:ofr.flower}].forEach(function(it){
+  [{id:'deskFruit',v:ofr.fruit},{id:'deskCake',v:ofr.cake},{id:'deskFlower',v:ofr.flower}].forEach(function(it){
     var el=$(it.id);el.hidden=false;el.innerHTML='<img src="'+(OFFER_IMG[it.v]||'')+'" alt="'+it.v+'">'+(it.n?'':'<span class="desk-lbl">'+it.v.replace(/^[^\s]+\s/,'')+'</span>');
   });
-  $('altarStatus').textContent=ofr.lamp+' · '+ofr.fruit.replace(/^[^\s]+\s/,'');
-  var pd=$('pinnedDesk');if(pd){pd.innerHTML='<img class="lamp" src="'+LAMP_IMG[ofr.lamp]+'" alt=""><img class="fruit" src="'+OFFER_IMG[ofr.fruit]+'" alt=""><img src="'+OFFER_IMG[ofr.flower]+'" alt="">';}
+  $('altarStatus').textContent=ofr.lamp+' · '+ofr.fruit.replace(/^[^\s]+\s/,'')+'、'+ofr.cake.replace(/^[^\s]+\s/,'');
+  var pd=$('pinnedDesk');if(pd){pd.innerHTML='<img class="lamp" src="'+LAMP_IMG[ofr.lamp]+'" alt=""><img class="fruit" src="'+OFFER_IMG[ofr.fruit]+'" alt=""><img class="fruit" src="'+OFFER_IMG[ofr.cake]+'" alt=""><img src="'+OFFER_IMG[ofr.flower]+'" alt="">';}
 }
 [].forEach.call(document.querySelectorAll('#lampGrid .lamp-card'),function(b){
   var s=LAMP_IMG[b.dataset.lamp];if(s){b.innerHTML='<img class="o-thumb" src="'+s+'" alt=""><div>'+b.innerHTML+'</div>';}
