@@ -653,7 +653,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
     var src=state.wp==='koi'?'../img/art/wp-koi.jpg':'../img/art/wp-lotus.jpg';
     var img=WP_IMGS[state.wp];
     if(!img){
-      img=new Image();img.onload=function(){WP_IMGS[state.wp]=img;drawWallpaper(c,x,d,z,img)};img.src=src;
+      var k=state.wp;img=new Image();img.onload=function(){WP_IMGS[k]=img;if(state.wp===k)drawWallpaper(c,x,d,z,img)};img.src=src;
       x.fillStyle=state.wp==='koi'?'#240C10':'#0B1628';x.fillRect(0,0,1080,2340);
     }else{
       drawWallpaper(c,x,d,z,img);
@@ -677,7 +677,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
     x.fillStyle='#D9B76A';x.font='bold 30px "Noto Serif SC", serif';
     x.fillText('2027 丁未年・缪丙大将军护佑',540,860);
     x.fillStyle='#FFF6E6';x.font='28px "Noto Sans SC", sans-serif';
-    x.fillText('福主：'+d.name+'  ·  属'+state.zodiac+'（'+state.zStatus+'）',540,916);
+    x.fillText('福主：'+d.name+'  ·  属'+state.zodiac+'（'+state.zStatus+'）',540,916,780);
     x.fillStyle='#E9D4A2';x.font='bold 28px "LXGW WenKai", "Noto Serif SC", serif';
     x.fillText('心法：'+z.motto,540,968);
     // Mini 2x2 Seal: 元亨利贞
@@ -730,13 +730,15 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
     x.strokeStyle='rgba(217,183,106,0.38)';x.beginPath();x.moveTo(90,480);x.lineTo(510,480);x.stroke();
     // User info
     x.fillStyle='#E9D4A2';x.font='21px "Noto Sans SC", sans-serif';
-    x.fillText('福主：'+d.name,300,530);
+    x.fillText('福主：'+d.name,300,530,490);
     x.fillText('生肖：属'+state.zodiac+'（'+state.zStatus+'）',300,570);
     x.fillText('点灯：'+state.lampName,300,610);
     x.fillStyle='#D9B76A';x.font='19px "Noto Sans SC", sans-serif';
-    x.fillText('祈愿：'+d.wishes,300,650);
+    var wl=d.wishes.split('、'),two=wl.length>3;
+    x.fillText('祈愿：'+wl.slice(0,3).join('、')+(two?'、':''),300,two?646:650,490);
+    if(two)x.fillText(wl.slice(3).join('、'),300,674,490);
     x.fillStyle='#FFF6E6';x.font='bold 20px "LXGW WenKai", "Noto Serif SC", serif';
-    x.fillText('心法：'+z.motto,300,690);
+    x.fillText('心法：'+z.motto,300,two?706:690,490);
     // Traditional 2x2 Seal: 元亨利贞
     x.strokeStyle='#D84A3E';x.lineWidth=3.5;x.strokeRect(248,726,104,104);
     x.lineWidth=1;x.strokeRect(253,731,94,94);
