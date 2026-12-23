@@ -79,14 +79,14 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .altar-sunbeam{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(255,244,214,.28),rgba(255,220,150,.08) 55%,transparent 80%);mix-blend-mode:screen}
 .altar-glow{position:absolute;inset:0;pointer-events:none;opacity:.35;transition:opacity 1s ease;background:radial-gradient(circle at 50% 56%,rgba(255,214,130,.38),rgba(242,160,60,.12) 48%,transparent 74%)}
 .altar-wrap.lit .altar-glow{opacity:1;animation:haloPulse 4s ease-in-out infinite}
-.altar-desk{position:absolute;left:50%;bottom:5.5%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(3px,.9vw,10px);pointer-events:none;width:40%;max-width:40%}
+.altar-desk{position:absolute;left:50%;bottom:8.8%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(3px,.85vw,10px);pointer-events:none;width:36%;max-width:36%}
 .desk-item{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;animation:deskPop .45s cubic-bezier(.22,1,.36,1)}
 .desk-item[hidden]{display:none}
 .desk-item img{height:clamp(28px,5.2vw,66px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.68))}
 #deskLamp img{height:clamp(34px,6.2vw,76px);filter:drop-shadow(0 0 14px rgba(255,215,130,.48)) drop-shadow(0 8px 12px rgba(0,0,0,.68))}
 .desk-lbl{padding:1px 6px;border-radius:999px;background:rgba(15,24,42,.82);border:1px solid rgba(240,210,143,.55);color:#FFF8EC;font-size:10px;white-space:nowrap;backdrop-filter:blur(6px)}
 @keyframes deskPop{from{opacity:0;transform:translateY(10px) scale(.86)}to{opacity:1;transform:none}}
-@media(max-width:760px){.altar-desk{bottom:22%;width:44%;max-width:44%;gap:4px}.desk-item img{height:clamp(26px,7vw,42px)}#deskLamp img{height:clamp(32px,8.2vw,48px)}.desk-lbl{display:none}.altar-caption{bottom:8px;left:10px;right:10px}.altar-tag{padding:4px 10px;font-size:11.5px}}
+@media(max-width:760px){.altar-desk{bottom:24%;width:40%;max-width:40%;gap:3px}.desk-item img{height:clamp(24px,6.4vw,38px)}#deskLamp img{height:clamp(30px,7.6vw,44px)}.desk-lbl{display:none}.altar-caption{bottom:8px;left:10px;right:10px}.altar-tag{padding:4px 10px;font-size:11.5px}}
 @keyframes haloPulse{0%,100%{opacity:.82}50%{opacity:1}}
 .altar-motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .altar-motes i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,#FFE4A8,#D9B76A 60%,transparent);box-shadow:0 0 10px 2px rgba(217,183,106,.55);opacity:0;animation:moteFloat var(--d,9s) linear var(--dl,0s) infinite}
@@ -298,13 +298,14 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
         傳統講究「心誠則靈」。去廟裡上香，外在是禮數，真正起作用的是你願意停下來整理自己、對新的一年存敬畏與善念。本儀軌純屬結緣，願你安心完成。
       </div>
       <div class="btn-row" style="justify-content:flex-end">
+        <button class="btn" type="button" onclick="goStep(4)">直接去點燈上香 →</button>
         <button class="btn crimson" type="button" onclick="goStep(2)">淨心入殿，開始安太歲 →</button>
       </div>
     </div>
 
     <div class="step-pane" id="pane2">
-      <h2>第二步：登記福主資料</h2>
-      <p class="sub">資料僅在你的瀏覽器本地生成專屬疏文與平安符，不會上傳或保存至任何伺服器。</p>
+      <h2>第二步：登記福主資料（選填）</h2>
+      <p class="sub">資料僅在你的瀏覽器本地生成專屬疏文與平安符，不會上傳或保存至任何伺服器。不想填寫也可直接跳過，系統會以「善信」呈文。</p>
       <div class="f-row">
         <div class="field">
           <label for="fName">福主姓名（或常用稱呼）</label>
@@ -332,6 +333,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
       </div>
       <div class="btn-row">
         <button class="btn" type="button" onclick="goStep(1)">← 上一步</button>
+        <button class="btn" type="button" onclick="goStep(4)">跳過登記，直接點燈 →</button>
         <button class="btn solid" type="button" onclick="goStep(3)">下一步：省思立願 →</button>
       </div>
     </div>
@@ -437,6 +439,16 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
     <div class="step-pane" id="pane8">
       <h2>禮成：領取你的 2027 專屬桌布與平安符</h2>
       <p class="sub">願繆丙大將軍護佑你 2027 丁未年逢凶化吉、出入平安。挑選你喜歡的 24K 金箔款式，免費下載設為手機鎖屏桌布（上方已為你留出時鐘空間）。</p>
+      <div class="f-row" style="margin-bottom:14px">
+        <div class="field">
+          <label for="fNameQuick">在平安符 / 桌布上印上姓名（選填・即時更新）</label>
+          <input id="fNameQuick" type="text" placeholder="留空則顯示「善信」" maxlength="24">
+        </div>
+        <div class="field">
+          <label for="zodQuick">生肖（選填）</label>
+          <select id="zodQuick"><option value="">不標註生肖</option></select>
+        </div>
+      </div>
       <div class="talisman-wrap">
         <div class="wp-tabs" id="wpTabs">
           <button type="button" class="wp-tab on" data-wp="lotus">🪷 玄夜金蓮桌布</button>
@@ -600,10 +612,11 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
     var d=getFormSummary(),now=new Date();
     var ds=now.getFullYear()+' 年 '+(now.getMonth()+1)+' 月 '+now.getDate()+' 日';
     var loc=d.city?'（居於 '+d.city+'）':'';
+    var zTxt=state.zodiac?'，生肖屬 <strong>'+state.zodiac+'</strong>（'+state.zStatus+'）':'';
     var offerTxt=state.candle.replace(/^[^\s]+\s/,'')+'、'+state.flower.replace(/^[^\s]+\s/,'')+'、'+state.fruit.replace(/^[^\s]+\s/,'');
     document.getElementById('shuwenText').innerHTML=
       '伏以<br>歲次丁未（2027），值年太歲 <strong>繆丙大將軍</strong> 聖前：<br><br>'+
-      '今有善信'+(d.name==='善信'?'':' <strong>'+d.name+'</strong>')+loc+'，生肖屬 <strong>'+state.zodiac+'</strong>（'+state.zStatus+'），於 '+ds+' 誠心淨念，敬設'+offerTxt+'，並點亮「<strong>'+state.lampName+'</strong>」，稟明心願。<br><br>'+
+      '今有善信'+(d.name==='善信'?'':' <strong>'+d.name+'</strong>')+loc+zTxt+'，於 '+ds+' 誠心淨念，敬設'+offerTxt+'，並點亮「<strong>'+state.lampName+'</strong>」，稟明心願。<br><br>'+
       '弟子／善信願於丁未年中，謹守本心、孝親行善、處事沉穩，唯願太歲星君垂慈護佑：<strong>'+d.wishes+'</strong>，歲歲平安，諸事順遂。<br><br>'+
       '謹此誠心奉呈。';
   }
@@ -613,8 +626,9 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
   }
   function renderGuide(){
     var z=getZodiacObj();
+    var zLabel=state.zodiac?'屬'+z.n:'通用歲運參考';
     document.getElementById('guideBox').innerHTML=
-      '<h3>📜 你的 2027 丁未年・行事錦囊（屬'+z.n+'）</h3>'+
+      '<h3>📜 你的 2027 丁未年・行事錦囊（'+zLabel+'）</h3>'+
       '<span class="guide-motto">2027 心法：'+z.motto+'</span>'+
       '<p style="font-size:15px;color:var(--text2);line-height:1.8">'+z.rhythm+'</p>'+
       '<ul class="guide-list">'+z.habits.map(function(h){return '<li>'+h+'</li>'}).join('')+'</ul>'+
@@ -654,7 +668,8 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
     x.fillStyle='#D9B76A';x.font='bold 30px "Noto Serif TC", serif';
     x.fillText('2027 丁未年・繆丙大將軍護佑',540,860);
     x.fillStyle='#FFF6E6';x.font='28px "Noto Sans TC", sans-serif';
-    x.fillText('福主：'+d.name+'  ·  屬'+state.zodiac+'（'+state.zStatus+'）',540,916,780);
+    var zLine=state.zodiac?'屬'+state.zodiac+'（'+state.zStatus+'）':'誠心祈安';
+    x.fillText('福主：'+d.name+'  ·  '+zLine,540,916,780);
     x.fillStyle='#E9D4A2';x.font='bold 28px "LXGW WenKai TC", "Noto Serif TC", serif';
     x.fillText('心法：'+z.motto,540,968);
     x.strokeStyle='#D84A3E';x.lineWidth=2.5;x.strokeRect(496,996,88,88);
@@ -698,7 +713,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
     x.strokeStyle='rgba(217,183,106,0.38)';x.beginPath();x.moveTo(90,480);x.lineTo(510,480);x.stroke();
     x.fillStyle='#E9D4A2';x.font='21px "Noto Sans TC", sans-serif';
     x.fillText('福主：'+d.name,300,530,490);
-    x.fillText('生肖：屬'+state.zodiac+'（'+state.zStatus+'）',300,570);
+    x.fillText(state.zodiac?'生肖：屬'+state.zodiac+'（'+state.zStatus+'）':'歲次：2027 丁未年太歲護佑',300,570);
     x.fillText('點燈：'+state.lampName,300,610);
     x.fillStyle='#D9B76A';x.font='19px "Noto Sans TC", sans-serif';
     var wl=d.wishes.split('、'),two=wl.length>3;
@@ -730,9 +745,19 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
     a.href=c.toDataURL('image/png');a.click();
   };
 
+  var fNameEl=document.getElementById('fName'),fNameQ=document.getElementById('fNameQuick'),zodQ=document.getElementById('zodQuick');
+  ZODIACS.forEach(function(z){var o=document.createElement('option');o.value=z.n;o.textContent='屬'+z.n+'（'+z.s+'）';zodQ.appendChild(o)});
+  fNameEl.oninput=function(){fNameQ.value=this.value};
+  fNameQ.oninput=function(){fNameEl.value=this.value;drawTalisman()};
+  zodQ.onchange=function(){
+    var v=this.value;state.zodiac=v;
+    var zObj=ZODIACS.filter(function(z){return z.n===v})[0];
+    state.zStatus=zObj?zObj.s:'';
+    [].forEach.call(zg.children,function(c){c.classList.toggle('on',c.firstChild.textContent===v)});
+    drawTalisman();renderGuide();
+  };
+
   window.goStep=function(n){
-    var needZ=n>2&&!state.zodiac;
-    if(needZ){n=2;zi.innerHTML='<strong>請先點選你的生肖</strong>，才能繼續下一步。';}
     state.step=n;
     [].forEach.call(document.querySelectorAll('.step-pane'),function(p){p.classList.toggle('active',p.id==='pane'+n)});
     [].forEach.call(document.querySelectorAll('.st-pill'),function(b){
@@ -742,7 +767,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
     });
     if(n===5)renderDeskOfferings();
     if(n===6)renderShuwen();
-    if(n===8){drawTalisman();renderGuide();}
+    if(n===8){fNameQ.value=fNameEl.value;zodQ.value=state.zodiac;drawTalisman();renderGuide();}
     var mob=matchMedia('(max-width:680px)').matches;
     document.querySelector(mob?'.panel':'#altarStage').scrollIntoView({behavior:'smooth',block:mob?'start':'nearest'});
   };
@@ -755,7 +780,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
     '蓮花平安燈':'../../img/art/offerings/lamp-lotus.png',
     '文昌智慧燈':'../../img/art/offerings/lamp-wenchang.png',
     '琉璃招財燈':'../../img/art/offerings/lamp-wealth.png',
-    '合和人緣燈':'../../img/art/offerings/lamp-love.png'
+    '合和人緣燈':'../../img/art/offerings/lamp-love.png?v=2'
   };
   var OFFER_IMG={
     '🕯️ 赤金蓮花燭台':'../../img/art/offerings/candle-1-s.png',
