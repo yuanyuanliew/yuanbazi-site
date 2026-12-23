@@ -201,6 +201,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .altar-tag{padding:4px 10px;font-size:12px}
 .panel{scroll-margin-top:72px}
 }
+/* 第一屏：平安符壁紙介紹 */
+.fu-teaser{display:flex;align-items:center;gap:14px;max-width:460px;margin:16px auto 0;padding:12px 16px;border-radius:16px;border:1px solid var(--gold);background:var(--card);color:var(--muted);font:inherit;text-align:left;cursor:pointer}
+.fu-teaser img{width:52px;height:auto;border-radius:9px;border:1px solid var(--line2);flex:none}
+.fu-teaser b{display:block;font-family:'LXGW WenKai','Noto Serif SC',serif;font-size:17px;line-height:1.5;color:var(--gold)}
+.fu-teaser small{display:block;margin-top:4px;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -221,6 +226,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
     <div class="eyebrow">2027 丁未年・線上太歲殿</div>
     <h1>敬奉值年太歲・繆丙大將軍</h1>
     <p>人在海外或忙碌無法親赴廟宇？安太歲的本質在於「敬歲、省思、定心、立願」。依照傳統儀軌，在家也能誠心完成這一年的祈安。</p>
+    <button type="button" class="fu-teaser" onclick="goStep(2)">
+      <img src="../../img/art/wp-lotus-thumb.jpg" alt="平安符手機桌布" width="52" height="113">
+      <span><b>生成你的專屬平安符，<br>保一整年的平安。</b><small>按你的生肖和心願生成，<br>免費存成手機桌布 →</small></span>
+    </button>
   </section>
 
   <div class="steps-bar" id="stepsBar" role="tablist" aria-label="安太歲儀軌步驟">
