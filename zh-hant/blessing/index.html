@@ -86,7 +86,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 #deskLamp img{height:clamp(34px,6.2vw,76px);filter:drop-shadow(0 0 14px rgba(255,215,130,.48)) drop-shadow(0 8px 12px rgba(0,0,0,.68))}
 .desk-lbl{padding:1px 6px;border-radius:999px;background:rgba(15,24,42,.82);border:1px solid rgba(240,210,143,.55);color:#FFF8EC;font-size:10px;white-space:nowrap;backdrop-filter:blur(6px)}
 @keyframes deskPop{from{opacity:0;transform:translateY(10px) scale(.86)}to{opacity:1;transform:none}}
-@media(max-width:760px){.altar-desk{bottom:24%;width:40%;max-width:40%;gap:3px}.desk-item img{height:clamp(24px,6.4vw,38px)}#deskLamp img{height:clamp(30px,7.6vw,44px)}.desk-lbl{display:none}.altar-caption{bottom:8px;left:10px;right:10px}.altar-tag{padding:4px 10px;font-size:11.5px}}
+@media(max-width:760px){.altar-desk{bottom:18%;width:48%;max-width:48%;gap:4px}.desk-item img{height:clamp(32px,8.6vw,44px)}#deskLamp img{height:clamp(38px,10vw,52px)}.desk-lbl{display:none}.altar-caption{bottom:8px;left:10px;right:10px}.altar-tag{padding:4px 10px;font-size:11.5px}}
 @keyframes haloPulse{0%,100%{opacity:.82}50%{opacity:1}}
 .altar-motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .altar-motes i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,#FFE4A8,#D9B76A 60%,transparent);box-shadow:0 0 10px 2px rgba(217,183,106,.55);opacity:0;animation:moteFloat var(--d,9s) linear var(--dl,0s) infinite}
@@ -151,8 +151,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .altar-stage-inner{position:relative;width:100%;height:100%;transition:transform .45s cubic-bezier(.22,1,.36,1);transform-origin:50% 82%}
 .altar-zoom-btn,.sticky-offer-bar{display:none}
 @media(max-width:760px){
-  .altar-wrap.m-zoom .altar-img{aspect-ratio:4/3;object-position:50% 60%}
-  .altar-wrap.m-zoom .altar-stage-inner{transform:scale(1.56)}
+  .altar-img{aspect-ratio:4/3;object-position:50% 40%}
+  .altar-wrap.m-zoom .altar-stage-inner{transform:scale(1.48);transform-origin:50% 88%}
   .altar-zoom-btn{display:inline-flex;align-items:center;gap:4px;position:absolute;right:10px;top:10px;z-index:8;padding:5px 11px;border-radius:999px;background:rgba(13,19,34,.82);border:1px solid rgba(240,210,143,.58);color:#F0D28F;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(8px)}
   .lamp-grid,.offer-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
   .lamp-card,.o-chip{padding:8px;gap:6px}
@@ -289,8 +289,8 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
     <button class="st-pill" data-step="8"><b>8</b><span>領平安符</span></button>
   </div>
 
-  <div class="altar-wrap m-zoom" id="altarStage">
-    <button type="button" class="altar-zoom-btn" id="altarZoomBtn">🔭 切回全景</button>
+  <div class="altar-wrap" id="altarStage">
+    <button type="button" class="altar-zoom-btn" id="altarZoomBtn">🔍 近看供桌</button>
     <div class="altar-stage-inner">
     <img class="altar-img" src="../../img/art/taisui-dian.jpg?v=9" alt="2027 丁未年太歲殿 繆丙大將軍" width="1280" height="720">
     <div class="altar-sunbeam" aria-hidden="true"></div>
