@@ -85,7 +85,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 @keyframes haloSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes haloBreath{0%,100%{opacity:.48;transform:translate(-50%,-50%) scale(.96)}50%{opacity:.86;transform:translate(-50%,-50%) scale(1.06)}}
 .altar-wrap.lit .altar-glow{opacity:1;animation:haloPulse 4s ease-in-out infinite}
-.altar-desk{position:absolute;left:50%;bottom:6.2%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,.9vw,12px);pointer-events:none;width:38%;max-width:38%}
+.altar-desk{position:absolute;left:50%;bottom:6.2%;transform:translateX(-50%);z-index:5;display:grid;grid-template-columns:repeat(3,1fr);align-items:end;justify-items:center;gap:clamp(4px,.9vw,12px);pointer-events:none;width:38%;max-width:38%}
 .desk-item{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;animation:deskPop .45s cubic-bezier(.22,1,.36,1)}
 .desk-item[hidden]{display:none}
 .desk-item img{height:clamp(28px,5.2vw,66px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.68))}
@@ -184,7 +184,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
   .pinned-altar.show{transform:translateY(0);opacity:1;pointer-events:auto}
   .pinned-stage{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(217,183,106,.45);aspect-ratio:16/9.2;background:#121826;max-width:460px;margin:0 auto}
   .pinned-stage img.bg{width:100%;height:100%;object-fit:cover;object-position:50% 86%;display:block}
-  .pinned-desk{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;gap:10px;width:54%;pointer-events:none}
+  .pinned-desk{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,1fr);align-items:end;justify-items:center;gap:8px;width:54%;pointer-events:none}
   .pinned-desk img{height:44px;width:auto;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.72))}
   .pinned-desk img.lamp{height:54px;filter:drop-shadow(0 0 10px rgba(255,215,130,.55)) drop-shadow(0 4px 8px rgba(0,0,0,.72))}
   .pinned-desk img.fruit{height:50px}
