@@ -309,7 +309,7 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
   <section class="hero-hd">
     <div class="eyebrow">2027 丁未年・线上太岁殿</div>
     <h1>敬奉值年太岁・缪丙大将军</h1>
-    <p>人在海外或忙碌无法亲赴庙宇？安太岁的本质在于「敬岁、省思、定心、立愿」。依照传统仪轨，在家也能诚心完成这一年的祈安。</p>
+    <p>敬岁、省思、定心、立愿，在家也能诚心祈安。</p>
     <button type="button" class="fu-teaser" onclick="goStep(2)">
       <img src="../img/art/wp-lotus-thumb.jpg" alt="平安符手机壁纸" width="52" height="113">
       <span><b>生成你的专属平安符，<br>保一整年的平安。</b><small>按你的生肖和心愿生成，<br>免费存成手机壁纸 →</small></span>
@@ -1041,7 +1041,7 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
       navigator.clipboard.writeText(u).then(function(){b.textContent='✓ 已复制链接，快转发给亲友吧';setTimeout(function(){b.textContent='🔗 复制链接分享给亲友'},2600)});
     }else{prompt('复制以下链接分享给亲友：',u)}
   };
-  (function(){var m=document.querySelector('main');if(!m||!document.createTreeWalker)return;var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT,null),ns=[],n;while(n=w.nextNode()){var p=n.parentNode;if(p&&p.nodeName!=='SCRIPT'&&p.nodeName!=='STYLE'&&p.nodeName!=='OPTION'&&p.nodeName!=='TEXTAREA'&&!(p.style&&p.style.whiteSpace==='nowrap')&&n.nodeValue.indexOf('（')>=0)ns.push(n)}ns.forEach(function(t){var f=document.createDocumentFragment();t.nodeValue.split(/(（[^）]{1,10}）|（[^）\s]{1,4})/g).forEach(function(s){if(!s)return;if(s[0]==='（'){var sp=document.createElement('span');sp.style.whiteSpace='nowrap';sp.textContent=s;f.appendChild(sp)}else{f.appendChild(document.createTextNode(s))}});t.parentNode.replaceChild(f,t)})})();
+  (function(){var m=document.querySelector('main');if(!m||!document.createTreeWalker)return;var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT,null),ns=[],n;while(n=w.nextNode()){var p=n.parentNode;if(p&&p.nodeName!=='SCRIPT'&&p.nodeName!=='STYLE'&&p.nodeName!=='OPTION'&&p.nodeName!=='TEXTAREA'&&!(p.style&&p.style.whiteSpace==='nowrap')&&/[（）」』]/.test(n.nodeValue))ns.push(n)}ns.forEach(function(t){var f=document.createDocumentFragment();t.nodeValue.split(/(（[^）]{1,10}）|（[^）\s]{1,4}|[）」』][，。、；：！？])/g).forEach(function(s){if(!s)return;if(s[0]==='（'||/[）」』][，。、；：！？]/.test(s)){var sp=document.createElement('span');sp.style.whiteSpace='nowrap';sp.textContent=s;f.appendChild(sp)}else{f.appendChild(document.createTextNode(s))}});t.parentNode.replaceChild(f,t)})})();
 })();
 </script>
 <script>/*ybz-bigfont*/(function(){var r=document.documentElement,k="ybz_big";function sync(on){r.setAttribute("data-big",on?"1":"0");var b=document.getElementById("bigFontBtn");if(b){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"A-":"A+";}}if(localStorage.getItem(k)==="1")r.setAttribute("data-big","1");var tb=document.getElementById("themeBtn"),ct=document.querySelector("header .ctrls, header nav:not(.dnav)");if(tb||ct){var b=document.createElement("button");b.type="button";b.id="bigFontBtn";b.className="chip";b.title="切换标准／大字";b.onclick=function(){var on=r.getAttribute("data-big")!=="1";localStorage.setItem(k,on?"1":"0");sync(on);};if(tb&&tb.parentNode)tb.parentNode.insertBefore(b,tb);else if(ct)ct.insertBefore(b,ct.firstChild);sync(r.getAttribute("data-big")==="1");}})();</script></body>
