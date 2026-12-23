@@ -45,6 +45,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .logo i{font-style:normal;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#F28C28,#C8322A);color:#FFF6E6;font-size:17px}
 .ctrls{display:flex;gap:8px;align-items:center}
 .chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--text2);font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+@media(max-width:520px){.logo{font-size:15.5px}.logo i{width:26px;height:26px;font-size:15px}.ctrls{gap:5px}.chip{height:36px;padding:0 9px;font-size:12.5px}}
 .chip:hover,.chip.on{border-color:var(--gold);color:var(--gold)}
 
 .hero-hd{text-align:center;padding:28px 0 18px}
@@ -153,7 +154,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
   <div class="wrap hbar">
     <a class="logo" href="../"><i>元</i>元元・八字命理</a>
     <div class="ctrls">
-      <button class="chip" id="soundBtn" type="button" aria-pressed="true">🔔 钟磬音：开</button>
+      <button class="chip" id="soundBtn" type="button" aria-pressed="true">🔔 钟磬</button>
       <button class="chip" id="themeBtn" type="button">米白</button>
       <a class="chip" href="../zh-hant/antaisui/">繁</a>
       <a class="chip" href="../">回首页</a>
@@ -394,7 +395,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 
   document.getElementById('soundBtn').onclick=function(){
     state.sound=!state.sound;
-    this.textContent=state.sound?'🔔 钟磬音：开':'🔕 钟磬音：关';
+    this.textContent=state.sound?'🔔 钟磬':'🔕 静音';
     this.setAttribute('aria-pressed',state.sound);
   };
   document.getElementById('themeBtn').onclick=function(){
