@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>2027 丁未年线上安太岁｜敬奉缪丙大将军・免费结缘｜元元・八字命理</title>
-<meta name="description" content="没空亲自去庙里安太岁？元元提供 2027 丁未年线上安太岁仪式：净心入殿、登记福主、省思立愿、点平安灯、敬奉清香、生成专属疏文、三拜太岁并领取平安守护卡。完全免费，香油随意。">
+<meta name="description" content="没空亲自去庙里安太岁？元元提供 2027 丁未年线上安太岁仪式：净心入殿、登记福主、省思立愿、点平安灯、敬奉清香、生成专属疏文、三拜太岁并领取平安守护卡。完全免费，不收香油。">
 <link rel="canonical" href="https://yuanbazi.com/antaisui/">
 <link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/antaisui/">
 <link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/antaisui/">
@@ -50,7 +50,7 @@ p{margin:0}
 .wrap{max-width:960px;margin:0 auto;padding:0 clamp(16px,4vw,28px)}
 header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 [data-theme="light"] header{background:rgba(247,241,230,.92)}
-.hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;padding-bottom:12px}
 .logo{display:inline-flex;align-items:center;gap:8px;font-family:'LXGW WenKai','Noto Serif SC',serif;font-size:18px;font-weight:700;color:var(--gold)}
 .logo i{font-style:normal;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#F28C28,#C8322A);color:#FFF6E6;font-size:17px}
 .ctrls{display:flex;gap:8px;align-items:center}
@@ -199,6 +199,17 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .t-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .t-card b{display:block;color:var(--gold);font-size:16px;margin-bottom:6px}
 .t-card p{font-size:14px;color:var(--muted)}
+
+/* 手機：步驟格壓矮、標籤放到圖下面 */
+@media(max-width:520px){.hbar .logo{font-size:14.5px;gap:6px}.hbar .ctrls{gap:4px}.hbar .chip{padding:0 7px}}
+@media(max-width:680px){
+.hero-hd{padding:18px 0 12px}
+.st-pill{flex-direction:row;gap:4px;padding:7px 2px;font-size:11.5px;border-radius:10px;white-space:nowrap}
+.st-pill b{width:17px;height:17px;font-size:10.5px;flex:none}
+.altar-caption{position:static;padding:8px;justify-content:center;gap:6px}
+.altar-tag{padding:4px 10px;font-size:12px}
+.panel{scroll-margin-top:72px}
+}
 </style>
 </head>
 <body>
@@ -501,7 +512,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
      habits:['主动分享自己的近况与专长，让人知道你在做什么','重要事情定下时间表，避免拖延','多孝顺陪伴长辈，家和自然万事兴'],
      months:'农历二月、六月贵人运旺；农历四月（巳月）行程多，注意精力分配。'}
   ];
-  var state={step:1,zodiac:'羊',zStatus:'值太岁',lamp:false,lampName:'莲花平安灯',candle:'🕯️ 赤金莲花烛台',flower:'🪷 清雅白粉莲花',fruit:'🍊 大吉大利（金柑）',incense:false,sealed:false,bows:0,sound:true,wp:'lotus'};
+  var state={step:1,zodiac:'',zStatus:'',lamp:false,lampName:'莲花平安灯',candle:'🕯️ 赤金莲花烛台',flower:'🪷 清雅白粉莲花',fruit:'🍊 大吉大利（金柑）',incense:false,sealed:false,bows:0,sound:true,wp:'lotus'};
 
   // Web Audio gentle temple bell
   var actx=null;
@@ -544,7 +555,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
     };
     zg.appendChild(b);
   });
-  zi.innerHTML='<strong>生肖羊（值太岁）</strong>：'+ZODIACS[7].tip;
+  var ziHint=zi.textContent;
 
   // Wish chips
   [].forEach.call(document.querySelectorAll('.w-chip'),function(c){
@@ -566,7 +577,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
     var offerTxt=state.candle.replace(/^[^\s]+\s/,'')+'、'+state.flower.replace(/^[^\s]+\s/,'')+'、'+state.fruit.replace(/^[^\s]+\s/,'');
     document.getElementById('shuwenText').innerHTML=
       '伏以<br>岁次丁未（2027），值年太岁 <strong>缪丙大将军</strong> 圣前：<br><br>'+
-      '今有善信 <strong>'+d.name+'</strong>'+loc+'，生肖属 <strong>'+state.zodiac+'</strong>（'+state.zStatus+'），于 '+ds+' 诚心净念，敬设'+offerTxt+'，并点亮「<strong>'+state.lampName+'</strong>」，禀明心愿。<br><br>'+
+      '今有善信'+(d.name==='善信'?'':' <strong>'+d.name+'</strong>')+loc+'，生肖属 <strong>'+state.zodiac+'</strong>（'+state.zStatus+'），于 '+ds+' 诚心净念，敬设'+offerTxt+'，并点亮「<strong>'+state.lampName+'</strong>」，禀明心愿。<br><br>'+
       '弟子／善信愿于丁未年中，谨守本心、孝亲行善、处事沉稳，唯愿太岁星君垂慈护佑：<strong>'+d.wishes+'</strong>，岁岁平安，诸事顺遂。<br><br>'+
       '谨此诚心奉呈。';
   }
@@ -706,6 +717,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
   };
 
   window.goStep=function(n){
+    var needZ=n>2&&!state.zodiac;
+    if(needZ){n=2;zi.innerHTML='<strong>请先点选你的生肖</strong>，才能继续下一步。';}
     state.step=n;
     [].forEach.call(document.querySelectorAll('.step-pane'),function(p){p.classList.toggle('active',p.id==='pane'+n)});
     [].forEach.call(document.querySelectorAll('.st-pill'),function(b){
@@ -716,7 +729,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
     if(n===5)renderDeskOfferings();
     if(n===6)renderShuwen();
     if(n===8){drawTalisman();renderGuide();}
-    document.getElementById('altarStage').scrollIntoView({behavior:'smooth',block:'nearest'});
+    var mob=matchMedia('(max-width:680px)').matches;
+    document.querySelector(mob?'.panel':'#altarStage').scrollIntoView({behavior:'smooth',block:mob?'start':'nearest'});
   };
 
   [].forEach.call(document.querySelectorAll('.st-pill'),function(b){
@@ -827,6 +841,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
   window.resetForFamily=function(){
     state.lamp=false;state.incense=false;state.sealed=false;state.bows=0;
     document.getElementById('fName').value='';
+    state.zodiac='';state.zStatus='';zi.textContent=ziHint;
+    [].forEach.call(zg.children,function(x){x.classList.remove('on')});
     var st=document.getElementById('altarStage');
     st.classList.remove('lit','incensed','bow-pulse');
     st.removeAttribute('data-tone');
