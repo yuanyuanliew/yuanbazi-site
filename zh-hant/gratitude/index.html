@@ -78,6 +78,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .altar-wrap.bow-pulse .altar-img{filter:brightness(1.14) saturate(1.12)}
 .altar-sunbeam{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(255,244,214,.28),rgba(255,220,150,.08) 55%,transparent 80%);mix-blend-mode:screen}
 .altar-glow{position:absolute;inset:0;pointer-events:none;opacity:.35;transition:opacity 1s ease;background:radial-gradient(circle at 50% 56%,rgba(255,214,130,.38),rgba(242,160,60,.12) 48%,transparent 74%)}
+.altar-halo-rays{position:absolute;left:50%;top:34%;width:62%;aspect-ratio:1/1;transform:translate(-50%,-50%);pointer-events:none;border-radius:50%;mix-blend-mode:screen;opacity:.52;background:repeating-conic-gradient(from 0deg,rgba(255,232,170,.24) 0deg 9deg,transparent 9deg 24deg);-webkit-mask-image:radial-gradient(circle,rgba(0,0,0,.9) 18%,rgba(0,0,0,.45) 48%,transparent 72%);mask-image:radial-gradient(circle,rgba(0,0,0,.9) 18%,rgba(0,0,0,.45) 48%,transparent 72%);animation:haloSpin 46s linear infinite}
+.altar-halo-pulse{position:absolute;left:50%;top:34%;width:52%;aspect-ratio:1/1;transform:translate(-50%,-50%);pointer-events:none;border-radius:50%;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,240,196,.42) 0%,rgba(255,212,120,.18) 38%,transparent 72%);animation:haloBreath 7.5s ease-in-out infinite}
+@keyframes haloSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes haloBreath{0%,100%{opacity:.48;transform:translate(-50%,-50%) scale(.96)}50%{opacity:.86;transform:translate(-50%,-50%) scale(1.06)}}
 .altar-wrap.lit .altar-glow{opacity:1;animation:haloPulse 4s ease-in-out infinite}
 .altar-desk{position:absolute;left:50%;bottom:6.2%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(3px,.85vw,10px);pointer-events:none;width:36%;max-width:36%}
 .desk-item{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;animation:deskPop .45s cubic-bezier(.22,1,.36,1)}
@@ -293,6 +297,9 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
 <button type="button" class="altar-zoom-btn" id="altarZoomBtn">🔍 近看供桌</button>
 <div class="altar-stage-inner">
 <img class="altar-img" src="../../img/art/wenzhe-dian.jpg?v=3" alt="太歲殿 文哲大將軍" width="1280" height="720">
+<div class="altar-halo-rays" aria-hidden="true"></div>
+<div class="altar-halo-pulse" aria-hidden="true"></div>
+<div class="altar-sunbeam" aria-hidden="true"></div>
 <div class="altar-desk" id="altarDesk" aria-live="polite">
   <div class="desk-item" id="deskCandleL" hidden></div>
   <div class="desk-item" id="deskLamp" hidden></div>
