@@ -8,6 +8,16 @@
 <link rel="canonical" href="https://yuanbazi.com/antaisui/">
 <link rel="alternate" hreflang="zh-Hans" href="https://yuanbazi.com/antaisui/">
 <link rel="alternate" hreflang="zh-Hant" href="https://yuanbazi.com/zh-hant/antaisui/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuanbazi.com/antaisui/">
+<meta property="og:title" content="2027 丁未年线上安太岁｜敬奉缪丙大将军・香油随意">
+<meta property="og:site_name" content="元元・八字命理">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:description" content="没空亲自去庙里？依循传统仪轨在线敬奉缪丙大将军：净心入殿、点平安灯、敬奉清香、生成专属疏文、三拜太岁并领取 2027 平安守护符与生肖行事锦囊。完全免费，纯结缘不收香油。">
+<meta property="og:image" content="https://yuanbazi.com/img/art/taisui-dian.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1628">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2218%22%20fill%3D%22%23C8322A%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20text-anchor%3D%22middle%22%20font-size%3D%2236%22%20fill%3D%22%23FFF6E6%22%3E%E5%85%83%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,17 +74,23 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .st-pill.active b{background:var(--gold);color:var(--on-gold)}
 
 /* Altar Stage */
-.altar-wrap{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);background:#090C14;box-shadow:0 20px 50px rgba(0,0,0,.4)}
-.altar-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:filter .6s ease}
-.altar-glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s ease;background:radial-gradient(circle at 50% 62%,rgba(255,205,110,.36),rgba(242,140,40,.12) 45%,transparent 72%)}
-.altar-wrap.lit .altar-glow{opacity:1}
-.altar-incense{position:absolute;left:50%;bottom:24%;width:90px;height:140px;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity .8s ease}
+.altar-wrap{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);background:#090C14;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.altar-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:filter .9s ease,transform 1.4s cubic-bezier(.2,.7,.2,1);transform:scale(1.01)}
+.altar-wrap.lit .altar-img{filter:brightness(1.08) contrast(1.03);transform:scale(1.03)}
+.altar-wrap.bow-pulse .altar-img{filter:brightness(1.16) saturate(1.12)}
+.altar-glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1s ease;background:radial-gradient(circle at 50% 60%,rgba(255,205,110,.42),rgba(242,140,40,.14) 45%,transparent 72%)}
+.altar-wrap.lit .altar-glow{opacity:1;animation:haloPulse 4s ease-in-out infinite}
+@keyframes haloPulse{0%,100%{opacity:.82}50%{opacity:1}}
+.altar-motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.altar-motes i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,#FFE4A8,#D9B76A 60%,transparent);box-shadow:0 0 10px 2px rgba(217,183,106,.55);opacity:0;animation:moteFloat var(--d,9s) linear var(--dl,0s) infinite}
+@keyframes moteFloat{0%{transform:translateY(0) translateX(0);opacity:0}15%{opacity:.85}80%{opacity:.65}100%{transform:translateY(-360px) translateX(var(--dx,16px));opacity:0}}
+.altar-incense{position:absolute;left:50%;bottom:22%;width:90px;height:150px;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity .9s ease}
 .altar-wrap.incensed .altar-incense{opacity:1}
-.altar-incense span{position:absolute;bottom:0;width:3px;height:56px;border-radius:99px;background:linear-gradient(to top,rgba(255,220,160,.95),rgba(255,220,160,0));animation:smoke 3.2s ease-in-out infinite}
+.altar-incense span{position:absolute;bottom:0;width:3px;height:64px;border-radius:99px;background:linear-gradient(to top,rgba(255,225,170,.95),rgba(255,225,170,0));filter:blur(.6px);animation:smoke 3.4s ease-in-out infinite}
 .altar-incense span:nth-child(1){left:34px;animation-delay:0s}
-.altar-incense span:nth-child(2){left:44px;height:68px;animation-delay:.7s}
+.altar-incense span:nth-child(2){left:44px;height:76px;animation-delay:.7s}
 .altar-incense span:nth-child(3){left:54px;animation-delay:1.4s}
-@keyframes smoke{0%{transform:translateY(0) scaleX(1);opacity:.85}50%{transform:translateY(-28px) translateX(4px) scaleX(1.4);opacity:.55}100%{transform:translateY(-58px) translateX(-3px) scaleX(1.8);opacity:0}}
+@keyframes smoke{0%{transform:translateY(0) scaleX(1);opacity:.88}50%{transform:translateY(-32px) translateX(5px) scaleX(1.5);opacity:.55}100%{transform:translateY(-68px) translateX(-4px) scaleX(2);opacity:0}}
 .altar-caption{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;pointer-events:none}
 .altar-tag{padding:6px 14px;border-radius:999px;background:rgba(11,22,40,.78);border:1px solid rgba(217,183,106,.4);color:#F3EBDD;font-size:13px;backdrop-filter:blur(6px)}
 
@@ -121,8 +137,9 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 [data-theme="light"] .shuwen{background:linear-gradient(160deg,#FFF8EA,#FFFDF8)}
 .shuwen h3{text-align:center;font-size:21px;color:var(--gold);letter-spacing:.12em;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .shuwen p{font-size:15.5px;line-height:1.9;margin-bottom:10px}
-.seal{position:absolute;right:22px;bottom:20px;width:66px;height:66px;border:2px solid #D84A3E;color:#D84A3E;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:700;line-height:1.25;text-align:center;transform:rotate(-8deg);opacity:0;transition:opacity .4s ease}
-.seal.stamped{opacity:.9}
+.seal{position:absolute;right:22px;bottom:20px;width:66px;height:66px;border:2px solid #D84A3E;color:#D84A3E;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:700;line-height:1.25;text-align:center;transform:rotate(-8deg) scale(1.6);opacity:0;pointer-events:none}
+.seal.stamped{animation:stampSlam .55s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes stampSlam{0%{opacity:0;transform:rotate(-16deg) scale(1.9)}60%{opacity:1;transform:rotate(-6deg) scale(.94)}100%{opacity:.92;transform:rotate(-8deg) scale(1)}}
 
 /* Buttons */
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:20px}
@@ -135,12 +152,18 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 
 /* Talisman Preview & Offering */
 .talisman-wrap{text-align:center;margin:10px 0 24px}
-.talisman-wrap canvas{max-width:300px;width:100%;height:auto;border-radius:18px;border:1px solid var(--line2);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.talisman-wrap canvas{max-width:300px;width:100%;height:auto;border-radius:18px;border:1px solid var(--line2);box-shadow:0 16px 44px rgba(0,0,0,.4),0 0 34px rgba(217,183,106,.22);transition:transform .4s ease,box-shadow .4s ease;animation:talismanIn .7s cubic-bezier(.2,.8,.2,1)}
+.talisman-wrap canvas:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 22px 54px rgba(0,0,0,.48),0 0 46px rgba(217,183,106,.35)}
+@keyframes talismanIn{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.altar-motes,.altar-incense span{animation:none!important}.altar-img,.talisman-wrap canvas{transition:none!important;animation:none!important}}
 .offering-box{padding:22px;border-radius:18px;border:1px solid var(--line2);background:var(--bg2);margin-top:20px}
-.offering-box h3{font-size:19px;color:var(--gold);margin-bottom:8px}
-.amt-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.amt-btn{padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--text2);font:inherit;font-size:14px;cursor:pointer}
-.amt-btn.on{border-color:var(--gold);background:var(--gold);color:var(--on-gold);font-weight:700}
+.guide-box{margin-top:22px;padding:22px;border-radius:18px;border:1px solid var(--line2);background:var(--bg);text-align:left}
+.guide-box h3{font-size:19px;color:var(--gold);margin-bottom:10px}
+.guide-motto{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(217,183,106,.14);color:var(--gold);font-size:13.5px;font-weight:700;margin-bottom:12px}
+.guide-list{margin:10px 0 0;padding-left:18px;color:var(--text2);font-size:14.5px;line-height:1.8}
+.guide-months{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.offering-box{padding:22px;border-radius:18px;border:1px solid var(--line2);background:var(--bg2);margin-top:18px}
+.offering-box h3{font-size:18px;color:var(--gold);margin-bottom:8px}
 
 /* Why Convincing Section */
 .trust-sec{margin:28px 0 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -183,6 +206,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
   <div class="altar-wrap" id="altarStage">
     <img class="altar-img" src="../img/art/taisui-dian.jpg" alt="2027 丁未年太岁殿 缪丙大将军" width="1280" height="720">
     <div class="altar-glow"></div>
+    <div class="altar-motes" aria-hidden="true"><i style="left:16%;--d:8s;--dl:-2s;--dx:12px"></i><i style="left:28%;--d:10s;--dl:-5s;--dx:-14px"></i><i style="left:42%;--d:9s;--dl:-1s;--dx:18px"></i><i style="left:58%;--d:11s;--dl:-6s;--dx:-10px"></i><i style="left:72%;--d:8.5s;--dl:-3s;--dx:15px"></i><i style="left:84%;--d:10.5s;--dl:-4s;--dx:-16px"></i></div>
     <div class="altar-incense"><span></span><span></span><span></span></div>
     <div class="altar-caption">
       <span class="altar-tag">丁未年值年太岁・缪丙星君</span>
@@ -197,7 +221,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
       <p class="sub">2027 丁未年的值年太岁是<strong>缪丙大将军</strong>。这一年与太岁气场交会较深的生肖为：<strong>羊（值太岁）、牛（冲太岁）、狗（刑太岁）、鼠（害太岁）</strong>；其余生肖也可在岁首敬奉太岁，求一份心安与平稳。</p>
       <div class="z-note">
         <strong>为什么线上安太岁一样有效？</strong><br>
-        传统讲究「心诚则灵」。去庙里上香，外在是礼数，真正起作用的是你愿意停下来整理自己、对新的一年存敬畏与善念。本仪轨全程免费、不贩卖焦虑、香油随缘。
+        传统讲究「心诚则灵」。去庙里上香，外在是礼数，真正起作用的是你愿意停下来整理自己、对新的一年存敬畏与善念。本仪轨全程免费、纯属结缘、不收任何香油钱。
       </div>
       <div class="btn-row" style="justify-content:flex-end">
         <button class="btn crimson" type="button" onclick="goStep(2)">净心入殿，开始安太岁 →</button>
@@ -323,22 +347,19 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
         <canvas id="talismanCanvas" width="600" height="960"></canvas>
         <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
           <button class="btn solid" type="button" onclick="downloadTalisman()">⬇ 保存平安符图片（PNG）</button>
-          <a class="btn" href="../2027-fantaisui/">看 2027 犯太岁完整攻略 →</a>
+          <button class="btn" type="button" onclick="resetForFamily()">👨‍👩‍👧 帮家人再安一次</button>
+          <button class="btn" type="button" id="shareBtn" onclick="copyShare()">🔗 复制链接分享给亲友</button>
         </div>
       </div>
 
+      <div class="guide-box" id="guideBox"></div>
+
       <div class="offering-box">
-        <h3>随喜香油（完全自愿・心诚即可）</h3>
-        <p style="font-size:14.5px;color:var(--muted)">本次线上安太岁<strong>完全免费</strong>，不强制任何费用。如果你觉得这场仪式让你心安，想随喜添一点香油（或顺便用奇门遁甲问一件今年最在意的事），可选择随喜心意：</p>
-        <div class="amt-row" id="amtRow">
-          <button type="button" class="amt-btn on" data-amt="随意随喜">随喜心意</button>
-          <button type="button" class="amt-btn" data-amt="RM8">RM8 平安香油</button>
-          <button type="button" class="amt-btn" data-amt="RM18">RM18 顺遂香油</button>
-          <button type="button" class="amt-btn" data-amt="RM38">RM38 圆满香油</button>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-          <a class="btn wa" id="waOfferBtn" href="#" target="_blank" rel="noopener">WhatsApp 随喜添香油（拿收款码）</a>
-          <span style="font-size:13px;color:var(--faint)">不添香油也完全没关系，把平安带进生活里就是最好的回向。</span>
+        <h3>纯结缘，不收香油</h3>
+        <p style="font-size:14.5px;color:var(--muted)">本次线上安太岁<strong>完全免费</strong>，不收任何香油钱。愿你把这份平安与定心带进生活里，也欢迎转发给今年犯太岁的家人朋友。</p>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn" href="../2027-fantaisui/">看 2027 犯太岁完整攻略 →</a>
+          <a class="btn solid" href="../#contact">想用奇门问一题 / 预约咨询 →</a>
         </div>
       </div>
     </div>
@@ -354,8 +375,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
       <p>你填写的姓名、生肖与祈愿，只在当前手机或电脑本地生成疏文与平安符，不收集、不转售、不群发推销。</p>
     </div>
     <div class="t-card">
-      <b>香油完全随意</b>
-      <p>秉持「医不叩门、不制造恐惧」原则，不以改运名义恐吓收费；随喜与否全凭个人心意。</p>
+      <b>纯结缘不收香油</b>
+      <p>秉持「医不叩门、不制造恐惧」原则，不以改运名义恐吓收费，也无需添任何香油钱。</p>
     </div>
   </section>
 </main>
@@ -363,20 +384,56 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 <script>
 (function(){
   var ZODIACS=[
-    {n:'鼠',s:'害太岁',tip:'2027 丁未年「害太岁」，留意人际沟通与小人误会，凡事多确认细节即可。'},
-    {n:'牛',s:'冲太岁',tip:'2027 丁未年「冲太岁」，变动较大（换工作、搬家、合作），宜主动求变、稳住节奏。'},
-    {n:'虎',s:'平顺',tip:'2027 年与太岁无冲克，顺势踏实推进计划即可，岁首敬岁祈福更安心。'},
-    {n:'兔',s:'三合',tip:'2027 年与太岁亥卯未三合，人缘与贵人运不错，适合稳步拓展。'},
-    {n:'龙',s:'平顺',tip:'2027 年气场平稳，保持规律作息与专注，稳中求进。'},
-    {n:'蛇',s:'平顺',tip:'2027 年运势平顺，适合沉淀学习、累积实力。'},
-    {n:'马',s:'六合',tip:'2027 年午未六合，整体助力较强，把握好机会也别忘了顾好休息。'},
-    {n:'羊',s:'值太岁',tip:'2027 丁未年「值太岁」（本命年），容易想得多、责任重，学会适度放下与求助。'},
-    {n:'猴',s:'平顺',tip:'2027 年整体平稳，多与正能量朋友交流，行事顺畅。'},
-    {n:'鸡',s:'平顺',tip:'2027 年宜守稳主业，注意细节与财务规划即可。'},
-    {n:'狗',s:'刑太岁',tip:'2027 丁未年「刑太岁」，容易有内心纠结或口舌摩擦，说话留三分余地最能化解。'},
-    {n:'猪',s:'三合',tip:'2027 年与太岁三合，适合合作与拓展新方向，敬奉太岁更能聚气。'}
+    {n:'鼠',s:'害太岁',motto:'明哲保身・白纸黑字',tip:'2027 丁未年「害太岁」，留意人际沟通与小人误会，凡事多确认细节即可。',
+     rhythm:'子未相害，重点在「人际与沟通」。今年合作或借贷务必白纸黑字，少在背后议论是非，就能避开八成麻烦。',
+     habits:['重要合作、钱财往来一律留书面或讯息记录','安排一次洗牙或常规体检（传统「以小耗化大耗」）','遇到误会先冷处理一晚，隔天再回复'],
+     months:'农历五月（午月）、六月（未月）节奏较忙，放慢脚步、多核对细节。'},
+    {n:'牛',s:'冲太岁',motto:'稳住节奏・先谋后动',tip:'2027 丁未年「冲太岁」，变动较大（换工作、搬家、合作），宜主动求变、稳住节奏。',
+     rhythm:'丑未正冲，2027 是「变动与重新洗牌」的一年。与其被动被推着走，不如主动做调整（搬家、整理环境、换跑道），同时预留充足现金流。',
+     habits:['大额投资或签约前，先放三天冷静再拍板','主动安排体检、捐血或洗牙，照顾肠胃与睡眠','每周整理一次桌面与房间，让气场流动'],
+     months:'农历六月（未月）、十二月（丑月）变动感最明显，提前做好备选方案。'},
+    {n:'虎',s:'平顺',motto:'踏实推进・厚积薄发',tip:'2027 年与太岁无冲克，顺势踏实推进计划即可，岁首敬岁祈福更安心。',
+     rhythm:'今年气场相对平稳，适合把精力放在深耕专业与建立长期习惯上，不必急着跟风追热点。',
+     habits:['把年初定下的目标拆成每月小进度','维持每周固定运动，保持体力与专注力','多向有经验的前辈请教，少单打独斗'],
+     months:'农历五月、九月适合推进新计划；七月（申月）外出与交通多留心。'},
+    {n:'兔',s:'三合',motto:'借力贵人・稳步拓展',tip:'2027 年与太岁亥卯未三合，人缘与贵人运不错，适合稳步拓展。',
+     rhythm:'三合之年人脉与合作机会增多，适合主动连结靠谱的伙伴，把好点子落地成具体成果。',
+     habits:['主动联系久未谋面的良师益友','遇到好机会别过度犹豫，小步试错推进','忙起来时记得留时间独处充电'],
+     months:'农历六月、十月贵人助力强；农历八月（酉月）注意作息与沟通语气。'},
+    {n:'龙',s:'平顺',motto:'沉稳内敛・稳中求进',tip:'2027 年气场平稳，保持规律作息与专注，稳中求进。',
+     rhythm:'今年适合把底盘打稳、把手上的事做深做细，收获往往来自你平时不起眼的积累。',
+     habits:['建立固定作息，减少熬夜消耗精力','定期复盘财务支出，留住盈余','对家人多一分耐心与倾听'],
+     months:'农历三月、九月事宜多留余地；八月（酉月）适合谈合作与整合资源。'},
+    {n:'蛇',s:'平顺',motto:'静心沉淀・蓄势待发',tip:'2027 年运势平顺，适合沉淀学习、累积实力。',
+     rhythm:'2027 适合进修、考证或整理自己的知识体系，先让自己变强，时机自然会来找你。',
+     habits:['今年至少精进一项能变现的新技能','少做无谓的社交消耗，把时间留给重要的人','保持规律饮食，少吃生冷熬夜'],
+     months:'农历四月、七月表现力佳；农历十月（亥月）出行与行程多预留缓冲时间。'},
+    {n:'马',s:'六合',motto:'顺势而为・兼顾休息',tip:'2027 年午未六合，整体助力较强，把握好机会也别忘了顾好休息。',
+     rhythm:'午未六合带来不错的合作与人缘助力，但事情一多也容易透支精神，学会分工与取舍是关键。',
+     habits:['把重要项目排在精力最好的上午处理','学会适度拒绝不适合自己的杂事','每周留半天完全不看工作讯息，彻底休息'],
+     months:'农历六月（未月）、九月（戌月）机会多；十一月（子月）注意情绪与睡眠。'},
+    {n:'羊',s:'值太岁',motto:'放宽心怀・借力而行',tip:'2027 丁未年「值太岁」（本命年），容易想得多、责任重，学会适度放下与求助。',
+     rhythm:'丁未本命年，最大的挑战往往不是外在风浪，而是自己给自己太多压力。学会把事分出去、开口请人帮忙，今年反而能走得更稳。',
+     habits:['感觉焦虑时，先把最担心的 1 件事写下来拆解','安排健康检查或洗牙，顺便换掉旧寝具添点新意','多到户外晒晒早上的太阳，少深夜胡思乱想'],
+     months:'农历六月（未月）、十二月（丑月）思绪较多，重要决定找信任的人商量后再定。'},
+    {n:'猴',s:'平顺',motto:'聚气凝神・少说多做',tip:'2027 年整体平稳，多与正能量朋友交流，行事顺畅。',
+     rhythm:'今年灵感多、点子活，但切忌同时开太多战场。挑一两件最核心的事专注做完，成果会很漂亮。',
+     habits:['每次只专注推进一个核心目标','重要文件与数字再三核对','多亲近情绪稳定的朋友，远离抱怨圈'],
+     months:'农历三月、七月、十一月思路清晰；农历正月（寅月）注意交通安全与言行。'},
+    {n:'鸡',s:'平顺',motto:'守稳主业・细节致胜',tip:'2027 年宜守稳主业，注意细节与财务规划即可。',
+     rhythm:'今年稳字当头，把本业和服务做到极致，口碑自然会帮你带来源源不断的机会。',
+     habits:['每月固定做一次收支盘点，减少冲动消费','对客户或家人说话温和，少纠结小节','保持颈肩与眼睛的放松休息'],
+     months:'农历三月（辰月）、四月（巳月）助力佳；二月（卯月）避免与人硬碰硬。'},
+    {n:'狗',s:'刑太岁',motto:'和气生财・留三分余地',tip:'2027 丁未年「刑太岁」，容易有内心纠结或口舌摩擦，说话留三分余地最能化解。',
+     rhythm:'戌未相刑，容易因为「替人操心」或「话讲太直」而产生内耗。2027 年记住：别人的课题还给别人，说话慢三秒，就能避开无谓摩擦。',
+     habits:['情绪上来时先喝水离开现场，不立刻回讯息','不替他人做担保，借钱或合伙谨慎评估','安排体检或洗牙，保持适量流汗运动'],
+     months:'农历六月（未月）、九月（戌月）注意口舌与合同条款，以柔克刚最好。'},
+    {n:'猪',s:'三合',motto:'敞开心扉・合作共赢',tip:'2027 年与太岁三合，适合合作与拓展新方向，敬奉太岁更能聚气。',
+     rhythm:'亥卯未三合，今年很适合跟理念相合的人一起做事，保持开放心态，好机会往往透过朋友介绍而来。',
+     habits:['主动分享自己的近况与专长，让人知道你在做什么','重要事情定下时间表，避免拖延','多孝顺陪伴长辈，家和自然万事兴'],
+     months:'农历二月、六月贵人运旺；农历四月（巳月）行程多，注意精力分配。'}
   ];
-  var state={step:1,zodiac:'羊',zStatus:'值太岁',lamp:false,incense:false,sealed:false,bows:0,amt:'随意随喜',sound:true};
+  var state={step:1,zodiac:'羊',zStatus:'值太岁',lamp:false,incense:false,sealed:false,bows:0,sound:true};
 
   // Web Audio gentle temple bell
   var actx=null;
@@ -445,8 +502,20 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
       '谨此诚心奉呈。';
   }
 
+  function getZodiacObj(){
+    return ZODIACS.filter(function(z){return z.n===state.zodiac})[0]||ZODIACS[7];
+  }
+  function renderGuide(){
+    var z=getZodiacObj();
+    document.getElementById('guideBox').innerHTML=
+      '<h3>📜 你的 2027 丁未年・行事锦囊（属'+z.n+'）</h3>'+
+      '<span class="guide-motto">2027 心法：'+z.motto+'</span>'+
+      '<p style="font-size:15px;color:var(--text2);line-height:1.8">'+z.rhythm+'</p>'+
+      '<ul class="guide-list">'+z.habits.map(function(h){return '<li>'+h+'</li>'}).join('')+'</ul>'+
+      '<div class="guide-months"><strong style="color:var(--gold)">留意月份：</strong>'+z.months+'</div>';
+  }
   function drawTalisman(){
-    var c=document.getElementById('talismanCanvas'),x=c.getContext('2d'),d=getFormSummary();
+    var c=document.getElementById('talismanCanvas'),x=c.getContext('2d'),d=getFormSummary(),z=getZodiacObj();
     var g=x.createLinearGradient(0,0,0,960);
     g.addColorStop(0,'#1B0D0E');g.addColorStop(0.5,'#2C1214');g.addColorStop(1,'#140B0C');
     x.fillStyle=g;x.fillRect(0,0,600,960);
@@ -474,11 +543,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
     x.fillText('福主：'+d.name,300,564);
     x.fillText('生肖：属'+state.zodiac+'（'+state.zStatus+'）',300,608);
     x.fillStyle='#D9B76A';x.font='20px "Noto Sans SC", sans-serif';
-    x.fillText('祈愿：'+d.wishes,300,660);
+    x.fillText('祈愿：'+d.wishes,300,656);
+    x.fillStyle='#FFF6E6';x.font='bold 20px "LXGW WenKai", "Noto Serif SC", serif';
+    x.fillText('心法：'+z.motto,300,694);
     // Seal
-    x.strokeStyle='#D84A3E';x.lineWidth=3;x.strokeRect(245,720,110,110);
+    x.strokeStyle='#D84A3E';x.lineWidth=3;x.strokeRect(245,726,110,110);
     x.fillStyle='#D84A3E';x.font='bold 22px "Noto Serif SC", serif';
-    x.fillText('太岁护佑',300,768);x.fillText('元元敬礼',300,802);
+    x.fillText('太岁护佑',300,774);x.fillText('元元敬礼',300,808);
     // Footer
     x.fillStyle='rgba(233,212,162,0.65)';x.font='16px "Noto Sans SC", sans-serif';
     x.fillText('yuanbazi.com ・ 元元八字命理',300,892);
@@ -499,7 +570,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
       b.classList.toggle('done',s<n);
     });
     if(n===6)renderShuwen();
-    if(n===8){drawTalisman();updateWaOffer();}
+    if(n===8){drawTalisman();renderGuide();}
     document.getElementById('altarStage').scrollIntoView({behavior:'smooth',block:'nearest'});
   };
 
@@ -536,6 +607,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
   window.doBow=function(){
     if(state.bows>=3)return;
     state.bows++;chime(392+state.bows*44);
+    var st=document.getElementById('altarStage');
+    st.classList.add('bow-pulse');setTimeout(function(){st.classList.remove('bow-pulse')},550);
     var labels=['一拜敬岁 · 心存敬畏','二拜祈安 · 岁岁平安','三拜定心 · 礼成圆满'];
     document.getElementById('bowStatus').textContent=labels[state.bows-1];
     document.getElementById('bowBtn').textContent=state.bows<3?'继续下一拜（'+state.bows+' / 3）':'三拜圆满礼成 🙏';
@@ -545,18 +618,33 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
     }
   };
 
-  function updateWaOffer(){
-    var d=getFormSummary();
-    var msg='元元妳好，我刚在网站完成了「2027 丁未年线上安太岁」\n福主：'+d.name+'\n生肖：属'+state.zodiac+'（'+state.zStatus+'）\n想随喜添一点香油（'+state.amt+'），请发给我收款码，谢谢！';
-    document.getElementById('waOfferBtn').href='https://wa.me/601116413143?text='+encodeURIComponent(msg);
-  }
-  [].forEach.call(document.querySelectorAll('.amt-btn'),function(b){
-    b.onclick=function(){
-      [].forEach.call(document.querySelectorAll('.amt-btn'),function(x){x.classList.remove('on')});
-      b.classList.add('on');state.amt=b.getAttribute('data-amt');updateWaOffer();
-    };
-  });
-  updateWaOffer();
+  window.resetForFamily=function(){
+    state.lamp=false;state.incense=false;state.sealed=false;state.bows=0;
+    document.getElementById('fName').value='';
+    var st=document.getElementById('altarStage');
+    st.classList.remove('lit','incensed','bow-pulse');
+    document.getElementById('altarStatus').textContent='为下一位家人祈福';
+    document.getElementById('lampStatus').textContent='尚未点灯';
+    document.getElementById('lampBtn').textContent='点击点亮平安灯';
+    document.getElementById('nextFrom4').disabled=true;document.getElementById('nextFrom4').style.opacity=.5;
+    document.getElementById('incenseStatus').textContent='请静心上香';
+    document.getElementById('incenseBtn').textContent='诚心上三炷清香';
+    document.getElementById('nextFrom5').disabled=true;document.getElementById('nextFrom5').style.opacity=.5;
+    document.getElementById('shuwenSeal').classList.remove('stamped');
+    document.getElementById('sealBtn').style.display='inline-flex';
+    document.getElementById('nextFrom6').style.display='none';
+    document.getElementById('bowStatus').textContent='请依序完成三拜';
+    document.getElementById('bowBtn').textContent='诚心一拜（0 / 3）';
+    document.getElementById('nextFrom7').disabled=true;document.getElementById('nextFrom7').style.opacity=.5;
+    goStep(2);
+  };
+
+  window.copyShare=function(){
+    var b=document.getElementById('shareBtn'),u=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(u).then(function(){b.textContent='✓ 已复制链接，快转发给亲友吧';setTimeout(function(){b.textContent='🔗 复制链接分享给亲友'},2600)});
+    }else{prompt('复制以下链接分享给亲友：',u)}
+  };
 })();
 </script>
 </body>
