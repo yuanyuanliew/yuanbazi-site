@@ -1395,7 +1395,7 @@ addEventListener('hashchange',go);document.addEventListener('click',function(e){
 var moved=false;['wheel','touchstart','keydown'].forEach(function(k){addEventListener(k,function(){moved=true},{passive:true})});
 function again(){var t=hit();if(t&&!moved)t.scrollIntoView({behavior:'instant'})}
 addEventListener('load',function(){again();setTimeout(again,700);setTimeout(again,1800)})})();
-</script><script>/*cjkbr: Safari 在 keep-all 下不会在标点后换行，也不让左括号单独留在行尾*/(function(){var w=document.createTreeWalker(document.body,4),n;while(n=w.nextNode())if(!/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode.nodeName))n.nodeValue=n.nodeValue.replace(/([，。、；：！？）」』／])(?=.)/g,'$1\u200B').replace(/(.)([（「『])/g,'$1\u200B$2').replace(/([（「『])(?=.)/g,'$1\u2060')})();</script>
+</script><script>/*cjkbr: Safari 在 keep-all 下不会在标点后换行，也不让左括号单独留在行尾或短括号内断行*/(function(){var w=document.createTreeWalker(document.body,4),ns=[],n;while(n=w.nextNode()){var p=n.parentNode;if(p&&!/SCRIPT|STYLE|TEXTAREA|OPTION/.test(p.nodeName)&&!(p.style&&p.style.whiteSpace==="nowrap"))ns.push(n)}ns.forEach(function(t){var v=t.nodeValue.replace(/([，。、；：！？）」』／])(?=.)/g,"$1\u200B").replace(/(.)([（「『])/g,"$1\u200B$2").replace(/([「『])(?=.)/g,"$1\u2060");if(v.indexOf("（")<0){t.nodeValue=v;return}var f=document.createDocumentFragment();v.split(/(（[^）]{1,12}）|（[^）\s]{1,4})/g).forEach(function(s){if(!s)return;if(s[0]==="（"){var sp=document.createElement("span");sp.style.whiteSpace="nowrap";sp.textContent=s;f.appendChild(sp)}else{f.appendChild(document.createTextNode(s))}});t.parentNode.replaceChild(f,t)})})();</script>
 <script>
 (function(){
   var now=new Date(),wk=['日','一','二','三','四','五','六'][now.getDay()],lunar='';
