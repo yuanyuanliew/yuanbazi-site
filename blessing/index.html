@@ -85,15 +85,15 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 @keyframes haloSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes haloBreath{0%,100%{opacity:.48;transform:translate(-50%,-50%) scale(.96)}50%{opacity:.86;transform:translate(-50%,-50%) scale(1.06)}}
 .altar-wrap.lit .altar-glow{opacity:1;animation:haloPulse 4s ease-in-out infinite}
-.altar-desk{position:absolute;left:50%;bottom:6.2%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,.9vw,12px);pointer-events:none;width:44%;max-width:44%}
+.altar-desk{position:absolute;left:50%;bottom:6.2%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,.9vw,12px);pointer-events:none;width:38%;max-width:38%}
 .desk-item{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;animation:deskPop .45s cubic-bezier(.22,1,.36,1)}
 .desk-item[hidden]{display:none}
 .desk-item img{height:clamp(28px,5.2vw,66px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.68))}
 #deskLamp img{height:clamp(34px,6.2vw,76px);filter:drop-shadow(0 0 14px rgba(255,215,130,.48)) drop-shadow(0 8px 12px rgba(0,0,0,.68))}
-#deskFruit img,#deskCake img{height:clamp(34px,6.2vw,76px)}
+#deskFruit img,#deskFlower img{height:clamp(34px,6.2vw,76px)}
 .desk-lbl{padding:1px 6px;border-radius:999px;background:rgba(15,24,42,.82);border:1px solid rgba(240,210,143,.55);color:#FFF8EC;font-size:10px;white-space:nowrap;backdrop-filter:blur(6px)}
 @keyframes deskPop{from{opacity:0;transform:translateY(10px) scale(.86)}to{opacity:1;transform:none}}
-@media(max-width:760px){.altar-desk{bottom:6.5%;width:66%;max-width:66%;gap:8px}.desk-item img{height:clamp(46px,13vw,60px)}#deskFruit img,#deskCake img{height:clamp(48px,13vw,64px)}#deskLamp img{height:clamp(54px,15vw,70px)}.desk-lbl{display:none}.altar-caption{bottom:8px;left:10px;right:10px}.altar-tag{padding:4px 10px;font-size:11.5px}}
+@media(max-width:760px){.altar-desk{bottom:6.5%;width:58%;max-width:58%;gap:10px}.desk-item img{height:clamp(46px,13vw,60px)}#deskFruit img,#deskFlower img{height:clamp(50px,14vw,66px)}#deskLamp img{height:clamp(54px,15vw,70px)}.desk-lbl{display:none}.altar-caption{bottom:8px;left:10px;right:10px}.altar-tag{padding:4px 10px;font-size:11.5px}}
 @keyframes haloPulse{0%,100%{opacity:.82}50%{opacity:1}}
 .altar-motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .altar-motes i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,#FFE4A8,#D9B76A 60%,transparent);box-shadow:0 0 10px 2px rgba(217,183,106,.55);opacity:0;animation:moteFloat var(--d,9s) linear var(--dl,0s) infinite}
@@ -186,7 +186,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
   .pinned-desk{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;gap:10px;width:54%;pointer-events:none}
   .pinned-desk img{height:44px;width:auto;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.72))}
   .pinned-desk img.lamp{height:54px;filter:drop-shadow(0 0 10px rgba(255,215,130,.55)) drop-shadow(0 4px 8px rgba(0,0,0,.72))}
-  .pinned-desk img.fruit{height:50px}
+  .pinned-desk img.fruit,.pinned-desk img.flower{height:50px}
   .pinned-toggle{position:absolute;right:8px;top:8px;padding:4px 10px;border-radius:999px;background:rgba(11,22,40,.85);border:1px solid rgba(240,210,143,.58);color:#F0D28F;font-size:11.5px;font-weight:700;cursor:pointer}
   .pinned-collapsed{display:none;align-items:center;justify-content:space-between;max-width:460px;margin:0 auto;font-size:12px;color:#E9D4A2}
   .pinned-collapsed button{padding:4px 10px;border-radius:999px;border:1px solid rgba(240,210,143,.58);background:transparent;color:#F0D28F;font-size:11.5px;font-weight:700;cursor:pointer}
@@ -341,7 +341,6 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
     <div class="altar-desk" id="altarDesk" aria-live="polite">
       <div class="desk-item" id="deskLamp" hidden></div>
       <div class="desk-item" id="deskFruit" hidden></div>
-      <div class="desk-item" id="deskCake" hidden></div>
       <div class="desk-item" id="deskFlower" hidden></div>
     </div>
     </div>
@@ -467,17 +466,8 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
         </div>
       </div>
 
-<div class="offer-group">
-  <label>③ 选一盘招财糕点</label>
-  <div class="offer-chips" data-kind="cake">
-    <button type="button" class="o-chip on" data-val="🥮 金玉发糕">🥮 金玉发糕<small>发财高升・财源广进</small></button>
-    <button type="button" class="o-chip" data-val="🪙 金元宝酥">🪙 金元宝酥<small>金玉满堂・招财进宝</small></button>
-    <button type="button" class="o-chip" data-val="🧧 红枣年糕">🧧 红枣年糕<small>年年高升・甜甜蜜蜜</small></button>
-    <button type="button" class="o-chip" data-val="🍑 福禄寿饼">🍑 福禄寿饼<small>福寿双全・富贵吉祥</small></button>
-  </div>
-</div>
       <div class="ritual-box" style="margin-top:14px">
-        <div id="offerPreview" style="font-size:14px;color:var(--text2);margin-bottom:12px">供桌组合：🪷 清雅白粉莲花 ＋ 🍊 大吉大利（金柑） ＋ 🥮 金玉发糕</div>
+        <div id="offerPreview" style="font-size:14px;color:var(--text2);margin-bottom:12px">供桌组合：🪷 清雅白粉莲花 ＋ 🍊 大吉大利（金柑）</div>
         <button class="btn crimson" id="incenseBtn" type="button" onclick="offerIncense()">摆上供桌，诚心上三炷清香</button>
         <div class="ritual-status" id="incenseStatus">选好花果烛台后，点击上香供奉</div>
       </div>
@@ -640,7 +630,7 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
      habits:['主动分享自己的近况与专长，让人知道你在做什么','重要事情定下时间表，避免拖延','多孝顺陪伴长辈，家和自然万事兴'],
      months:'农历二月、六月贵人运旺；农历四月（巳月）行程多，注意精力分配。'}
   ];
-  var state={step:1,zodiac:'',zStatus:'',lamp:false,lampName:'莲花平安灯',candle:'🕯️ 赤金莲花烛台',flower:'🪷 清雅白粉莲花',fruit:'🍊 大吉大利（金柑）',cake:'🥮 金玉发糕',incense:false,sealed:false,bows:0,sound:true,wp:'lotus'};
+  var state={step:1,zodiac:'',zStatus:'',lamp:false,lampName:'莲花平安灯',candle:'🕯️ 赤金莲花烛台',flower:'🪷 清雅白粉莲花',fruit:'🍊 大吉大利（金柑）',incense:false,sealed:false,bows:0,sound:true,wp:'lotus'};
 
   // Web Audio gentle temple bell
   var actx=null;
@@ -703,7 +693,7 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
     var ds=now.getFullYear()+' 年 '+(now.getMonth()+1)+' 月 '+now.getDate()+' 日';
     var loc=d.city?'（居于 '+d.city+'）':'';
     var zTxt=state.zodiac?'，生肖属 <strong>'+state.zodiac+'</strong>（'+state.zStatus+'）':'';
-    var offerTxt=state.flower.replace(/^[^\s]+\s/,'')+'、'+state.fruit.replace(/^[^\s]+\s/,'')+'、'+state.cake.replace(/^[^\s]+\s/,'');
+    var offerTxt=state.flower.replace(/^[^\s]+\s/,'')+'、'+state.fruit.replace(/^[^\s]+\s/,'');
     document.getElementById('shuwenText').innerHTML=
       '伏以<br>岁次丁未（2027），值年太岁 <strong>缪丙大将军</strong> 圣前：<br><br>'+
       '今有善信'+(d.name==='善信'?'':' <strong>'+d.name+'</strong>')+loc+zTxt+'，于 '+ds+' 诚心净念，敬设'+offerTxt+'，并点亮「<strong>'+state.lampName+'</strong>」，禀明心愿。<br><br>'+
@@ -906,14 +896,13 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
     '🍊 大吉大利（金柑）':'../img/art/offerings/fruit-1.png',
     '🍎 平平安安（红苹果）':'../img/art/offerings/fruit-2.png',
     '🍍 旺来招福（黄梨）':'../img/art/offerings/fruit-3.png',
-    '🍑 福寿安康（寿桃）':'../img/art/offerings/fruit-4.png',"🥮 金玉发糕":"../img/art/offerings/cake-1.png","🪙 金元宝酥":"../img/art/offerings/cake-2.png","🧧 红枣年糕":"../img/art/offerings/cake-3.png","🍑 福禄寿饼":"../img/art/offerings/cake-4.png"
-  };
+    '🍑 福寿安康（寿桃）':'../img/art/offerings/fruit-4.png'};
 
   function renderPinnedDesk(){
     var pd=document.getElementById('pinnedDesk');
     if(!pd)return;
     var lampSrc=LAMP_IMG[state.lampName]||LAMP_IMG['莲花平安灯'];
-    pd.innerHTML='<img class="lamp" src="'+lampSrc+'" alt=""><img class="fruit" src="'+OFFER_IMG[state.fruit]+'" alt=""><img class="fruit" src="'+OFFER_IMG[state.cake]+'" alt=""><img src="'+OFFER_IMG[state.flower]+'" alt="">';
+    pd.innerHTML='<img class="lamp" src="'+lampSrc+'" alt=""><img class="fruit" src="'+OFFER_IMG[state.fruit]+'" alt=""><img class="flower" src="'+OFFER_IMG[state.flower]+'" alt="">';
   }
 
   function renderDeskLamp(){
@@ -926,7 +915,6 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
   function renderDeskOfferings(){
     var items=[
       {id:'deskFruit',val:state.fruit},
-      {id:'deskCake',val:state.cake},
       {id:'deskFlower',val:state.flower}
     ];
     items.forEach(function(it){
@@ -975,7 +963,7 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
   });
 
   function updateOfferPreview(){
-    document.getElementById('offerPreview').textContent='供桌组合：'+state.flower+' ＋ '+state.fruit+' ＋ '+state.cake;
+    document.getElementById('offerPreview').textContent='供桌组合：'+state.flower+' ＋ '+state.fruit;
     renderDeskOfferings();
     document.getElementById('altarStatus').textContent=state.lampName+' · '+state.fruit.replace(/^[^\s]+\s/,'');
   }

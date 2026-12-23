@@ -85,15 +85,15 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 @keyframes haloSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes haloBreath{0%,100%{opacity:.48;transform:translate(-50%,-50%) scale(.96)}50%{opacity:.86;transform:translate(-50%,-50%) scale(1.06)}}
 .altar-wrap.lit .altar-glow{opacity:1;animation:haloPulse 4s ease-in-out infinite}
-.altar-desk{position:absolute;left:50%;bottom:6.2%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,.9vw,12px);pointer-events:none;width:44%;max-width:44%}
+.altar-desk{position:absolute;left:50%;bottom:6.2%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,.9vw,12px);pointer-events:none;width:38%;max-width:38%}
 .desk-item{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;animation:deskPop .45s cubic-bezier(.22,1,.36,1)}
 .desk-item[hidden]{display:none}
 .desk-item img{height:clamp(28px,5.2vw,66px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.68))}
 #deskLamp img{height:clamp(34px,6.2vw,76px);filter:drop-shadow(0 0 14px rgba(255,215,130,.48)) drop-shadow(0 8px 12px rgba(0,0,0,.68))}
-#deskFruit img,#deskCake img{height:clamp(34px,6.2vw,76px)}
+#deskFruit img,#deskFlower img{height:clamp(34px,6.2vw,76px)}
 .desk-lbl{padding:1px 6px;border-radius:999px;background:rgba(15,24,42,.82);border:1px solid rgba(240,210,143,.55);color:#FFF8EC;font-size:10px;white-space:nowrap;backdrop-filter:blur(6px)}
 @keyframes deskPop{from{opacity:0;transform:translateY(10px) scale(.86)}to{opacity:1;transform:none}}
-@media(max-width:760px){.altar-desk{bottom:6.5%;width:66%;max-width:66%;gap:8px}.desk-item img{height:clamp(46px,13vw,60px)}#deskFruit img,#deskCake img{height:clamp(48px,13vw,64px)}#deskLamp img{height:clamp(54px,15vw,70px)}.desk-lbl{display:none}}
+@media(max-width:760px){.altar-desk{bottom:6.5%;width:58%;max-width:58%;gap:10px}.desk-item img{height:clamp(46px,13vw,60px)}#deskFruit img,#deskFlower img{height:clamp(50px,14vw,66px)}#deskLamp img{height:clamp(54px,15vw,70px)}.desk-lbl{display:none}}
 @keyframes haloPulse{0%,100%{opacity:.82}50%{opacity:1}}
 .altar-motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .altar-motes i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,#FFE4A8,#D9B76A 60%,transparent);box-shadow:0 0 10px 2px rgba(217,183,106,.55);opacity:0;animation:moteFloat var(--d,9s) linear var(--dl,0s) infinite}
@@ -186,7 +186,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
   .pinned-desk{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;gap:10px;width:54%;pointer-events:none}
   .pinned-desk img{height:44px;width:auto;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.72))}
   .pinned-desk img.lamp{height:54px;filter:drop-shadow(0 0 10px rgba(255,215,130,.55)) drop-shadow(0 4px 8px rgba(0,0,0,.72))}
-  .pinned-desk img.fruit{height:50px}
+  .pinned-desk img.fruit,.pinned-desk img.flower{height:50px}
   .pinned-toggle{position:absolute;right:8px;top:8px;padding:4px 10px;border-radius:999px;background:rgba(11,22,40,.85);border:1px solid rgba(240,210,143,.58);color:#F0D28F;font-size:11.5px;font-weight:700;cursor:pointer}
   .pinned-collapsed{display:none;align-items:center;justify-content:space-between;max-width:460px;margin:0 auto;font-size:12px;color:#E9D4A2}
   .pinned-collapsed button{padding:4px 10px;border-radius:999px;border:1px solid rgba(240,210,143,.58);background:transparent;color:#F0D28F;font-size:11.5px;font-weight:700;cursor:pointer}
@@ -316,7 +316,6 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
 <div class="altar-desk" id="altarDesk" aria-live="polite">
   <div class="desk-item" id="deskLamp" hidden></div>
   <div class="desk-item" id="deskFruit" hidden></div>
-      <div class="desk-item" id="deskCake" hidden></div>
   <div class="desk-item" id="deskFlower" hidden></div>
 </div>
 </div>
@@ -364,15 +363,6 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
   </div>
 </div>
 
-<div class="offer-group">
-  <label>④ 选一盘招财糕点</label>
-  <div class="offer-chips" data-kind="cake">
-    <button type="button" class="o-chip on" data-val="🥮 金玉发糕">🥮 金玉发糕<small>发财高升・财源广进</small></button>
-    <button type="button" class="o-chip" data-val="🪙 金元宝酥">🪙 金元宝酥<small>金玉满堂・招财进宝</small></button>
-    <button type="button" class="o-chip" data-val="🧧 红枣年糕">🧧 红枣年糕<small>年年高升・甜甜蜜蜜</small></button>
-    <button type="button" class="o-chip" data-val="🍑 福禄寿饼">🍑 福禄寿饼<small>福寿双全・富贵吉祥</small></button>
-  </div>
-</div>
 <div class="ritual-box"><div class="ritual-icon">🙏</div><button class="btn crimson" id="bow" type="button">诚心一拜（0 / 3）</button><div class="ritual-status" id="bs">请依序完成三拜</div></div>
 <div class="btn-row" style="justify-content:flex-end"><button class="btn" id="n3" type="button" onclick="go(3)" disabled style="opacity:.5">直接领感恩卡 →</button><button class="btn solid" id="n2" type="button" onclick="go(2)" disabled style="opacity:.5">下一步：回望感恩与留名 →</button></div>
 </div>
@@ -415,16 +405,16 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
 <script>
 var $=function(i){return document.getElementById(i)};
 var Z='鼠牛虎兔龙蛇马羊猴鸡狗猪'.split(''),T={'马':'值太岁','鼠':'冲太岁','牛':'害太岁','兔':'破太岁'},zod='',bows=0;
-var ofr={lamp:'莲花平安灯',candle:'🕯️ 赤金莲花烛台',flower:'🪷 清雅白粉莲花',fruit:'🍊 大吉大利（金柑）',cake:'🥮 金玉发糕'};
+var ofr={lamp:'莲花平安灯',candle:'🕯️ 赤金莲花烛台',flower:'🪷 清雅白粉莲花',fruit:'🍊 大吉大利（金柑）'};
 var LAMP_IMG={'莲花平安灯':'../img/art/offerings/lamp-lotus.png?v=2','文昌智慧灯':'../img/art/offerings/lamp-wenchang.png?v=2','琉璃招财灯':'../img/art/offerings/lamp-wealth.png?v=2','合和人缘灯':'../img/art/offerings/lamp-love.png?v=2'};
-var OFFER_IMG={'🕯️ 赤金莲花烛台':'../img/art/offerings/candle-1-s.png','🏮 白玉琉璃烛台':'../img/art/offerings/candle-2-s.png','✨ 朱红龙纹烛台':'../img/art/offerings/candle-3-s.png','🪷 清雅白粉莲花':'../img/art/offerings/flower-1.png','🌼 金色万寿菊':'../img/art/offerings/flower-2.png','🌸 招财蝴蝶兰':'../img/art/offerings/flower-3.png','🍊 大吉大利（金柑）':'../img/art/offerings/fruit-1.png','🍎 平平安安（红苹果）':'../img/art/offerings/fruit-2.png','🍍 旺来招福（黄梨）':'../img/art/offerings/fruit-3.png','🍑 福寿安康（寿桃）':'../img/art/offerings/fruit-4.png',"🥮 金玉发糕":"../img/art/offerings/cake-1.png","🪙 金元宝酥":"../img/art/offerings/cake-2.png","🧧 红枣年糕":"../img/art/offerings/cake-3.png","🍑 福禄寿饼":"../img/art/offerings/cake-4.png"};
+var OFFER_IMG={'🕯️ 赤金莲花烛台':'../img/art/offerings/candle-1-s.png','🏮 白玉琉璃烛台':'../img/art/offerings/candle-2-s.png','✨ 朱红龙纹烛台':'../img/art/offerings/candle-3-s.png','🪷 清雅白粉莲花':'../img/art/offerings/flower-1.png','🌼 金色万寿菊':'../img/art/offerings/flower-2.png','🌸 招财蝴蝶兰':'../img/art/offerings/flower-3.png','🍊 大吉大利（金柑）':'../img/art/offerings/fruit-1.png','🍎 平平安安（红苹果）':'../img/art/offerings/fruit-2.png','🍍 旺来招福（黄梨）':'../img/art/offerings/fruit-3.png','🍑 福寿安康（寿桃）':'../img/art/offerings/fruit-4.png'};
 function renderDesk(){
   var dl=$('deskLamp');dl.hidden=false;dl.innerHTML='<img src="'+(LAMP_IMG[ofr.lamp]||LAMP_IMG['莲花平安灯'])+'" alt="'+ofr.lamp+'"><span class="desk-lbl">'+ofr.lamp+'</span>';
-  [{id:'deskFruit',v:ofr.fruit},{id:'deskCake',v:ofr.cake},{id:'deskFlower',v:ofr.flower}].forEach(function(it){
+  [{id:'deskFruit',v:ofr.fruit},{id:'deskFlower',v:ofr.flower}].forEach(function(it){
     var el=$(it.id);el.hidden=false;el.innerHTML='<img src="'+(OFFER_IMG[it.v]||'')+'" alt="'+it.v+'">'+(it.n?'':'<span class="desk-lbl">'+it.v.replace(/^[^\s]+\s/,'')+'</span>');
   });
-  $('altarStatus').textContent=ofr.lamp+' · '+ofr.fruit.replace(/^[^\s]+\s/,'')+'、'+ofr.cake.replace(/^[^\s]+\s/,'');
-  var pd=$('pinnedDesk');if(pd){pd.innerHTML='<img class="lamp" src="'+LAMP_IMG[ofr.lamp]+'" alt=""><img class="fruit" src="'+OFFER_IMG[ofr.fruit]+'" alt=""><img class="fruit" src="'+OFFER_IMG[ofr.cake]+'" alt=""><img src="'+OFFER_IMG[ofr.flower]+'" alt="">';}
+  $('altarStatus').textContent=ofr.lamp+' · '+ofr.fruit.replace(/^[^\s]+\s/,'');
+  var pd=$('pinnedDesk');if(pd){pd.innerHTML='<img class="lamp" src="'+LAMP_IMG[ofr.lamp]+'" alt=""><img class="fruit" src="'+OFFER_IMG[ofr.fruit]+'" alt=""><img class="flower" src="'+OFFER_IMG[ofr.flower]+'" alt="">';}
 }
 [].forEach.call(document.querySelectorAll('#lampGrid .lamp-card'),function(b){
   var s=LAMP_IMG[b.dataset.lamp];if(s){b.innerHTML='<img class="o-thumb" src="'+s+'" alt=""><div>'+b.innerHTML+'</div>';}
