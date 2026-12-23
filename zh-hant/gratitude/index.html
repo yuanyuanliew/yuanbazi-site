@@ -152,7 +152,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .altar-zoom-btn,.sticky-offer-bar{display:none}
 @media(max-width:760px){
   .altar-img{aspect-ratio:4/3;object-position:50% 40%}
-  .altar-wrap.m-zoom .altar-stage-inner{transform:scale(1.48);transform-origin:50% 88%}
+  .altar-wrap.m-zoom .altar-img{aspect-ratio:1/1;object-position:50% 50%}
+  .altar-wrap.m-zoom .altar-desk{width:64%;max-width:64%;bottom:6.5%}
+  .altar-wrap.m-zoom .desk-item img{height:clamp(44px,12vw,58px)}
+  .altar-wrap.m-zoom #deskLamp img{height:clamp(52px,14vw,68px)}
   .altar-zoom-btn{display:inline-flex;align-items:center;gap:4px;position:absolute;right:10px;top:10px;z-index:8;padding:5px 11px;border-radius:999px;background:rgba(13,19,34,.82);border:1px solid rgba(240,210,143,.58);color:#F0D28F;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(8px)}
   .lamp-grid,.offer-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
   .lamp-card,.o-chip{padding:8px;gap:6px}
