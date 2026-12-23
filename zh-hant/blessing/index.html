@@ -995,6 +995,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
       navigator.clipboard.writeText(u).then(function(){b.textContent='✓ 已複製連結，快轉發給親友吧';setTimeout(function(){b.textContent='🔗 複製連結分享給親友'},2600)});
     }else{prompt('複製以下連結分享給親友：',u)}
   };
+  (function(){var m=document.querySelector('main');if(!m||!document.createTreeWalker)return;var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT,null),ns=[],n;while(n=w.nextNode()){var p=n.parentNode;if(p&&p.nodeName!=='SCRIPT'&&p.nodeName!=='STYLE'&&p.nodeName!=='OPTION'&&p.nodeName!=='TEXTAREA'&&!(p.style&&p.style.whiteSpace==='nowrap')&&n.nodeValue.indexOf('（')>=0)ns.push(n)}ns.forEach(function(t){var f=document.createDocumentFragment();t.nodeValue.split(/(（[^）]{1,10}）|（[^）\s]{1,4})/g).forEach(function(s){if(!s)return;if(s[0]==='（'){var sp=document.createElement('span');sp.style.whiteSpace='nowrap';sp.textContent=s;f.appendChild(sp)}else{f.appendChild(document.createTextNode(s))}});t.parentNode.replaceChild(f,t)})})();
 })();
 </script>
 </body>

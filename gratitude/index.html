@@ -457,6 +457,7 @@ t('感恩',800,130,'#F0D28F');t('丙午年 谢太岁',900,58);t('福主：'+who(
 var a=thanks();t('感恩 '+a.slice(0,3).join('・'),1080,40,'#E9D4A2');if(a.length>3)t(a.slice(3).join('・'),1140,40,'#E9D4A2');t('谢旧迎新・从容向前',1200,36,'#D9B76A')};img.src='../img/art/wp-'+wp+'.jpg'}
 $('dl').onclick=function(){var a=document.createElement('a');a.download='2026-丙午年-感恩卡.png';a.href=$('cv').toDataURL('image/png');a.click()};
 renderDesk();renderWen();
+(function(){var m=document.querySelector('main');if(!m||!document.createTreeWalker)return;var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT,null),ns=[],n;while(n=w.nextNode()){var p=n.parentNode;if(p&&p.nodeName!=='SCRIPT'&&p.nodeName!=='STYLE'&&p.nodeName!=='OPTION'&&p.nodeName!=='TEXTAREA'&&!(p.style&&p.style.whiteSpace==='nowrap')&&n.nodeValue.indexOf('（')>=0)ns.push(n)}ns.forEach(function(t){var f=document.createDocumentFragment();t.nodeValue.split(/(（[^）]{1,10}）|（[^）\s]{1,4})/g).forEach(function(s){if(!s)return;if(s[0]==='（'){var sp=document.createElement('span');sp.style.whiteSpace='nowrap';sp.textContent=s;f.appendChild(sp)}else{f.appendChild(document.createTextNode(s))}});t.parentNode.replaceChild(f,t)})})();
 </script>
 </body>
 </html>
