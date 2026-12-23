@@ -81,14 +81,14 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,22,40,.88);backdrop-f
 .altar-sunbeam{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(255,244,214,.28),rgba(255,220,150,.08) 55%,transparent 80%);mix-blend-mode:screen}
 .altar-glow{position:absolute;inset:0;pointer-events:none;opacity:.35;transition:opacity 1s ease;background:radial-gradient(circle at 50% 56%,rgba(255,214,130,.38),rgba(242,160,60,.12) 48%,transparent 74%)}
 .altar-wrap.lit .altar-glow{opacity:1;animation:haloPulse 4s ease-in-out infinite}
-.altar-desk{position:absolute;left:50%;bottom:5.5%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(3px,.9vw,10px);pointer-events:none;width:40%;max-width:40%}
+.altar-desk{position:absolute;left:50%;bottom:8.8%;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;justify-content:center;gap:clamp(3px,.85vw,10px);pointer-events:none;width:36%;max-width:36%}
 .desk-item{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;animation:deskPop .45s cubic-bezier(.22,1,.36,1)}
 .desk-item[hidden]{display:none}
 .desk-item img{height:clamp(28px,5.2vw,66px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.68))}
 #deskLamp img{height:clamp(34px,6.2vw,76px);filter:drop-shadow(0 0 14px rgba(255,215,130,.48)) drop-shadow(0 8px 12px rgba(0,0,0,.68))}
 .desk-lbl{padding:1px 6px;border-radius:999px;background:rgba(15,24,42,.82);border:1px solid rgba(240,210,143,.55);color:#FFF8EC;font-size:10px;white-space:nowrap;backdrop-filter:blur(6px)}
 @keyframes deskPop{from{opacity:0;transform:translateY(10px) scale(.86)}to{opacity:1;transform:none}}
-@media(max-width:760px){.altar-desk{bottom:22%;width:44%;max-width:44%;gap:4px}.desk-item img{height:clamp(26px,7vw,42px)}#deskLamp img{height:clamp(32px,8.2vw,48px)}.desk-lbl{display:none}}
+@media(max-width:760px){.altar-desk{bottom:24%;width:40%;max-width:40%;gap:3px}.desk-item img{height:clamp(24px,6.4vw,38px)}#deskLamp img{height:clamp(30px,7.6vw,44px)}.desk-lbl{display:none}}
 @keyframes haloPulse{0%,100%{opacity:.82}50%{opacity:1}}
 .altar-motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .altar-motes i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,#FFE4A8,#D9B76A 60%,transparent);box-shadow:0 0 10px 2px rgba(217,183,106,.55);opacity:0;animation:moteFloat var(--d,9s) linear var(--dl,0s) infinite}
@@ -252,11 +252,10 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 <h1>谢过这一年的护佑</h1>
 <p>年头求平安，年尾道一声谢。<br>回望这一年，向值年太岁文哲大将军说一声感恩，<br>再从容迎接丁未年。</p>
 </section>
-<div class="steps-bar" id="bar" style="grid-template-columns:repeat(4,1fr)">
-<button class="st-pill active" data-step="1"><b>1</b><span>登记福主</span></button>
-<button class="st-pill" data-step="2"><b>2</b><span>回望感恩</span></button>
-<button class="st-pill" data-step="3"><b>3</b><span>上香三拜</span></button>
-<button class="st-pill" data-step="4"><b>4</b><span>领感恩卡</span></button>
+<div class="steps-bar" id="bar" style="grid-template-columns:repeat(3,1fr)">
+<button class="st-pill active" data-step="1"><b>1</b><span>点灯上香</span></button>
+<button class="st-pill" data-step="2"><b>2</b><span>感恩留名</span></button>
+<button class="st-pill" data-step="3"><b>3</b><span>领感恩卡</span></button>
 </div>
 <div class="altar-wrap" id="altarStage">
 <img class="altar-img" src="../img/art/wenzhe-dian.jpg?v=3" alt="太岁殿 文哲大将军" width="1280" height="720">
@@ -271,25 +270,8 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 </div>
 <section class="panel">
 <div class="step-pane active" id="pane1">
-<h2>第一步：登记福主</h2>
-<p class="sub">丙午年与太岁交会较深的生肖：<br><strong><span style="white-space:nowrap">马（值太岁）</span>、<wbr><span style="white-space:nowrap">鼠（冲太岁）</span>、<wbr><span style="white-space:nowrap">牛（害太岁）</span>、<wbr><span style="white-space:nowrap">兔（破太岁）</span></strong>。<br>年初安过太岁的朋友，无论生肖，岁末道一声感谢，也是一份圆满。</p>
-<div class="f-row"><div class="field"><label for="fName">福主姓名（或常用称呼）</label><input id="fName" type="text" placeholder="例如：林明杰 / Ms Chen" maxlength="16"></div></div>
-<div class="field" style="margin-bottom:10px"><label>点选你的生肖（以立春为界）</label></div>
-<div class="zodiac-grid" id="zg"></div>
-<div class="z-note" id="zi">请点选你的生肖。</div>
-<div class="btn-row" style="justify-content:flex-end"><button class="btn solid" type="button" onclick="go(2)">下一步：回望感恩 →</button></div>
-</div>
-<div class="step-pane" id="pane2">
-<h2>第二步：回望这一年</h2>
-<p class="sub">这一年，你最想感谢什么？可以多选。</p>
-<div class="wish-chips" id="th">
-<button type="button" class="w-chip">平安健康</button><button type="button" class="w-chip">家人安好</button><button type="button" class="w-chip">工作有着落</button><button type="button" class="w-chip">贵人相助</button><button type="button" class="w-chip">难关过了</button><button type="button" class="w-chip">自己长大了</button>
-</div>
-<div class="btn-row"><button class="btn" type="button" onclick="go(1)">← 上一步</button><button class="btn solid" type="button" onclick="go(3)">下一步：上香三拜 →</button></div>
-</div>
-<div class="step-pane" id="pane3">
-<h2>第三步：点灯供奉・上香三拜</h2>
-<p class="sub">点一盏感恩灯，挑一对烛台、鲜花与吉祥果摆上神案，再诚心三拜（一拜谢护佑，二拜谢身边人，三拜谢自己）。</p>
+<h2>第一步：点灯供奉・上香三拜</h2>
+<p class="sub">进来就能直接点灯、摆供品、上香三拜（一拜谢护佑，二拜谢身边人，三拜谢自己）；想留名字可下一步再选填。</p>
 <div class="offer-group">
   <label>① 点一盏感恩灯</label>
   <div class="lamp-grid" id="lampGrid">
@@ -324,13 +306,26 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
     <button type="button" class="o-chip" data-val="🍑 福寿安康（寿桃）">🍑 福寿安康（寿桃）<small>阖家安康・福寿绵长</small></button>
   </div>
 </div>
-<div class="shuwen"><h3>丙午年谢太岁感恩文</h3><p id="wen"></p></div>
 <div class="ritual-box"><div class="ritual-icon">🙏</div><button class="btn crimson" id="bow" type="button">诚心一拜（0 / 3）</button><div class="ritual-status" id="bs">请依序完成三拜</div></div>
-<div class="btn-row"><button class="btn" type="button" onclick="go(2)">← 上一步</button><button class="btn solid" id="n4" type="button" onclick="go(4)" disabled style="opacity:.5">领取感恩卡 →</button></div>
+<div class="btn-row" style="justify-content:flex-end"><button class="btn" id="n3" type="button" onclick="go(3)" disabled style="opacity:.5">直接领感恩卡 →</button><button class="btn solid" id="n2" type="button" onclick="go(2)" disabled style="opacity:.5">下一步：回望感恩与留名 →</button></div>
 </div>
-<div class="step-pane" id="pane4">
+<div class="step-pane" id="pane2">
+<h2>第二步：回望感恩・福主留名（选填）</h2>
+<p class="sub">这一年最想感谢什么？（可多选）下方姓名与生肖皆为<strong>选填</strong>，留空则会以「善信」为你生成感恩卡。</p>
+<div class="wish-chips" id="th">
+<button type="button" class="w-chip">平安健康</button><button type="button" class="w-chip">家人安好</button><button type="button" class="w-chip">工作有着落</button><button type="button" class="w-chip">贵人相助</button><button type="button" class="w-chip">难关过了</button><button type="button" class="w-chip">自己长大了</button>
+</div>
+<div class="f-row" style="margin-top:16px"><div class="field"><label for="fName">福主姓名（选填）</label><input id="fName" type="text" placeholder="留空则显示「善信」" maxlength="16"></div></div>
+<div class="field" style="margin-bottom:10px"><label>点选你的生肖（选填・以立春为界）</label></div>
+<div class="zodiac-grid" id="zg"></div>
+<div class="z-note" id="zi">丙午年重点生肖：马（值太岁）、鼠（冲太岁）、牛（害太岁）、兔（破太岁）；不想选也可以直接领卡。</div>
+<div class="btn-row"><button class="btn" type="button" onclick="go(1)">← 上一步</button><button class="btn solid" type="button" onclick="go(3)">领取感恩卡 →</button></div>
+</div>
+<div class="step-pane" id="pane3">
 <h2>礼成：你的丙午年感恩卡</h2>
 <p class="sub">这一年辛苦了。<br>把这份感恩存进手机，带着它走进丁未年。</p>
+<div class="shuwen"><h3>丙午年谢太岁感恩文</h3><p id="wen"></p></div>
+<div class="f-row" style="margin-top:14px"><div class="field"><label for="fNameQuick">在感恩卡上印上姓名（选填・即时更新）</label><input id="fNameQuick" type="text" placeholder="留空则显示「善信」" maxlength="16"></div><div class="field"><label for="zodQuick">生肖（选填）</label><select id="zodQuick"><option value="">不标注生肖</option></select></div></div>
 <div class="talisman-wrap"><p class="sub" style="margin-bottom:8px">选一个喜欢的颜色</p><div id="colors" style="margin-bottom:14px"><button type="button" class="chip" data-c="" data-bg="14,16,26" aria-pressed="true" style="background:#1d2b4a;color:#FFF3E0;min-width:58px;margin:0 3px;border:2px solid #F0D28F">蓝</button><button type="button" class="chip" data-c="-green" data-bg="10,28,18" aria-pressed="false" style="background:#1c4a31;color:#FFF3E0;min-width:58px;margin:0 3px;border:2px solid transparent">绿</button><button type="button" class="chip" data-c="-red" data-bg="36,10,14" aria-pressed="false" style="background:#6a2029;color:#FFF3E0;min-width:58px;margin:0 3px;border:2px solid transparent">红</button><button type="button" class="chip" data-c="-yellow" data-bg="38,28,8" aria-pressed="false" style="background:#6e561d;color:#FFF3E0;min-width:58px;margin:0 3px;border:2px solid transparent">黄</button></div><canvas id="cv" width="1080" height="2340"></canvas>
 <div style="margin-top:14px"><button class="btn solid" type="button" id="dl">⬇ 保存手机锁屏壁纸（PNG）</button></div></div>
 <div class="offering-box"><h3>谢旧，迎新</h3><p style="font-size:14.5px;color:var(--muted)">立春（2027 年 2 月 4 日）之后，欢迎回来安丁未年的太岁。</p><div style="margin-top:14px"><a class="btn" href="../blessing/">看丁未年安太岁 →</a></div></div>
@@ -353,7 +348,7 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);margin
 <script>
 var Z='鼠牛虎兔龙蛇马羊猴鸡狗猪'.split(''),T={'马':'值太岁','鼠':'冲太岁','牛':'害太岁','兔':'破太岁'},zod='',bows=0;
 var ofr={lamp:'莲花平安灯',candle:'🕯️ 赤金莲花烛台',flower:'🪷 清雅白粉莲花',fruit:'🍊 大吉大利（金柑）'};
-var LAMP_IMG={'莲花平安灯':'../img/art/offerings/lamp-lotus.png','文昌智慧灯':'../img/art/offerings/lamp-wenchang.png','琉璃招财灯':'../img/art/offerings/lamp-wealth.png','合和人缘灯':'../img/art/offerings/lamp-love.png'};
+var LAMP_IMG={'莲花平安灯':'../img/art/offerings/lamp-lotus.png','文昌智慧灯':'../img/art/offerings/lamp-wenchang.png','琉璃招财灯':'../img/art/offerings/lamp-wealth.png','合和人缘灯':'../img/art/offerings/lamp-love.png?v=2'};
 var OFFER_IMG={'🕯️ 赤金莲花烛台':'../img/art/offerings/candle-1-s.png','🏮 白玉琉璃烛台':'../img/art/offerings/candle-2-s.png','✨ 朱红龙纹烛台':'../img/art/offerings/candle-3-s.png','🪷 清雅白粉莲花':'../img/art/offerings/flower-1.png','🌼 金色万寿菊':'../img/art/offerings/flower-2.png','🌸 招财蝴蝶兰':'../img/art/offerings/flower-3.png','🍊 大吉大利（金柑）':'../img/art/offerings/fruit-1.png','🍎 平平安安（红苹果）':'../img/art/offerings/fruit-2.png','🍍 旺来招福（黄梨）':'../img/art/offerings/fruit-3.png','🍑 福寿安康（寿桃）':'../img/art/offerings/fruit-4.png'};
 function renderDesk(){
   var dl=$('deskLamp');dl.hidden=false;dl.innerHTML='<img src="'+(LAMP_IMG[ofr.lamp]||LAMP_IMG['莲花平安灯'])+'" alt="'+ofr.lamp+'"><span class="desk-lbl">'+ofr.lamp+'</span>';
@@ -364,37 +359,44 @@ function renderDesk(){
 }
 function renderWen(){
   var ot=ofr.candle.replace(/^[^\s]+\s/,'')+'、'+ofr.flower.replace(/^[^\s]+\s/,'')+'、'+ofr.fruit.replace(/^[^\s]+\s/,'');
-  $('wen').textContent='福主'+who()+'，属'+zod+'。丙午年蒙文哲大将军护佑，今岁末敬设'+ot+'并点亮「'+ofr.lamp+'」，诚心拜谢：感恩'+thanks().join('、')+'。愿善念常在，从容迎接丁未年。';
+  $('wen').textContent='福主'+who()+(zod?'，属'+zod:'')+'。丙午年蒙文哲大将军护佑，今岁末敬设'+ot+'并点亮「'+ofr.lamp+'」，诚心拜谢：感恩'+thanks().join('、')+'。愿善念常在，从容迎接丁未年。';
 }
 [].forEach.call(document.querySelectorAll('#lampGrid .lamp-card'),function(b){
-  b.onclick=function(){[].forEach.call(document.querySelectorAll('#lampGrid .lamp-card'),function(x){x.classList.remove('on')});b.classList.add('on');ofr.lamp=b.dataset.lamp;renderDesk();if(zod)renderWen()};
+  b.onclick=function(){[].forEach.call(document.querySelectorAll('#lampGrid .lamp-card'),function(x){x.classList.remove('on')});b.classList.add('on');ofr.lamp=b.dataset.lamp;renderDesk();renderWen()};
 });
 [].forEach.call(document.querySelectorAll('.offer-chips'),function(g){
   var k=g.dataset.kind;
-  [].forEach.call(g.children,function(b){b.onclick=function(){[].forEach.call(g.children,function(x){x.classList.remove('on')});b.classList.add('on');ofr[k]=b.dataset.val;renderDesk();if(zod)renderWen()}});
+  [].forEach.call(g.children,function(b){b.onclick=function(){[].forEach.call(g.children,function(x){x.classList.remove('on')});b.classList.add('on');ofr[k]=b.dataset.val;renderDesk();renderWen()}});
 });
 var $=function(i){return document.getElementById(i)};
 Z.forEach(function(z){var b=document.createElement('button');b.type='button';b.className='z-btn'+(T[z]?' fan':'');b.innerHTML=z+'<small>'+(T[z]||'平顺')+'</small>';
-b.onclick=function(){zod=z;[].forEach.call($('zg').children,function(c){c.classList.toggle('on',c===b)});
-$('zi').textContent=T[z]?'属'+z+'，丙午年「'+T[z]+'」。这一年走过来不容易，这一声道谢，也送给努力的自己。':'属'+z+'，丙午年与太岁无冲克。平稳过一年，也值得说声感恩。'};$('zg').appendChild(b)});
-$('th').onclick=function(e){if(e.target.classList.contains('w-chip'))e.target.classList.toggle('on')};
+b.onclick=function(){zod=(zod===z?'':z);[].forEach.call($('zg').children,function(c){c.classList.toggle('on',c.firstChild.textContent===zod)});
+$('zodQuick').value=zod;
+$('zi').textContent=!zod?'丙午年重点生肖：马（值太岁）、鼠（冲太岁）、牛（害太岁）、兔（破太岁）；不想选也可以直接领卡。':T[zod]?'属'+zod+'，丙午年「'+T[zod]+'」。这一年走过来不容易，这一声道谢，也送给努力的自己。':'属'+zod+'，丙午年与太岁无冲克。平稳过一年，也值得说声感恩。';renderWen()};$('zg').appendChild(b);
+var op=document.createElement('option');op.value=z;op.textContent='属'+z+(T[z]?'（'+T[z]+'）':'');$('zodQuick').appendChild(op)});
+$('th').onclick=function(e){if(e.target.classList.contains('w-chip')){e.target.classList.toggle('on');renderWen()}};
+$('fName').oninput=function(){$('fNameQuick').value=this.value;renderWen()};
+$('fNameQuick').oninput=function(){$('fName').value=this.value;renderWen();draw()};
+$('zodQuick').onchange=function(){zod=this.value;[].forEach.call($('zg').children,function(c){c.classList.toggle('on',c.firstChild.textContent===zod)});renderWen();draw()};
 function who(){return $('fName').value.trim()||'善信'}
 function thanks(){var a=[].map.call(document.querySelectorAll('#th .on'),function(c){return c.textContent});return a.length?a:['平安健康']}
-function go(n){if(n>1&&!zod){n=1;$('zi').textContent='请先点选你的生肖。'}
-if(n===3){renderDesk();renderWen();}
+function go(n){if(n===3&&bows<3){n=1;$('bs').textContent='请先完成三拜再领感恩卡';}
+if(n===1){renderDesk();}
+if(n===3){renderWen();$('fNameQuick').value=$('fName').value;$('zodQuick').value=zod;draw();}
 [].forEach.call(document.querySelectorAll('.step-pane'),function(p){p.classList.toggle('active',p.id==='pane'+n)});
 [].forEach.call(document.querySelectorAll('.st-pill'),function(p){p.classList.toggle('active',+p.dataset.step===n)});
-if(n===4)draw();if(window.innerWidth<=680)document.querySelector('.panel').scrollIntoView()}
-[].forEach.call(document.querySelectorAll('.st-pill'),function(p){p.onclick=function(){var n=+p.dataset.step;go(n===4&&bows<3?3:n)}});
-$('bow').onclick=function(){if(bows>=3)return;bows++;this.textContent=bows<3?'诚心一拜（'+bows+' / 3）':'三拜圆满';$('bs').textContent=['一拜谢护佑','二拜谢身边人','三拜谢自己'][bows-1];if(bows===3){$('n4').disabled=false;$('n4').style.opacity=1}};
+if(window.innerWidth<=680)document.querySelector('.panel').scrollIntoView()}
+[].forEach.call(document.querySelectorAll('.st-pill'),function(p){p.onclick=function(){go(+p.dataset.step)}});
+$('bow').onclick=function(){if(bows>=3)return;bows++;this.textContent=bows<3?'诚心一拜（'+bows+' / 3）':'三拜圆满';$('bs').textContent=['一拜谢护佑','二拜谢身边人','三拜谢自己'][bows-1];if(bows===3){$('n2').disabled=false;$('n2').style.opacity=1;$('n3').disabled=false;$('n3').style.opacity=1}};
 var col='',bg='14,16,26';
 $('colors').onclick=function(e){var b=e.target.closest('button');if(!b)return;col=b.dataset.c;bg=b.dataset.bg;[].forEach.call(this.children,function(k){var on=k===b;k.setAttribute('aria-pressed',on);k.style.borderColor=on?'#F0D28F':'transparent'});draw()};
 function draw(){var want=col,x=$('cv').getContext('2d'),img=new Image();img.onload=function(){if(want!==col)return;var w=img.width*2340/img.height;x.drawImage(img,(1080-w)/2,0,w,2340);
 x.fillStyle='rgba('+bg+',.84)';x.strokeStyle='#D9B76A';x.lineWidth=4;x.beginPath();x.roundRect(120,620,840,620,36);x.fill();x.stroke();
 x.textAlign='center';function t(s,y,px,c){x.font='700 '+px+"px 'LXGW WenKai','Noto Serif SC',serif";x.fillStyle=c||'#FFF3E0';x.fillText(s,540,y,760)}
-t('感恩',800,130,'#F0D28F');t('丙午年 谢太岁',900,58);t('福主：'+who()+'・属'+zod,990,44);
+t('感恩',800,130,'#F0D28F');t('丙午年 谢太岁',900,58);t('福主：'+who()+(zod?'・属'+zod:''),990,44);
 var a=thanks();t('感恩 '+a.slice(0,3).join('・'),1080,40,'#E9D4A2');if(a.length>3)t(a.slice(3).join('・'),1140,40,'#E9D4A2');t('谢旧迎新・从容向前',1200,36,'#D9B76A')};img.src='../img/art/wp-lotus'+col+'.jpg'}
 $('dl').onclick=function(){var a=document.createElement('a');a.download='2026-丙午年-感恩卡.png';a.href=$('cv').toDataURL('image/png');a.click()};
+renderDesk();renderWen();
 </script>
 </body>
 </html>
