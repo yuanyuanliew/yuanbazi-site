@@ -1023,7 +1023,7 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
     var st=document.getElementById('altarStage');
     st.classList.remove('lit','incensed','bow-pulse');
     st.removeAttribute('data-tone');
-    ['deskLamp','deskCandleL','deskCandleR','deskFlower','deskFruit'].forEach(function(id){document.getElementById(id).hidden=true});
+    ['deskLamp','deskCandleL','deskCandleR','deskFlower','deskFruit'].forEach(function(id){var el=document.getElementById(id);if(el)el.hidden=true});
     document.getElementById('altarStatus').textContent='为下一位家人祈福';
     [].forEach.call(document.querySelectorAll('#lampGrid .lamp-card'),function(x){x.classList.remove('on')});
     document.getElementById('lampStatus').textContent='请点选上方一盏灯，即可在殿前点亮。';
