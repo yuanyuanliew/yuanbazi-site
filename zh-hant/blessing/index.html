@@ -816,7 +816,7 @@ html[data-big="1"] .lamp-grid,html[data-big="1"] .offer-chips{grid-template-colu
   window.downloadTalisman=function(){
     var c=document.getElementById('talismanCanvas'),a=document.createElement('a');
     a.download=state.wp==='card'?'2027-丁未年-安太歲平安符.png':'2027-丁未年-太歲護佑鎖屏桌布.png';
-    a.href=c.toDataURL('image/png');a.click();
+    ybzSave(c,a.download);
   };
 
   var fNameEl=document.getElementById('fName'),fNameQ=document.getElementById('fNameQuick'),zodQ=document.getElementById('zodQuick');
@@ -1017,5 +1017,6 @@ var d={files:[new File([a],'yuanbazi.jpg',{type:'image/jpeg'})],text:t+' '+u};
 if(!(navigator.canShare&&navigator.canShare(d)))d={text:t,url:u};
 navigator.share(d).catch(function(e){if(e.name!=='AbortError')copy()})};</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a3dc8f7870ef46ef8627fcdc8419d2c6"}'></script><!-- End Cloudflare Web Analytics -->
+<script>/*ybz-save*/function ybzSave(c,name){var u=c.toDataURL('image/png');if(!matchMedia('(pointer:coarse)').matches){var a=document.createElement('a');a.download=name;a.href=u;a.click();return}var o=document.createElement('div');o.id='ybzSaveBox';o.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px';var t=document.createElement('p');t.textContent='長按圖片，選「儲存」即可存進手機';t.style.cssText='color:#F0D28F;font-size:16px;text-align:center;margin:0';var i=new Image();i.src=u;i.alt=name;i.style.cssText='max-width:100%;max-height:70vh;-webkit-touch-callout:default';var b=document.createElement('button');b.type='button';b.textContent='關閉';b.style.cssText='background:#F0D28F;color:#1a1208;border:0;border-radius:999px;padding:12px 36px;font-size:16px';b.onclick=function(){o.remove()};o.append(t,i,b);document.body.appendChild(o)}</script>
 </body>
 </html>
