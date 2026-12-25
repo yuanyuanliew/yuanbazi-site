@@ -12,14 +12,14 @@
 <meta property="og:url" content="https://yuanbazi.com/2027yard/">
 <meta property="og:title" content="新的一年，先看懂自己｜元元的立春小院">
 <meta property="og:description" content="新的一年，先看懂自己：排出自己的八字、选生肖翻流年卡、点方位看 2027 九宫飞星、抽一张立春祝福字卡。">
-<meta property="og:image" content="https://yuanbazi.com/2027yard-og.jpg?v=3">
+<meta property="og:image" content="https://yuanbazi.com/2027yard-og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="元元・八字命理">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="新的一年，先看懂自己｜元元的立春小院">
 <meta name="twitter:description" content="新的一年，先看懂自己：排出自己的八字、选生肖翻流年卡、点方位看 2027 九宫飞星、抽一张立春祝福字卡。">
-<meta name="twitter:image" content="https://yuanbazi.com/2027yard-og.jpg?v=3">
+<meta name="twitter:image" content="https://yuanbazi.com/2027yard-og.jpg?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/yuanbazi-thumb.png?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://yuanbazi.com/2027yard/", "url": "https://yuanbazi.com/2027yard/", "name": "元元的立春小院｜八字排盘・2027 生肖流年卡・九宫飞星｜元元・八字命理", "description": "新的一年，先看懂自己：排出自己的八字、选生肖翻流年卡、点方位看 2027 九宫飞星、抽一张立春祝福字卡。", "inLanguage": "zh-Hans", "publisher": {"@id": "https://yuanbazi.com/#business"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://yuanbazi.com/"}, {"@type": "ListItem", "position": 2, "name": "元元的立春小院", "item": "https://yuanbazi.com/2027yard/"}]}]}</script>
@@ -69,12 +69,20 @@ body:has(#fallback){overflow:hidden}
 #card p{font:700 25px/1.7 "Songti SC","Noto Serif SC",serif;margin:0 0 22px}
 #card a.pill,#card button{background:#813d38;margin:4px;color:#fff}
 #map:not([hidden]){display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;width:max-content}
+#walkbar{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:3}
+#lesson{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom));width:min(320px,80%);text-align:center;color:#fff;text-shadow:0 1px 4px #000;z-index:3}
+#lesson progress{display:block;width:100%;height:8px;margin-top:6px;accent-color:#f0c27a}
+#photo{left:0;right:0;transform:none;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 8px}
+#photo button{padding-left:12px;padding-right:12px}
+[hidden]{display:none!important}
 </style>
 <div id="top"><a class="pill" href="/">‹ 官网</a><button type="button" class="pill" id="snap">📷 拍照</button><a class="pill" id="lang" href="../zh-hant/2027yard/">繁</a><button id="night" type="button" aria-label="日夜">🌙</button><button id="mute" type="button">🔊</button></div>
 <div id="say" aria-live="polite"></div>
 <div id="teabox" hidden><h2>奉一杯茶</h2><button type="button" id="tea-me">给自己<small>坐下歇一歇</small></button><button type="button" id="tea-guest">请院里人<small>小满、阿福</small></button><button type="button" id="tea-send">送给朋友<small>发一条链接</small></button><button type="button" id="tea-close">关闭</button></div>
-<div id="photo" hidden><button type="button" id="shoot">📷 拍照</button><button type="button" id="chant" hidden>🔔 听静心音</button><button type="button" id="rise">起身</button></div>
+<div id="photo" hidden><button type="button" id="shoot">📷 拍照</button><button type="button" id="chant" hidden>🔔 听静心音</button><button type="button" id="lesson-go">📿 做功课</button><button type="button" id="rise">起身</button></div>
 <button id="act" type="button" hidden></button>
+<div id="walkbar" hidden><button type="button" id="pause">⏸ 停下看看</button></div>
+<div id="lesson" hidden><b id="lesson-n"></b><progress id="lesson-p" max="9" value="0"></progress></div>
 <div id="map" hidden><button type="button" id="gohall">静心堂</button><button type="button" data-go="5.1,-2.2">灯塔</button><button type="button" data-go="-2.2,5.9">长椅拍照</button><button type="button" data-go="0,-9.5">飞星亭</button><button type="button" data-go="-8.6,-7">八字亭</button><button type="button" data-go="8.8,-7">钟鼓亭</button><button type="button" data-go="-5.6,-1">许愿树</button><button type="button" data-go="4,2">锦鲤池</button><button type="button" data-go="-8,8">生肖花园</button><button type="button" data-go="8,9">种子园</button><button type="button" data-go="4,11.8">投壶</button><button type="button" data-go="-10,-3.6">天灯台</button><button type="button" data-go="-6.2,3.2">许愿牌</button><button type="button" data-go="-4.8,16.6">茶座</button><button type="button" data-go="0,9">月门</button></div>
 <div id="bar"><button id="where" type="button">🗺 去哪里</button><button id="hands" type="button">🙏 合十</button><button id="bow" type="button">🙇 鞠躬</button><button id="sit" type="button">🧘 静坐</button></div>
 <div id="sheet" hidden><div class="box"><button type="button" id="shut">✕ 回小院</button><iframe title="小院功能"></iframe></div></div>
@@ -470,9 +478,8 @@ const spots = [
 const strikeChime = () => [1046,1318,1568].forEach((n,i) => tone(n,1.6,.08,i*.14));
 let near = null;
 $('act').onclick = () => near?.go();
-function setPose(p,seconds=0){ if(seated?.at) leaveHall(); if(seated && p!=='bench'){ ({yaw,pitch,dist} = seated); seated = null; me.position.y = 0; me.position.z += .7; $('photo').hidden = true; } pose = p; poseEnd = now+seconds; }
+function setPose(p,seconds=0){ stopGoing(); if(seated?.at) leaveHall(); if(seated && p!=='bench'){ ({yaw,pitch,dist} = seated); seated = null; me.position.y = 0; me.position.z += .7; $('photo').hidden = true; } pose = p; poseEnd = now+seconds; }
 $('hands').onclick = () => { target = null; setPose('hands',3); tone(880,2,.08); say('合十，问自己一声好。'); };
-$('bow').onclick = () => { target = null; setPose('bow',2.2); };
 $('sit').onclick = () => { target = null; if(pose==='sit') return setPose(null); setPose('sit',1e9); say('坐一会儿。吸气，数到四；呼气，数到六。',7000); };
 $('mute').onclick = () => { muted = !muted; if(master) master.gain.value = muted?0:1; $('mute').textContent = muted?'🔇':'🔊'; };
 let begun = false;
@@ -507,8 +514,32 @@ $('chant').onclick = () => { if(chanting) return hush(); $('chant').textContent 
 const hallUI = on => { $('photo').hidden = !on; $('chant').hidden = !on; $('sit').parentElement.hidden = on; };
 function enterHall(){ if(seated) setPose(null); seated = {yaw,pitch,dist,at:me.position.clone()}; target = null; route = []; $('map').hidden = true;
  me.position.set(HX,.14,2); me.rotation.y = Math.PI; yaw = 0; pitch = .2; dist = 6.5; camera.position.set(HX,3,9); rabbit.position.set(HX+1,0,2.4); pose = 'hall'; poseEnd = 1e9; hallUI(true); say('找个蒲团坐下。吸气，数到四；呼气，数到六。',7000); }
-function leaveHall(){ hush(); ({yaw,pitch,dist} = seated); me.position.copy(seated.at); camera.position.copy(me.position).y += 3; rabbit.position.copy(me.position); seated = null; pose = null; hallUI(false); }
+function leaveHall(){ hush(); stopLesson(); ({yaw,pitch,dist} = seated); me.position.copy(seated.at); camera.position.copy(me.position).y += 3; rabbit.position.copy(me.position); seated = null; pose = null; hallUI(false); }
 $('gohall').onclick = enterHall;
+// ---------- morning and evening lesson ----------
+const BOWS = 9, lessonHour = new Date().getHours(), lessonName = lessonHour>=4&&lessonHour<11 ? '早课' : lessonHour>=17||lessonHour<4 ? '晚课' : '静课';
+$('bow').textContent = '🙇 '+lessonName; $('lesson-go').textContent = '📿 做'+lessonName;
+let going = false, paused = null, lessonT = 0, bowing = false;
+function stopGoing(){ if(!going) return; going = false; paused = null; $('walkbar').hidden = true; }
+function stopLesson(){ clearInterval(lessonT); lessonT = 0; bowing = false; $('lesson').hidden = true; $('lesson-go').textContent = '📿 做'+lessonName; }
+function startLesson(){ if(lessonT) return stopLesson(); let n = 0, down = false;
+ $('lesson').hidden = false; $('lesson-p').max = BOWS; $('lesson-p').value = 0; $('lesson-n').textContent = lessonName+' 0/'+BOWS; $('lesson-go').textContent = '⏹ 停';
+ say(lessonName==='早课'?'早课开始。每一拜，想一件今天要做好的事。':'晚课开始。每一拜，放下今天的一件事。',5000);
+ lessonT = setInterval(() => { bowing = down = !down; if(down) return tone(196,2,.14);
+  $('lesson-p').value = ++n; $('lesson-n').textContent = lessonName+' '+n+'/'+BOWS;
+  if(n<BOWS) return; stopLesson(); strikeChime(); const day = d => new Date(Date.now()-d*864e5).toDateString(); let k = {}; try{ k = JSON.parse(localStorage.getItem('yuanbazi-yard-lesson'))||{}; }catch{}
+  const streak = k.d===day(0) ? k.n : k.d===day(1) ? k.n+1 : 1; try{ localStorage.setItem('yuanbazi-yard-lesson',JSON.stringify({d:day(0),n:streak})); }catch{}
+  say('今天的'+lessonName+'做完了。连续第 '+streak+' 天。',9000); },1700); }
+$('lesson-go').onclick = startLesson;
+// walk in from the doorway to a cushion, then begin
+function walkInside(){ enterHall(); me.position.z = 5; dist = 4.4; camera.position.set(HX,3,9.3);
+ let t = 0; fx.push(dt => { if(pose!=='hall') return true; t += dt; const k = Math.min(1,t/2.6); me.position.z = 5-3*k; dist = 4.4+2.1*k; if(k<1){ legs[0].rotation.x = Math.sin(t*9)*.6; legs[1].rotation.x = -legs[0].rotation.x; return false; } startLesson(); return true; }); }
+$('bow').onclick = () => { $('map').hidden = true; setPose(null); const at = me.position;
+ route = [[0,at.z],[0,-8.6]].map(([a,c]) => new THREE.Vector3(a,0,c)); if(Math.abs(at.x)>1 && at.z>13) route.unshift(new THREE.Vector3(0,0,15));
+ target = route.shift(); going = true; yaw = 0; pitch = .16; dist = 6.5; $('walkbar').hidden = false; $('pause').textContent = '⏸ 停下看看';
+ say('往大殿走去。想看风景，随时可以停。',4000); };
+$('pause').onclick = () => { if(paused){ [target,...route] = paused; paused = null; $('pause').textContent = '⏸ 停下看看'; }
+ else { paused = [target,...route]; target = null; route = []; $('pause').textContent = '▶ 继续走'; say('慢慢看。拖动可以转头。',3000); } };
 const shutTea = () => { $('teabox').hidden = true; };
 $('tea-close').onclick = shutTea;
 $('tea-me').onclick = () => { shutTea(); haveTea(); };
@@ -551,7 +582,7 @@ renderer.setAnimationLoop(() => {
   else g.rotation.set(side*walk*.5,0,0);
   g.children[1].visible = !together; });
  palms.visible = together;
- body.rotation.x += ((pose==='bow'?.85:0)-body.rotation.x)*Math.min(1,dt*5);
+ body.rotation.x += ((pose==='bow'||bowing?.85:0)-body.rotation.x)*Math.min(1,dt*5);
  body.position.y = pose==='sit'||pose==='hall'?-.38:len?Math.abs(walk)*.11:Math.sin(now*2)*.012;
  legs.forEach(l => l.visible = pose!=='sit');
  // after a moment standing still, turn round and smile at whoever is holding the phone
@@ -566,6 +597,8 @@ renderer.setAnimationLoop(() => {
  if(waterGain) waterGain.gain.value = .25*Math.max(0,1-Math.hypot(me.position.x-pond.x,me.position.z-pond.z)/10);
 
  if(pose==='hall'){ target = null; route = []; marker.material.opacity = 0; }
+ for(const v of hallSeats) v.body.rotation.x += ((bowing?.85:0)-v.body.rotation.x)*Math.min(1,dt*5);
+ if(going && !paused && !target && !route.length){ stopGoing(); walkInside(); }
  // villagers and rabbit
  for(const v of villagers){ const o = v.p.root, to = v.path[v.i], vx = to[0]-o.position.x, vz = to[1]-o.position.z, d = Math.hypot(vx,vz), close = o.position.distanceTo(me.position)<1.7;
   if(close && now>v.quiet){ say(v.line); v.quiet = now+25; }
