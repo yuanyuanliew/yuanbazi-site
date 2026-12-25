@@ -412,14 +412,11 @@ addEventListener('keydown',e => keys.add(e.key.toLowerCase())); addEventListener
 // ---------- sound (all synthesized) ----------
 let audio, master, muted = false;
 function tone(freq,len,vol,when=0,type='sine'){ if(!audio) return; const t = audio.currentTime+when, o = audio.createOscillator(), g = audio.createGain(); o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.008); g.gain.exponentialRampToValueAtTime(.0001,t+len); o.connect(g).connect(master); o.start(t); o.stop(t+len); }
-function noise(){ const b = audio.createBuffer(1,audio.sampleRate*3,audio.sampleRate), d = b.getChannelData(0); let last = 0; for(let i=0;i<d.length;i++) d[i] = last = (last+.02*(Math.random()*2-1))/1.02; const s = audio.createBufferSource(); s.buffer = b; s.loop = true; return s; }
-let waterGain;
 function startSound(){
  audio = new (window.AudioContext||window.webkitAudioContext)(); master = audio.createGain(); master.connect(audio.destination);
- const wind = noise(), wg = audio.createGain(), lfo = audio.createOscillator(), lg = audio.createGain(); wg.gain.value = .35; lfo.frequency.value = .09; lg.gain.value = .2; lfo.connect(lg).connect(wg.gain); wind.connect(wg).connect(master); wind.start(); lfo.start();
- const w = noise(), hp = audio.createBiquadFilter(); hp.type = 'bandpass'; hp.frequency.value = 1400; waterGain = audio.createGain(); waterGain.gain.value = 0; w.connect(hp).connect(waterGain).connect(master); w.start();
- setInterval(() => { if(Math.random()<.55){ const n = [1046,1175,1318,1568,1760][Math.random()*5|0]; tone(n,2.5,.025); tone(n*1.5,2,.012,.25); } },2600); // wind chimes
- setInterval(() => { if(Math.random()<.5) for(let i=0;i<4;i++) tone(4300,.05,.008,i*.09); },1700); // crickets
+ // a real night recording of crickets (CC0, opengameart.org), looped and kept faint
+ const g = audio.createGain(); g.gain.value = .5; g.connect(master);
+ fetch('crickets.mp3').then(r => r.arrayBuffer()).then(d => audio.decodeAudioData(d)).then(b => { const src = audio.createBufferSource(); src.buffer = b; src.loop = true; src.connect(g); src.start(); }).catch(() => {});
 }
 const strikeBell = () => { for(const [f,v] of [[164,.25],[165.4,.18],[328,.12],[440,.07],[659,.04]]) tone(f,6,v); };
 
@@ -621,7 +618,6 @@ renderer.setAnimationLoop(() => {
  const gap = p => Math.hypot(me.position.x-p.x,me.position.z-p.z);
  near = spots.filter(p => gap(p)<p.r).sort((a,b) => gap(a)-gap(b))[0] || null;
  $('act').hidden = !!seated || !near || !sheet.hidden || !$('map').hidden; if(near) $('act').textContent = near.label;
- if(waterGain) waterGain.gain.value = .25*Math.max(0,1-Math.hypot(me.position.x-pond.x,me.position.z-pond.z)/10);
 
  if(pose==='hall'){ target = null; route = []; marker.material.opacity = 0; }
  for(const v of hallSeats) v.body.rotation.x += ((bowing?.85:0)-v.body.rotation.x)*Math.min(1,dt*5);
