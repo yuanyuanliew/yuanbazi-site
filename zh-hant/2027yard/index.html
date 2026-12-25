@@ -102,8 +102,7 @@ body:has(#fallback){overflow:hidden}
 <div class="stage"><div class="tag"><i></i><span></span></div></div>
 <label for="wishin">寫一個願望 <em>0 / 6</em></label><input id="wishin" autocomplete="off" placeholder="例如：家人平安">
 <small>只存在你這臺手機，別人看不到。</small><button type="submit" class="go" disabled>寫好，掛上去</button></form></div>
-<div id="fade"></div>
-<div id="map" hidden><button type="button" id="gohall">靜心堂</button><button type="button" data-go="5.1,-2.2">燈塔</button><button type="button" data-go="-2.2,5.9">長椅拍照</button><button type="button" data-go="0,-9.5">飛星亭</button><button type="button" data-go="-8.6,-7">八字亭</button><button type="button" data-go="8.8,-7">鐘鼓亭</button><button type="button" data-go="-5.6,-1">許願樹</button><button type="button" data-go="4,2">錦鯉池</button><button type="button" data-go="-8,8">生肖花園</button><button type="button" data-go="8,9">種子園</button><button type="button" data-go="4,11.8">投壺</button><button type="button" data-go="-10,-3.6">天燈臺</button><button type="button" data-go="-6.2,3.2">許願牌</button><button type="button" data-go="-4.8,16.6">茶座</button><button type="button" data-go="0,9">月門</button></div>
+<div id="map" hidden><button type="button" id="gohall">靜心堂</button><button type="button" data-go="5.1,-2.2">燈塔</button><button type="button" data-go="-5.6,-1">許願樹</button><button type="button" data-go="4,2">錦鯉池</button><button type="button" data-go="-8,8">生肖花園</button><button type="button" data-go="-10,-3.6">天燈臺</button><button type="button" data-go="-4.8,16.6">茶座</button></div>
 <div id="bar"><button id="where" type="button">🗺 去哪裡</button><button id="hands" type="button">🙏 合十</button><button id="bow" type="button">🙇 鞠躬</button><button id="sit" type="button">🧘 靜坐</button></div>
 <div id="sheet" hidden><div class="box"><button type="button" id="shut">✕ 回小院</button><iframe title="小院功能"></iframe></div></div>
 <div id="fallback"><i></i>往小院走去…<b></b></div>
@@ -138,6 +137,8 @@ function glow(color,size,x,y,z,opacity=.8){ const s = new THREE.Sprite(new THREE
 // name boards: the painted plaque, lettered in WenKai, redrawn once picture and font arrive
 const plaqueImg = new Image(), plaqueDraws = []; plaqueImg.onload = () => plaqueDraws.forEach(d => d()); plaqueImg.src = 'plaque.webp';
 const signs = [];
+// build it, then take it straight out again: scenery and the space it blocked
+const mark = () => { const n = scene.children.length, m = solids.length; return () => { scene.remove(...scene.children.slice(n)); solids.length = m; }; };
 function words(text,x,y,z,w,color='#ffe9b0',name=text){
  const c = document.createElement('canvas'); c.width = 1024; c.height = 285; const g = c.getContext('2d'), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
  const draw = () => { g.clearRect(0,0,c.width,c.height); if(plaqueImg.complete && plaqueImg.naturalWidth) g.drawImage(plaqueImg,0,0,c.width,c.height);
@@ -170,6 +171,7 @@ solids.push([-2.9,13,.8],[2.9,13,.8]);
 
 // ---------- lanterns ----------
 const lanterns = [];
+const dropBench = mark(); // taken out, 25/12: fewer places
 // ---------- photo bench ----------
 const bench = {x:-2.2,z:5};
 for(const dz of [-.2,.02,.24]) box(1.7,.07,.19,0x7a3f34,bench.x,.52,bench.z+dz);
@@ -179,6 +181,7 @@ solids.push([bench.x,bench.z,.75]);
 let seated = null; // the view to return to on standing up
 function sitDown(){ seated = {yaw,pitch,dist}; target = null; route = [];
  me.position.set(bench.x,.14,bench.z+.08); me.rotation.y = 0; yaw = .03; pitch = .2; dist = 6; setPose('bench',1e9); $('photo').hidden = false; say('坐穩了。擺好姿勢，拍一張。',3500); }
+dropBench();
 // ---------- lotus lanterns ----------
 // pointed petals, painted as if lit from inside: cream at the heart, deeper colour at the tips
 const petalGeos = {};
@@ -216,14 +219,16 @@ function roof(x,y,z,w,d){ const g = new THREE.Group(); g.position.set(x,y,z); g.
 box(8,.4,5,0xf1ddc4,0,.2,-13.5); box(3,.2,.9,0xf1ddc4,0,.1,-10.6);
 for(const x of [-3.3,3.3]) for(const z of [-11.6,-15.4]){ cyl(.2,.22,3.3,0xbd5040,x,2,z); solids.push([x,z,.35]); }
 roof(0,3.7,-13.5,7.4,4.8); roof(0,4.9,-13.5,4,2.8);
-words('飛星亭',0,3.3,-11.05,2.2);
 // back pavilion: open right through, the tea table stands to the left of the path
+const dropTable = mark(); // taken out, 25/12: fewer places
 const teaX = -2.2;
 cyl(.55,.55,.08,0xb9824f,teaX,1.15,-13.6); cyl(.09,.15,.75,0xb9824f,teaX,.77,-13.6); ball(.17,0xfbf1e2,teaX,1.33,-13.6,scene,2);
 for(const x of [-.8,.8]){ box(.5,.12,.55,0xb9824f,teaX+x,.85,-13.6); box(.1,.75,.55,0xb9824f,teaX+x*1.25,1.25,-13.6); box(.4,.45,.4,0xf0b6a8,teaX+x,.62,-13.6); }
 solids.push([teaX,-13.6,1.05]);
+dropTable();
 // a small open pavilion used by the two side spots
 function kiosk(x,z,name){ cyl(2.1,2.25,.24,0xf1ddc4,x,.12,z,scene,8); for(const dx of [-1.5,1.5]) for(const dz of [-1.2,1.2]){ cyl(.12,.13,2.6,0xbd5040,x+dx,1.5,z+dz); solids.push([x+dx,z+dz,.2]); } roof(x,2.9,z,3.9,3.4); words(name,x,2.55,z+1.55,1.7); }
+const dropKiosks = mark(); // taken out, 25/12: fewer places
 kiosk(-9,-10.5,'八字亭'); box(1.3,.75,.7,0xb9824f,-9,.6,-10.5); box(.85,.03,.4,0xfbf1e2,-9,1,-10.5);
 kiosk(9,-10.5,'鐘鼓亭');
 const bell = new THREE.Group(); bell.position.set(8,3.2,-10.3); bell.scale.setScalar(.82); scene.add(bell);
@@ -233,7 +238,7 @@ box(1.1,.7,.8,0x8a4a36,10,.6,-10.2);
 const fish = new THREE.Group(); fish.position.set(10,1.3,-10.2); scene.add(fish);
 ball(.42,0xa9673a,0,0,0,fish,2).scale.set(1.15,.85,.95); box(.75,.07,.1,0x3d2112,0,-.08,.38,fish);
 solids.push([8,-10.3,.6],[10,-10.2,.7]);
-
+dropKiosks();
 // strings down both sides of the stone path, hung above head height
 for(const side of [-1,1]) for(let z=13;z>-9;z-=5.5){ blockers.push(cyl(.06,.08,3.7,0x5a332d,side*4.6,1.85,z)); solids.push([side*4.6,z,.2]);
  if(z-5.5<=-9) continue;
@@ -279,9 +284,10 @@ words('生肖花園',-9,2.1,6,2.1); cyl(.08,.08,2,0x8a5a40,-9,1,5.86);
  const tag = canvasTex(64,g => { g.fillStyle = '#9a453a'; g.beginPath(); g.arc(32,32,30,0,7); g.fill(); g.fillStyle = '#fff0c8'; g.font = '700 38px "LXGW WenKai TC","Kaiti SC",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(c,32,35); });
  const disc = new THREE.Sprite(new THREE.SpriteMaterial({map:tag})); disc.position.set(x,.17,z); disc.scale.setScalar(.3); disc.center.set(.5,.5); disc.material.depthTest = true; disc.position.addScaledVector(new THREE.Vector3(Math.cos(a),0,Math.sin(a)),.4); scene.add(disc); });
 // seed garden: pots with sprouts
+const dropSeeds = mark(); // taken out, 25/12: fewer places
 words('種子園',9,2.1,6.6,1.7); cyl(.08,.08,2,0x8a5a40,9,1,6.46);
 for(let i=0;i<9;i++){ const x = 7.9+(i%3)*1.1, z = 8+Math.floor(i/3)*1.1; cyl(.3,.22,.42,0xc4604c,x,.21,z); for(const side of [-1,1]){ const l = ball(1,0x86ae4e,x+side*.13,.58,z); l.scale.set(.17,.05,.09); l.rotation.z = side*.5; } solids.push([x,z,.3]); }
-
+dropSeeds();
 // sky painted by ChatGPT, wrapped all round; mirrored so the seam never shows
 const skyTex = new THREE.TextureLoader().load('sky.webp'); skyTex.colorSpace = THREE.SRGBColorSpace; skyTex.wrapS = THREE.MirroredRepeatWrapping; skyTex.repeat.x = 4;
 add(new THREE.CylinderGeometry(85,85,44,64,1,true),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}),0,14,0);
@@ -291,12 +297,16 @@ const nightTex = picture('night.webp',{wrapS:THREE.MirroredRepeatWrapping}); nig
 // stone gate half way up the path
 add(new THREE.PlaneGeometry(8.25,5.5),new THREE.MeshBasicMaterial({map:picture('gate.webp'),transparent:true,alphaTest:.5,side:THREE.DoubleSide}),0,2.72,-6);
 for(const x of [-2.55,2.55]) solids.push([x,-6,.55]);
-const hallRoad = [[0,-9],[0,-18.4]];
+const hallRoad = [[0,-9],[0,-19]];
 queueMicrotask(() => { for(let i=1;i<hallRoad.length;i++){ const [ax,az] = hallRoad[i-1], [bx,bz] = hallRoad[i], n = Math.ceil(Math.hypot(bx-ax,bz-az)/.8);
   for(let k=1;k<=n;k++) stone(ax+(bx-ax)*k/n+rand(-.15,.15),az+(bz-az)*k/n,rand(.45,.55)); }
  for(const [x,z,c] of [[-2.2,-16.3,0],[2.2,-16.3,1],[-2.2,-18,2],[2.2,-18,3]]){ cyl(.05,.07,.8,0x5a332d,x,.4,z); lotus(x,.95,z,hues[c],.8); glow(0xffb060,1.3,x,1,z,.45); } });
 // the great hall, standing beyond the back wall at the end of the path
-add(new THREE.PlaneGeometry(19,8.7),new THREE.MeshBasicMaterial({map:picture('temple.webp'),transparent:true,alphaTest:.4,fog:false}),0,4.2,-19);
+blockers.push(add(new THREE.PlaneGeometry(19,8.7),new THREE.MeshBasicMaterial({map:picture('temple.webp'),transparent:true,alphaTest:.4,fog:false}),0,3.75,-22));
+for(let i=1;i<=4;i++) box(5.2,.25*i,.65,i%2?0xf3dfc8:0xead0b4,0,.125*i,-19.2-.65*(i-.5));
+box(5.2,1,.5,0xf3dfc8,0,.5,-22);
+// how high the ground is under someone: steps and hall up the back, the pavilion floor on the way
+const floorY = (x,z) => z<=-21.8 ? 1.1 : z<-19.2 && Math.abs(x)<2.8 ? .25*Math.ceil((-19.2-z)/.65) : Math.abs(x)<4 && z<-11 && z>-16 ? .4 : Math.abs(x)<1.5 && z<-10.1 && z>=-11 ? .2 : 0;
 
 // falling petals and fireflies
 const petals = new THREE.InstancedMesh(new THREE.CircleGeometry(.07,5),new THREE.MeshBasicMaterial({color:0xffd3da,side:THREE.DoubleSide}),260);
@@ -316,21 +326,22 @@ function person(coat,trim,hair,buns){
  add(new THREE.TorusGeometry(.35,.028,8,28),soft(trim),0,.33,0,body).rotation.x = Math.PI/2;
  add(new THREE.TorusGeometry(.17,.045,8,24),soft(trim),0,.86,0,body).rotation.x = Math.PI/2;
  const head = new THREE.Group(); head.position.y = 1.32; body.add(head);
- sphere(.47,0xfbdcc0,0,0,0,head).scale.set(1.03,.96,1);
+ const skin = sphere(.47,0xfbdcc0,0,0,0,head); skin.scale.set(1.03,.96,1); skin.material = skin.material.clone(); skin.material.emissive.set(0x8a5a48); // the face never falls into shadow
  add(new THREE.SphereGeometry(.495,28,20,0,Math.PI*2,0,Math.PI*.55),soft(hair),0,.02,-.02,head).rotation.x = -.5;
  for(const [x,y,z] of buns) sphere(.18,hair,x,y,z,head);
  const open = new THREE.Group(), happy = new THREE.Group(); head.add(open,happy); happy.visible = false;
- for(const x of [-.17,.17]){
-  sphere(.055,0x3a241f,x,-.03,.438,open).scale.set(1,1.2,.6); sphere(.018,0xffffff,x+.018,-.005,.478,open);
-  add(new THREE.TorusGeometry(.065,.016,8,16,Math.PI),soft(0x3a241f),x,-.045,.448,happy);
-  sphere(.085,0xf7a199,x*1.6,-.14,.385,head).scale.set(1,.55,.3);
+ // a quiet face: small open eyes, a faint blush, the lightest of smiles
+ const blush = new THREE.MeshBasicMaterial({color:0xf08a80,transparent:true,opacity:.42,depthWrite:false});
+ for(const x of [-.16,.16]){
+  sphere(.043,0x4a302a,x,-.035,.442,open).scale.set(1,1.1,.55); sphere(.011,0xffffff,x+.012,-.02,.47,open);
+  add(new THREE.TorusGeometry(.05,.009,8,16,Math.PI*.7),soft(0x4a302a),x,.005,.45,happy).rotation.z = Math.PI*1.15; // lids resting, curved downwards
+  add(new THREE.SphereGeometry(.07,24,18),blush,x*1.75,-.12,.392,head).scale.set(1,.55,.25);
  }
- add(new THREE.TorusGeometry(.072,.015,8,18,Math.PI),soft(0xb5544c),0,-.125,.448,head).rotation.z = Math.PI;
- for(const x of [-.17,.17]) add(new THREE.TorusGeometry(.075,.008,6,14,Math.PI*.55),soft(0x6b463a),x,.015,.452,head).rotation.z = Math.PI*.225;
+ add(new THREE.TorusGeometry(.055,.008,8,18,Math.PI*.55),soft(0xb4655a),0,-.11,.452,head).rotation.z = Math.PI*1.225;
  const legs = [-.13,.13].map(x => { const g = new THREE.Group(); g.position.set(x,.4,0); body.add(g); capsule(.09,.14,0x6a5a6e,0,-.14,0,g); sphere(.115,0x5a3a34,0,-.31,.05,g).scale.set(1,.65,1.3); return g; });
  const arms = [-1,1].map(side => { const g = new THREE.Group(); g.position.set(side*.25,.8,0); body.add(g); capsule(.09,.18,coat,side*.06,-.15,0,g).rotation.z = side*.3; sphere(.085,0xfbdcc0,side*.135,-.32,0,g); return g; });
  const shade = add(new THREE.CircleGeometry(.48,24),ovalShade,0,.08,0,root); shade.rotation.x = -Math.PI/2;
- const face = (smile) => { const shut = smile || (now+root.id*.7)%4<.13; open.visible = !shut; happy.visible = shut; };
+ const face = () => { const shut = (now+root.id*.7)%4<.13; /* eyes stay open, only blinking */ open.visible = !shut; happy.visible = shut; };
  return {root,body,legs,arms,face};
 }
 // floating name pill above a head; me = the visitor's own, with a badge
@@ -398,10 +409,9 @@ el.onpointermove = e => { const last = pointers.get(e.pointerId); if(!last) retu
 el.onpointerup = el.onpointercancel = e => { pointers.delete(e.pointerId); pinch = 0; if(e.type!=='pointerup' || moved>8) return;
  ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1),camera);
  if(me.visible && ray.intersectObject(myTag).length) return rename();
- if(seated?.at) return; // in the hall, taps must not reach garden things behind the walls
- if(tapThing()) return;
- const hit = ray.ray.intersectPlane(floor,new THREE.Vector3()); if(!hit) return;
- route = []; $('map').hidden = true; target = hit; marker.position.set(hit.x,.1,hit.z); marker.material.opacity = 1; setPose(null); };
+ if(me.position.z>-22 && tapThing()) return;
+ let hit = ray.ray.intersectPlane(floor,new THREE.Vector3()); const up = ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-1.1),new THREE.Vector3()); if(up && up.z<-21.8) hit = up; if(!hit) return;
+ route = []; $('map').hidden = true; target = hit; marker.position.set(hit.x,hit.y+.1,hit.z); marker.material.opacity = 1; setPose(null); };
 const zoom = d => { dist = THREE.MathUtils.clamp(dist+d,.05,10); }; // all the way in = first person
 el.onwheel = e => { e.preventDefault(); zoom(e.deltaY*.008); };
 const keys = new Set();
@@ -412,11 +422,11 @@ const pickAnimal = i => { const f = figs[i], y = f.position.y; let t = 0; strike
  setTimeout(() => open('#z='+i),350); };
 // where to stand for each thing, in the order of the spots list: 鐘 木魚 魚 樹 飛星 八字 生肖 種子 壺 燈 牌 茶
 const stand = [[7.9,-7.8],[10.2,-7.8],[4.2,2],[-7,-1],[0,-10.2],[-9,-7.8],[-9,10.6],[7.3,8.5],[5,12.2],[-9.6,-3.4],[-6.5,3.2],[-4.6,16.4],[-2.2,5.9],[5.1,-2.2]];
-function arrive(i){ me.position.set(stand[i][0],0,stand[i][1]); yaw = 0; target = null; route = []; $('map').hidden = true; setPose(null); spots[i].go(); }
+function arrive(i,then){ walkTo(stand[i][0],stand[i][1],() => { yaw = 0; spots[i].go(); then?.(); }); }
 // name boards are doors too
 const boards = {'飛星亭':4,'八字亭':5,'鐘鼓亭':0,'許願樹':3,'生肖花園':6,'種子園':7,'投壺':8,'天燈臺':9,'許願牌':10,'茶座':11}, boardMeshes = [];
 function tapThing(){
- boardMeshes.length = 0; boardMeshes.push(...signs.filter(m => m.userData.key in boards));
+ boardMeshes.length = 0; boardMeshes.push(...signs.filter(m => m.parent && m.userData.key in boards));
  let best = null, far = 1e9;
  const test = (p,size,go) => { const d = ray.ray.distanceToPoint(p), along = p.distanceTo(ray.ray.origin); if(d<size && along<far){ best = go; far = along; } };
  figs.forEach((f,i) => test(f.position.clone().setY(f.position.y+.4),.42,() => pickAnimal(i)));
@@ -429,11 +439,8 @@ $('where').onclick = () => $('map').hidden = !$('map').hidden;
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
  const spot = {'0,-9.5':4,'-8.6,-7':5,'8.8,-7':0,'-5.6,-1':3,'4,2':2,'-8,8':6,'8,9':7,'4,11.8':8,'-10,-3.6':9,'-6.2,3.2':10,'-4.8,16.6':11,'-2.2,5.9':12,'5.1,-2.2':13}[b.dataset.go];
  if(spot!==undefined) return arrive(spot);
- const [x,z] = b.dataset.go.split(',').map(Number), at = me.position;
- // walk back to the centre path first, so walls and lamps are never in the way
- route = [[0,at.z],[0,z],[x,z]].map(([a,c]) => new THREE.Vector3(a,0,c));
- if(Math.abs(at.x)>1 && at.z>13) route.unshift(new THREE.Vector3(0,0,15));
- target = route.shift(); setPose(null); $('map').hidden = true; say('帶你去'+b.textContent+'。',1800); });
+ const [x,z] = b.dataset.go.split(',').map(Number);
+ say('帶你去'+b.textContent+'。',1800); walkTo(x,z); });
 addEventListener('keydown',e => { if(e.target.tagName!=='INPUT') keys.add(e.key.toLowerCase()); }); addEventListener('keyup',e => keys.delete(e.key.toLowerCase()));
 
 // ---------- sound (all synthesized) ----------
@@ -455,6 +462,7 @@ let swingAt = -9, fishAt = -9, now = 0, feed = 0;
 const sign = (text,x,z,w=1.6) => { cyl(.07,.07,1.9,0x8a5a40,x,.95,z-.1); words(text,x,2,z,w); };
 // pitch-pot: throw an arrow into the jar
 const tw = {x:7.4,z:-3.8};
+const dropPot = mark(); // taken out, 25/12: fewer places
 const jar = {x:5,z:10.4};
 cyl(.28,.4,.8,0x9a453a,jar.x,.4,jar.z,scene,20); add(new THREE.TorusGeometry(.3,.06,8,24),0xe8bd72,jar.x,.82,jar.z).rotation.x = Math.PI/2; solids.push([jar.x,jar.z,.45]); sign('投壺',jar.x+1.3,jar.z,1.3);
 let streak = 0, flying = false;
@@ -463,6 +471,7 @@ function pitchArrow(){ if(flying) return; flying = true; const hitIt = Math.rand
  fx.push(dt => { t += dt*1.3; const k = Math.min(1,t); arrow.position.lerpVectors(from,to,k); arrow.position.y += Math.sin(k*Math.PI)*1.6; arrow.rotation.z = (jar.x>from.x?-1:1)*k*Math.PI*.9;
   if(k<1) return false; flying = false; streak = hitIt?streak+1:0; if(hitIt){ strikeChime(); say(streak>1?'中了！連中 '+streak+' 支。':'中了！'); } else { tone(160,.2,.2,0,'triangle'); say('差一點，再來一支。'); }
   setTimeout(() => scene.remove(arrow),hitIt?1500:2500); return true; }); }
+dropPot();
 // sky lanterns
 const launch = {x:-11,z:-4.5};
 cyl(.9,1,.2,0xf1ddc4,launch.x,.1,launch.z,scene,24); sign('天燈臺',launch.x-1.2,launch.z-.4,1.5);
@@ -523,10 +532,11 @@ const spots = [
   {x:bench.x,z:bench.z+.9,r:1.8,label:'坐下拍照',hit:[bench.x,.8,bench.z,1],go(){ sitDown(); }},
  {x:5.1,z:-2.2,r:2.2,label:'在燈塔下許個願',hit:[tw.x,2.4,tw.z,1.6],go(){ yaw = -.75; pitch = .13; dist = 5.4; strikeChime(); setPose('hands',4); say('心裡想一件事。燈替你亮着。',5000); }},
 ];
+for(const i of [0,1,4,5,7,8,12]) Object.assign(spots[i],{r:0,hit:null}); // no longer offered: bell, fish drum, 飛星, 八字, seeds, pitch-pot, bench
 const strikeChime = () => [1046,1318,1568].forEach((n,i) => tone(n,1.6,.08,i*.14));
 let near = null;
 $('act').onclick = () => near?.go();
-function setPose(p,seconds=0){ stopGoing(); if(seated?.at) leaveHall(); if(seated && p!=='bench'){ ({yaw,pitch,dist} = seated); seated = null; me.position.y = 0; me.position.z += .7; $('photo').hidden = true; } pose = p; poseEnd = now+seconds; }
+function setPose(p,seconds=0){ stopGoing(); if(pose==='hall') standUp(); if(seated && p!=='bench'){ ({yaw,pitch,dist} = seated); seated = null; me.position.y = 0; me.position.z += .7; $('photo').hidden = true; } pose = p; poseEnd = now+seconds; }
 $('hands').onclick = () => { target = null; setPose('hands',3); tone(880,2,.08); say('合十，問自己一聲好。'); };
 $('sit').onclick = () => { target = null; if(pose==='sit') return setPose(null); setPose('sit',1e9); say('坐一會兒。吸氣，數到四；呼氣，數到六。',7000); };
 $('mute').onclick = () => { muted = !muted; if(master) master.gain.value = muted?0:1; $('mute').textContent = muted?'🔇':'🔊'; };
@@ -553,21 +563,21 @@ $('snap').onclick = () => {
  if(matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files:[file]})) navigator.share({files:[file]}).catch(e => { if(e.name!=='AbortError') save(); }); else save();
 };
 $('shoot').onclick = () => $('snap').click();
-$('rise').onclick = () => seated?.at ? leaveHall() : setPose(null);
+$('rise').onclick = () => pose==='hall' ? standUp() : setPose(null);
 let chanting = 0, beat = 0;
 function hush(){ clearInterval(chanting); chanting = 0; $('chant').textContent = '🔔 聽靜心音'; }
 $('chant').onclick = () => { if(chanting) return hush(); $('chant').textContent = '⏸ 停'; beat = 0;
  const step = () => { if(beat%8===0){ tone(392,9,.09); tone(393.5,9,.07); tone(1051,6,.02); } if(beat%2===0){ tone(98,3.4,.16); tone(147,3.4,.08); } tone(520,.14,.07,0,'triangle'); beat++; }; // bowl, low drone, wooden fish
  step(); chanting = setInterval(step,1500); };
 const hallUI = on => { $('incense').hidden = $('shoot').hidden = false; $('incense').hidden = !on; $('shoot').hidden = on; $('photo').hidden = !on; $('chant').hidden = !on; $('sit').parentElement.hidden = on; };
-function enterHall(){ if(seated) setPose(null); seated = {yaw,pitch,dist,at:me.position.clone()}; target = null; route = []; $('map').hidden = true;
- me.position.set(HX,.14,2); me.rotation.y = Math.PI; yaw = 0; pitch = .2; dist = 6.5; camera.position.set(HX,3,9); rabbit.position.set(HX+1,0,2.4); pose = 'hall'; poseEnd = 1e9; hallUI(true); say('找個蒲團坐下。吸氣，數到四；呼氣，數到六。',7000); }
-function leaveHall(){ hush(); stopLesson(); ({yaw,pitch,dist} = seated); me.position.copy(seated.at); camera.position.copy(me.position).y += 3; rabbit.position.copy(me.position); seated = null; pose = null; hallUI(false); if(me.position.z<-16){ route = []; target = new THREE.Vector3(0,0,-9.5); yaw = 0; } }
+let satAt = null, wantLesson = false, onArrive = null, going = false, paused = null, lessonT = 0, bowing = false;
+function sitHall(x,z){ stopGoing(); target = null; route = []; me.position.set(x,1.1,z); me.rotation.y = Math.PI; yaw = 0; pitch = .2; dist = 6.5; pose = 'hall'; poseEnd = 1e9; hallUI(true);
+ say('坐下了。吸氣，數到四；呼氣，數到六。',7000); if(wantLesson){ wantLesson = false; startLesson(); } }
+function standUp(){ if(pose!=='hall') return; hush(); stopLesson(); pose = null; poseEnd = 0; satAt = me.position.clone(); hallUI(false); }
 // ---------- morning and evening lesson ----------
 const BOWS = 9, lessonHour = new Date().getHours(), lessonName = lessonHour>=4&&lessonHour<11 ? '早課' : lessonHour>=17||lessonHour<4 ? '晚課' : '靜課';
 $('bow').textContent = '🙇 '+lessonName; $('lesson-go').textContent = '📿 做'+lessonName;
-let going = false, paused = null, lessonT = 0, bowing = false;
-function stopGoing(){ if(!going) return; going = false; paused = null; $('walkbar').hidden = true; }
+function stopGoing(){ if(!going) return; going = false; onArrive = null; paused = null; $('walkbar').hidden = true; }
 function stopLesson(){ clearInterval(lessonT); lessonT = 0; bowing = false; $('lesson').hidden = true; $('lesson-go').textContent = '📿 做'+lessonName; }
 function startLesson(){ if(lessonT) return stopLesson(); if(offering) return; let n = 0, down = false;
  $('lesson').hidden = false; $('lesson-p').max = BOWS; $('lesson-p').value = 0; $('lesson-n').textContent = lessonName+' 0/'+BOWS; $('lesson-go').textContent = '⏹ 停';
@@ -583,34 +593,31 @@ const BURN = 5*60e3, AZ = -5, AX = 1.35; let burnUntil = 0, offering = false;
 try{ burnUntil = +localStorage.getItem('yuanbazi-yard-incense')||0; }catch{}
 let stickOn, ember, smoke = [];
 const held = cyl(.01,.01,.5,0x7a3a22,0,1.0,.44,body); held.visible = false;
-queueMicrotask(() => { cyl(.09,.16,.7,0x5a2f28,HX+AX,.35,AZ); cyl(.3,.21,.26,0xb08a38,HX+AX,.82,AZ); cyl(.26,.26,.02,0xe8d8b4,HX+AX,.96,AZ);
- stickOn = cyl(.014,.014,.55,0x7a3a22,HX+AX,1.22,AZ); ember = glow(0xff7a30,.24,HX+AX,1.5,AZ,1);
- smoke = [...Array(14)].map((_,i) => { const sp = glow(0xf4f0ff,.2,HX+AX,1.5,AZ,.2); sp.material.blending = THREE.NormalBlending; sp.userData.p = i/14; return sp; });
+queueMicrotask(() => { cyl(.09,.16,.7,0x5a2f28,AX,1.35,HZ+AZ); cyl(.3,.21,.26,0xb08a38,AX,1.82,HZ+AZ); cyl(.26,.26,.02,0xe8d8b4,AX,1.96,HZ+AZ);
+ stickOn = cyl(.014,.014,.55,0x7a3a22,AX,2.22,HZ+AZ); ember = glow(0xff7a30,.24,AX,2.5,HZ+AZ,1);
+ smoke = [...Array(14)].map((_,i) => { const sp = glow(0xf4f0ff,.2,AX,2.5,HZ+AZ,.2); sp.material.blending = THREE.NormalBlending; sp.userData.p = i/14; return sp; });
 fx.push(() => { const on = Date.now()<burnUntil; stickOn.visible = ember.visible = on;
- for(const sp of smoke){ sp.visible = on; const t = (sp.userData.p+now*.11)%1; sp.position.set(HX+AX+Math.sin(t*9+now)*.14*t,1.5+t*1.9,AZ); sp.scale.setScalar(.08+t*.42); sp.material.opacity = .55*(1-t); }
+ for(const sp of smoke){ sp.visible = on; const t = (sp.userData.p+now*.11)%1; sp.position.set(AX+Math.sin(t*9+now)*.14*t,2.5+t*1.9,HZ+AZ); sp.scale.setScalar(.08+t*.42); sp.material.opacity = .55*(1-t); }
  return false; }); });
 $('incense').onclick = () => { if(offering || pose!=='hall') return;
  if(lessonT) return say('做完功課再上香。',3000);
  if(Date.now()<burnUntil) return say('剛纔那炷香還在燃，大約還有 '+Math.ceil((burnUntil-Date.now())/6e4)+' 分鐘。靜靜看一會兒煙。',6000);
- offering = true; let t = 0, placed = false; say('點一炷香。',2500);
+ offering = true; let t = 0, placed = false; const from = me.position.clone(); say('點一炷香。',2500);
  fx.push(dt => { if(pose!=='hall'){ offering = held.visible = bowing = false; return true; } t += dt;
   const go = Math.min(1,t/2.2), back = Math.min(1,Math.max(0,(t-6.2)/2.2)), k = go-back; // 0 at the cushion, 1 at the altar
-  me.position.z = 2+(AZ+.55-2)*k; me.position.x = HX+(AX-1.05)*k; me.rotation.y = back>0 && back<1 ? 0 : k>.9 ? 2.1 : Math.PI; yaw = 0; dist = 6.5-2.8*k; pitch = .2+.48*k;
+  me.position.z = from.z+(HZ+AZ+.55-from.z)*k; me.position.x = from.x+(AX-1.05-from.x)*k; me.rotation.y = back>0 && back<1 ? 0 : k>.9 ? 2.1 : Math.PI; yaw = 0; dist = 6.5-2.8*k; pitch = .2+.48*k;
   if((go<1 || back>0) && back<1){ legs[0].rotation.x = Math.sin(t*9)*.6; legs[1].rotation.x = -legs[0].rotation.x; }
   held.visible = !placed && t<5; bowing = t>3 && t<4.4;
   if(t>5 && !placed){ placed = true; burnUntil = Date.now()+BURN; try{ localStorage.setItem('yuanbazi-yard-incense',burnUntil); }catch{} strikeChime(); say('香點上了。一炷清香，一份心意。',5000); }
   if(back<1) return false; offering = false; yaw = 0; dist = 6.5; pitch = .2; me.rotation.y = Math.PI; return true; }); };
-// walk in from the doorway to a cushion, then begin
-function walkInside(){ enterHall(); me.position.z = 5; dist = 4.4; camera.position.set(HX,3,9.3);
- let t = 0; fx.push(dt => { if(pose!=='hall') return true; t += dt; const k = Math.min(1,t/2.6); me.position.z = 5-3*k; dist = 4.4+2.1*k; if(k<1){ legs[0].rotation.x = Math.sin(t*9)*.6; legs[1].rotation.x = -legs[0].rotation.x; return false; } if(lessonAfter) startLesson(); return true; }); }
-let lessonAfter = true;
-const goHall = lesson => { lessonAfter = lesson; $('map').hidden = true; setPose(null); const at = me.position;
- route = [[0,at.z],...hallRoad].map(([a,c]) => new THREE.Vector3(a,0,c)); if(Math.abs(at.x)>1 && at.z>13) route.unshift(new THREE.Vector3(0,0,15));
- target = route.shift(); going = true; yaw = 0; pitch = .16; dist = 6.5; $('walkbar').hidden = false; $('pause').textContent = '⏸ 停下看看';
- say('往大殿走去。想看風景，隨時可以停。',4000); };
+// every trip is walked: in to the centre path, along it (gate, steps, door), then across
+function walkTo(x,z,done){ setPose(null); $('map').hidden = true; const at = me.position;
+ if(Math.hypot(at.x-x,at.z-z)<.7) return done?.();
+ route = [[0,at.z],[0,z],[x,z]].map(([a,c]) => new THREE.Vector3(a,0,c)); if(Math.abs(at.x)>1 && at.z>13) route.unshift(new THREE.Vector3(0,0,15));
+ yaw = z>at.z+3 ? Math.PI : 0; pitch = .16; dist = 6.5; target = route.shift(); going = true; onArrive = done; $('walkbar').hidden = false; $('pause').textContent = '⏸ 停下看看'; }
+const goHall = lesson => { if(pose==='hall'){ if(lesson) startLesson(); return; }
+ say('往大殿走去。想看風景，隨時可以停。',4000); walkTo(0,HZ+2,() => sitHall(0,HZ+2)); wantLesson = lesson; };
 $('bow').onclick = () => goHall(true); $('gohall').onclick = () => goHall(false);
-// dim, change place, light again: no sudden jump
-const fadeTo = then => { const f = $('fade'); f.style.opacity = 1; setTimeout(() => { then(); f.style.opacity = 0; },650); };
 $('pause').onclick = () => { if(paused){ [target,...route] = paused; paused = null; $('pause').textContent = '⏸ 停下看看'; }
  else { paused = [target,...route]; target = null; route = []; $('pause').textContent = '▶ 繼續走'; say('慢慢看。拖動可以轉頭。',3000); } };
 const shutTea = () => { $('teabox').hidden = true; };
@@ -621,7 +628,7 @@ $('tea-send').onclick = async () => { const url = location.origin+location.pathn
  try{ if(matchMedia('(pointer:coarse)').matches && navigator.share) await navigator.share({title:'請你喝茶',text,url}); else { await navigator.clipboard.writeText(text+' '+url); say('鏈接複製好了，發給朋友吧。',4000); } shutTea(); }
  catch(e){ if(e.name!=='AbortError') prompt('複製這條鏈接發給朋友',url); } };
 // a cup somebody sent
-if(location.hash.startsWith('#tea=')){ let who = ''; try{ who = decodeURIComponent(location.hash.slice(5)).slice(0,8); }catch{} setTimeout(() => { arrive(11); shutTea(); haveTea(); say((who||'有位朋友')+'請你喝一杯茶。',8000); },1200); }
+if(location.hash.startsWith('#tea=')){ let who = ''; try{ who = decodeURIComponent(location.hash.slice(5)).slice(0,8); }catch{} setTimeout(() => { arrive(11,() => { shutTea(); haveTea(); say((who||'有位朋友')+'請你喝一杯茶。',8000); }); },1200); }
 // ---------- loop ----------
 const sight = new THREE.Raycaster(), fx = [], clock = new THREE.Clock(), dummy = new THREE.Object3D(), look = new THREE.Vector3(), eye = new THREE.Vector3();
 let step = 0;
@@ -637,16 +644,17 @@ renderer.setAnimationLoop(() => {
   const sp = Math.min(3.2*dt,target?len:9);
   let x = me.position.x+dx/len*sp, z = me.position.z+dz/len*sp;
   for(const [sx,sz,r] of solids){ const d = Math.hypot(x-sx,z-sz)||.001, min = r+.3; if(d<min){ x = sx+(x-sx)/d*min; z = sz+(z-sz)/d*min; } }
-  x = THREE.MathUtils.clamp(x,-14.2,14.2); z = THREE.MathUtils.clamp(z,going||me.position.z<-16.2?-18.6:-16.2,19);
+  x = THREE.MathUtils.clamp(x,-14.2,14.2); z = THREE.MathUtils.clamp(z,HZ-5.4,19);
+  if(z<-16.2){ const half = z>-19.2 ? 2.6 : z>-21.6 ? 2.4 : z>-22.6 ? .85 : 6.2; if(Math.abs(x)>half){ if(Math.abs(me.position.x)<=half+.01) x = Math.sign(x)*half; else z = me.position.z; } }
   if(Math.abs(z-13)<.5 && Math.abs(x)>2) z = me.position.z; // the front wall
-  if(!going && me.position.z>-10.7 && Math.abs(x)<4.3 && z<-10.6) z = -10.6; // stop at the back pavilion step, not inside it
+  // the back pavilion is open right through
   for(const k of [-9,9]){ const d = Math.hypot(x-k,z+10.5)||.001; if(d<2.5){ x = k+(x-k)/d*2.5; z = -10.5+(z+10.5)/d*2.5; } } // same for the two side kiosks
   if(Math.hypot(x-me.position.x,z-me.position.z)<sp*.15) target = going ? route.shift()||null : null; // stuck against something
   me.position.x = x; me.position.z = z;
   const want = Math.atan2(dx,dz); me.rotation.y += Math.atan2(Math.sin(want-me.rotation.y),Math.cos(want-me.rotation.y))*Math.min(1,dt*12);
   const before = step; step += dt*9; if(Math.floor(step/Math.PI)!==Math.floor(before/Math.PI)) tone(rand(70,90),.09,.09,0,'triangle');
  }
- if(!seated && !pose){ const {x,z} = me.position, floor = Math.abs(x)<4 && z<-11 && z>-16 ? .4 : Math.abs(x)<1.5 && z<-10.1 && z>=-11 ? .2 : 0; me.position.y += (floor-me.position.y)*Math.min(1,dt*10); }
+ if(!seated && pose!=='bench') me.position.y += (floorY(me.position.x,me.position.z)-me.position.y)*Math.min(1,dt*12);
  if(pose && now>poseEnd) pose = null;
  const walk = len?Math.sin(step):0;
  legs[0].rotation.x = walk*.6; legs[1].rotation.x = -walk*.6; if(pose==='bench') legs.forEach(l => l.rotation.x = -1.25);
@@ -667,12 +675,16 @@ renderer.setAnimationLoop(() => {
 
  const gap = p => Math.hypot(me.position.x-p.x,me.position.z-p.z);
  near = spots.filter(p => gap(p)<p.r).sort((a,b) => gap(a)-gap(b))[0] || null;
- $('act').hidden = going || !!seated || !near || !sheet.hidden || !$('map').hidden; if(near) $('act').textContent = near.label;
+ if(me.position.z<-22.4) near = {label:'🚶 走回院子',go(){ walkTo(0,-8.5,() => { yaw = 0; }); }};
+ $('act').hidden = going || !!seated || pose==='hall' || !near || !sheet.hidden || !$('map').hidden; if(near) $('act').textContent = near.label;
 
  if(pose==='hall'){ target = null; route = []; marker.material.opacity = 0; }
  // everyone else keeps their own pace: a different rest between bows for each seat, never following the visitor
  hallSeats.forEach((v,i) => { const down = pose==='hall' && (now+i*2.9)%(5.3+i*1.15)<1.5; v.body.rotation.x += ((down?.85:0)-v.body.rotation.x)*Math.min(1,dt*(3+i%3)); });
- if(going && !paused && !target && !route.length){ stopGoing(); fadeTo(walkInside); }
+ if(going && !paused && !target && !route.length){ const done = onArrive; stopGoing(); done?.(); }
+ // wander close to a free cushion and stop there: you sit down by yourself
+ if(satAt && me.position.distanceTo(satAt)>1.1) satAt = null;
+ if(!pose && !seated && !offering && !satAt && !going && !target && !len){ const c = cushions.find(([x,z]) => Math.hypot(me.position.x-x,me.position.z-z)<.7); if(c) sitHall(...c); }
  // villagers and rabbit
  for(const v of villagers){ const o = v.p.root, to = v.path[v.i], vx = to[0]-o.position.x, vz = to[1]-o.position.z, d = Math.hypot(vx,vz), close = o.position.distanceTo(me.position)<1.7;
   if(close && now>v.quiet){ say(v.line); v.quiet = now+25; }
@@ -683,7 +695,7 @@ renderer.setAnimationLoop(() => {
   const sw = close?0:Math.sin(now*5.5+v.path.length); v.p.legs[0].rotation.x = sw*.45; v.p.legs[1].rotation.x = -sw*.45; v.p.arms[0].rotation.x = -sw*.35; v.p.arms[1].rotation.x = sw*.35; }
  const rx = me.position.x+.9-rabbit.position.x, rz = me.position.z+.3-rabbit.position.z, rd = Math.hypot(rx,rz);
  if(rd>.9){ rabbit.position.x += rx/rd*dt*Math.min(3,rd); rabbit.position.z += rz/rd*dt*Math.min(3,rd); rabbit.rotation.y = Math.atan2(rx,rz); }
- rabbit.position.y = rd>.9?Math.abs(Math.sin(now*9))*.22:0;
+ rabbit.position.y = floorY(rabbit.position.x,rabbit.position.z)+(rd>.9?Math.abs(Math.sin(now*9))*.22:0);
  catBody.scale.y = .65+Math.sin(now*1.6)*.03;
 
  // camera
@@ -705,7 +717,7 @@ renderer.setAnimationLoop(() => {
  for(const fl of flies) fl.s.position.set(fl.x+Math.sin(now*.4+fl.p),1+Math.sin(now*.9+fl.p)*.5,fl.z+Math.cos(now*.3+fl.p));
  // any wall standing between the camera and the visitor is simply not drawn
  for(const w of blockers) w.visible = true;
- for(const h of [.3,1.3]){ const from = look.clone().setY(h), to = camera.position.clone().sub(from); sight.set(from,to.clone().normalize()); sight.far = to.length();
+ for(const h of [.3,1.3]){ const from = look.clone().setY(me.position.y+h), to = camera.position.clone().sub(from); sight.set(from,to.clone().normalize()); sight.far = to.length();
   for(const hit of sight.intersectObjects(blockers,true)){ let o = hit.object; while(o && !blockers.includes(o)) o = o.parent; if(o) o.visible = false; } }
  // the thin ray above misses a pole standing just beside it, so clear poles near the line of sight
  { const dx = camera.position.x-me.position.x, dz = camera.position.z-me.position.z, len = dx*dx+dz*dz||1;
@@ -738,10 +750,10 @@ for(let i=0;i<6;i++){ const a = i/6*6.283+.3; lotus(tw.x+Math.cos(a)*1.65,.82,tw
 { const l = new THREE.PointLight(0xffb45a,9,9,1.6); l.position.set(tw.x,2.4,tw.z+1.8); scene.add(l); }
 fx.push(() => { twinkle.opacity = .75+Math.sin(now*4)*.25; return false; });
 // ---------- meditation hall: its own room, far from the garden ----------
-const HX = 60, hallSeats = [];
+const HX = 0, HZ = -32.2, hallSeats = [], hallStart = scene.children.length;
 { const wood = 0x8a4a36, red = 0x9c352e;
  box(14,.2,18,wood,HX,-.02,1); for(let x=-6;x<=6;x+=1.5) box(.03,.01,18,0x6d3527,HX+x,.09,1); // above the lawn, or the two flicker
- box(14,6,.3,0x3a2440,HX,3,-8); for(const x of [-7,7]) box(.3,6,18,0x7b3a34,HX+x,3,1); box(14,.3,18,0x2c1a22,HX,6,1); box(14,6,.3,0x7b3a34,HX,3,10);
+ box(14,6,.3,0x3a2440,HX,3,-8); for(const x of [-7,7]) box(.3,6,18,0x7b3a34,HX+x,3,1); box(14,.3,18,0x2c1a22,HX,6,1); for(const x of [-4.05,4.05]) blockers.push(box(5.9,6,.3,0x7b3a34,HX+x,3,10)); blockers.push(box(2.2,2.4,.3,0x7b3a34,HX,4.8,10));
  for(const z of [-6,-2,2,6]){ for(const x of [-6.4,6.4]) cyl(.28,.3,6,red,HX+x,3,z); box(13.4,.25,.3,0x6d2a26,HX,5.6,z); }
  add(new THREE.PlaneGeometry(12,5.3),new THREE.MeshBasicMaterial({map:picture('wall.webp'),color:0xe8ddd6}),HX,2.65,-7.8);
  add(new THREE.PlaneGeometry(2.55,4.8),new THREE.MeshBasicMaterial({map:picture('guanyin.webp'),transparent:true,alphaTest:.5,color:0xf2ebe4}),HX,3.15,-7.1); glow(0xffd9a0,5,HX,4.2,-7.3,.3);
@@ -750,6 +762,11 @@ const HX = 60, hallSeats = [];
  for(const z of [-3.2,-.6,2]) for(const x of [-3.6,-1.8,0,1.8,3.6]){ box(1.05,.14,1.05,0x3c2a44,HX+x,.07,z); }
  for(const [x,z,coat] of [[-1.8,-3.2,0x8fbfa4],[1.8,-3.2,0xa9a3d6],[-3.6,-.6,0xe2a05c],[3.6,-.6,0x7fa8c9],[-1.8,-.6,0xd98a9c]]){ const v = person(coat,0xfff0d0,0x5a3a2e,[[0,.45,-.2]]); v.root.position.set(HX+x,0,z); v.root.rotation.y = Math.PI; v.root.scale.setScalar(.95); hallSeats.push(v); }
  for(const [z,i] of [[-4,1],[3,.7]]){ const l = new THREE.PointLight(0xffc080,22*i,18,1.6); l.position.set(HX,4.6,z); scene.add(l); } }
+for(const o of scene.children.slice(hallStart)){ o.position.z += HZ; o.position.y += 1; }
+for(const v of hallSeats) solids.push([v.root.position.x,v.root.position.z,.4]);
+solids.push([1.35,HZ-5,.3]);
+// cushions nobody is sitting on
+const cushions = [-3.2,-.6,2].flatMap(z => [-3.6,-1.8,0,1.8,3.6].map(x => [x,HZ+z])).filter(([x,z]) => !hallSeats.some(v => Math.hypot(v.root.position.x-x,v.root.position.z-z)<.5));
 // ---------- night ----------
 const hemi = scene.children.find(o => o.isHemisphereLight), sun = scene.children.find(o => o.isDirectionalLight), lamps2 = scene.children.filter(o => o.isPointLight), stars = new THREE.Group();
 const starPos = []; for(let i=0;i<420;i++){ const a = rand(0,6.283), h = rand(9,48); starPos.push(Math.cos(a)*80,h,Math.sin(a)*80); }
