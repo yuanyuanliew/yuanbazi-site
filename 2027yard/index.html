@@ -620,7 +620,8 @@ renderer.setAnimationLoop(() => {
  $('act').hidden = !!seated || !near || !sheet.hidden || !$('map').hidden; if(near) $('act').textContent = near.label;
 
  if(pose==='hall'){ target = null; route = []; marker.material.opacity = 0; }
- for(const v of hallSeats) v.body.rotation.x += ((bowing?.85:0)-v.body.rotation.x)*Math.min(1,dt*5);
+ // everyone else keeps their own pace: a different rest between bows for each seat, never following the visitor
+ hallSeats.forEach((v,i) => { const down = pose==='hall' && (now+i*2.9)%(5.3+i*1.15)<1.5; v.body.rotation.x += ((down?.85:0)-v.body.rotation.x)*Math.min(1,dt*(3+i%3)); });
  if(going && !paused && !target && !route.length){ stopGoing(); walkInside(); }
  // villagers and rabbit
  for(const v of villagers){ const o = v.p.root, to = v.path[v.i], vx = to[0]-o.position.x, vz = to[1]-o.position.z, d = Math.hypot(vx,vz), close = o.position.distanceTo(me.position)<1.7;
