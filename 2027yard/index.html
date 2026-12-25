@@ -554,14 +554,14 @@ if(TAISUI){
  const house = new THREE.Group(); house.position.set(hx,0,hz); house.rotation.y = turn; scene.add(house);
  const face = add(new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial({map:picture('taisui.webp'),transparent:true,alphaTest:.4,fog:false}),0,H/2,0,house); blockers.push(face);
  const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
- const draw = () => { g.clearRect(0,0,512,128); g.font = '700 92px "LXGW WenKai TC","Kaiti SC",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffe9b0'; g.shadowColor = '#4a130d'; g.shadowOffsetY = 5; g.fillText('太岁殿',256,66); t.needsUpdate = true; };
- draw(); document.fonts?.load('700 92px "LXGW WenKai TC"','太岁殿').then(draw); // the plaque in the picture is left blank for this
+ const draw = () => { g.clearRect(0,0,512,128); g.font = '700 92px "LXGW WenKai TC","Kaiti SC",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffe9b0'; g.shadowColor = '#4a130d'; g.shadowOffsetY = 5; g.fillText('敬岁阁',256,66); t.needsUpdate = true; };
+ draw(); document.fonts?.load('700 92px "LXGW WenKai TC"','敬岁阁').then(draw); // the plaque in the picture is left blank for this
  add(new THREE.PlaneGeometry(W*.27,W*.27/4),new THREE.MeshBasicMaterial({map:t,transparent:true,fog:false}),0,H*(1-.357),.03,house);
  for(const x of [-1.8,0,1.8]) solids.push([hx+x*Math.cos(turn),hz-x*Math.sin(turn),.9]);
- const n = spots.push({x:hx+nx*2,z:hz+nz*2,r:2.6,label:'进太岁殿谢太岁',hit:[hx,1.8,hz,2],go(){ me.rotation.y = turn+Math.PI; $('map').hidden = true; frame.style.visibility = 'hidden'; frame.onload = () => { const d = frame.contentDocument; if(!d?.location.pathname.includes('gratitude')) return; d.head.insertAdjacentHTML('beforeend','<style>'+HALL_SKIN+'</style>'); frame.style.visibility = ''; }; frame.src = (document.documentElement.lang==='zh-Hant'?'/zh-hant':'')+'/gratitude/'; sheet.classList.add('hall'); sheet.hidden = false; strikeBell(); }}) - 1;
+ const n = spots.push({x:hx+nx*2,z:hz+nz*2,r:2.6,label:'进敬岁阁谢太岁',hit:[hx,1.8,hz,2],go(){ me.rotation.y = turn+Math.PI; $('map').hidden = true; frame.style.visibility = 'hidden'; frame.onload = () => { const d = frame.contentDocument; if(!d?.location.pathname.includes('gratitude')) return; d.head.insertAdjacentHTML('beforeend','<style>'+HALL_SKIN+'</style>'); frame.style.visibility = ''; }; frame.src = (document.documentElement.lang==='zh-Hant'?'/zh-hant':'')+'/gratitude/'; sheet.classList.add('hall'); sheet.hidden = false; strikeBell(); }}) - 1;
  stand.push([hx+nx*2.8,hz+nz*2.8]);
- sign('太岁殿 →',3,9.5,1.5);
- const b = document.createElement('button'); b.type = 'button'; b.textContent = '太岁殿'; b.onclick = () => { say('往太岁殿走去。',2000); arrive(n); yaw = turn; pitch = .16; }; $('map').append(b);
+ sign('敬岁阁 →',3,9.5,1.5);
+ const b = document.createElement('button'); b.type = 'button'; b.textContent = '敬岁阁'; b.onclick = () => { say('往敬岁阁走去。',2000); arrive(n); yaw = turn; pitch = .16; }; $('map').append(b);
 }
 const strikeChime = () => [1046,1318,1568].forEach((n,i) => tone(n,1.6,.08,i*.14));
 let near = null;
