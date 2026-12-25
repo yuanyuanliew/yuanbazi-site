@@ -630,7 +630,7 @@ fx.push(() => { twinkle.opacity = .75+Math.sin(now*4)*.25; return false; });
 // ---------- meditation hall: its own room, far from the garden ----------
 const HX = 60, hallSeats = [];
 { const wood = 0x8a4a36, red = 0x9c352e;
- box(14,.2,18,wood,HX,-.1,1); for(let x=-6;x<=6;x+=1.5) box(.03,.01,18,0x6d3527,HX+x,.01,1);
+ box(14,.2,18,wood,HX,-.02,1); for(let x=-6;x<=6;x+=1.5) box(.03,.01,18,0x6d3527,HX+x,.09,1); // above the lawn, or the two flicker
  box(14,6,.3,0x3a2440,HX,3,-8); for(const x of [-7,7]) box(.3,6,18,0x7b3a34,HX+x,3,1); box(14,.3,18,0x2c1a22,HX,6,1); box(14,6,.3,0x7b3a34,HX,3,10);
  for(const z of [-6,-2,2,6]){ for(const x of [-6.4,6.4]) cyl(.28,.3,6,red,HX+x,3,z); box(13.4,.25,.3,0x6d2a26,HX,5.6,z); }
  const moonM = new THREE.MeshBasicMaterial({map:canvasTex(512,(g,n) => { const c = g.createRadialGradient(256,256,40,256,256,256); c.addColorStop(0,'#fff6d8'); c.addColorStop(1,'#f0c27a'); g.fillStyle = c; g.fillRect(0,0,n,n); g.fillStyle = '#6d2a26'; g.font = '260px "LXGW WenKai TC","Songti SC",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('靜',256,272); })});
