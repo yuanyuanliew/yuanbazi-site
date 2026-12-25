@@ -54,7 +54,22 @@
 @keyframes shimmer{from{transform:translateX(-18%)}to{transform:translateX(18%)}}
 @keyframes petal{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.95}80%{opacity:.85}100%{opacity:0;transform:translate(-300%,2000%) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.life{display:none}}
-.hero h1{white-space:nowrap;font-size:min(clamp(46px,6vw,91px),16cqi)}</style>
+.hero h1{white-space:nowrap;font-size:min(clamp(46px,6vw,91px),16cqi)}
+.art[data-sky=dawn]::after,.art[data-sky=dusk]::after,.art[data-sky=night]::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
+.art[data-sky=dawn]::after{background:linear-gradient(#ffe3c4,#fff6ea 60%,#fff)}
+.art[data-sky=dusk]::after{background:linear-gradient(#f2a97e,#ffd9b0 55%,#fff0dc)}
+.art[data-sky=night]::after{background:linear-gradient(#38497c,#6673a3 60%,#8b8fb5)}
+.art .life{z-index:1}.art .spot{z-index:2}.art[data-sky=night] .life .glow,.art[data-sky=dusk] .life .glow{width:24%}
+.bell-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 10px}
+.tap{position:relative;border:1px solid var(--line);border-radius:22px;background:#fffdf7;padding:18px 8px 14px;color:var(--ink);touch-action:manipulation;user-select:none}
+.tap svg{width:100%;max-width:190px;height:auto;display:block;margin:auto}.tap strong{display:block;font-family:var(--serif);font-size:20px}.tap small{display:block;color:#555a4d;font-size:14px}
+.tap .hit{transform-origin:50% 20%}.tap.on .hit{animation:swing .5s ease-out}
+.tap i{position:absolute;left:50%;top:30%;transform:translateX(-50%);font:700 18px var(--serif);color:var(--red);white-space:nowrap;pointer-events:none;font-style:normal;animation:float 1.1s ease-out forwards}
+@keyframes swing{0%{transform:none}20%{transform:rotate(7deg) scale(.95)}50%{transform:rotate(-5deg)}100%{transform:none}}
+@keyframes float{from{opacity:1}to{opacity:0;margin-top:-60px}}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 4px}.names label{display:grid;gap:4px;font-size:14px;font-weight:600;min-width:0}
+.names input{min-width:0;min-height:45px;padding:9px;border-radius:9px;border:1px solid #bdbaa7;background:#fffdf6;color:var(--ink);font:inherit;font-size:16px}
+</style>
 <div class="shell">
 <header><button id="home" type="button"><img class="brand-logo" src="yuanbazi-logo.webp" alt="" width="35" height="35">元元的立春小院</button><span>2027 丁未年　<a href="/zh-hant/2027yard/" lang="zh-Hant">繁</a></span></header>
 <main>
@@ -69,8 +84,16 @@
 <button type="button" class="destination" id="bazi-pavilion"><img class="tile-picture" src="tiles/bazi.webp" alt="" width="496" height="320"><span class="tile-copy"><strong>八字亭</strong><small>看看你是大树，还是大海</small></span></button><button type="button" class="destination" id="pavilion"><img class="tile-picture" src="tiles/stars.webp" alt="" width="496" height="320"><span class="tile-copy"><strong>飞星亭</strong><small>点方位，看 2027 流年飞星</small></span></button>
 <button type="button" class="destination" id="pond"><img class="tile-picture" src="tiles/koi.webp" alt="" width="496" height="320"><span class="tile-copy"><strong>锦鲤池</strong><small>收下一张立春祝福字卡</small></span></button>
 <button type="button" class="destination" id="seed-garden"><img class="tile-picture" src="tiles/seeds.webp" alt="" width="496" height="320"><span class="tile-copy"><strong>春日种子园</strong><small>挑一份长处，种下一件小事</small></span></button>
+<button type="button" class="destination" id="bell-pavilion"><svg class="tile-picture" viewBox="0 0 310 200" aria-hidden="true"><g transform="translate(0 20)"><path d="M30 14h140" stroke="#813d38" stroke-width="12" stroke-linecap="round"/><g class="hit"><path d="M88 34a12 14 0 0124 0" fill="none" stroke="#5d6b58" stroke-width="8"/><path d="M62 124c6-18 6-34 8-52 2-24 14-38 30-38s28 14 30 38c2 18 2 34 8 52z" fill="#7d8f74"/><path d="M54 124h92v12H54z" fill="#5d6b58"/><path d="M72 74h56M70 98h60" stroke="#d8b86a" stroke-width="4"/><circle cx="100" cy="86" r="7" fill="#d8b86a"/></g></g><g transform="translate(125 34) scale(.9)"><ellipse cx="100" cy="142" rx="66" ry="10" fill="#b0505a"/><g class="hit"><path d="M36 92c0-38 28-64 66-64s64 28 64 62-28 46-66 46-64-10-64-44z" fill="#a9673a"/><path d="M118 34c22-18 50-4 42 22" fill="none" stroke="#8b5130" stroke-width="13" stroke-linecap="round"/><path d="M44 100c30 12 62 12 92-2" fill="none" stroke="#4d2b18" stroke-width="9" stroke-linecap="round"/><circle cx="70" cy="72" r="8" fill="#4d2b18"/><path d="M62 48c16-12 36-14 52-8" fill="none" stroke="#d99a66" stroke-width="6" stroke-linecap="round"/></g></g></svg><span class="tile-copy"><strong>钟鼓亭</strong><small>撞一声钟，敲几下木鱼</small></span></button>
 </div>
 <button type="button" class="secondary" data-return="welcome">回首页</button>
+</section>
+<section class="stage" id="bell" hidden>
+<div class="eyebrow">钟鼓亭</div><h2 tabindex="-1">先静一静</h2>
+<p class="intro">点一下木鱼或铜钟，跟着声音慢慢呼吸。</p>
+<div class="bell-row"><button type="button" class="tap" id="tap-fish"><svg viewBox="0 0 200 160" aria-hidden="true"><ellipse cx="100" cy="142" rx="66" ry="10" fill="#b0505a"/><g class="hit"><path d="M36 92c0-38 28-64 66-64s64 28 64 62-28 46-66 46-64-10-64-44z" fill="#a9673a"/><path d="M118 34c22-18 50-4 42 22" fill="none" stroke="#8b5130" stroke-width="13" stroke-linecap="round"/><path d="M44 100c30 12 62 12 92-2" fill="none" stroke="#4d2b18" stroke-width="9" stroke-linecap="round"/><circle cx="70" cy="72" r="8" fill="#4d2b18"/><path d="M62 48c16-12 36-14 52-8" fill="none" stroke="#d99a66" stroke-width="6" stroke-linecap="round"/></g></svg><strong>敲木鱼</strong><small id="fish-count"></small></button><button type="button" class="tap" id="tap-bell"><svg viewBox="0 0 200 160" aria-hidden="true"><path d="M30 14h140" stroke="#813d38" stroke-width="12" stroke-linecap="round"/><g class="hit"><path d="M88 34a12 14 0 0124 0" fill="none" stroke="#5d6b58" stroke-width="8"/><path d="M62 124c6-18 6-34 8-52 2-24 14-38 30-38s28 14 30 38c2 18 2 34 8 52z" fill="#7d8f74"/><path d="M54 124h92v12H54z" fill="#5d6b58"/><path d="M72 74h56M70 98h60" stroke="#d8b86a" stroke-width="4"/><circle cx="100" cy="86" r="7" fill="#d8b86a"/></g></svg><strong>撞钟</strong><small id="bell-count"></small></button></div>
+<p class="note">听不到声音的话，请看看手机是不是在静音。</p>
+<div class="actions"><button type="button" class="primary" id="bell-wish">抽一张祝福</button><button type="button" class="secondary" data-return="courtyard">回小院</button></div>
 </section>
 <section class="stage" id="stars" hidden>
 <div class="eyebrow">飞星亭</div><h2 tabindex="-1">2027 流年飞星</h2>
@@ -88,7 +111,9 @@
 <div class="blessing-layout">
 <div>
 <div class="eyebrow">锦鲤池</div><h2 tabindex="-1">立春祝福</h2><p class="blessing" id="wish" aria-live="polite"></p>
-<div class="actions"><button type="button" class="secondary" id="next-wish">再抽一句</button><a class="primary" id="save-wish" download="yuanbazi-2027-spring-blessing.png">下载 PNG 字卡</a></div>
+<p class="note" id="card-from" hidden></p>
+<div class="names"><label>送给谁（选填）<input id="card-to" maxlength="8" autocomplete="off"></label><label>我是（选填）<input id="card-me" maxlength="8" autocomplete="off"></label></div>
+<div class="actions"><button type="button" class="secondary" id="next-wish">再抽一句</button><button type="button" class="primary" id="send-wish">发给TA</button><button type="button" class="secondary" id="reply-wish" hidden>回送一张</button><a class="primary" id="save-wish" download="yuanbazi-2027-spring-blessing.png">下载 PNG 字卡</a></div>
 <div class="back-row"><button type="button" class="secondary" data-return="courtyard">回小院</button></div>
 </div>
 <canvas id="wish-art" class="blessing-art" width="1080" height="1350" role="img" aria-label="立春祝福字卡预览"></canvas>
@@ -162,7 +187,7 @@ const cards = [
  ['猪','🐷','把舒服的日子过稳','一个好维持的小习惯，可以让忙碌时的生活更有规律。','选一件你本来就喜欢做的小事，连续三天留十分钟给它。']
 ];
 const byId = id => document.getElementById(id);
-const screens = ['welcome','courtyard','choose','result','stars','blessing','seeds','bazi'];
+const screens = ['welcome','courtyard','choose','result','stars','blessing','seeds','bazi','bell'];
 function show(id) {
  for (const screen of screens) byId(screen).hidden = screen !== id;
  window.scrollTo(0,0);
@@ -245,6 +270,7 @@ const wishes = [
  ['愿春天来的时候，','你刚好准备好了。'],
  ['愿这一年，','你比去年更喜欢自己。']
 ];
+const wishOrder = wishes.slice();
 // shuffled once per visit, then walked in order, so all 24 show before any repeats
 for (let i = wishes.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [wishes[i], wishes[j]] = [wishes[j], wishes[i]]; }
 // Own Image object for the card: on some phones the hero <img> was not ready to draw (picture missing on the card).
@@ -282,6 +308,8 @@ function paintWish() {
  ctx.fillStyle = '#66302d';
  ctx.font = 'bold 58px ' + serif;
  lines.forEach((line,index) => ctx.fillText(line,540,445 + index * 100,872));
+
+ drawNames(ctx,serif);
 
  if (courtyardImage.naturalWidth) {
   const width = 870;
@@ -526,5 +554,80 @@ function readyChartDownload(date) {
  byId('bazi-save').hidden = false;
 }
 
+
+function drawNames(ctx,serif){
+ const to=byId('card-to').value.trim(), me=byId('card-me').value.trim();
+ ctx.fillStyle='#763631'; ctx.font='34px '+serif;
+ if(to){ctx.textAlign='left';ctx.fillText('给 '+to,110,375,860);}
+ if(me){ctx.textAlign='right';ctx.fillText(me+' 敬上',970,600,860);}
+ ctx.textAlign='center';
+}
+// sky follows the visitor's clock; ?sky=night to check
+{const h=new Date().getHours();
+document.querySelector('.art').dataset.sky=new URLSearchParams(location.search).get('sky')||(h<5||h>=20?'night':h<9?'dawn':h>=17?'dusk':'day');}
+
+let audio;
+function ring(partials,length,volume){
+ try{
+  audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+  audio.resume();
+  const t=audio.currentTime;
+  for(const [freq,level] of partials){
+   const o=audio.createOscillator(), g=audio.createGain();
+   o.frequency.value=freq;
+   g.gain.setValueAtTime(.0001,t);
+   g.gain.exponentialRampToValueAtTime(volume*level,t+.006);
+   g.gain.exponentialRampToValueAtTime(.0001,t+length*(.4+.6*level));
+   o.connect(g).connect(audio.destination); o.start(t); o.stop(t+length);
+  }
+ }catch{}
+}
+const today=new Date().toDateString(), tapKey='yuanbazi-yard-taps';
+let taps={day:today,fish:0,bell:0};
+try{const s=JSON.parse(localStorage.getItem(tapKey));if(s&&s.day===today)taps=s;}catch{}
+function showTaps(){byId('fish-count').textContent='今天敲了 '+taps.fish+' 下';byId('bell-count').textContent='今天撞了 '+taps.bell+' 声';}
+function tap(kind,word){
+ const el=byId('tap-'+kind);
+ taps[kind]++; showTaps();
+ try{localStorage.setItem(tapKey,JSON.stringify(taps));}catch{}
+ el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+ const i=document.createElement('i'); i.textContent=word; el.append(i); setTimeout(()=>i.remove(),1100);
+ navigator.vibrate?.(15);
+}
+byId('tap-fish').onclick=()=>{ring([[540,1],[810,.35],[1370,.15]],.22,.5);tap('fish','心定 +1');};
+byId('tap-bell').onclick=()=>{ring([[196,1],[197.3,.7],[392,.5],[523,.3],[784,.15]],4.5,.3);tap('bell','嗡……');};
+byId('bell-pavilion').onclick=()=>navigate('bell');
+byId('bell-wish').onclick=()=>navigate('blessing');
+showTaps();
+
+// names travel in the #hash, which is never sent to the server
+byId('card-to').oninput=byId('card-me').oninput=paintWish;
+byId('send-wish').onclick=async()=>{
+ const p=new URLSearchParams({card:wishOrder.indexOf(wishes[wishIndex])});
+ const to=byId('card-to').value.trim(), me=byId('card-me').value.trim();
+ if(to)p.set('to',to); if(me)p.set('from',me);
+ const url=location.origin+location.pathname+'#'+p, text=(me||'朋友')+' 送你一张立春祝福';
+ const button=byId('send-wish');
+ try{
+  if(navigator.share)await navigator.share({title:text,text,url});
+  else{await navigator.clipboard.writeText(text+' '+url);button.textContent='链接已复制，贴给TA';setTimeout(()=>button.textContent='发给TA',2500);}
+ }catch(e){if(e.name!=='AbortError')prompt('复制这个链接发给TA',url);}
+};
+byId('reply-wish').onclick=()=>{
+ byId('card-to').value=byId('reply-wish').dataset.to;
+ byId('card-me').value=byId('reply-wish').dataset.me;
+ byId('card-from').hidden=true; byId('reply-wish').hidden=true;
+ wishIndex=(wishIndex+1)%wishes.length; showWish();
+ byId('card-to').focus();
+};
+{const p=new URLSearchParams(location.hash.slice(1)), wish=wishOrder[p.get('card')];
+ if(p.has('card')&&wish){
+  const to=(p.get('to')||'').slice(0,8), from=(p.get('from')||'').slice(0,8);
+  wishIndex=wishes.indexOf(wish);
+  byId('card-to').value=to; byId('card-me').value=from;
+  const note=byId('card-from'); note.textContent=(from||'一位朋友')+' 送了你一张祝福。'; note.hidden=false;
+  const reply=byId('reply-wish'); reply.hidden=false; reply.dataset.to=from; reply.dataset.me=to;
+  showWish(); navigate('blessing');
+ }}
 </script>
 </html>
