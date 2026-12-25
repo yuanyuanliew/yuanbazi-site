@@ -302,7 +302,7 @@ queueMicrotask(() => { for(let i=1;i<hallRoad.length;i++){ const [ax,az] = hallR
   for(let k=1;k<=n;k++) stone(ax+(bx-ax)*k/n+rand(-.15,.15),az+(bz-az)*k/n,rand(.45,.55)); }
  for(const [x,z,c] of [[-2.2,-16.3,0],[2.2,-16.3,1],[-2.2,-18,2],[2.2,-18,3]]){ cyl(.05,.07,.8,0x5a332d,x,.4,z); lotus(x,.95,z,hues[c],.8); glow(0xffb060,1.3,x,1,z,.45); } });
 // the great hall, standing beyond the back wall at the end of the path
-blockers.push(add(new THREE.PlaneGeometry(19,8.7),new THREE.MeshBasicMaterial({map:picture('temple.webp'),transparent:true,alphaTest:.4,fog:false}),0,3.75,-22));
+blockers.push(add(new THREE.PlaneGeometry(19,8.7),new THREE.MeshBasicMaterial({map:picture('temple.webp?v=2'),transparent:true,alphaTest:.4,fog:false}),0,3.75,-22));
 for(let i=1;i<=4;i++) box(5.2,.25*i,.65,i%2?0xf3dfc8:0xead0b4,0,.125*i,-19.2-.65*(i-.5));
 box(5.2,1,.5,0xf3dfc8,0,.5,-22);
 // how high the ground is under someone: steps and hall up the back, the pavilion floor on the way
