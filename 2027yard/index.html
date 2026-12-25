@@ -50,6 +50,7 @@ button,a.pill{font:inherit;color:inherit;border:1px solid #ffffff38;background:#
 #card p{font:700 25px/1.7 "Songti SC","Noto Serif SC",serif;margin:0 0 22px}
 #card a.pill,#card button{background:#813d38;margin:4px;color:#fff}
 #map:not([hidden]){display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;width:max-content}
+#sheet.peek{top:auto;height:70%;border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 -8px 30px #0005}
 </style>
 <div id="top"><a class="pill" href="/">‹ 官网</a><a class="pill" id="lang" href="../zh-hant/2027yard/">繁</a><button id="mute" type="button">🔊</button></div>
 <div id="say" aria-live="polite"></div>
@@ -171,7 +172,7 @@ function tree(x,z,s,blossom){ const g = new THREE.Group(); g.position.set(x,0,z)
   o.position.set(cx+v.x,cy+v.y*.75,cz+v.z); o.scale.setScalar(rand(.09,.19)); o.rotation.set(rand(0,6),rand(0,6),0); o.updateMatrix(); crown.setMatrixAt(i,o.matrix);
   crown.setColorAt(i,col.setHex(blossom?petalColor[i%3]:[0x9dbb52,0x84a84a,0xbccc66][i%3])); }
  g.add(crown); solids.push([x,z,.55*s]); }
-tree(-8.5,-1,1.5,true); tree(10,-9,1.2,true); tree(-13,4,1,true); tree(13,6,.9,false); tree(-11,-10,1.1,false); tree(12,-3,.8,false);
+tree(-8.5,-1,1.5,true); tree(13,-13.5,1.1,true); tree(-13,4,1,true); tree(13,6,.9,false); tree(-11,-10,1.1,false); tree(12,-3,.8,false);
 for(let i=0;i<22;i++){ const a = rand(0,6.28), r = rand(.5,2.5); const t = box(.12,.6,.02,[0xd2342c,0xe8b23c][i%2],-8.5+Math.cos(a)*r,rand(2.6,3.6),-1+Math.sin(a)*r); t.rotation.y = a; }
 cyl(.07,.07,1,0x8a5a40,-8.5,.5,1.28); words('许愿树',-8.5,1.15,1.4,1.3);
 for(let i=0;i<70;i++){ const x = rand(-14,14), z = rand(-16,12); if(Math.abs(x)<3 || (Math.abs(z+9)<4 && Math.abs(x)>6) || (Math.abs(z-8.5)<2.5 && Math.abs(x)>6.5) || Math.hypot(x-pond.x,z-pond.z)<4) continue; ball(rand(.12,.3),[0x6f9a45,0x86ae4e][i%2],x,.1,z,scene,0); if(i%2) ball(.07,petalColor[i%3],x+.1,.38,z,scene,0); }
@@ -179,12 +180,13 @@ function plant(x,z,s){ for(let i=0;i<9;i++){ const a = i*.7, leaf = ball(1,[0x6f
  for(let i=0;i<5;i++) ball(.09*s,petalColor[i%3],x+rand(-.35,.35)*s,.5*s+rand(-.1,.15),z+rand(-.35,.35)*s); }
 for(const [x,z] of [[-3.3,12],[3.3,12],[-4.4,13.8],[4.4,13.8],[-6,13.9],[6,13.9],[-4.6,-12],[4.6,-12],[-5.4,-15],[5.4,-15],[-13,2],[-13,-4],[13,5],[13,-1],[-4,-4.5],[4.8,-3]]){ plant(x,z,1.4); solids.push([x,z,.4]); }
 const zodiacImg = new THREE.TextureLoader().load('zodiac.webp',() => zodiacCells.forEach(t => t.needsUpdate = true)), zodiacCells = [];
+const figs = [];
 function zodiacCell(i){ const t = zodiacImg.clone(); t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(.25,1/3); t.offset.set((i%4)*.25,1-(Math.floor(i/4)+1)/3); zodiacCells.push(t); return t; }
 // zodiac garden: twelve ceramic figurines in a ring
 words('生肖花园',-9,2.1,6,2.1); cyl(.08,.08,2,0x8a5a40,-9,1,5.86);
 [...'鼠牛虎兔龙蛇马羊猴鸡狗猪'].forEach((c,i) => { const a = i/12*6.28, x = -9+Math.cos(a)*1.7, z = 8+Math.sin(a)*1.7;
  cyl(.3,.36,.34,0xf1ddc4,x,.17,z,scene,24);
- const fig = new THREE.Sprite(new THREE.SpriteMaterial({map:zodiacCell(i),alphaTest:.3})); fig.center.set(.5,0); fig.position.set(x,.33,z); fig.scale.setScalar(.82); scene.add(fig);
+ const fig = figs[i] = new THREE.Sprite(new THREE.SpriteMaterial({map:zodiacCell(i),alphaTest:.3})); fig.center.set(.5,0); fig.position.set(x,.33,z); fig.scale.setScalar(.82); scene.add(fig);
  const tag = canvasTex(64,g => { g.fillStyle = '#9a453a'; g.beginPath(); g.arc(32,32,30,0,7); g.fill(); g.fillStyle = '#fff0c8'; g.font = '700 38px "LXGW WenKai TC","Kaiti SC",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(c,32,35); });
  const disc = new THREE.Sprite(new THREE.SpriteMaterial({map:tag})); disc.position.set(x,.17,z); disc.scale.setScalar(.3); disc.center.set(.5,.5); disc.material.depthTest = true; disc.position.addScaledVector(new THREE.Vector3(Math.cos(a),0,Math.sin(a)),.4); scene.add(disc); });
 // seed garden: pots with sprouts
@@ -295,12 +297,27 @@ el.onpointermove = e => { const last = pointers.get(e.pointerId); if(!last) retu
 el.onpointerup = el.onpointercancel = e => { pointers.delete(e.pointerId); pinch = 0; if(e.type!=='pointerup' || moved>8) return;
  ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1),camera);
  if(me.visible && ray.intersectObject(myTag).length) return rename();
+ if(tapThing()) return;
  const hit = ray.ray.intersectPlane(floor,new THREE.Vector3()); if(!hit) return;
- route = []; $('map').hidden = true; target = hit; marker.position.set(hit.x,.1,hit.z); marker.material.opacity = 1; setPose(null); };
+ pending = null; route = []; $('map').hidden = true; target = hit; marker.position.set(hit.x,.1,hit.z); marker.material.opacity = 1; setPose(null); };
 const zoom = d => { dist = THREE.MathUtils.clamp(dist+d,.05,10); }; // all the way in = first person
 el.onwheel = e => { e.preventDefault(); zoom(e.deltaY*.008); };
 const keys = new Set();
-let route = [];
+let route = [], pending = null;
+// tap an animal or an object and it happens: no menu in between
+const pickAnimal = i => { const f = figs[i], y = f.position.y; let t = 0; strikeChime();
+ fx.push(dt => { t += dt*3; f.position.y = y+Math.sin(Math.min(1,t)*Math.PI)*.45; if(t<1) return false; f.position.y = y; return true; });
+ try{ localStorage.setItem('yuanbazi-yard-zodiac',i); }catch{}
+ setTimeout(() => open('#z='+i),350); };
+function tapThing(){
+ let best = null, far = 1e9;
+ const test = (p,size,go) => { const d = ray.ray.distanceToPoint(p), along = p.distanceTo(ray.ray.origin); if(d<size && along<far && along<22){ best = go; far = along; } };
+ figs.forEach((f,i) => test(f.position.clone().setY(f.position.y+.4),.42,() => pickAnimal(i)));
+ for(const s of spots) if(s.hit) test(new THREE.Vector3(...s.hit.slice(0,3)),s.hit[3],() => {
+  if(Math.hypot(me.position.x-s.x,me.position.z-s.z)<s.r) return s.go();
+  pending = s; route = []; target = new THREE.Vector3(s.x,0,s.z); marker.position.set(s.x,.1,s.z); marker.material.opacity = 1; });
+ if(!best) return false;
+ $('map').hidden = true; setPose(null); best(); return true; }
 $('where').onclick = () => $('map').hidden = !$('map').hidden;
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
  const [x,z] = b.dataset.go.split(',').map(Number), at = me.position;
@@ -365,18 +382,18 @@ function haveTea(){ setPose('sit',8); tone(660,.4,.08); say(teaLines[Math.random
  fx.push(dt => { t += dt; puffs.forEach((p,i) => { const k = (t*.5+i/3)%1; p.position.y = .95+k*.8; p.material.opacity = .5*(1-k); }); if(t<8) return false; puffs.forEach(p => scene.remove(p)); return true; }); }
 
 const spots = [
- {x:7.4,z:-9,r:3.2,label:'撞钟',go(){ swingAt = now; strikeBell(); say('听着钟声，慢慢吐一口气。',4500); }},
- {x:10.6,z:-8.6,r:3.2,label:'敲木鱼',go(){ fishAt = now; tone(540,.2,.4); tone(810,.12,.15); say('心定 +1',900); }},
- {x:pond.x,z:pond.z,r:5,label:'喂锦鲤',go(){ feed = now+5; tone(900,.15,.1); tone(1300,.15,.08,.12); say('鱼儿游过来了。'); }},
- {x:-8.5,z:-1,r:3.8,label:'许愿树下抽一张祝福',go(){ strikeChime(); open('blessing'); }},
- {x:0,z:-12,r:3.6,label:'看 2027 流年飞星',go(){ open('stars'); }},
- {x:-9,z:-9,r:3.4,label:'排我的八字',go(){ window.open('https://app.yuanbazi.com/bazi?lang=hans','_blank','noopener'); }},
- {x:-9,z:8,r:3.4,label:'翻生肖流年卡',go(){ open('choose'); }},
+ {x:7.4,z:-9,r:3.2,label:'撞钟',hit:[8,3,-10.3,.9],go(){ swingAt = now; strikeBell(); say('听着钟声，慢慢吐一口气。',4500); }},
+ {x:10.6,z:-8.6,r:3.2,label:'敲木鱼',hit:[10,1.3,-10.2,.8],go(){ fishAt = now; tone(540,.2,.4); tone(810,.12,.15); say('心定 +1',900); }},
+ {x:pond.x,z:pond.z,r:5,label:'喂锦鲤',hit:[8,.2,2,2.6],go(){ feed = now+5; tone(900,.15,.1); tone(1300,.15,.08,.12); say('鱼儿游过来了。'); }},
+ {x:-8.5,z:-1,r:3.8,label:'许愿树下抽一张祝福',hit:[-8.5,3,-1,1.6],go(){ strikeChime(); open('blessing'); }},
+ {x:0,z:-12,r:3.6,label:'看 2027 流年飞星',hit:[0,2,-13.6,1.5],go(){ open('stars'); }},
+ {x:-9,z:-9,r:3.4,label:'排我的八字',hit:[-9,1.4,-10.5,1.4],go(){ window.open('https://app.yuanbazi.com/bazi?lang=hans','_blank','noopener'); }},
+ {x:-9,z:8,r:3.4,label:'翻生肖流年卡',go(){ let z; try{ z = localStorage.getItem('yuanbazi-yard-zodiac'); }catch{} z ? pickAnimal(+z) : say('点一下你生肖的小动物。',4000); }},
  {x:9,z:9,r:3.4,label:'种下一件小事',go(){ open('seeds'); }},
- {x:jar.x,z:jar.z,r:2.8,label:'投一支箭',go(){ pitchArrow(); }},
- {x:launch.x,z:launch.z,r:2.6,label:'放一盏天灯',go(){ skyLantern(); }},
- {x:rack.x,z:rack.z,r:2.6,label:'挂一块许愿牌',go(){ hangWish(); }},
- {x:tea.x,z:tea.z,r:2.6,label:'坐下喝杯茶',go(){ haveTea(); }},
+ {x:jar.x,z:jar.z,r:2.8,label:'投一支箭',hit:[5,.6,10.4,.7],go(){ pitchArrow(); }},
+ {x:launch.x,z:launch.z,r:2.6,label:'放一盏天灯',hit:[-11,.4,-4.5,1],go(){ skyLantern(); }},
+ {x:rack.x,z:rack.z,r:2.6,label:'挂一块许愿牌',hit:[-6.5,1.4,1.6,1.3],go(){ hangWish(); }},
+ {x:tea.x,z:tea.z,r:2.6,label:'坐下喝杯茶',hit:[-6,.8,16.2,.8],go(){ haveTea(); }},
 ];
 const strikeChime = () => [1046,1318,1568].forEach((n,i) => tone(n,1.6,.08,i*.14));
 let near = null;
@@ -389,7 +406,7 @@ $('mute').onclick = () => { muted = !muted; if(master) master.gain.value = muted
 let begun = false;
 addEventListener('pointerdown',() => { if(!begun){ begun = true; startSound(); if(muted) master.gain.value = 0; } },{capture:true});
 const sheet = $('sheet'), frame = sheet.querySelector('iframe');
-function open(view){ $('map').hidden = true; frame.src = 'tools.html?embed' + (view.startsWith('#') ? view : '#v='+view); sheet.hidden = false; }
+function open(view){ $('map').hidden = true; sheet.classList.toggle('peek',view.startsWith('#z=')); frame.src = 'tools.html?embed' + (view.startsWith('#') ? view : '#v='+view); sheet.hidden = false; }
 const shut = () => { sheet.hidden = true; frame.src = 'about:blank'; };
 $('shut').onclick = shut;
 addEventListener('message',e => { if(e.origin===location.origin && e.data==='yard-close') shut(); });
@@ -439,6 +456,7 @@ renderer.setAnimationLoop(() => {
  marker.material.opacity = Math.max(0,marker.material.opacity-dt*(target?0:2)); marker.scale.setScalar(1+Math.sin(now*6)*.08);
 
  const gap = p => Math.hypot(me.position.x-p.x,me.position.z-p.z);
+ if(pending && !target){ const s = pending; pending = null; if(Math.hypot(me.position.x-s.x,me.position.z-s.z)<s.r) s.go(); }
  near = spots.filter(p => gap(p)<p.r).sort((a,b) => gap(a)-gap(b))[0] || null;
  $('act').hidden = !near || !sheet.hidden || !$('map').hidden; if(near) $('act').textContent = near.label;
  if(waterGain) waterGain.gain.value = .25*Math.max(0,1-Math.hypot(me.position.x-pond.x,me.position.z-pond.z)/10);

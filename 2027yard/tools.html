@@ -633,6 +633,7 @@ byId('reply-wish').onclick=()=>{
 </script>
 <style>#animals button span:first-child{display:block;width:72px;height:72px;margin:0 auto 4px;font-size:0;background:url(zodiac.webp) 0 0/400% 300%}
 #animals button:nth-child(4n+2) span:first-child{background-position-x:33.333%}#animals button:nth-child(4n+3) span:first-child{background-position-x:66.667%}#animals button:nth-child(4n) span:first-child{background-position-x:100%}
+.zpic{width:150px;height:150px;margin:0 auto;background:url(zodiac.webp) 0 0/400% 300%}
 #animals button:nth-child(n+5) span:first-child{background-position-y:50%}#animals button:nth-child(n+9) span:first-child{background-position-y:100%}</style>
 <style>.embed header,.embed footer,.embed .shell~div,.embed #welcome,.embed .site-foot{display:none!important}</style>
 <script>
@@ -642,6 +643,8 @@ if (new URLSearchParams(location.search).has('embed')) {
  [...document.querySelectorAll('main ~ div')].forEach(d => d.hidden = true);
  document.querySelectorAll('[data-return],#back').forEach(b => b.onclick = () => parent.postMessage('yard-close', location.origin));
  const view = location.hash.match(/^#v=(\w+)/)?.[1];
+ const z = location.hash.match(/^#z=(\d+)/)?.[1];
+ if (z !== undefined) { document.querySelectorAll('#animals button')[z].click(); const pic = document.createElement('div'); pic.className = 'zpic'; pic.style.backgroundPosition = (z%4)*100/3 + '% ' + Math.floor(z/4)*50 + '%'; byId('sign').before(pic); }
  if (view === 'seeds') byId('seed-garden').click(); else if (view) navigate(view);
 }
 </script>
