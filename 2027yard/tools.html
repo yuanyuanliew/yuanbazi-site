@@ -639,7 +639,8 @@ byId('reply-wish').onclick=()=>{
 <script>
 if (new URLSearchParams(location.search).has('embed')) {
  document.documentElement.classList.add('embed');
- document.querySelectorAll('a[href="/"]').forEach(a => a.target = '_top');
+ document.querySelectorAll('a[href^="/"]').forEach(a => a.target = '_top');
+ document.querySelectorAll('#animals button').forEach((b,i) => b.addEventListener('click', () => { try { localStorage.setItem('yuanbazi-yard-zodiac', i); } catch {} }));
  [...document.querySelectorAll('main ~ div')].forEach(d => d.hidden = true);
  document.querySelectorAll('[data-return],#back').forEach(b => b.onclick = () => parent.postMessage('yard-close', location.origin));
  const view = location.hash.match(/^#v=(\w+)/)?.[1];

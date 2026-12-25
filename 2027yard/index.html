@@ -42,6 +42,14 @@ button,a.pill{font:inherit;color:inherit;border:1px solid #ffffff38;background:#
 #sheet iframe{flex:1;border:0;width:100%}
 #sheet button{align-self:flex-end;margin:calc(10px + env(safe-area-inset-top)) 12px 8px;background:#813d38;color:#fff}
 #fallback{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);text-align:center;color:#66302d}
+#fallback{z-index:30;width:min(280px,80vw)}
+body:has(#fallback){overflow:hidden}
+#fallback::before{content:"";position:fixed;inset:-100vmax;z-index:-1;background:#fbf3e8}
+#fallback i{display:block;width:130px;height:130px;margin:0 auto 14px;background:url(zodiac.webp) 0 0/400% 300%;animation:hop .9s ease-in-out infinite}
+#fallback b{display:block;height:8px;margin-top:14px;border-radius:8px;background:#efdccb;overflow:hidden}
+#fallback b::after{content:"";display:block;height:100%;width:40%;border-radius:8px;background:#a8443b;animation:run 1.2s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-16px)}}
+@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
 #fallback a{color:#fff;background:#813d38}
 #map{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;grid-template-columns:1fr 1fr;gap:8px;white-space:nowrap;z-index:1}
 #lang{margin-left:auto;margin-right:8px}
@@ -58,7 +66,8 @@ button,a.pill{font:inherit;color:inherit;border:1px solid #ffffff38;background:#
 <div id="map" hidden><button type="button" data-go="0,-9.5">飞星亭</button><button type="button" data-go="-8.6,-7">八字亭</button><button type="button" data-go="8.8,-7">钟鼓亭</button><button type="button" data-go="-5.6,-1">许愿树</button><button type="button" data-go="4,2">锦鲤池</button><button type="button" data-go="-8,8">生肖花园</button><button type="button" data-go="8,9">种子园</button><button type="button" data-go="4,11.8">投壶</button><button type="button" data-go="-10,-3.6">天灯台</button><button type="button" data-go="-6.2,3.2">许愿牌</button><button type="button" data-go="-4.8,16.6">茶座</button><button type="button" data-go="0,9">月门</button></div>
 <div id="bar"><button id="where" type="button">🗺 去哪里</button><button id="hands" type="button">🙏 合十</button><button id="bow" type="button">🙇 鞠躬</button><button id="sit" type="button">🧘 静坐</button></div>
 <div id="sheet" hidden><button type="button" id="shut">✕ 回小院</button><iframe title="小院功能"></iframe></div>
-<p id="fallback">小院载入中…</p>
+<div id="fallback"><i></i>往小院走去…<b></b></div>
+<script>{ const n = Math.random()*12|0; document.querySelector('#fallback i').style.backgroundPosition = (n%4)*100/3+'% '+(n/4|0)*50+'%'; }</script>
 <script type="module">
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
 const $ = id => document.getElementById(id);
@@ -412,7 +421,7 @@ const spots = [
  {x:-8.5,z:-1,r:3.8,label:'许愿树下抽一张祝福',hit:[-8.5,3,-1,1.6],go(){ strikeChime(); open('blessing'); }},
  {x:0,z:-12,r:3.6,label:'看 2027 流年飞星',hit:[0,2,-13.6,1.5],go(){ open('stars'); }},
  {x:-9,z:-9,r:3.4,label:'排我的八字',hit:[-9,1.4,-10.5,1.4],go(){ window.open('https://app.yuanbazi.com/bazi?lang=hans','_blank','noopener'); }},
- {x:-9,z:8,r:3.4,label:'翻生肖流年卡',go(){ let z; try{ z = localStorage.getItem('yuanbazi-yard-zodiac'); }catch{} z ? pickAnimal(+z) : say('点一下你生肖的小动物。',4000); }},
+ {x:-9,z:8,r:3.4,label:'翻生肖流年卡',go(){ let z; try{ z = localStorage.getItem('yuanbazi-yard-zodiac'); }catch{} z ? pickAnimal(+z) : open('choose'); }},
  {x:9,z:9,r:3.4,label:'种下一件小事',hit:[9,.6,9,1.6],go(){ open('seeds'); }},
  {x:jar.x,z:jar.z,r:2.8,label:'投一支箭',hit:[5,.6,10.4,.7],go(){ pitchArrow(); }},
  {x:launch.x,z:launch.z,r:2.6,label:'放一盏天灯',hit:[-11,.4,-4.5,1],go(){ skyLantern(); }},
@@ -435,7 +444,8 @@ const shut = () => { sheet.hidden = true; frame.src = 'about:blank'; };
 $('shut').onclick = shut;
 addEventListener('message',e => { if(e.origin===location.origin && e.data==='yard-close') shut(); });
 if(location.hash.startsWith('#card=')) open(location.hash); // a blessing somebody sent
-$('fallback').remove();
+// keep the little animal up until the pictures are in, never longer than 8 s
+const done = () => $('fallback')?.remove(); THREE.DefaultLoadingManager.onLoad = done; setTimeout(done,8000);
 say('点地面走路，拖动看四周。',6000);
 // ---------- save a photo ----------
 $('snap').onclick = () => {
