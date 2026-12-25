@@ -650,6 +650,10 @@ if (new URLSearchParams(location.search).has('embed')) {
 </script>
 <script>
 {
+ // one way out is enough inside the popup
+ const sec = byId('wish').closest('section');
+ if (document.documentElement.classList.contains('embed')) { sec.querySelector('.back-row').hidden = true;
+  const a = byId('send-wish').parentElement; a.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:10px'; a.querySelectorAll('[data-return]').forEach(b => b.hidden = true); }
  const row = byId('send-wish'), btn = document.createElement('button');
  btn.type = 'button'; btn.className = 'primary'; btn.id = 'story-wish'; btn.textContent = '分享到 IG Story'; row.after(btn);
  btn.onclick = async () => {
