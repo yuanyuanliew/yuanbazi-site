@@ -104,7 +104,7 @@ body:has(#fallback){overflow:hidden}
 <div class="stage"><div class="tag"><i></i><span></span></div></div>
 <label for="wishin">写一个愿望 <em>0 / 6</em></label><input id="wishin" autocomplete="off" placeholder="例如：家人平安">
 <small>只存在你这台手机，别人看不到。</small><button type="submit" class="go" disabled>写好，挂上去</button></form></div>
-<div id="map" hidden><button type="button" id="gohall">静心堂</button><button type="button" data-go="5.1,-2.2">灯塔</button><button type="button" data-go="-5.6,-1">许愿树</button><button type="button" data-go="4,2">锦鲤池</button><button type="button" data-go="-8,8">生肖花园</button><button type="button" data-go="-10,-3.6">天灯台</button><button type="button" data-go="-4.8,16.6">茶座</button></div>
+<div id="map" hidden><button type="button" id="gohall">静心堂</button><button type="button" data-go="5.1,-2.2">富贵灯</button><button type="button" data-go="-5.6,-1">许愿树</button><button type="button" data-go="4,2">锦鲤池</button><button type="button" data-go="-8,8">生肖花园</button><button type="button" data-go="-10,-3.6">天灯台</button><button type="button" data-go="-4.8,16.6">茶座</button></div>
 <div id="bar"><button id="where" type="button">🗺 去哪里</button><button id="hands" type="button">🙏 合十</button><button id="bow" type="button">🙇 鞠躬</button><button id="sit" type="button">🧘 静坐</button></div>
 <div id="sheet" hidden><div class="box"><button type="button" id="shut">✕ 回小院</button><iframe title="小院功能"></iframe></div></div>
 <div id="fallback"><i></i>往小院走去…<b></b></div>
@@ -149,27 +149,32 @@ function words(text,x,y,z,w,color='#ffe9b0',name=text){
  plaqueDraws.push(draw); draw(); document.fonts?.load('700 100px "LXGW WenKai TC"',text).then(draw,() => {});
  const board = add(new THREE.PlaneGeometry(w*1.08,w*1.08*c.height/1024),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.3}),x,y,z); board.userData.key = name; signs.push(board); return board; }
 const solids = []; // [x,z,radius] the walker cannot enter
+const picture = (file,opts) => { const t = new THREE.TextureLoader().load(file); t.colorSpace = THREE.SRGBColorSpace; return Object.assign(t,opts); };
+// painted pieces: flat pictures; the standing ones turn to face whoever is looking
+const cards = [];
+const painted = file => new THREE.MeshBasicMaterial({map:picture(file+'.webp'),transparent:true,alphaTest:.45,color:0xf4e9e4,side:THREE.DoubleSide});
+function card(file,x,z,h,ratio){ const m = add(new THREE.PlaneGeometry(h*ratio,h),painted(file),x,h/2-.03,z); cards.push(m); return m; }
+function lying(file,w,h,x,y,z,p){ const g = new THREE.PlaneGeometry(w,h); g.rotateX(-Math.PI/2); g.rotateY(Math.PI); return add(g,painted(file),x,y,z,p); }
 
 // ---------- ground, path, walls ----------
 const groundTex = new THREE.TextureLoader().load('grass.webp'); groundTex.colorSpace = THREE.SRGBColorSpace;
 groundTex.wrapS = groundTex.wrapT = THREE.MirroredRepeatWrapping; groundTex.repeat.set(22,22);
 const ground = add(new THREE.CircleGeometry(90,48),new THREE.MeshStandardMaterial({map:groundTex,roughness:1})); ground.rotation.x = -Math.PI/2;
-function stone(x,z,r){ cyl(r,r,.08,[0xf1ddc4,0xead3ba,0xf5e4ce][Math.random()*3|0],x,.02,z,scene,28); }
+function stone(x,z,r){ cyl(r*.85,r*.85,.05,[0xf1ddc4,0xead3ba,0xf5e4ce][Math.random()*3|0],x,.02,z,scene,28); }
 for(let z=17;z>-13;z-=.95){ stone(rand(-.25,.25)-.55,z,rand(.45,.6)); stone(rand(-.25,.25)+.55,z-.45,rand(.45,.6)); }
 for(let i=1;i<9;i++){ stone(-i*.95,-1+rand(-.2,.2),.45); stone(i*.95,2+rand(-.2,.2),.45); }
 const blockers = []; // things the camera must not look through
 function wall(x,z,len,turn){ const g = new THREE.Group(); blockers.push(g); g.position.set(x,0,z); g.rotation.y = turn; scene.add(g); box(len,2.2,.5,0xf6dfbe,0,1.1,0,g); box(len+.2,.3,.9,0xbd5a48,0,2.35,0,g); box(len,.5,.56,0xd8a085,0,.25,0,g); }
-wall(-8.6,13,13,0); wall(8.6,13,13,0); wall(-8.9,-17,12.2,0); wall(8.9,-17,12.2,0); wall(-15,-2,30,Math.PI/2); wall(15,-2,30,Math.PI/2);
-// moon gate
-const ring = add(new THREE.TorusGeometry(2.45,.26,10,48),0xc4604c,0,2.4,13);
-const round = new THREE.Shape(); round.moveTo(-2.9,0); round.lineTo(2.9,0); round.lineTo(2.9,5.2); round.lineTo(-2.9,5.2); const hole = new THREE.Path(); hole.absarc(0,2.4,2.34,0,Math.PI*2,true); round.holes.push(hole);
-blockers.push(add(new THREE.ExtrudeGeometry(round,{depth:.4,bevelEnabled:false}),0xf6dfbe,0,0,12.8));
-{ const ridge = new THREE.CatmullRomCurve3([[-3.7,5.9],[-3.2,5.45],[-1.6,5.55],[0,5.95],[1.6,5.55],[3.2,5.45],[3.7,5.9]].map(([x,y]) => new THREE.Vector3(x,y,13)));
- add(new THREE.TubeGeometry(ridge,60,.2,10),0xb9503f);
- for(let i=1;i<44;i++){ const p = ridge.getPoint(i/44); for(const side of [-1,1]){ const t = add(new THREE.CylinderGeometry(.085,.085,.62,8),0xc4604c,p.x,p.y-.2,p.z+side*.27); t.rotation.x = side*1.05; } }
- for(const x of [-3.7,3.7]) ball(.16,0xe0b25c,x,5.95,13); }
-words('元元的小院',0,4.72,13.5,2.2);
-solids.push([-2.9,13,.8],[2.9,13,.8]);
+wall(-9.85,13,10.5,0); wall(9.85,13,10.5,0); wall(-8.9,-17,12.2,0); wall(8.9,-17,12.2,0); wall(-15,-2,30,Math.PI/2); wall(15,-2,30,Math.PI/2);
+// moon gate: one painted gate; only the round opening is see-through
+{ const k = .00745, gw = 1300*k, gh = 817*k, cy = (817-507)*k, face = add(new THREE.PlaneGeometry(gw,gh),painted('moongate'),0,gh/2,13);
+ const cast = face.raycast.bind(face); face.raycast = (ray,hits) => { const found = []; cast(ray,found); for(const h of found) if(!(Math.hypot(h.point.x,h.point.y-cy)<255*k || (Math.abs(h.point.x)<.9 && h.point.y<cy))) hits.push(h); };
+ blockers.push(face);
+ const c = document.createElement('canvas'); c.width = 1024; c.height = 260; const g = c.getContext('2d'), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+ const draw = () => { g.clearRect(0,0,1024,260); g.font = '700 170px "LXGW WenKai TC","Kaiti SC",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#4a130d'; g.shadowOffsetY = 6; g.fillStyle = '#ffe9b0'; g.fillText('元元的小院',512,134,990); t.needsUpdate = true; };
+ draw(); document.fonts?.load('700 100px "LXGW WenKai TC"','元元的小院').then(draw,() => {});
+ add(new THREE.PlaneGeometry(1.9,.48),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}),0,(817-145)*k,13.03); }
+for(const x of [1.7,2.8,4]) solids.push([x,13,.6],[-x,13,.6]);
 
 // ---------- lanterns ----------
 const lanterns = [];
@@ -241,40 +246,22 @@ const fish = new THREE.Group(); fish.position.set(10,1.3,-10.2); scene.add(fish)
 ball(.42,0xa9673a,0,0,0,fish,2).scale.set(1.15,.85,.95); box(.75,.07,.1,0x3d2112,0,-.08,.38,fish);
 solids.push([8,-10.3,.6],[10,-10.2,.7]);
 dropKiosks();
-// strings down both sides of the stone path, hung above head height
-for(const side of [-1,1]) for(let z=13;z>-9;z-=5.5){ blockers.push(cyl(.06,.08,3.7,0x5a332d,side*4.6,1.85,z)); solids.push([side*4.6,z,.2]);
- if(z-5.5<=-9) continue;
- if(side>0 && z<=2) continue; // leave the lantern tower in clear view
- cord([...Array(9)].map((_,i) => [side*4.6,3.72-Math.sin(i/8*Math.PI)*.5,z-i/8*5.5]));
- for(let i=0;i<6;i++){ const t = (i+.5)/6, x = side*4.6, y = 3.75-Math.sin(t*Math.PI)*.5, lz = z-t*5.5, g = lotus(x,y-.3,lz,hues[(i+(side>0?2:0))%5]);
-  cyl(.008,.008,.3,0x5a332d,x,y-.08,lz); lanterns.push({g,p:i+z,halo:glow(0xffc27a,1.15,x,y-.28,lz,.3)}); } }
+// side strings taken out: they stood in front of the painted pieces; the three strings across the path stay
 // ---------- koi pond ----------
 const pond = {x:8,z:2,r:3.4};
-const water = add(new THREE.CircleGeometry(pond.r,40),new THREE.MeshStandardMaterial({color:0x5f9b92,metalness:.2,roughness:.25,emissive:0x1d4a46}),pond.x,.05,pond.z); water.rotation.x = -Math.PI/2;
-for(let a=0;a<6.28;a+=.28){ ball(rand(.28,.45),0xdcc3ae,pond.x+Math.cos(a)*pond.r,.14,pond.z+Math.sin(a)*pond.r,scene,0); }
-const koi = [...Array(7)].map((_,i) => { const g = new THREE.Group(); scene.add(g); const c = [0xff7b3a,0xffffff,0xe8483a][i%3]; ball(.16,c,0,0,0,g).scale.set(.7,.4,2); const t = add(new THREE.ConeGeometry(.14,.3,4),c,0,0,-.42,g); t.rotation.x = Math.PI/2; t.scale.z = .25; return {g,r:rand(.7,2.7),a:rand(0,6),v:rand(.25,.6)*(i%2?1:-1)}; });
-for(let i=0;i<6;i++){ const p = add(new THREE.CircleGeometry(rand(.2,.34),12,0,5.6),0x4f8a5a,pond.x+rand(-2,2),.09,pond.z+rand(-2,2)); p.rotation.x = -Math.PI/2; }
+lying('pond',pond.r*2.55,pond.r*2.49,pond.x,.06,pond.z);
+const koi = [...Array(5)].map((_,i) => { const g = new THREE.Group(); scene.add(g); const n = i%3; lying('koi'+n,1.25*[143,145,154][n]/420,1.25,0,0,0,g); return {g,a:i*1.26,r:rand(.6,1.8),v:rand(.14,.28)*(i%2?1:-1)}; });
 solids.push([pond.x,pond.z,pond.r+.2]);
-// water lamps drifting on the koi pond
-const lamps = [...Array(7)].map((_,i) => { const a = i/7*6.283, d = 1.1+(i%3)*.6, x = pond.x+Math.cos(a)*d, z = pond.z+Math.sin(a)*d, g = lotus(x,.17,z,hues[i%3],.85); return {g,p:i*2,halo:glow(0xffcf8a,1,x,.35,z,.3)}; });
-lanterns.push(...lamps);
-
+// lotus resting on the water
+for(const [dx,dz,n,h,ratio] of [[-1.7,-1.1,0,.8,420/361],[1.6,-1.4,1,.75,420/378],[1.1,1.7,2,.95,411/420],[-1.3,1.6,1,.6,420/378]]) card('lotus'+n,pond.x+dx,pond.z+dz,h,ratio).position.y = h/2+.06;
 
 // ---------- wish tree, trees, mountains, sky ----------
 const petalColor = [0xffc4cc,0xf9a3ac,0xffdfdc];
-function tree(x,z,s,blossom){ const g = new THREE.Group(); g.position.set(x,0,z); g.scale.setScalar(s); scene.add(g); cyl(.18,.34,2.2,0x8a5a40,0,1.1,0,g,7); for(const [bx,bz,t] of [[.7,0,-.7],[-.6,.3,.65],[.1,-.6,.1]]){ const b = cyl(.08,.14,1.4,0x5b3a2c,bx*.6,2.3,bz*.6,g,6); b.rotation.z = t; } const n = 620, crown = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),new THREE.MeshStandardMaterial({roughness:.9,flatShading:true,emissive:blossom?0x5a2a30:0x1c2408}),n), o = new THREE.Object3D(), col = new THREE.Color();
- const clumps = [[0,3.6,0,1.15],[1.15,3.1,.2,.85],[-1.1,3.15,.35,.9],[.3,3,-1,.8],[-.3,4.25,-.2,.75],[.6,3.9,.8,.7]];
- for(let i=0;i<n;i++){ const [cx,cy,cz,cr] = clumps[i%6], v = new THREE.Vector3(rand(-1,1),rand(-1,1),rand(-1,1)).normalize().multiplyScalar(cr*rand(.65,1));
-  o.position.set(cx+v.x,cy+v.y*.75,cz+v.z); o.scale.setScalar(rand(.09,.19)); o.rotation.set(rand(0,6),rand(0,6),0); o.updateMatrix(); crown.setMatrixAt(i,o.matrix);
-  crown.setColorAt(i,col.setHex(blossom?petalColor[i%3]:[0x9dbb52,0x84a84a,0xbccc66][i%3])); }
- g.add(crown); solids.push([x,z,.55*s]); }
-tree(-8.5,-1,1.5,true); tree(13,-13.5,1.1,true); tree(-13,4,1,true); tree(13,6,.9,false); tree(-11,-10,1.1,false); tree(12,-3,.8,false);
-for(let i=0;i<22;i++){ const a = rand(0,6.28), r = rand(.5,2.5); const t = box(.12,.6,.02,[0xd2342c,0xe8b23c][i%2],-8.5+Math.cos(a)*r,rand(2.6,3.6),-1+Math.sin(a)*r); t.rotation.y = a; }
-cyl(.07,.07,1,0x8a5a40,-8.5,.5,1.28); words('许愿树',-8.5,1.15,1.4,1.3);
-for(let i=0;i<70;i++){ const x = rand(-14,14), z = rand(-16,12); if(Math.abs(x)<3 || (Math.abs(z+9)<4 && Math.abs(x)>6) || (Math.abs(z-8.5)<2.5 && Math.abs(x)>6.5) || Math.hypot(x-pond.x,z-pond.z)<4) continue; ball(rand(.12,.3),[0x6f9a45,0x86ae4e][i%2],x,.1,z,scene,0); if(i%2) ball(.07,petalColor[i%3],x+.1,.38,z,scene,0); }
-function plant(x,z,s){ for(let i=0;i<9;i++){ const a = i*.7, leaf = ball(1,[0x6f9a45,0x86ae4e,0x5c8a3e][i%3],x+Math.cos(a)*.22*s,.3*s,z+Math.sin(a)*.22*s); leaf.scale.set(.34*s,.07*s,.14*s); leaf.rotation.set(0,-a,.7); }
- for(let i=0;i<5;i++) ball(.09*s,petalColor[i%3],x+rand(-.35,.35)*s,.5*s+rand(-.1,.15),z+rand(-.35,.35)*s); }
-for(const [x,z] of [[-3.3,12],[3.3,12],[-4.4,13.8],[4.4,13.8],[-6,13.9],[6,13.9],[-4.6,-12],[4.6,-12],[-5.4,-15],[5.4,-15],[-13,2],[-13,-4],[13,5],[13,-1],[-4,-4.5],[4.8,-3]]){ plant(x,z,1.4); solids.push([x,z,.4]); }
+function tree(x,z,s){ card('tree',x,z,4.6*s,799/800); solids.push([x,z,.55*s]); }
+card('wishtree',-8.5,-1,6,1100/1066); solids.push([-8.5,-1,1.3]); tree(13,-13.5,1.1,true); tree(-13,4,1,true); tree(13,6,.9,false); tree(-11,-10,1.1,false); tree(12,-3,.8,false);
+cyl(.07,.07,1,0x8a5a40,-7,.5,1.48); words('许愿树',-7,1.15,1.6,1.3);
+function plant(x,z,i){ card('pot'+i%4,x,z,1.15,[244,241,261,232][i%4]/360); }
+for(const [i,[x,z]] of [[-3.3,12],[3.3,12],[-4.4,13.8],[4.4,13.8],[-6,13.9],[6,13.9],[-4.6,-12],[4.6,-12],[-5.4,-15],[5.4,-15],[-13,2],[-13,-4],[13,5],[13,-1],[-4,-4.5],[4.8,-3]].entries()){ plant(x,z,i); solids.push([x,z,.4]); }
 const zodiacImg = new THREE.TextureLoader().load('zodiac.webp',() => zodiacCells.forEach(t => t.needsUpdate = true)), zodiacCells = [];
 const figs = [];
 function zodiacCell(i){ const t = zodiacImg.clone(); t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(.25,1/3); t.offset.set((i%4)*.25,1-(Math.floor(i/4)+1)/3); zodiacCells.push(t); return t; }
@@ -294,7 +281,6 @@ dropSeeds();
 const skyTex = new THREE.TextureLoader().load('sky.webp'); skyTex.colorSpace = THREE.SRGBColorSpace; skyTex.wrapS = THREE.MirroredRepeatWrapping; skyTex.repeat.x = 4;
 add(new THREE.CylinderGeometry(85,85,44,64,1,true),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false}),0,14,0);
 scene.background = new THREE.Color(0xc4addd);
-const picture = (file,opts) => { const t = new THREE.TextureLoader().load(file); t.colorSpace = THREE.SRGBColorSpace; return Object.assign(t,opts); };
 const nightTex = picture('night.webp',{wrapS:THREE.MirroredRepeatWrapping}); nightTex.repeat.x = 2;
 // stone gate half way up the path
 add(new THREE.PlaneGeometry(8.25,5.5),new THREE.MeshBasicMaterial({map:picture('gate.webp'),transparent:true,alphaTest:.5,side:THREE.DoubleSide}),0,2.72,-6);
@@ -513,11 +499,11 @@ wishbox.onclick = e => { if(e.target===wishbox) wishbox.hidden = true; };
 wishbox.querySelector('form').onsubmit = e => { e.preventDefault(); const w = wishText().join(''); if(!w) return; wishbox.hidden = true; wishes = [...wishes,w].slice(-6); try{ localStorage.setItem('yuanbazi-yard-wishes',JSON.stringify(wishes)); }catch{} hangTags(); strikeChime(); say('挂好了。这块牌只有你自己看得到。',4500); };
 // tea corner outside the moon gate
 const tea = {x:-6,z:16.2};
-cyl(.55,.55,.1,0xb9824f,tea.x,.7,tea.z); cyl(.12,.18,.65,0xb9824f,tea.x,.35,tea.z); ball(.2,0xfbf1e2,tea.x,.93,tea.z,scene,2); cyl(.09,.07,.12,0xfbf1e2,tea.x+.32,.82,tea.z+.1); box(1.6,.18,.55,0xb9824f,tea.x,.3,tea.z+1.1); solids.push([tea.x,tea.z,.65]); sign('茶座',tea.x-1.4,tea.z,1.3);
+card('teaset',tea.x-1.1,tea.z-.2,1.9,700/657); solids.push([tea.x-1.1,tea.z-.2,.6]); card('pavilion',-9,15.2,4.4,850/900); solids.push([-9,15.2,1.3]); box(1.6,.18,.55,0xb9824f,tea.x,.3,tea.z+1.1); solids.push([tea.x,tea.z,.65]); sign('茶座',tea.x-1.4,tea.z,1.3);
 const teaLines = ['茶还热着，先坐一会。','今天辛苦了。','慢一点也没关系。','喝完这一口再想。'];
 function haveTea(){ setPose('sit',8); tone(660,.4,.08); say(teaLines[Math.random()*teaLines.length|0],5000); let t = 0;
- const puffs = [0,1,2].map(i => { const p = glow(0xffffff,.3,tea.x+.32,.95,tea.z+.1,.5); scene.add(p); return p; });
- fx.push(dt => { t += dt; puffs.forEach((p,i) => { const k = (t*.5+i/3)%1; p.position.y = .95+k*.8; p.material.opacity = .5*(1-k); }); if(t<8) return false; puffs.forEach(p => scene.remove(p)); return true; }); }
+ const puffs = [0,1,2].map(i => { const p = glow(0xffffff,.3,tea.x-1.1,1.65,tea.z,.5); scene.add(p); return p; });
+ fx.push(dt => { t += dt; puffs.forEach((p,i) => { const k = (t*.5+i/3)%1; p.position.y = 1.65+k*.8; p.material.opacity = .5*(1-k); }); if(t<8) return false; puffs.forEach(p => scene.remove(p)); return true; }); }
 
 const spots = [
  {x:7.4,z:-9,r:3.2,label:'撞钟',hit:[8,3,-10.3,.9],go(){ swingAt = now; strikeBell(); say('听着钟声，慢慢吐一口气。',4500); }},
@@ -533,7 +519,7 @@ const spots = [
  {x:rack.x,z:rack.z,r:2.6,label:'挂一块许愿牌',hit:[-6.5,1.4,1.6,1.3],go(){ hangWish(); }},
  {x:tea.x,z:tea.z,r:2.6,label:'奉一杯茶',hit:[-6,.8,16.2,.8],go(){ $('teabox').hidden = false; }},
   {x:bench.x,z:bench.z+.9,r:1.8,label:'坐下拍照',hit:[bench.x,.8,bench.z,1],go(){ sitDown(); }},
- {x:5.1,z:-2.2,r:2.2,label:'在灯塔下许个愿',hit:[tw.x,2.4,tw.z,1.6],go(){ yaw = -.75; pitch = .13; dist = 5.4; strikeChime(); setPose('hands',4); say('心里想一件事。灯替你亮着。',5000); }},
+ {x:5.1,z:-2.2,r:2.2,label:'在花开富贵灯下许个愿',hit:[tw.x,2.4,tw.z,1.6],go(){ yaw = -.75; pitch = .13; dist = 5.4; strikeChime(); setPose('hands',4); say('心里想一件事。灯替你亮着。',5000); }},
 ];
 for(const i of [0,1,4,5,7,8,10,12]) Object.assign(spots[i],{r:0,hit:null}); // no longer offered: bell, fish drum, 飞星, 八字, seeds, pitch-pot, bench
 // side hall for 太岁. It shows the year-end thank-you page, so it closes itself at 立春 2027 (04/02) until the 安太岁 version is wired in
@@ -745,10 +731,11 @@ renderer.setAnimationLoop(() => {
  if(first) camera.lookAt(camera.position.x-Math.sin(yaw)*Math.cos(pitch),camera.position.y-Math.sin(pitch),camera.position.z-Math.cos(yaw)*Math.cos(pitch)); else camera.lookAt(look);
 
  // life
+ for(const c of cards) c.rotation.y = Math.atan2(camera.position.x-c.position.x,camera.position.z-c.position.z);
  for(const l of lanterns){ l.g.visible = l.halo.visible = camera.position.distanceToSquared(l.g.position)>18; l.g.rotation.z = Math.sin(now*1.3+l.p)*.08; l.halo.material.opacity = .3+Math.sin(now*3+l.p)*.06; }
  bell.rotation.z = Math.sin((now-swingAt)*5)*.3*Math.exp(-(now-swingAt)*.8);
  fish.scale.setScalar(1+Math.max(0,.25-(now-fishAt))*.8);
- for(const k of koi){ k.a += k.v*dt*(now<feed?2:1); k.r += (((now<feed)?.6:1.9)-k.r)*dt*.3*(now<feed?3:.2); k.g.position.set(pond.x+Math.cos(k.a)*k.r,.14,pond.z+Math.sin(k.a)*k.r); k.g.rotation.y = -k.a+(k.v>0?0:Math.PI)+Math.sin(now*6+k.r)*.12; }
+ for(const k of koi){ k.a += k.v*dt*(now<feed?2:1); k.r += (((now<feed)?.6:1.9)-k.r)*dt*.3*(now<feed?3:.2); k.g.position.set(pond.x+Math.cos(k.a)*k.r,.11,pond.z+Math.sin(k.a)*k.r); k.g.rotation.y = -k.a+(k.v>0?0:Math.PI)+Math.sin(now*6+k.r)*.12; }
  petal.forEach((p,i) => { p[1] -= dt*p[3]; p[0] += dt*.35; if(p[1]<0){ p[1] = 7; p[0] = rand(-15,13); } dummy.position.set(p[0]+Math.sin(now+p[4])*.4,p[1],p[2]); dummy.rotation.set(now*p[3]*2+p[4],now+p[4],0); dummy.updateMatrix(); petals.setMatrixAt(i,dummy.matrix); });
  petals.instanceMatrix.needsUpdate = true;
  for(const fl of flies) fl.s.position.set(fl.x+Math.sin(now*.4+fl.p),1+Math.sin(now*.9+fl.p)*.5,fl.z+Math.cos(now*.3+fl.p));
@@ -762,30 +749,11 @@ renderer.setAnimationLoop(() => {
  for(let i=fx.length-1;i>=0;i--) if(fx[i](dt)) fx.splice(i,1);
  renderer.render(scene,camera);
 });
-// ---------- lantern tower ----------
-const shiny = c => new THREE.MeshStandardMaterial({color:c,metalness:.45,roughness:.22,emissive:c,emissiveIntensity:.35});
-const red = shiny(0xd8313a), goldM = shiny(0xf2bd4a), jade = shiny(0x2f9c84), bulbM = new THREE.MeshBasicMaterial({color:0xfff1b8}), bulbGeo = new THREE.SphereGeometry(.045,6,5), bulbs = [];
-cyl(1.9,2.05,.3,0xe9d3bd,tw.x,.15,tw.z,scene,8); cyl(1.55,1.7,.25,0xd9b99f,tw.x,.42,tw.z,scene,8); solids.push([tw.x,tw.z,2.05]);
-let tier = .55;
-for(const [w,h] of [[1.7,1.15],[1.3,1],[.95,.85]]){
- box(w,h,w,0xa4433a,tw.x,tier+h/2,tw.z); box(w*.5,h*.6,w+.03,new THREE.MeshBasicMaterial({color:0xffc877}),tw.x,tier+h*.42,tw.z); box(w+.03,h*.6,w*.5,new THREE.MeshBasicMaterial({color:0xffc877}),tw.x,tier+h*.42,tw.z);
- const top = tier+h, e = w*.92; roof(tw.x,top,tw.z,w+.9,w+.9);
- for(const [ax,az,bx,bz] of [[-1,1,1,1],[1,1,1,-1],[1,-1,-1,-1],[-1,-1,-1,1]]){
-  for(let i=0;i<10;i++){ const t = i/10, x = tw.x+(ax+(bx-ax)*t)*e, z = tw.z+(az+(bz-az)*t)*e, y = top+.02-Math.sin(t*Math.PI)*.22; add(bulbGeo,bulbM,x,y,z); bulbs.push(x,y,z); }
-  const mx = tw.x+(ax+bx)/2*e, mz = tw.z+(az+bz)/2*e; // middle of this side
-  cyl(.006,.006,.3,0xc99a52,mx,top-.35,mz); add(new THREE.SphereGeometry(.12,14,10),h>.9?red:jade,mx,top-.6,mz);
-  const cx = tw.x+ax*e, cz = tw.z+az*e; // corner: red knot, gold bell, tassel
-  for(const side of [-1,1]){ const k = add(new THREE.ConeGeometry(.11,.22,4),red,cx+side*.1,top+.02,cz); k.rotation.z = side*Math.PI/2; }
-  cyl(.04,.11,.17,goldM,cx,top-.22,cz); cyl(.012,.045,.2,red,cx,top-.42,cz);
- }
- tier = top+.42;
-}
-cyl(.05,.12,.5,goldM,tw.x,tier+.1,tw.z); add(new THREE.OctahedronGeometry(.24),goldM,tw.x,tier+.5,tw.z); glow(0xffd27a,2.6,tw.x,tier+.5,tw.z,.55);
-const bulbPts = new THREE.BufferGeometry(); bulbPts.setAttribute('position',new THREE.Float32BufferAttribute(bulbs,3));
-const twinkle = new THREE.PointsMaterial({map:glowTex,color:0xffc35a,size:.55,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}); scene.add(new THREE.Points(bulbPts,twinkle));
-for(let i=0;i<6;i++){ const a = i/6*6.283+.3; lotus(tw.x+Math.cos(a)*1.65,.82,tw.z+Math.sin(a)*1.65,hues[i%2?0:3],.9); glow(0xffb060,1,tw.x+Math.cos(a)*1.65,.85,tw.z+Math.sin(a)*1.65,.35); }
+// ---------- good fortune lanterns (no tower: a pagoda of lamps reads as offering lamps) ----------
+card('lights',tw.x,tw.z,4.6,1100/1095); solids.push([tw.x,tw.z,1.9]);
+const shine = [[0,3.1,2.4],[-1.2,2.6,1.3],[1.2,2.6,1.3],[0,.9,1.8]].map(([x,y,n]) => glow(0xffc35a,n,tw.x+x*.7,y,tw.z+x*.7,.28));
 { const l = new THREE.PointLight(0xffb45a,9,9,1.6); l.position.set(tw.x,2.4,tw.z+1.8); scene.add(l); }
-fx.push(() => { twinkle.opacity = .75+Math.sin(now*4)*.25; return false; });
+fx.push(() => { shine.forEach((g,i) => g.material.opacity = .24+Math.sin(now*2+i*1.7)*.08); return false; });
 // ---------- meditation hall: its own room, far from the garden ----------
 const HX = 0, HZ = -32.2, hallSeats = [], hallStart = scene.children.length;
 { const wood = 0x8a4a36, red = 0x9c352e;
