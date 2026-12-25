@@ -635,12 +635,11 @@ byId('reply-wish').onclick=()=>{
 #animals button:nth-child(4n+2) span:first-child{background-position-x:33.333%}#animals button:nth-child(4n+3) span:first-child{background-position-x:66.667%}#animals button:nth-child(4n) span:first-child{background-position-x:100%}
 .zpic{width:150px;height:150px;margin:0 auto;background:url(zodiac.webp) 0 0/400% 300%}
 #animals button:nth-child(n+5) span:first-child{background-position-y:50%}#animals button:nth-child(n+9) span:first-child{background-position-y:100%}</style>
-<style>.embed header,.embed footer,.embed .shell~div,.embed #welcome,.embed .site-foot{display:none!important}</style>
+<style>.embed h1:focus,.embed h2:focus,.embed h3:focus{outline:0}.embed header,.embed footer,.embed .shell~div,.embed #welcome,.embed .site-foot{display:none!important}</style>
 <script>
 if (new URLSearchParams(location.search).has('embed')) {
  document.documentElement.classList.add('embed');
  document.querySelectorAll('a[href^="/"]').forEach(a => a.target = '_top');
- document.querySelectorAll('#animals button').forEach((b,i) => b.addEventListener('click', () => { try { localStorage.setItem('yuanbazi-yard-zodiac', i); } catch {} }));
  [...document.querySelectorAll('main ~ div')].forEach(d => d.hidden = true);
  document.querySelectorAll('[data-return],#back').forEach(b => b.onclick = () => parent.postMessage('yard-close', location.origin));
  const view = location.hash.match(/^#v=(\w+)/)?.[1];
