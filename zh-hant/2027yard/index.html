@@ -47,9 +47,11 @@ button,a.pill{font:inherit;color:inherit;border:1px solid #ffffff38;background:#
 #teabox #tea-close{grid-column:1/-1;background:transparent;color:#66302d;border-color:#66302d44}
 #say{position:fixed;left:50%;top:22%;transform:translateX(-50%);text-align:center;font:700 21px/1.7 "LXGW WenKai TC","Songti SC","Noto Serif SC",serif;text-shadow:0 2px 12px #000;pointer-events:none;opacity:0;transition:opacity .7s;width:min(92vw,520px)}
 #say.on{opacity:1}
-#sheet{position:fixed;inset:0;z-index:5;background:#f8f5ed;display:flex;flex-direction:column}
+#sheet{position:fixed;inset:0;z-index:6;background:#171233a8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
+#sheet .box{display:flex;flex-direction:column;width:min(460px,100%);height:min(780px,100%);background:#f8f5ed;border-radius:24px;overflow:hidden;box-shadow:0 18px 50px #0007}
 #sheet iframe{flex:1;border:0;width:100%}
-#sheet button{align-self:flex-end;margin:calc(10px + env(safe-area-inset-top)) 12px 8px;background:#813d38;color:#fff}
+#sheet button{align-self:flex-end;margin:10px 12px 4px;padding:8px 14px;min-height:40px;background:#813d38;color:#fff}
+@media (max-width:600px){#sheet{padding:0;align-items:flex-end} #sheet .box{height:88%;border-radius:24px 24px 0 0}}
 #fallback{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);text-align:center;color:#66302d}
 #fallback{z-index:30;width:min(280px,80vw)}
 body:has(#fallback){overflow:hidden}
@@ -67,7 +69,6 @@ body:has(#fallback){overflow:hidden}
 #card p{font:700 25px/1.7 "Songti SC","Noto Serif SC",serif;margin:0 0 22px}
 #card a.pill,#card button{background:#813d38;margin:4px;color:#fff}
 #map:not([hidden]){display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;width:max-content}
-#sheet.peek{top:auto;height:70%;border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 -8px 30px #0005}
 </style>
 <div id="top"><a class="pill" href="/">‹ 官網</a><button type="button" class="pill" id="snap">📷 拍照</button><a class="pill" id="lang" href="../../2027yard/">简</a><button id="night" type="button" aria-label="日夜">🌙</button><button id="mute" type="button">🔊</button></div>
 <div id="say" aria-live="polite"></div>
@@ -76,7 +77,7 @@ body:has(#fallback){overflow:hidden}
 <button id="act" type="button" hidden></button>
 <div id="map" hidden><button type="button" data-go="-2.2,5.9">長椅拍照</button><button type="button" data-go="0,-9.5">飛星亭</button><button type="button" data-go="-8.6,-7">八字亭</button><button type="button" data-go="8.8,-7">鐘鼓亭</button><button type="button" data-go="-5.6,-1">許願樹</button><button type="button" data-go="4,2">錦鯉池</button><button type="button" data-go="-8,8">生肖花園</button><button type="button" data-go="8,9">種子園</button><button type="button" data-go="4,11.8">投壺</button><button type="button" data-go="-10,-3.6">天燈臺</button><button type="button" data-go="-6.2,3.2">許願牌</button><button type="button" data-go="-4.8,16.6">茶座</button><button type="button" data-go="0,9">月門</button></div>
 <div id="bar"><button id="where" type="button">🗺 去哪裡</button><button id="hands" type="button">🙏 合十</button><button id="bow" type="button">🙇 鞠躬</button><button id="sit" type="button">🧘 靜坐</button></div>
-<div id="sheet" hidden><button type="button" id="shut">✕ 回小院</button><iframe title="小院功能"></iframe></div>
+<div id="sheet" hidden><div class="box"><button type="button" id="shut">✕ 回小院</button><iframe title="小院功能"></iframe></div></div>
 <div id="fallback"><i></i>往小院走去…<b></b></div>
 <script>{ const n = Math.random()*12|0; document.querySelector('#fallback i').style.backgroundPosition = (n%4)*100/3+'% '+(n/4|0)*50+'%'; }</script>
 <script type="module">
@@ -474,9 +475,10 @@ $('mute').onclick = () => { muted = !muted; if(master) master.gain.value = muted
 let begun = false;
 addEventListener('pointerdown',() => { if(!begun){ begun = true; startSound(); if(muted) master.gain.value = 0; } },{capture:true});
 const sheet = $('sheet'), frame = sheet.querySelector('iframe');
-function open(view){ $('map').hidden = true; sheet.classList.toggle('peek',view.startsWith('#z=')); frame.src = 'tools.html?embed' + (view.startsWith('#') ? view : '#v='+view); sheet.hidden = false; }
+function open(view){ $('map').hidden = true; frame.src = 'tools.html?embed' + (view.startsWith('#') ? view : '#v='+view); sheet.hidden = false; }
 const shut = () => { sheet.hidden = true; frame.src = 'about:blank'; };
 $('shut').onclick = shut;
+sheet.addEventListener('click',e => { if(e.target===sheet) shut(); }); // tap outside the card
 addEventListener('message',e => { if(e.origin===location.origin && e.data==='yard-close') shut(); });
 if(location.hash.startsWith('#card=')) open(location.hash); // a blessing somebody sent
 // keep the little animal up until the pictures are in, never longer than 8 s
