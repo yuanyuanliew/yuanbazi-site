@@ -52,7 +52,7 @@ button,a.pill{font:inherit;color:inherit;border:1px solid #ffffff38;background:#
 #map:not([hidden]){display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;width:max-content}
 #sheet.peek{top:auto;height:70%;border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 -8px 30px #0005}
 </style>
-<div id="top"><a class="pill" href="/">‹ 官网</a><a class="pill" id="lang" href="../zh-hant/2027yard/">繁</a><button id="mute" type="button">🔊</button></div>
+<div id="top"><a class="pill" href="/">‹ 官网</a><button type="button" class="pill" id="snap">📷 拍照</button><a class="pill" id="lang" href="../zh-hant/2027yard/">繁</a><button id="mute" type="button">🔊</button></div>
 <div id="say" aria-live="polite"></div>
 <button id="act" type="button" hidden></button>
 <div id="map" hidden><button type="button" data-go="0,-9.5">飞星亭</button><button type="button" data-go="-8.6,-7">八字亭</button><button type="button" data-go="8.8,-7">钟鼓亭</button><button type="button" data-go="-5.6,-1">许愿树</button><button type="button" data-go="4,2">锦鲤池</button><button type="button" data-go="-8,8">生肖花园</button><button type="button" data-go="8,9">种子园</button><button type="button" data-go="4,11.8">投壶</button><button type="button" data-go="-10,-3.6">天灯台</button><button type="button" data-go="-6.2,3.2">许愿牌</button><button type="button" data-go="-4.8,16.6">茶座</button><button type="button" data-go="0,9">月门</button></div>
@@ -88,13 +88,14 @@ const glowTex = canvasTex(128,(g,s) => { const r = g.createRadialGradient(64,64,
 function glow(color,size,x,y,z,opacity=.8){ const s = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color,opacity,blending:THREE.AdditiveBlending,depthWrite:false})); s.position.set(x,y,z); s.scale.setScalar(size); scene.add(s); return s; }
 // name boards: the painted plaque, lettered in WenKai, redrawn once picture and font arrive
 const plaqueImg = new Image(), plaqueDraws = []; plaqueImg.onload = () => plaqueDraws.forEach(d => d()); plaqueImg.src = 'plaque.webp';
-function words(text,x,y,z,w,color='#ffe9b0'){
+const signs = [];
+function words(text,x,y,z,w,color='#ffe9b0',name=text){
  const c = document.createElement('canvas'); c.width = 1024; c.height = 285; const g = c.getContext('2d'), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
  const draw = () => { g.clearRect(0,0,c.width,c.height); if(plaqueImg.complete && plaqueImg.naturalWidth) g.drawImage(plaqueImg,0,0,c.width,c.height);
   g.font = '700 142px "LXGW WenKai TC","Kaiti SC",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#4a130d'; g.shadowOffsetY = 7; g.shadowBlur = 4; g.fillStyle = color; g.fillText(text,512,c.height/2+4,720); g.shadowColor = 'transparent';
   t.needsUpdate = true; };
  plaqueDraws.push(draw); draw(); document.fonts?.load('700 100px "LXGW WenKai TC"',text).then(draw,() => {});
- return add(new THREE.PlaneGeometry(w*1.08,w*1.08*c.height/1024),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.3}),x,y,z); }
+ const board = add(new THREE.PlaneGeometry(w*1.08,w*1.08*c.height/1024),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.3}),x,y,z); board.userData.key = name; signs.push(board); return board; }
 const solids = []; // [x,z,radius] the walker cannot enter
 
 // ---------- ground, path, walls ----------
@@ -120,7 +121,14 @@ solids.push([-2.9,13,.8],[2.9,13,.8]);
 
 // ---------- lanterns ----------
 const lanterns = [];
-function lantern(x,y,z,s=1){ const g = new THREE.Group(); g.position.set(x,y,z); scene.add(g); const body = add(new THREE.SphereGeometry(.28*s,12,10),new THREE.MeshBasicMaterial({color:0xffa968}),0,0,0,g); body.scale.y = .85; cyl(.13*s,.13*s,.08,0xd8a860,0,.25*s,0,g); cyl(.13*s,.13*s,.08,0xd8a860,0,-.25*s,0,g); cyl(.015,.015,.28,0xd8a860,0,-.42*s,0,g); const halo = glow(0xffa860,1.5*s,x,y,z,.3); lanterns.push({g,halo,p:rand(0,6)}); }
+// ---------- lotus lanterns ----------
+const petalGeo = new THREE.SphereGeometry(1,8,6);
+function lotus(x,y,z,color,s=1){ const g = new THREE.Group(); g.position.set(x,y,z); g.scale.setScalar(s); scene.add(g);
+ const m = new THREE.MeshBasicMaterial({color}), inner = new THREE.MeshBasicMaterial({color:0xfff0c8});
+ for(const [n,out,tilt,h,mt] of [[8,.2,.62,0,m],[6,.11,.3,.07,m],[5,.04,.14,.1,inner]]) for(let i=0;i<n;i++){ const a = i/n*6.283+h*9, p = new THREE.Mesh(petalGeo,mt); p.position.set(Math.cos(a)*out,h,Math.sin(a)*out); p.scale.set(.05,.22,.11); p.rotation.set(0,-a,-tilt,'YXZ'); g.add(p); }
+ return g; }
+const hues = [0xffb29c,0xffd3a1,0xffc0cb,0xffe39a,0xd9e8a0];
+function lantern(x,y,z,s=1){ const g = lotus(x,y-.12,z,hues[lanterns.length%5],1.25*s/.68); cyl(.008,.008,.24,0x5a332d,x,y+.16,z); lanterns.push({g,halo:glow(0xffc27a,1.5*s,x,y,z,.3),p:rand(0,6)}); }
 for(const z of [9,3,-5]){ cyl(.09,.11,4.6,0x4b2b28,-3.4,2.3,z); cyl(.09,.11,4.6,0x4b2b28,3.4,2.3,z); solids.push([-3.4,z,.25],[3.4,z,.25]); for(let i=0;i<7;i++){ const t = (i+.5)/7; lantern(-3.4+t*6.8,4.5-Math.sin(t*Math.PI)*.45,z,.68); } }
 function stoneLamp(x,z){ cyl(.25,.32,.5,0xd9b48f,x,.25,z); box(.42,.42,.42,new THREE.MeshBasicMaterial({color:0xffcf85}),x,.72,z); const r = cyl(.05,.48,.3,0xbd5a48,x,1.06,z,scene,4); r.rotation.y = Math.PI/4; glow(0xffc070,1.8,x,.75,z,.35); solids.push([x,z,.4]); }
 for(const [x,z] of [[-3.4,15],[3.4,15],[-1.9,11],[1.9,7],[-1.9,1],[1.9,-3],[-1.9,-8],[1.9,-8]]) stoneLamp(x,z);
@@ -155,6 +163,11 @@ const fish = new THREE.Group(); fish.position.set(10,1.3,-10.2); scene.add(fish)
 ball(.42,0xa9673a,0,0,0,fish,2).scale.set(1.15,.85,.95); box(.75,.07,.1,0x3d2112,0,-.08,.38,fish);
 solids.push([8,-10.3,.6],[10,-10.2,.7]);
 
+// strings down both sides of the stone path, hung above head height
+for(const side of [-1,1]) for(let z=13;z>-9;z-=5.5){ cyl(.06,.08,3.7,0x5a332d,side*4.6,1.85,z); solids.push([side*4.6,z,.2]);
+ if(z-5.5<=-9) continue;
+ for(let i=0;i<6;i++){ const t = (i+.5)/6, x = side*4.6, y = 3.75-Math.sin(t*Math.PI)*.5, lz = z-t*5.5, g = lotus(x,y-.3,lz,hues[(i+(side>0?2:0))%5]);
+  cyl(.008,.008,.3,0x5a332d,x,y-.08,lz); lanterns.push({g,p:i+z,halo:glow(0xffc27a,1.15,x,y-.28,lz,.3)}); } }
 // ---------- koi pond ----------
 const pond = {x:8,z:2,r:3.4};
 const water = add(new THREE.CircleGeometry(pond.r,40),new THREE.MeshStandardMaterial({color:0x5f9b92,metalness:.2,roughness:.25,emissive:0x1d4a46}),pond.x,.05,pond.z); water.rotation.x = -Math.PI/2;
@@ -162,6 +175,9 @@ for(let a=0;a<6.28;a+=.28){ ball(rand(.28,.45),0xdcc3ae,pond.x+Math.cos(a)*pond.
 const koi = [...Array(7)].map((_,i) => { const g = new THREE.Group(); scene.add(g); const c = [0xff7b3a,0xffffff,0xe8483a][i%3]; ball(.16,c,0,0,0,g).scale.set(.7,.4,2); const t = add(new THREE.ConeGeometry(.14,.3,4),c,0,0,-.42,g); t.rotation.x = Math.PI/2; t.scale.z = .25; return {g,r:rand(.7,2.7),a:rand(0,6),v:rand(.25,.6)*(i%2?1:-1)}; });
 for(let i=0;i<6;i++){ const p = add(new THREE.CircleGeometry(rand(.2,.34),12,0,5.6),0x4f8a5a,pond.x+rand(-2,2),.09,pond.z+rand(-2,2)); p.rotation.x = -Math.PI/2; }
 solids.push([pond.x,pond.z,pond.r+.2]);
+// water lamps drifting on the koi pond
+const lamps = [...Array(7)].map((_,i) => { const a = i/7*6.283, d = 1.1+(i%3)*.6, x = pond.x+Math.cos(a)*d, z = pond.z+Math.sin(a)*d, g = lotus(x,.17,z,hues[i%3],.85); return {g,p:i*2,halo:glow(0xffcf8a,1,x,.35,z,.3)}; });
+lanterns.push(...lamps);
 
 
 // ---------- wish tree, trees, mountains, sky ----------
@@ -299,27 +315,35 @@ el.onpointerup = el.onpointercancel = e => { pointers.delete(e.pointerId); pinch
  if(me.visible && ray.intersectObject(myTag).length) return rename();
  if(tapThing()) return;
  const hit = ray.ray.intersectPlane(floor,new THREE.Vector3()); if(!hit) return;
- pending = null; route = []; $('map').hidden = true; target = hit; marker.position.set(hit.x,.1,hit.z); marker.material.opacity = 1; setPose(null); };
+ route = []; $('map').hidden = true; target = hit; marker.position.set(hit.x,.1,hit.z); marker.material.opacity = 1; setPose(null); };
 const zoom = d => { dist = THREE.MathUtils.clamp(dist+d,.05,10); }; // all the way in = first person
 el.onwheel = e => { e.preventDefault(); zoom(e.deltaY*.008); };
 const keys = new Set();
-let route = [], pending = null;
+let route = [];
 // tap an animal or an object and it happens: no menu in between
 const pickAnimal = i => { const f = figs[i], y = f.position.y; let t = 0; strikeChime();
  fx.push(dt => { t += dt*3; f.position.y = y+Math.sin(Math.min(1,t)*Math.PI)*.45; if(t<1) return false; f.position.y = y; return true; });
  try{ localStorage.setItem('yuanbazi-yard-zodiac',i); }catch{}
  setTimeout(() => open('#z='+i),350); };
+// where to stand for each thing, in the order of the spots list: 钟 木鱼 鱼 树 飞星 八字 生肖 种子 壶 灯 牌 茶
+const stand = [[7.9,-7.8],[10.2,-7.8],[4.2,2],[-7,-1],[0,-10.2],[-9,-7.8],[-9,10.6],[7.3,8.5],[5,12.2],[-9.6,-3.4],[-6.5,3.2],[-4.6,16.4]];
+function arrive(i){ me.position.set(stand[i][0],0,stand[i][1]); yaw = 0; target = null; route = []; $('map').hidden = true; setPose(null); spots[i].go(); }
+// name boards are doors too
+const boards = {'飞星亭':4,'八字亭':5,'钟鼓亭':0,'许愿树':3,'生肖花园':6,'种子园':7,'投壶':8,'天灯台':9,'许愿牌':10,'茶座':11}, boardMeshes = [];
 function tapThing(){
+ boardMeshes.length = 0; boardMeshes.push(...signs.filter(m => m.userData.key in boards));
  let best = null, far = 1e9;
- const test = (p,size,go) => { const d = ray.ray.distanceToPoint(p), along = p.distanceTo(ray.ray.origin); if(d<size && along<far && along<22){ best = go; far = along; } };
+ const test = (p,size,go) => { const d = ray.ray.distanceToPoint(p), along = p.distanceTo(ray.ray.origin); if(d<size && along<far){ best = go; far = along; } };
  figs.forEach((f,i) => test(f.position.clone().setY(f.position.y+.4),.42,() => pickAnimal(i)));
- for(const s of spots) if(s.hit) test(new THREE.Vector3(...s.hit.slice(0,3)),s.hit[3],() => {
-  if(Math.hypot(me.position.x-s.x,me.position.z-s.z)<s.r) return s.go();
-  pending = s; route = []; target = new THREE.Vector3(s.x,0,s.z); marker.position.set(s.x,.1,s.z); marker.material.opacity = 1; });
+ spots.forEach((s,i) => { if(s.hit) test(new THREE.Vector3(...s.hit.slice(0,3)),s.hit[3],() => arrive(i)); });
+ const board = ray.intersectObjects(boardMeshes)[0];
+ if(board && board.distance<far+1) best = () => arrive(boards[board.object.userData.key]);
  if(!best) return false;
  $('map').hidden = true; setPose(null); best(); return true; }
 $('where').onclick = () => $('map').hidden = !$('map').hidden;
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
+ const spot = {'0,-9.5':4,'-8.6,-7':5,'8.8,-7':0,'-5.6,-1':3,'4,2':2,'-8,8':6,'8,9':7,'4,11.8':8,'-10,-3.6':9,'-6.2,3.2':10,'-4.8,16.6':11}[b.dataset.go];
+ if(spot!==undefined) return arrive(spot);
  const [x,z] = b.dataset.go.split(',').map(Number), at = me.position;
  // walk back to the centre path first, so walls and lamps are never in the way
  route = [[0,at.z],[0,z],[x,z]].map(([a,c]) => new THREE.Vector3(a,0,c));
@@ -389,7 +413,7 @@ const spots = [
  {x:0,z:-12,r:3.6,label:'看 2027 流年飞星',hit:[0,2,-13.6,1.5],go(){ open('stars'); }},
  {x:-9,z:-9,r:3.4,label:'排我的八字',hit:[-9,1.4,-10.5,1.4],go(){ window.open('https://app.yuanbazi.com/bazi?lang=hans','_blank','noopener'); }},
  {x:-9,z:8,r:3.4,label:'翻生肖流年卡',go(){ let z; try{ z = localStorage.getItem('yuanbazi-yard-zodiac'); }catch{} z ? pickAnimal(+z) : say('点一下你生肖的小动物。',4000); }},
- {x:9,z:9,r:3.4,label:'种下一件小事',go(){ open('seeds'); }},
+ {x:9,z:9,r:3.4,label:'种下一件小事',hit:[9,.6,9,1.6],go(){ open('seeds'); }},
  {x:jar.x,z:jar.z,r:2.8,label:'投一支箭',hit:[5,.6,10.4,.7],go(){ pitchArrow(); }},
  {x:launch.x,z:launch.z,r:2.6,label:'放一盏天灯',hit:[-11,.4,-4.5,1],go(){ skyLantern(); }},
  {x:rack.x,z:rack.z,r:2.6,label:'挂一块许愿牌',hit:[-6.5,1.4,1.6,1.3],go(){ hangWish(); }},
@@ -413,6 +437,16 @@ addEventListener('message',e => { if(e.origin===location.origin && e.data==='yar
 if(location.hash.startsWith('#card=')) open(location.hash); // a blessing somebody sent
 $('fallback').remove();
 say('点地面走路，拖动看四周。',6000);
+// ---------- save a photo ----------
+$('snap').onclick = () => {
+ me.rotation.y = Math.atan2(camera.position.x-me.position.x,camera.position.z-me.position.z); hero.face(true);
+ renderer.render(scene,camera); // draw again so the picture can be read in the same moment
+ const src = renderer.domElement, c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d'); g.drawImage(src,0,0);
+ const k = Math.min(c.width,c.height)/400; g.font = `700 ${16*k}px "LXGW WenKai TC","Songti SC",serif`; g.textAlign = 'center'; g.shadowColor = '#000a'; g.shadowBlur = 6*k; g.fillStyle = '#fff8ea'; g.fillText('元元的小院 · yuanbazi.com/2027yard',c.width/2,c.height-22*k);
+ const file = new File([Uint8Array.from(atob(c.toDataURL('image/jpeg',.92).split(',')[1]),x => x.charCodeAt(0))],'yuanbazi-yard.jpg',{type:'image/jpeg'});
+ const save = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); say('照片存好了。'); };
+ if(matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files:[file]})) navigator.share({files:[file]}).catch(e => { if(e.name!=='AbortError') save(); }); else save();
+};
 // ---------- loop ----------
 const sight = new THREE.Raycaster(), fx = [], clock = new THREE.Clock(), dummy = new THREE.Object3D(), look = new THREE.Vector3(), eye = new THREE.Vector3();
 let step = 0;
@@ -456,7 +490,6 @@ renderer.setAnimationLoop(() => {
  marker.material.opacity = Math.max(0,marker.material.opacity-dt*(target?0:2)); marker.scale.setScalar(1+Math.sin(now*6)*.08);
 
  const gap = p => Math.hypot(me.position.x-p.x,me.position.z-p.z);
- if(pending && !target){ const s = pending; pending = null; if(Math.hypot(me.position.x-s.x,me.position.z-s.z)<s.r) s.go(); }
  near = spots.filter(p => gap(p)<p.r).sort((a,b) => gap(a)-gap(b))[0] || null;
  $('act').hidden = !near || !sheet.hidden || !$('map').hidden; if(near) $('act').textContent = near.label;
  if(waterGain) waterGain.gain.value = .25*Math.max(0,1-Math.hypot(me.position.x-pond.x,me.position.z-pond.z)/10);
@@ -484,7 +517,7 @@ renderer.setAnimationLoop(() => {
  if(first) camera.lookAt(camera.position.x-Math.sin(yaw)*Math.cos(pitch),camera.position.y-Math.sin(pitch),camera.position.z-Math.cos(yaw)*Math.cos(pitch)); else camera.lookAt(look);
 
  // life
- for(const l of lanterns){ l.g.rotation.z = Math.sin(now*1.3+l.p)*.08; l.halo.material.opacity = .3+Math.sin(now*3+l.p)*.06; }
+ for(const l of lanterns){ l.g.visible = l.halo.visible = camera.position.distanceToSquared(l.g.position)>12; l.g.rotation.z = Math.sin(now*1.3+l.p)*.08; l.halo.material.opacity = .3+Math.sin(now*3+l.p)*.06; }
  bell.rotation.z = Math.sin((now-swingAt)*5)*.3*Math.exp(-(now-swingAt)*.8);
  fish.scale.setScalar(1+Math.max(0,.25-(now-fishAt))*.8);
  for(const k of koi){ k.a += k.v*dt*(now<feed?2:1); k.r += (((now<feed)?.6:1.9)-k.r)*dt*.3*(now<feed?3:.2); k.g.position.set(pond.x+Math.cos(k.a)*k.r,.14,pond.z+Math.sin(k.a)*k.r); k.g.rotation.y = -k.a+(k.v>0?0:Math.PI)+Math.sin(now*6+k.r)*.12; }
