@@ -141,9 +141,9 @@ const plaqueImg = new Image(), plaqueDraws = []; plaqueImg.onload = () => plaque
 const signs = [];
 // build it, then take it straight out again: scenery and the space it blocked
 const mark = () => { const n = scene.children.length, m = solids.length; return () => { scene.remove(...scene.children.slice(n)); solids.length = m; }; };
-function words(text,x,y,z,w,color='#ffe9b0',name=text){
+function words(text,x,y,z,w,color='#ffe9b0',name=text,plain=false){
  const c = document.createElement('canvas'); c.width = 1024; c.height = 285; const g = c.getContext('2d'), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
- const draw = () => { g.clearRect(0,0,c.width,c.height); if(plaqueImg.complete && plaqueImg.naturalWidth) g.drawImage(plaqueImg,0,0,c.width,c.height);
+ const draw = () => { g.clearRect(0,0,c.width,c.height); if(!plain && plaqueImg.complete && plaqueImg.naturalWidth) g.drawImage(plaqueImg,0,0,c.width,c.height);
   g.font = '700 142px "LXGW WenKai TC","Kaiti SC",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#4a130d'; g.shadowOffsetY = 7; g.shadowBlur = 4; g.fillStyle = color; g.fillText(text,512,c.height/2+4,720); g.shadowColor = 'transparent';
   t.needsUpdate = true; };
  plaqueDraws.push(draw); draw(); document.fonts?.load('700 100px "LXGW WenKai TC"',text).then(draw,() => {});
@@ -152,18 +152,19 @@ const solids = []; // [x,z,radius] the walker cannot enter
 const picture = (file,opts) => { const t = new THREE.TextureLoader().load(file); t.colorSpace = THREE.SRGBColorSpace; return Object.assign(t,opts); };
 // painted pieces: flat pictures; the standing ones turn to face whoever is looking
 const cards = [];
-const painted = file => new THREE.MeshBasicMaterial({map:picture(file+'.webp'),transparent:true,alphaTest:.45,color:0xf4e9e4,side:THREE.DoubleSide});
-function card(file,x,z,h,ratio){ const m = add(new THREE.PlaneGeometry(h*ratio,h),painted(file),x,h/2-.03,z); cards.push(m); return m; }
+const blockers = []; // things the camera must not look through
+const paintedMats = {}, painted = file => paintedMats[file] ||= new THREE.MeshBasicMaterial({map:picture(file+'.webp'),transparent:true,alphaTest:.45,color:0xf4e9e4,side:THREE.DoubleSide});
+function card(file,x,z,h,ratio){ const m = add(new THREE.PlaneGeometry(h*ratio,h),painted(file),x,h/2-.03,z); cards.push(m); if(h>=4) blockers.push(m); return m; }
 function lying(file,w,h,x,y,z,p){ const g = new THREE.PlaneGeometry(w,h); g.rotateX(-Math.PI/2); g.rotateY(Math.PI); return add(g,painted(file),x,y,z,p); }
 
+function sign(text,x,z,w=1.6){ const h = w*1.5, post = card('signpost',x,z,h,610/700), board = words(text,x,0,z,w*.82,'#ffe9b0',text,true); post.add(board); board.position.set(0,h*(.5-.285),.02); solids.push([x,z,.2]); }
 // ---------- ground, path, walls ----------
 const groundTex = new THREE.TextureLoader().load('grass.webp'); groundTex.colorSpace = THREE.SRGBColorSpace;
 groundTex.wrapS = groundTex.wrapT = THREE.MirroredRepeatWrapping; groundTex.repeat.set(22,22);
 const ground = add(new THREE.CircleGeometry(90,48),new THREE.MeshStandardMaterial({map:groundTex,roughness:1})); ground.rotation.x = -Math.PI/2;
-function stone(x,z,r){ cyl(r*.85,r*.85,.05,[0xf1ddc4,0xead3ba,0xf5e4ce][Math.random()*3|0],x,.02,z,scene,28); }
+function stone(x,z,r){ const i = Math.random()*3|0, m = lying('step'+i,r*2.1,r*2.1*[208,213,202][i]/300,x,.03+Math.random()*.008,z); m.rotation.y = rand(-.5,.5); }
 for(let z=17;z>-13;z-=.95){ stone(rand(-.25,.25)-.55,z,rand(.45,.6)); stone(rand(-.25,.25)+.55,z-.45,rand(.45,.6)); }
 for(let i=1;i<9;i++){ stone(-i*.95,-1+rand(-.2,.2),.45); stone(i*.95,2+rand(-.2,.2),.45); }
-const blockers = []; // things the camera must not look through
 function wall(x,z,len,turn){ const g = new THREE.Group(); blockers.push(g); g.position.set(x,0,z); g.rotation.y = turn; scene.add(g); box(len,2.2,.5,0xf6dfbe,0,1.1,0,g); box(len+.2,.3,.9,0xbd5a48,0,2.35,0,g); box(len,.5,.56,0xd8a085,0,.25,0,g); }
 wall(-9.85,13,10.5,0); wall(9.85,13,10.5,0); wall(-8.9,-17,12.2,0); wall(8.9,-17,12.2,0); wall(-15,-2,30,Math.PI/2); wall(15,-2,30,Math.PI/2);
 // moon gate: one painted gate; only the round opening is see-through
@@ -209,9 +210,10 @@ function lotus(x,y,z,color,s=1){ const g = new THREE.Group(); g.position.set(x,y
 // the cord a string of lanterns hangs from
 function cord(points){ add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p))),24,.014,5),0x3c211d); }
 const hues = [0xff9a86,0xffbf82,0xff9fb8,0xffd47a,0xcfe8b8];
-function lantern(x,y,z,s=1){ const g = lotus(x,y-.12,z,hues[lanterns.length%5],1.25*s/.68); cyl(.008,.008,.24,0x5a332d,x,y+.16,z); lanterns.push({g,halo:glow(0xffc27a,1.5*s,x,y,z,.3),p:rand(0,6)}); }
+/* painted lotus lantern hung by its ring from the cord */
+function lantern(x,y,z){ const n = lanterns.length%3, h = 1.25, g = card('hang'+n,x,z,h,[0.458, 0.452, 0.454][n]), top = y+.2; g.position.y = top-h/2; lanterns.push({g,halo:glow(0xffc27a,.55,x,top-h*.3,z,.3),p:rand(0,6)}); }
 for(const z of [9,3,-5]){ cord([...Array(9)].map((_,i) => [-3.4+i/8*6.8,4.72-Math.sin(i/8*Math.PI)*.45,z])); blockers.push(cyl(.09,.11,4.6,0x4b2b28,-3.4,2.3,z)); blockers.push(cyl(.09,.11,4.6,0x4b2b28,3.4,2.3,z)); solids.push([-3.4,z,.25],[3.4,z,.25]); for(let i=0;i<7;i++){ const t = (i+.5)/7; lantern(-3.4+t*6.8,4.5-Math.sin(t*Math.PI)*.45,z,.68); } }
-function stoneLamp(x,z){ cyl(.25,.32,.5,0xd9b48f,x,.25,z); box(.42,.42,.42,new THREE.MeshBasicMaterial({color:0xffcf85}),x,.72,z); const r = cyl(.05,.48,.3,0xbd5a48,x,1.06,z,scene,4); r.rotation.y = Math.PI/4; glow(0xffc070,1.8,x,.75,z,.35); solids.push([x,z,.4]); }
+function stoneLamp(x,z){ card('stonelamp',x,z,1.35,422/500); glow(0xffc070,1.6,x,.85,z,.28); solids.push([x,z,.4]); }
 for(const [x,z] of [[-3.4,15],[3.4,15],[-1.9,11],[1.9,7],[-1.9,1],[1.9,-3],[-1.9,-8],[1.9,-8]]) stoneLamp(x,z);
 const warm = (x,y,z,i) => { const l = new THREE.PointLight(0xffb474,i*.35,14,1.6); l.position.set(x,y,z); scene.add(l); };
 warm(0,3,15,22); warm(0,3,9,22); warm(0,3,-4,22); warm(0,3.4,-12,30); warm(-8,3,-1,18);
@@ -259,14 +261,14 @@ for(const [dx,dz,n,h,ratio] of [[-1.7,-1.1,0,.8,420/361],[1.6,-1.4,1,.75,420/378
 const petalColor = [0xffc4cc,0xf9a3ac,0xffdfdc];
 function tree(x,z,s){ card('tree',x,z,4.6*s,799/800); solids.push([x,z,.55*s]); }
 card('wishtree',-8.5,-1,6,1100/1066); solids.push([-8.5,-1,1.3]); tree(13,-13.5,1.1,true); tree(-13,4,1,true); tree(13,6,.9,false); tree(-11,-10,1.1,false); tree(12,-3,.8,false);
-cyl(.07,.07,1,0x8a5a40,-7,.5,1.48); words('許願樹',-7,1.15,1.6,1.3);
+sign('許願樹',-7,1.5,1.3);
 function plant(x,z,i){ card('pot'+i%4,x,z,1.15,[244,241,261,232][i%4]/360); }
 for(const [i,[x,z]] of [[-3.3,12],[3.3,12],[-4.4,13.8],[4.4,13.8],[-6,13.9],[6,13.9],[-4.6,-12],[4.6,-12],[-5.4,-15],[5.4,-15],[-13,2],[-13,-4],[13,5],[13,-1],[-4,-4.5],[4.8,-3]].entries()){ plant(x,z,i); solids.push([x,z,.4]); }
 const zodiacImg = new THREE.TextureLoader().load('zodiac.webp',() => zodiacCells.forEach(t => t.needsUpdate = true)), zodiacCells = [];
 const figs = [];
 function zodiacCell(i){ const t = zodiacImg.clone(); t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(.25,1/3); t.offset.set((i%4)*.25,1-(Math.floor(i/4)+1)/3); zodiacCells.push(t); return t; }
 // zodiac garden: twelve ceramic figurines in a ring
-words('生肖花園',-9,2.1,6,2.1); cyl(.08,.08,2,0x8a5a40,-9,1,5.86);
+sign('生肖花園',-9,6,1.7);
 [...'鼠牛虎兔龍蛇馬羊猴雞狗豬'].forEach((c,i) => { const a = i/12*6.28, x = -9+Math.cos(a)*1.7, z = 8+Math.sin(a)*1.7;
  cyl(.3,.36,.34,0xf1ddc4,x,.17,z,scene,24);
  const fig = figs[i] = new THREE.Sprite(new THREE.SpriteMaterial({map:zodiacCell(i),alphaTest:.3})); fig.center.set(.5,0); fig.position.set(x,.33,z); fig.scale.setScalar(.82); scene.add(fig);
@@ -448,7 +450,6 @@ let sayTimer;
 function say(text,ms=3200){ const s = $('say'); s.textContent = text; s.classList.add('on'); clearTimeout(sayTimer); sayTimer = setTimeout(() => s.classList.remove('on'),ms); }
 let swingAt = -9, fishAt = -9, now = 0, feed = 0;
 // ---------- little things to do on the open ground ----------
-const sign = (text,x,z,w=1.6) => { cyl(.07,.07,1.9,0x8a5a40,x,.95,z-.1); words(text,x,2,z,w); };
 // pitch-pot: throw an arrow into the jar
 const tw = {x:7.4,z:-3.8};
 const dropPot = mark(); // taken out, 25/12: fewer places
@@ -463,22 +464,19 @@ function pitchArrow(){ if(flying) return; flying = true; const hitIt = Math.rand
 dropPot();
 // sky lanterns
 const launch = {x:-11,z:-4.5};
-cyl(.9,1,.2,0xf1ddc4,launch.x,.1,launch.z,scene,24); sign('天燈臺',launch.x-1.2,launch.z-.4,1.5);
-// paper shell: round shoulders, narrowing to an open mouth; lit from the flame below
-const skyGeo = new THREE.LatheGeometry([[.27,-.5],[.36,-.3],[.45,-.02],[.49,.22],[.45,.4],[.3,.52],[0,.56]].map(([a,b]) => new THREE.Vector2(a,b)),32);
-const paper = word => { const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d');
- const warm = g.createLinearGradient(0,512,0,0); for(const [at,col] of [[0,'#fff3c4'],[.25,'#ffc56a'],[.65,'#f2813f'],[1,'#c84a34']]) warm.addColorStop(at,col); g.fillStyle = warm; g.fillRect(0,0,1024,512);
- for(let i=0;i<5000;i++){ g.fillStyle = Math.random()<.5?'#ffffff14':'#7a1f1014'; g.fillRect(Math.random()*1024,Math.random()*512,1+Math.random()*3,1+Math.random()*7); } // rice paper grain
- for(let x=0;x<1024;x+=128){ g.fillStyle = '#8a2a1c55'; g.fillRect(x,0,3,512); g.fillStyle = '#ffe9b03a'; g.fillRect(x+4,0,5,512); }
- g.fillStyle = '#8e1f16'; g.font = '700 150px "LXGW WenKai TC","Kaiti SC",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; for(const x of [192,704]) g.fillText(word,x,270);
- const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide,transparent:true,fog:false}); };
+card('skybase',launch.x-1.3,launch.z+1,1.4,700/556); solids.push([launch.x-1.3,launch.z+1,.6]); sign('天燈臺',launch.x-1.2,launch.z-.4,1.5);
+// painted sky lanterns, one blessing word on each
+const skyMats = [0,1].map(i => new THREE.MeshBasicMaterial({map:picture('sky'+i+'.webp'),transparent:true,alphaTest:.02,depthWrite:false,side:THREE.DoubleSide,fog:false}));
+function lettered(word){ const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.font = '700 170px "LXGW WenKai TC","Kaiti SC",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 8; g.strokeStyle = '#ffe9b0'; g.strokeText(word,128,136); g.fillStyle = '#8e1f16'; g.fillText(word,128,136);
+ const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,fog:false}); }
+let skyCount = 0;
 function floatOne(word,x,y,z,size,wait,rise){ const g = new THREE.Group(); g.position.set(x,y,z); g.scale.setScalar(size); g.visible = false; scene.add(g);
- const skin = paper(word); add(skyGeo,skin,0,0,0,g); const rim = add(new THREE.TorusGeometry(.27,.014,8,32),0x8a5a30,0,-.5,0,g); rim.rotation.x = Math.PI/2;
- const halo = glow(0xff9a4a,2.6,0,-.05,0,.4), flame = glow(0xfff0b0,.55,0,-.46,0,1); g.add(halo,flame);
+ const n = skyCount++%2, skin = skyMats[n].clone(), ink = lettered(word); add(new THREE.PlaneGeometry(1.3*[.86,.852][n],1.3),skin,0,0,0,g); add(new THREE.PlaneGeometry(.46,.46),ink,0,.08,.02,g);
+ const halo = glow(0xff9a4a,2.4,0,-.05,-.05,.35), flame = glow(0xfff0b0,.45,0,-.45,.03,.8); g.add(halo,flame);
  let t = -wait; fx.push(dt => { t += dt; if(t<0) return false; g.visible = true;
-  g.position.y += dt*rise*(.6+Math.min(t,12)*.07); g.position.x += Math.sin(t*.6+x)*dt*.25; g.rotation.y += dt*.22; g.rotation.z = Math.sin(t*.9+z)*.07;
-  const lit = .85+.15*Math.sin(t*11)*Math.sin(t*7), left = Math.min(1,t*2,(24-t)/5); flame.material.opacity = lit*left; halo.material.opacity = .42*lit*left; skin.opacity = left;
-  if(t<24) return false; scene.remove(g); skin.map.dispose(); skin.dispose(); return true; }); }
+  g.position.y += dt*rise*(.6+Math.min(t,12)*.07); g.position.x += Math.sin(t*.6+x)*dt*.25; g.rotation.y = Math.atan2(camera.position.x-g.position.x,camera.position.z-g.position.z); g.rotation.z = Math.sin(t*.9+z)*.07;
+  const lit = .85+.15*Math.sin(t*11)*Math.sin(t*7), left = Math.max(0,Math.min(1,t*2,(24-t)/5)); flame.material.opacity = .8*lit*left; halo.material.opacity = .36*lit*left; skin.opacity = ink.opacity = left;
+  if(t<24) return false; scene.remove(g); skin.dispose(); ink.map.dispose(); ink.dispose(); return true; }); }
 function skyLantern(){ floatOne('福',launch.x,.9,launch.z,1.15,0,.6);
  ['安','順','喜','寧','康','和'].forEach((w,i) => floatOne(w,launch.x-5+i*2.1,.6+i%3*.5,launch.z-4-i%2*3,.55+i%3*.12,1.6+i*.9,.55+i%3*.08)); // a few drift up after yours
  strikeChime(); say('天燈起了。心裡想着的事，慢慢放上去。',5000); }
@@ -499,7 +497,7 @@ wishbox.onclick = e => { if(e.target===wishbox) wishbox.hidden = true; };
 wishbox.querySelector('form').onsubmit = e => { e.preventDefault(); const w = wishText().join(''); if(!w) return; wishbox.hidden = true; wishes = [...wishes,w].slice(-6); try{ localStorage.setItem('yuanbazi-yard-wishes',JSON.stringify(wishes)); }catch{} hangTags(); strikeChime(); say('掛好了。這塊牌只有你自己看得到。',4500); };
 // tea corner outside the moon gate
 const tea = {x:-6,z:16.2};
-card('teaset',tea.x-1.1,tea.z-.2,1.9,700/657); solids.push([tea.x-1.1,tea.z-.2,.6]); card('pavilion',-9,15.2,4.4,850/900); solids.push([-9,15.2,1.3]); box(1.6,.18,.55,0xb9824f,tea.x,.3,tea.z+1.1); solids.push([tea.x,tea.z,.65]); sign('茶座',tea.x-1.4,tea.z,1.3);
+card('teaset',tea.x-1.1,tea.z-.2,1.9,700/657); solids.push([tea.x-1.1,tea.z-.2,.6]); card('pavilion',-9,15.2,4.4,850/900); solids.push([-9,15.2,1.3]); card('bench',tea.x+.15,tea.z+1.05,1,640/337); solids.push([tea.x,tea.z,.65]); sign('茶座',tea.x-1.4,tea.z,1.3);
 const teaLines = ['茶還熱着，先坐一會。','今天辛苦了。','慢一點也沒關係。','喝完這一口再想。'];
 function haveTea(){ setPose('sit',8); tone(660,.4,.08); say(teaLines[Math.random()*teaLines.length|0],5000); let t = 0;
  const puffs = [0,1,2].map(i => { const p = glow(0xffffff,.3,tea.x-1.1,1.65,tea.z,.5); scene.add(p); return p; });
@@ -515,7 +513,7 @@ const spots = [
  {x:-9,z:8,r:3.4,label:'翻生肖流年卡',go(){ open('choose'); }} /* always let them pick: a shared phone must not hand over someone else's animal */,
  {x:9,z:9,r:3.4,label:'種下一件小事',hit:[9,.6,9,1.6],go(){ open('seeds'); }},
  {x:jar.x,z:jar.z,r:2.8,label:'投一支箭',hit:[5,.6,10.4,.7],go(){ pitchArrow(); }},
- {x:launch.x,z:launch.z,r:2.6,label:'放一盞天燈',hit:[-11,.4,-4.5,1],go(){ skyLantern(); }},
+ {x:launch.x,z:launch.z,r:2.6,label:'放一盞天燈',hit:[-11,.4,-4.5,1],go(){ yaw = 2.3; pitch = .04; dist = 7; skyLantern(); }},
  {x:rack.x,z:rack.z,r:2.6,label:'掛一塊許願牌',hit:[-6.5,1.4,1.6,1.3],go(){ hangWish(); }},
  {x:tea.x,z:tea.z,r:2.6,label:'奉一杯茶',hit:[-6,.8,16.2,.8],go(){ $('teabox').hidden = false; }},
   {x:bench.x,z:bench.z+.9,r:1.8,label:'坐下拍照',hit:[bench.x,.8,bench.z,1],go(){ sitDown(); }},
