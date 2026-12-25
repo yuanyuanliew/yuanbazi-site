@@ -217,11 +217,11 @@ box(8,.4,5,0xf1ddc4,0,.2,-13.5); box(3,.2,.9,0xf1ddc4,0,.1,-10.6);
 for(const x of [-3.3,3.3]) for(const z of [-11.6,-15.4]){ cyl(.2,.22,3.3,0xbd5040,x,2,z); solids.push([x,z,.35]); }
 roof(0,3.7,-13.5,7.4,4.8); roof(0,4.9,-13.5,4,2.8);
 words('飛星亭',0,3.3,-11.05,2.2);
-// back pavilion: a tea table, two chairs, a round window
-const win = add(new THREE.CircleGeometry(1.15,32),new THREE.MeshBasicMaterial({color:0xffd9b8}),0,2.1,-15.7); add(new THREE.TorusGeometry(1.17,.09,8,40),0xbd5040,0,2.1,-15.68);
-cyl(.55,.55,.08,0xb9824f,0,1.15,-13.6); cyl(.09,.15,.75,0xb9824f,0,.77,-13.6); ball(.17,0xfbf1e2,0,1.33,-13.6,scene,2);
-for(const x of [-1.1,1.1]){ box(.65,.12,.65,0xb9824f,x,.85,-13.6); box(.1,.75,.65,0xb9824f,x*1.28,1.25,-13.6); box(.5,.45,.5,0xf0b6a8,x,.62,-13.6); }
-solids.push([0,-13.6,1.6]);
+// back pavilion: open right through, the tea table stands to the left of the path
+const teaX = -2.2;
+cyl(.55,.55,.08,0xb9824f,teaX,1.15,-13.6); cyl(.09,.15,.75,0xb9824f,teaX,.77,-13.6); ball(.17,0xfbf1e2,teaX,1.33,-13.6,scene,2);
+for(const x of [-.8,.8]){ box(.5,.12,.55,0xb9824f,teaX+x,.85,-13.6); box(.1,.75,.55,0xb9824f,teaX+x*1.25,1.25,-13.6); box(.4,.45,.4,0xf0b6a8,teaX+x,.62,-13.6); }
+solids.push([teaX,-13.6,1.05]);
 // a small open pavilion used by the two side spots
 function kiosk(x,z,name){ cyl(2.1,2.25,.24,0xf1ddc4,x,.12,z,scene,8); for(const dx of [-1.5,1.5]) for(const dz of [-1.2,1.2]){ cyl(.12,.13,2.6,0xbd5040,x+dx,1.5,z+dz); solids.push([x+dx,z+dz,.2]); } roof(x,2.9,z,3.9,3.4); words(name,x,2.55,z+1.55,1.7); }
 kiosk(-9,-10.5,'八字亭'); box(1.3,.75,.7,0xb9824f,-9,.6,-10.5); box(.85,.03,.4,0xfbf1e2,-9,1,-10.5);
@@ -291,10 +291,10 @@ const nightTex = picture('night.webp',{wrapS:THREE.MirroredRepeatWrapping}); nig
 // stone gate half way up the path
 add(new THREE.PlaneGeometry(8.25,5.5),new THREE.MeshBasicMaterial({map:picture('gate.webp'),transparent:true,alphaTest:.5,side:THREE.DoubleSide}),0,2.72,-6);
 for(const x of [-2.55,2.55]) solids.push([x,-6,.55]);
-const hallRoad = [[0,-9],[5.4,-10],[5.4,-14],[0,-16.1]];
+const hallRoad = [[0,-9],[0,-18.4]];
 queueMicrotask(() => { for(let i=1;i<hallRoad.length;i++){ const [ax,az] = hallRoad[i-1], [bx,bz] = hallRoad[i], n = Math.ceil(Math.hypot(bx-ax,bz-az)/.8);
   for(let k=1;k<=n;k++) stone(ax+(bx-ax)*k/n+rand(-.15,.15),az+(bz-az)*k/n,rand(.45,.55)); }
- for(const [x,z,c] of [[4,-11,0],[6.8,-11,1],[4,-13.5,2],[6.8,-13.5,3],[6.8,-15.6,4],[-2.4,-16.4,0],[2.4,-16.4,1]]){ cyl(.05,.07,.8,0x5a332d,x,.4,z); lotus(x,.95,z,hues[c],.8); glow(0xffb060,1.3,x,1,z,.45); } });
+ for(const [x,z,c] of [[-2.2,-16.3,0],[2.2,-16.3,1],[-2.2,-18,2],[2.2,-18,3]]){ cyl(.05,.07,.8,0x5a332d,x,.4,z); lotus(x,.95,z,hues[c],.8); glow(0xffb060,1.3,x,1,z,.45); } });
 // the great hall, standing beyond the back wall at the end of the path
 add(new THREE.PlaneGeometry(19,8.7),new THREE.MeshBasicMaterial({map:picture('temple.webp'),transparent:true,alphaTest:.4,fog:false}),0,4.2,-19);
 
@@ -562,7 +562,7 @@ $('chant').onclick = () => { if(chanting) return hush(); $('chant').textContent 
 const hallUI = on => { $('incense').hidden = $('shoot').hidden = false; $('incense').hidden = !on; $('shoot').hidden = on; $('photo').hidden = !on; $('chant').hidden = !on; $('sit').parentElement.hidden = on; };
 function enterHall(){ if(seated) setPose(null); seated = {yaw,pitch,dist,at:me.position.clone()}; target = null; route = []; $('map').hidden = true;
  me.position.set(HX,.14,2); me.rotation.y = Math.PI; yaw = 0; pitch = .2; dist = 6.5; camera.position.set(HX,3,9); rabbit.position.set(HX+1,0,2.4); pose = 'hall'; poseEnd = 1e9; hallUI(true); say('找個蒲團坐下。吸氣，數到四；呼氣，數到六。',7000); }
-function leaveHall(){ hush(); stopLesson(); ({yaw,pitch,dist} = seated); me.position.copy(seated.at); camera.position.copy(me.position).y += 3; rabbit.position.copy(me.position); seated = null; pose = null; hallUI(false); }
+function leaveHall(){ hush(); stopLesson(); ({yaw,pitch,dist} = seated); me.position.copy(seated.at); camera.position.copy(me.position).y += 3; rabbit.position.copy(me.position); seated = null; pose = null; hallUI(false); if(me.position.z<-16){ route = []; target = new THREE.Vector3(0,0,-9.5); yaw = 0; } }
 // ---------- morning and evening lesson ----------
 const BOWS = 9, lessonHour = new Date().getHours(), lessonName = lessonHour>=4&&lessonHour<11 ? '早課' : lessonHour>=17||lessonHour<4 ? '晚課' : '靜課';
 $('bow').textContent = '🙇 '+lessonName; $('lesson-go').textContent = '📿 做'+lessonName;
@@ -636,16 +636,17 @@ renderer.setAnimationLoop(() => {
  if(len){
   const sp = Math.min(3.2*dt,target?len:9);
   let x = me.position.x+dx/len*sp, z = me.position.z+dz/len*sp;
-  for(const [sx,sz,r] of going?[]:solids){ /* the guided road is already clear */ const d = Math.hypot(x-sx,z-sz)||.001, min = r+.3; if(d<min){ x = sx+(x-sx)/d*min; z = sz+(z-sz)/d*min; } }
-  x = THREE.MathUtils.clamp(x,-14.2,14.2); z = THREE.MathUtils.clamp(z,-16.2,19);
+  for(const [sx,sz,r] of solids){ const d = Math.hypot(x-sx,z-sz)||.001, min = r+.3; if(d<min){ x = sx+(x-sx)/d*min; z = sz+(z-sz)/d*min; } }
+  x = THREE.MathUtils.clamp(x,-14.2,14.2); z = THREE.MathUtils.clamp(z,going||me.position.z<-16.2?-18.6:-16.2,19);
   if(Math.abs(z-13)<.5 && Math.abs(x)>2) z = me.position.z; // the front wall
   if(!going && me.position.z>-10.7 && Math.abs(x)<4.3 && z<-10.6) z = -10.6; // stop at the back pavilion step, not inside it
   for(const k of [-9,9]){ const d = Math.hypot(x-k,z+10.5)||.001; if(d<2.5){ x = k+(x-k)/d*2.5; z = -10.5+(z+10.5)/d*2.5; } } // same for the two side kiosks
-  if(Math.hypot(x-me.position.x,z-me.position.z)<sp*.15) target = null; // stuck against something
+  if(Math.hypot(x-me.position.x,z-me.position.z)<sp*.15) target = going ? route.shift()||null : null; // stuck against something
   me.position.x = x; me.position.z = z;
   const want = Math.atan2(dx,dz); me.rotation.y += Math.atan2(Math.sin(want-me.rotation.y),Math.cos(want-me.rotation.y))*Math.min(1,dt*12);
   const before = step; step += dt*9; if(Math.floor(step/Math.PI)!==Math.floor(before/Math.PI)) tone(rand(70,90),.09,.09,0,'triangle');
  }
+ if(!seated && !pose){ const {x,z} = me.position, floor = Math.abs(x)<4 && z<-11 && z>-16 ? .4 : Math.abs(x)<1.5 && z<-10.1 && z>=-11 ? .2 : 0; me.position.y += (floor-me.position.y)*Math.min(1,dt*10); }
  if(pose && now>poseEnd) pose = null;
  const walk = len?Math.sin(step):0;
  legs[0].rotation.x = walk*.6; legs[1].rotation.x = -walk*.6; if(pose==='bench') legs.forEach(l => l.rotation.x = -1.25);
@@ -666,7 +667,7 @@ renderer.setAnimationLoop(() => {
 
  const gap = p => Math.hypot(me.position.x-p.x,me.position.z-p.z);
  near = spots.filter(p => gap(p)<p.r).sort((a,b) => gap(a)-gap(b))[0] || null;
- $('act').hidden = !!seated || !near || !sheet.hidden || !$('map').hidden; if(near) $('act').textContent = near.label;
+ $('act').hidden = going || !!seated || !near || !sheet.hidden || !$('map').hidden; if(near) $('act').textContent = near.label;
 
  if(pose==='hall'){ target = null; route = []; marker.material.opacity = 0; }
  // everyone else keeps their own pace: a different rest between bows for each seat, never following the visitor
