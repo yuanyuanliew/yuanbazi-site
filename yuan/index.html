@@ -12,14 +12,14 @@
 <meta property="og:url" content="https://yuanbazi.com/yuan/">
 <meta property="og:title" content="元气小院｜院里有茶，有风，有一句给你的话">
 <meta property="og:description" content="元元・八字命理的线上小院。进来坐坐，喂锦鲤抽一张祝福，请朋友喝一杯茶，挂个愿望，放一盏天灯，还能遇见同时在线的人。手机就能逛。">
-<meta property="og:image" content="https://yuanbazi.com/2027yard-og.jpg?v=8">
+<meta property="og:image" content="https://yuanbazi.com/2027yard-og.jpg?v=10">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="元元・八字命理">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="元气小院｜院里有茶，有风，有一句给你的话">
 <meta name="twitter:description" content="元元・八字命理的线上小院。进来坐坐，喂锦鲤抽一张祝福，请朋友喝一杯茶，挂个愿望，放一盏天灯，还能遇见同时在线的人。手机就能逛。">
-<meta name="twitter:image" content="https://yuanbazi.com/2027yard-og.jpg?v=8">
+<meta name="twitter:image" content="https://yuanbazi.com/2027yard-og.jpg?v=10">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/yuanbazi-thumb.png?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://yuanbazi.com/yuan/", "url": "https://yuanbazi.com/yuan/", "name": "元气小院｜挂愿望、放天灯、抽锦鲤祝福｜元元・八字命理", "description": "元元・八字命理的线上小院。进来坐坐，喂锦鲤抽一张祝福，请朋友喝一杯茶，挂个愿望，放一盏天灯，还能遇见同时在线的人。手机就能逛。", "inLanguage": "zh-Hans", "publisher": {"@id": "https://yuanbazi.com/#business"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://yuanbazi.com/"}, {"@type": "ListItem", "position": 2, "name": "元气小院", "item": "https://yuanbazi.com/yuan/"}]}]}</script>
@@ -463,10 +463,9 @@ sphere(.2,0xf4efe8,0,.22,0,rabbit).scale.set(1,.95,1.2); sphere(.14,0xf4efe8,0,.
 for(const x of [-.06,.06]){ capsule(.035,.17,0xf4efe8,x,.66,.14,rabbit).rotation.z = -x*3; sphere(.018,0x7a2a2a,x,.48,.305,rabbit); }
 sphere(.07,0xffffff,0,.24,-.25,rabbit);
 const paws = [[-.1,.11],[.1,.11],[-.11,-.13],[.11,-.13]].map(([x,z]) => { const g = new THREE.Group(); g.position.set(x,.16,z); rabbit.add(g); capsule(.045,.07,0xf4efe8,0,-.08,0,g); return g; });
-const cat = new THREE.Group(); cat.position.set(2.6,.42,-11.4); cat.rotation.y = -.6; scene.add(cat);
-const catBody = sphere(.24,0xe8a45a,0,.13,0,cat); catBody.scale.set(1.35,.65,1); sphere(.15,0xe8a45a,.3,.17,.08,cat);
-for(const z of [.01,.15]) add(new THREE.ConeGeometry(.05,.1,8),soft(0xe8a45a),.3,.33,z,cat);
-add(new THREE.TorusGeometry(.26,.045,8,20,3.6),soft(0xd8934c),-.05,.07,0,cat).rotation.x = Math.PI/2;
+const cat = new THREE.Group(); cat.position.set(2.6,.42,-11.4); scene.add(cat);
+add(new THREE.CircleGeometry(.42,24),new THREE.MeshBasicMaterial({color:0x1a0c0a,transparent:true,opacity:.28,depthWrite:false}),0,.012,0,cat).rotation.x = -Math.PI/2;
+const catFig = new THREE.Sprite(new THREE.SpriteMaterial({map:picture('/2027yard/cat.webp'),alphaTest:.3,color:0xf4e9e4})); catFig.center.set(.5,.04); catFig.scale.set(.96,.72,1); cat.add(catFig);
 solids.push([2.6,-11.4,.4]);
 
 // warm pools of light on the ground, a moon on the water
@@ -894,7 +893,7 @@ renderer.setAnimationLoop(() => {
  const rx = me.position.x+.9-rabbit.position.x, rz = me.position.z+.3-rabbit.position.z, rd = Math.hypot(rx,rz);
  if(rd>.9){ rabbit.position.x += rx/rd*dt*Math.min(3,rd); rabbit.position.z += rz/rd*dt*Math.min(3,rd); rabbit.rotation.y = Math.atan2(rx,rz); }
  rabbit.position.y = floorY(rabbit.position.x,rabbit.position.z); paws.forEach((g,i) => g.rotation.x = rd>.9 ? Math.sin(now*11+(i===1||i===2?Math.PI:0))*.55 : 0); // walks, diagonal pairs together
- catBody.scale.y = .65+Math.sin(now*1.6)*.03;
+ catFig.scale.y = .72+Math.sin(now*1.6)*.012;
 
  // camera
  const calm = pose==='sit'?Math.sin(now*.5)*.15:0;
