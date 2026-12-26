@@ -585,8 +585,8 @@ solid.teaSet(scene,tea.x-1,tea.z-.5); shade(tea.x-1,tea.z-.5,3); solids.push([te
 const teaLines = ['茶还热着，先坐一会。','今天辛苦了。','慢一点也没关系。','喝完这一口再想。'];
 // drinking your own cup: walk to the front of the tea bench, then sit on it
 // two cushions, so two people fit side by side
-function sitForTea(){ const z = tea.z+1.05, x = [tea.x-.35,tea.x+.65].find(x => !others.at(x,z+.14,.45)); setPose(null); $('map').hidden = true; if(x===undefined) return say('长椅坐满了，等一下再来。',4000);
- const sit = () => { if(others.at(x,z+.14,.45)) return sitForTea(); seated = {yaw,pitch,dist}; target = null; route = []; me.position.set(x,.02,z+.14); me.rotation.y = 0; yaw = 0; pitch = .2; dist = 5; pose = 'bench'; poseEnd = 1e9; $('photo').hidden = false; $('lesson-go').hidden = true; haveTea(); };
+function sitForTea(){ const z = tea.z+1.05, x = [tea.x-.35,tea.x+.65].find(x => !others.at(x,z+.14,.8)); setPose(null); $('map').hidden = true; if(x===undefined) return say('长椅坐满了，等一下再来。',4000);
+ const sit = () => { if(others.at(x,z+.14,.8)) return sitForTea(); seated = {yaw,pitch,dist}; target = null; route = []; me.position.set(x,.02,z+.14); me.rotation.y = 0; yaw = 0; pitch = .2; dist = 5; pose = 'bench'; poseEnd = 1e9; $('photo').hidden = false; $('lesson-go').hidden = true; haveTea(); };
  if(Math.hypot(me.position.x-x,me.position.z-z-.8)<.5) return sit();
  route = []; target = new THREE.Vector3(x,0,z+.8); going = true; onArrive = sit; $('walkbar').hidden = false; $('pause').textContent = '⏸ 停下看看'; }
 const cup = new THREE.Group(); cup.position.set(0,.9,.43); cup.visible = false; me.add(cup); cyl(.085,.06,.11,0xf6efe2,0,0,0,cup,20); cyl(.074,.074,.012,0xb8741f,0,.055,0,cup,20);
@@ -693,6 +693,7 @@ $('chant').onclick = () => { if(chanting) return hush(); $('chant').textContent 
  const step = () => { if(beat%8===0){ tone(392,9,.09); tone(393.5,9,.07); tone(1051,6,.02); } if(beat%2===0){ tone(98,3.4,.16); tone(147,3.4,.08); } tone(520,.14,.07,0,'triangle'); beat++; }; // bowl, low drone, wooden fish
  step(); chanting = setInterval(step,1500); };
 const hallUI = on => { $('incense').hidden = $('shoot').hidden = false; $('incense').hidden = !on; $('shoot').hidden = on; $('photo').hidden = !on; $('chant').hidden = !on; $('sit').parentElement.hidden = on; };
+let hiddenAt = 0; document.addEventListener('visibilitychange',() => { if(document.hidden) hiddenAt = Date.now(); else if(hiddenAt && Date.now()-hiddenAt>36e5) location.reload(); }); // a tab left for over an hour comes back as the newest version
 let satAt = null, wantLesson = false, onArrive = null, going = false, paused = null, lessonT = 0, bowing = false;
 const isFree = c => !others.at(c[0],c[1],.5);
 function freeCushion(x,z){ const d = c => Math.hypot(x-c[0],z-c[1]), c = cushions.filter(isFree); return (c.length?c:cushions).reduce((a,c) => d(c)<d(a)?c:a); }
@@ -783,8 +784,8 @@ const sight = new THREE.Raycaster(), fx = [], clock = new THREE.Clock(), dummy =
 let step = 0, nudge = 0;
 // two people who sat down on one seat in the same moment: once a second each tosses a coin, and whoever loses moves to a free one
 let seatCheck = 0;
-function shareSeats(){ if(now<seatCheck) return; seatCheck = now+1; const at = me.position; if(offering || bowing || (pose!=='hall' && pose!=='bench') || !others.at(at.x,at.z,.4) || Math.random()<.5) return;
- if(pose==='hall') [at.x,at.z] = freeCushion(at.x,at.z); else { const x = [tea.x-.35,tea.x+.65].find(x => !others.at(x,at.z,.45)); if(x===undefined) setPose(null); else at.x = x; } }
+function shareSeats(){ if(now<seatCheck) return; seatCheck = now+1; const at = me.position; if(offering || bowing || (pose!=='hall' && pose!=='bench') || !others.at(at.x,at.z,.8) || Math.random()<.5) return;
+ if(pose==='hall') [at.x,at.z] = freeCushion(at.x,at.z); else { const x = [tea.x-.35,tea.x+.65].find(x => !others.at(x,at.z,.8)); if(x===undefined) setPose(null); else at.x = x; } }
 // a visitor standing between the camera and you steps out of the picture until the view is clear again
 const viewLine = new THREE.Line3(), viewAt = new THREE.Vector3(), viewP = new THREE.Vector3();
 function clearView(){ viewLine.start.copy(camera.position); viewLine.end.copy(me.position).y += 1; const mine = viewLine.distance();
@@ -962,6 +963,6 @@ function setNight(on){ night = on; stars.visible = on;
  $('night').textContent = on?'☀️':'🌙'; }
 const hour = new Date().getHours(); setNight(new URLSearchParams(location.search).get('sky')==='night' || hour>=19 || hour<7);
 $('night').onclick = () => { borrowedNight = false; setNight(!night); };
-window.yard = {say,others,rename,myTag,villagers,rabbit,me,camera,spots,set(v){ if(v.yaw!==undefined) yaw = v.yaw; if(v.dist) dist = v.dist; }}; // for testing
+window.yard = {sitForTea,say,others,rename,myTag,villagers,rabbit,me,camera,spots,set(v){ if(v.yaw!==undefined) yaw = v.yaw; if(v.dist) dist = v.dist; }}; // for testing
 </script>
 </html>
