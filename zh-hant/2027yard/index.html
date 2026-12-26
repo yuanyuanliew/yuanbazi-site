@@ -561,7 +561,7 @@ const spots = [
 for(const i of [0,1,4,5,7,8,10,12]) Object.assign(spots[i],{r:0,hit:null}); // no longer offered: bell, fish drum, 飛星, 八字, seeds, pitch-pot, bench
 // side hall for 太歲. It shows the year-end thank-you page, so it closes itself at 立春 2027 (04/02) until the 安太歲 version is wired in
 const TAISUI = new Date() < new Date('2027-02-04T00:00:00+08:00');
-const HALL_SKIN = `:root,[data-theme="dark"],[data-theme="light"]{--bg:#2a1418;--bg2:#35191c;--card:#fbf1e2;--card2:#f4e4d0;--text:#4a2a26;--text2:#5a3833;--muted:#7a5a50;--faint:#937468;--gold:#a9463d;--gold-h:#813d38;--on-gold:#fff6ea;--line:rgba(129,61,56,.2);--line2:rgba(129,61,56,.34);--crimson:#c4554a;--crimson2:#d96d5d}
+const HALL_SKIN = `:root,[data-theme="dark"],[data-theme="light"],html[data-big][data-theme]{--bg:#2a1418;--bg2:#35191c;--card:#fbf1e2;--card2:#f4e4d0;--text:#4a2a26;--text2:#5a3833;--muted:#7a5a50;--faint:#937468;--gold:#a9463d;--gold-h:#813d38;--on-gold:#fff6ea;--line:rgba(129,61,56,.2);--line2:rgba(129,61,56,.34);--crimson:#c4554a;--crimson2:#d96d5d}
 body{background:linear-gradient(#2a1418,#5a2c2c 40%,#2a1418)!important;font-family:"LXGW WenKai TC","LXGW WenKai","Kaiti SC",serif!important}
 body>header,header.top,footer,.site-foot{display:none!important}
 .lamp-card,.o-chip,.z-btn,.vow-item,.field input,.field select,.field textarea{background:#fffaf1!important;color:var(--text)!important}
@@ -571,6 +571,12 @@ body>header,header.top,footer,.site-foot{display:none!important}
 .pinned-altar,.pinned-toggle{background:rgba(42,20,24,.95)!important}
 .hero-hd,.hero-hd *{color:#fbeedd!important}
 button,.card,section,.panel,.step{border-radius:20px!important}
+.shuwen{background:linear-gradient(160deg,#fff8ea,#fffdf8)!important}
+.offering-box,.guide-box,.wp-card,.wp-tab{background:#fffaf1!important}
+.wp-card[aria-pressed="true"]{background:#f7ded2!important;border-color:var(--crimson)!important;color:var(--text)!important}
+.z-btn.fan small{color:#a8202c!important}
+.st-pill b{color:#813d38!important}.st-pill.active b{color:#fff6ea!important}
+.btn.crimson{background:#a9463d!important}
 `;
 if(TAISUI){
  const hx = 9.6, hz = 8, turn = -Math.PI/2+.5, nx = Math.sin(turn), nz = Math.cos(turn), W = 5.6, H = W*885/1200;
