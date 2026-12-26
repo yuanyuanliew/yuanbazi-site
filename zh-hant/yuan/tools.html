@@ -294,34 +294,35 @@ const wishes = [
  ['願春天來的時候，','你剛好準備好了。'],
  ['願這一年，','你比去年更喜歡自己。']
 ];
-// which picture goes with each line, in the order above: g gate, k koi, l lantern, t tea
-wishes.forEach((w,i) => { w.scene = 'ltgttklgklkttkglgtlgklgk'[i]; w.who = ''; });
+// which picture goes with each line, in the order above: g gate, k koi, l lantern, t tea,
+// m meal, h light at home, c two chairs, r hands passing hot tea, n resting nook, b two friends
+wishes.forEach((w,i) => { w.scene = 'hcgmnklhklkrbkglgbngklgk'[i]; w.who = ''; });
 // lines for one kind of person: p parents, l partner, f friend, t having a hard time, s myself.
 // Sent links carry a line's position, so only ever add at the end.
 for (const [a,b,who,scene] of [
  ['小時候你們牽著我，','以後換我陪你們慢慢走。','p','g'],
- ['謝謝你們把最好的都給了我，','今年也留一點給自己。','p','k'],
- ['家裡的燈一直亮著，','我就知道有人在等我。','p','l'],
- ['願我們一起吃飯的日子，','一年比一年多。','p','t'],
- ['忙了一整年，','謝謝你一直在。','l','g'],
- ['願我們拌完嘴，','還是想一起吃晚飯。','l','t'],
+ ['謝謝你們把最好的都給了我，','今年也留一點給自己。','p','n'],
+ ['家裡的燈一直亮著，','我就知道有人在等我。','p','h'],
+ ['願我們一起吃飯的日子，','一年比一年多。','p','m'],
+ ['忙了一整年，','謝謝你一直在。','l','c'],
+ ['願我們拌完嘴，','還是想一起吃晚飯。','l','m'],
  ['平平常常的日子，','因為有你，變得很值得。','l','k'],
- ['願你在外面再累，','回到家都能鬆一口氣。','l','l'],
+ ['願你在外面再累，','回到家都能鬆一口氣。','l','h'],
  ['你說過想去的地方，','今年我們一起去。','l','g'],
- ['今年也請多多指教，','我們慢慢走，走很久。','l','k'],
+ ['今年也請多多指教，','我們慢慢走，走很久。','l','r'],
  ['不常見面，','也一直把你放在心上。','f','l'],
  ['願我們各自忙碌，','見了面還是有講不完的話。','f','t'],
  ['你的好消息，','我想第一個知道。','f','k'],
- ['認識你這麼久，','還是覺得自己很幸運。','f','g'],
+ ['認識你這麼久，','還是覺得自己很幸運。','f','b'],
  ['慢一點沒關係，','你已經走了很遠。','t','g'],
- ['願壓在你心上的事，','一件一件輕下來。','t','k'],
- ['想哭就哭一會兒，','哭完我陪你吃點好的。','t','t'],
- ['願最難的那一段，','已經走在你身後。','t','l'],
+ ['願壓在你心上的事，','一件一件輕下來。','t','l'],
+ ['想哭就哭一會兒，','哭完我陪你吃點好的。','t','n'],
+ ['願最難的那一段，','已經走在你身後。','t','r'],
  ['這一年，','你已經做得很好了。','s','l'],
- ['願你對自己說話，','像對好朋友那樣溫柔。','s','k'],
- ['今天的事沒做完，','也可以好好吃飯。','s','t'],
- ['謝謝你，','一直沒有放棄自己。','s','g'],
- ['往後的日子，','也請好好照顧自己。','s','l'],
+ ['願你對自己說話，','像對好朋友那樣溫柔。','s','n'],
+ ['今天的事沒做完，','也可以好好吃飯。','s','m'],
+ ['謝謝你，','一直沒有放棄自己。','s','r'],
+ ['往後的日子，','也請好好照顧自己。','s','t'],
 ]) wishes.push(Object.assign([a,b],{who,scene}));
 const wishOrder = wishes;
 let deck, wishIndex = 0, wishWho;
@@ -350,11 +351,15 @@ const courtyardImage = new Image();
 if (!document.documentElement.classList.contains('embed')) courtyardImage.src = '/2027yard/courtyard.webp';
 const brandImage = document.querySelector('header .brand-logo');
 const wishCanvas = byId('wish-art');
-for (const [k,file] of Object.entries({g:'gate',k:'koi',l:'lantern',t:'tea'})) { const im = cardImages[k] = new Image(); im.onload = () => { if (deck[wishIndex].scene === k) paintWish(); }; im.src = '/2027yard/card-' + file + '.webp'; }
+const sceneFiles = {g:'gate',k:'koi',l:'lantern',t:'tea',m:'meal',h:'home',c:'chairs',r:'care',n:'nook',b:'friends'};
+function sceneImage(k) { // fetched when a card needs it, not all ten at once
+ if (!cardImages[k]) { const im = cardImages[k] = new Image(); im.onload = () => { if (deck[wishIndex].scene === k) paintWish(); }; im.src = '/2027yard/card-' + sceneFiles[k] + '.webp'; }
+ return cardImages[k];
+}
 
 function paintWish() {
  const ctx = wishCanvas.getContext('2d');
- const lines = deck[wishIndex], picture = cardImages[lines.scene];
+ const lines = deck[wishIndex], picture = sceneImage(lines.scene);
  const serif = '"Noto Serif TC","Songti TC","PMingLiU",serif';
 
  ctx.fillStyle = '#f7f0e4';
@@ -407,6 +412,7 @@ function showWish() {
  byId('wish').textContent = wish;
  wishCanvas.setAttribute('aria-label',cardName + '字卡：' + wish);
  paintWish();
+ sceneImage(deck[(wishIndex + 1) % deck.length].scene); // have the next one ready
 }
 showWish();
 brandImage.addEventListener('load',paintWish);
