@@ -125,7 +125,7 @@ body:has(#fallback){overflow:hidden}
 <script src="/2027yard/yard-count.js?v=2"></script>
 <script type="module">
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
-import * as solid from '/2027yard/solid.js?v=11';
+import * as solid from '/2027yard/solid.js?v=12';
 import {koiPond} from '/2027yard/pond.js?v=2';
 import {building} from '/2027yard/buildings.js?v=1';
 import {friends} from '/2027yard/friends.js?v=3';
@@ -309,8 +309,12 @@ function shade(x,z,w,o=.55){ const sh = add(new THREE.PlaneGeometry(w,w),new THR
 solid.wishTree(scene,picture('/2027yard/bark.webp'),-8.5,-1); shade(-8.5,-1,7.4); solids.push([-8.5,-1,2]);
 { const low = [['daisy',.5,1.433],['coleus',.46,1.648],['marigold',.46,1.507],['hosta',.56,1.081]]; for(let i=0;i<11;i++){ const t = 1.12+i*.4, [k,h,r] = low[i%4]; cards.push(add(new THREE.PlaneGeometry(h*r,h).translate(0,h/2,0),painted('bed-'+k),-8.5+Math.cos(t)*1.72,.5,-1+Math.sin(t)*1.72)); } } // flowers round the foot of the wishing tree
 for(const a of [.62,-.62]){ const x = -8.5+Math.cos(a)*1.66, z = -1+Math.sin(a)*1.66; cards.push(add(new THREE.PlaneGeometry(1.45*0.632,1.45).translate(0,.725,0),painted('lamp-lotus'),x,.52,z)); glow(0xffc27a,.7,x,1.4,z,.28); } // painted lotus lamps beside the steps
+// what hangs from the wishing tree: lanterns, wish plaques and ribbon knots, on the strings solid.wishTree draws
+for(let i=0;i<15;i++){ const a = i/15*Math.PI*2+.12, r = [2.3,1.75,2.55][i%3], x = -8.5+Math.cos(a)*r, z = -1+Math.sin(a)*r, y = i%3 ? 2.5 : 2.55;
+ const [n,h,w] = i%3===0 ? ['lantern',1,0.481] : i%3===2 ? ['ribbon',.95,0.466] : i%2 ? ['peace',1,0.316] : ['ruyi',1,0.312];
+ cards.push(add(new THREE.PlaneGeometry(h*w,h).translate(0,-h/2,0),painted('hang-'+n),x,y+.42,z)); if(!(i%3)) glow(0xffd27a,.6,x,y-.05,z,.26); }
 for(const [x,z] of [[-7.1,0],[-7.1,-2]]) glow(0xffc070,1,x,1,z,.3);
-tree(13,-13.5,1.1,true); tree(-13,4,1,true); tree(13.6,4.2,.9,false); tree(-11,-10,1.1,false); tree(12,-3,.8,false);
+tree(13,-13.5,1.1,true); tree(-13,4,1,true); tree(13.6,4.2,.9,false); tree(-13.6,-9,1.1,false); tree(12,-3,.8,false);
 sign('許願樹',-7,1.5,1.3);
 const potted = (kind,x,y,z,h) => cards.push(solid.paintedPot(scene,kind,painted('plant-'+kind),x,y,z,h));
 function plant(x,z,i){ card('pot'+i%4,x,z,1.15,[269,213,246,250][i%4]/360); }
@@ -589,11 +593,13 @@ wishbox.onclick = e => { if(e.target===wishbox) wishbox.hidden = true; };
 wishbox.querySelector('form').onsubmit = e => { e.preventDefault(); const w = wishText().join(''); if(!w) return; count('do:wish'); wishbox.hidden = true; wishes = [...wishes,w].slice(-6); try{ localStorage.setItem('yuanbazi-yard-wishes',JSON.stringify(wishes)); }catch{} inkTags(); strikeChime(); say('掛好了。這塊牌只有你自己看得到。',4500); };
 // tea corner inside the courtyard, left of the path in front of the great hall
 const tea = {x:-7.6,z:-13.6};
-solid.teaSet(scene,tea.x-1,tea.z-.5); shade(tea.x-1,tea.z-.5,3); solids.push([tea.x-1,tea.z-.5,.9]); solid.pavilion(scene,tea.x-4,tea.z-1,.5); shade(tea.x-4,tea.z-1,6); solids.push([tea.x-4,tea.z-1,1.8]); solid.bench(scene,tea.x+.15,tea.z+1.05); shade(tea.x+.15,tea.z+1.05,2.4); solids.push([tea.x+.15,tea.z+.9,.45]); sign('茶座',tea.x-1.7,tea.z+1.3,1.3);
+solid.teaSet(scene,tea.x-1,tea.z-.5); shade(tea.x-1,tea.z-.5,3); solids.push([tea.x-1,tea.z-.5,.9]); solid.pavilion(scene,tea.x-4,tea.z-1,.5); shade(tea.x-4,tea.z-1,6); solids.push([tea.x-4,tea.z-1,1.8]); solid.bench(scene,tea.x+.15,tea.z+1.05); shade(tea.x+.15,tea.z+1.05,2.4); solids.push([tea.x+.15,tea.z+.9,.45]); sign('茶座',tea.x-3.1,tea.z+1.5,1.3);
+solid.bench(scene,tea.x-1.75,tea.z+1.05); shade(tea.x-1.75,tea.z+1.05,2.4); solids.push([tea.x-1.75,tea.z+.9,.45]); // second bench, so four can have tea together
+const teaSeats = [tea.x-.35,tea.x+.65,tea.x-1.25,tea.x-2.25];
 const teaLines = ['茶還熱着，先坐一會。','今天辛苦了。','慢一點也沒關係。','喝完這一口再想。'];
 // drinking your own cup: walk to the front of the tea bench, then sit on it
 // two cushions, so two people fit side by side
-function sitForTea(){ const z = tea.z+1.05, x = [tea.x-.35,tea.x+.65].find(x => !others.at(x,z+.14,.8)); setPose(null); $('map').hidden = true; if(x===undefined) return say('長椅坐滿了，等一下再來。',4000);
+function sitForTea(){ const z = tea.z+1.05, x = teaSeats.find(x => !others.at(x,z+.14,.8)); setPose(null); $('map').hidden = true; if(x===undefined) return say('長椅坐滿了，等一下再來。',4000);
  const sit = () => { if(others.at(x,z+.14,.8)) return sitForTea(); seated = {yaw,pitch,dist}; target = null; route = []; me.position.set(x,.02,z+.14); me.rotation.y = 0; yaw = 0; pitch = .2; dist = 5; pose = 'bench'; poseEnd = 1e9; $('photo').hidden = false; $('lesson-go').hidden = true; haveTea(); };
  if(Math.hypot(me.position.x-x,me.position.z-z-.8)<.5) return sit();
  route = []; target = new THREE.Vector3(x,0,z+.8); going = true; onArrive = sit; $('walkbar').hidden = false; $('pause').textContent = '⏸ 停下看看'; }
@@ -793,7 +799,7 @@ let step = 0, nudge = 0;
 // two people who sat down on one seat in the same moment: once a second each tosses a coin, and whoever loses moves to a free one
 let seatCheck = 0;
 function shareSeats(){ if(now<seatCheck) return; seatCheck = now+1; const at = me.position; if(offering || bowing || (pose!=='hall' && pose!=='bench') || !others.at(at.x,at.z,.8) || Math.random()<.5) return;
- if(pose==='hall') [at.x,at.z] = freeCushion(at.x,at.z); else { const x = [tea.x-.35,tea.x+.65].find(x => !others.at(x,at.z,.8)); if(x===undefined) setPose(null); else at.x = x; } }
+ if(pose==='hall') [at.x,at.z] = freeCushion(at.x,at.z); else { const x = teaSeats.find(x => !others.at(x,at.z,.8)); if(x===undefined) setPose(null); else at.x = x; } }
 // a visitor standing between the camera and you steps out of the picture until the view is clear again
 const viewLine = new THREE.Line3(), viewAt = new THREE.Vector3(), viewP = new THREE.Vector3();
 function clearView(){ viewLine.start.copy(camera.position); viewLine.end.copy(me.position).y += 1; const mine = viewLine.distance();

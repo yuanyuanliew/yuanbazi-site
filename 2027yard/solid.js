@@ -80,9 +80,7 @@ export function wishTree(scene,map,x,z){ bark ||= new THREE.MeshStandardMaterial
  // the low planting round the trunk is painted flowers, set by the page
  blossom(T,k,blobs,95,[.19,.35],[0xfff4f2,0xffe4e4,0xffd2d6,0xffc2c9],extra);
  for(let i=0;i<15;i++){ const a = i/15*TAU+.12, r = [2.3,1.75,2.55][i%3], x = Math.cos(a)*r, z = Math.sin(a)*r, y = i%3?2.5:2.55, turn = Math.PI/2-a; k.p(Y(.012,.012,.9,5),RED,x,y+.5,z);
-  if(i%3===0){ k.p(S(.2,2),0xffd56a,x,y,z,{g:0xffeeb0,b:1}); for(const e of [-1,1]) k.p(Y(.1,.1,.06,12),GOLD,x,y+e*.2,z); tassel(k,x,y-.27,z,.9,0xd23a32); }
-  else if(i%3===1){ k.p(B(.24,.44,.03),GOLD,x,y-.05,z,{r:[0,turn,0]}); k.p(B(.19,.39,.05),RED,x,y-.05,z,{r:[0,turn,0]}); k.p(S(.05,1),RED,x,y+.24,z); }
-  else for(const e of [-1,1]) k.p(B(.09,.75,.012),0xd23a32,x+e*.05,y-.1,z,{r:[0,turn+e*.4,e*.14]}); }
+ } // what hangs on each string is painted art, set by the page
  // the lamps either side of the steps are the owner's painted lotus lamp, set by the page
  T.add(new THREE.Mesh(merge(wood,true),bark)); k.group(T); return T; }
 
