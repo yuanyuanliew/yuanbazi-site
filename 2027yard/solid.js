@@ -183,3 +183,62 @@ export function hallFront(scene,x,y,z,turn){ const k = new Kit(), DARK = 0x6d2f2
  for(let i=-6;i<=6;i++) if(Math.abs(i)>1) k.p(D(.09,.016,4),GOLD,i*1.03,4.1,.245);
  k.p(B(W*2,1.1,.03),0xf3d5a2,0,4.86,.03,{g:0xe2b98a}); for(let i=-4;i<=4;i++) if(i) lattice(k,i*1.5+(i>0?.05:-.05),4.86,.07,1.36,.96,0,POST,.045); k.p(B(W*2,.2,.2),DARK,0,5.5,.1);
  return k.group(scene,x,y,z,turn); }
+
+// the shrine of the year (敬岁阁). The painted roof lies on real slopes; steps, posts, doors, altar and censer are solid. Front faces +z, tex = shrine.webp
+export function shrine(house,tex){ const k = new Kit(), Q = 5.6/1200, X = px => (px-600)*Q, YY = py => (885-py)*Q, F = .6, DEEP = 0x7d231d, RIM = 0xb5903f, MID = -1.35;
+ const pic = new THREE.MeshBasicMaterial({map:tex,alphaTest:.5,side:THREE.DoubleSide,fog:false,vertexColors:true}), pos = [], uv = [], col = [], idx = [];
+ const vert = (x,y,z,u,v,c=1) => { pos.push(x,y,z); uv.push(u/1200,1-v/704); col.push(c,c,c); return pos.length/3-1; }, quad = (a,b,c,d) => idx.push(a,b,c,c,b,d);
+ const sheet = (p,[u,v,w,h],c=1) => { const [a,b,d,e] = [[0,0],[1,0],[0,1],[1,1]].map(([i,j]) => vert(...p[j*2+i],u+i*w,v+j*h,c)); quad(a,b,d,e); };
+ // roof: how far back a spot of the painting lies, from the eave at the front to the ridge in the middle
+ const back = (px,py) => { const low = 250-60*Math.max(0,(Math.abs(px-600)-430)/170)**1.5, t = Math.min(1,Math.max(0,(low-py)/(low-92))); const c = Math.min(1,Math.max(0,(570-Math.abs(px-600))/285))**.9; return .42-(.42-MID-.07)*Math.min(c,t**.8); }; // a corner never reaches further back than its own ridge
+ for(const f of [1,-1]){ const b = pos.length/3, nx = 48, ny = 16; for(let j=0;j<=ny;j++) for(let i=0;i<=nx;i++){ const px = i/nx*1200, py = j/ny*252; vert(X(px),YY(py),f>0?back(px,py):2*MID-back(px,py),px,py); }
+  for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){ const a = b+j*(nx+1)+i; quad(a,a+1,a+nx+1,a+nx+2); } }
+ // the two ends of the roof, between the front and back corner ridges
+ const hip = [[52,172],[110,176],[165,163],[215,140],[262,110],[300,80],[318,66]], hc = new THREE.CatmullRomCurve3(hip.map(([x,y]) => V(X(x),YY(y)-.03,back(x,y)-MID)));
+ for(const e of [-1,1]){ const at = (s,u,up=0) => { const p = hc.getPoint(s), sag = (1-u**4)*(1-s)**2; return [-e*(p.x+sag*.1),p.y-sag*.34+up,MID+u*Math.max(.02,p.z)]; }, g = new THREE.BufferGeometry(), P = [], I = [], n = 12, m = 12;
+  for(let j=0;j<=m;j++) for(let i=0;i<=n;i++) P.push(...at(j/m,i/n*2-1)); for(let j=0;j<m;j++) for(let i=0;i<n;i++){ const a = j*(n+1)+i, b = a+n+1; I.push(a,b,a+1,a+1,b,b+1); }
+  g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setIndex(I); g.computeVertexNormals(); k.p(g,0x4d5068);
+  for(let i=-4;i<=4;i++){ const z = i*.36; let top = 1; for(let s=0;s<=1;s+=.02) if(Math.max(.02,hc.getPoint(s).z)<Math.abs(z)){ top = s; break; } const line = [0,.25,.5,.75,1].map(t => { const s = t*top*.97, w = Math.max(.02,hc.getPoint(s).z); return at(s,Math.max(-1,Math.min(1,z/w)),.045); });
+   k.p(U(line,.06,10,7),0x5b5e78); k.p(Y(.085,.085,.05,14),RIM,...line[0],{r:[0,0,Math.PI/2]}); k.p(D(.085,.014,14),GOLD,line[0][0]-e*.03,line[0][1],line[0][2],{r:[0,Math.PI/2,0]}); }
+  for(const f of [1,-1]) k.p(U([0,.2,.4,.6,.8,1].map(s => at(s,f,.05)),.065,16,8),GOLD);
+  for(const f of [1,-1]){ k.p(D(.1,.055,16),GOLD,X(600+e*560),YY(150),MID+f*1.74,{r:[0,-e*f*.7,0]}); k.p(S(.07,1),GOLD,X(600+e*560),YY(150),MID+f*1.74); }
+  k.p(Y(.15,.15,.13,20),GOLD,X(600+e*297),YY(41),MID,{r:[Math.PI/2,0,0]}); }
+ k.p(U([[X(330),YY(62),MID],[X(460),YY(78),MID],[0,YY(83),MID],[X(740),YY(78),MID],[X(870),YY(62),MID]],.075,20,8),GOLD);
+ // under the eaves: ceiling, beams, brackets
+ k.p(B(5,.05,3.3),DEEP,0,2.93,MID); for(const f of [1,-1]){ k.p(B(5,.1,.07),RED,0,2.92,MID+f*1.68); k.p(B(4.5,.2,.2),RED,0,2.78,MID+f*1.15); k.p(B(4.5,.03,.23),GOLD,0,2.67,MID+f*1.15); for(let i=-6;i<=6;i++){ k.p(B(.11,.1,.5),RED,i*.36,2.86,MID+f*1.4); k.p(B(.12,.03,.03),GOLD,i*.36,2.82,MID+f*1.655); } }
+ for(const e of [-1,1]) k.p(B(.07,.1,3.36),RED,e*2.5,2.92,MID);
+ // platform and steps
+ k.p(B(4.9,F-.08,2.75),PALE,0,(F-.08)/2,-1.375,{g:0xe8d3b8}); k.p(B(5,.08,2.85),0xead8c0,0,F-.04,-1.375);
+ for(let i=0;i<4;i++) { const h = F*(4-i)/5, d = .24*(i+1); k.p(B(3,h-.03,d),0xd2b697,0,(h-.03)/2,d/2); k.p(B(3.04,.035,d+.03),0xeddcc5,0,h-.0175,(d+.03)/2); }
+ const cheek = new THREE.ExtrudeGeometry(new THREE.Shape([[0,0],[1.12,0],[1.12,.12],[.1,F],[0,F]].map(v => new THREE.Vector2(...v))),{depth:.24,bevelEnabled:false}); for(const e of [-1,1]) k.p(cheek,PALE,e*1.64+.12,0,0,{r:[0,-Math.PI/2,0],g:0xead8c0});
+ // posts, walls, the frame round the doorway
+ for(const e of [-1,1]){ for(const z of [-.24,-2.46]){ k.p(Y(.165,.18,2.2,20),0xb5352a,e*2.03,F+1.1,z,{g:0xc94a38}); k.p(Y(.21,.25,.2,20),0xe2cdb2,e*2.03,F+.1,z); k.p(Y(.185,.185,.05,20),GOLD,e*2.03,F+.24,z); k.p(Y(.18,.18,.06,20),GOLD,e*2.03,2.6,z); }
+  k.p(B(.08,2.2,1.66),0xa8352c,e*2,F+1.1,-1.63); k.p(B(.03,1.95,1.55),DEEP,e*1.93,F+1.0,-1.6);
+  k.p(B(.8,2.2,.08),0xa8352c,e*1.6,F+1.1,-.8); k.p(B(.52,.5,.03),0xf0dcb8,e*1.63,F+.4,-.75); k.p(B(.56,.06,.05),DEEP,e*1.63,F+.7,-.74); k.p(B(.52,1.05,.03),0xffe3ae,e*1.63,F+1.28,-.75,{b:1}); lattice(k,e*1.63,F+1.28,-.72,.52,1.05,0,0x9c2f27,.04); lattice(k,e*1.63,F+.4,-.72,.52,.5,0,0x9c2f27,.03);
+  k.p(B(.13,1.82,.16),0xb83a2e,e*1.17,F+.9,-.76); k.p(B(.025,1.75,.17),GOLD,e*1.1,F+.87,-.755);
+  // door leaf, swung out onto the porch
+  const c = Math.cos(1.95), s = Math.sin(1.95), L = .74, x0 = e*1.12, z0 = -.7, x1 = x0-e*c*L, z1 = z0+s*L; k.p(B(L,1.72,.05),0x9c2f27,(x0+x1)/2,F+.89,(z0+z1)/2,{r:[0,-Math.atan2(z1-z0,x1-x0),0]});
+  for(const o of [-.03,.03]){ const nx = -(z1-z0)/L*o, nz = (x1-x0)/L*o; sheet([[x1+nx,F+1.75,z1+nz],[x0+nx,F+1.75,z0+nz],[x1+nx,F+.03,z1+nz],[x0+nx,F+.03,z0+nz]],[6,264,196,436]); }
+  // lantern in front of the post
+  k.p(Y(.012,.012,.34,6),GOLD,e*1.93,2.75,.14); redLamp(k,e*1.93,2.32,.14,.27,true); k.p(S(.05,1),GOLD,e*1.93,1.9,.14); tassel(k,e*1.93,1.86,.14,1,0xd8362b);
+  // banner, lamp stand and small lamp beside the altar
+  const flag = new THREE.ShapeGeometry(new THREE.Shape([[-.13,0],[.13,0],[.13,-.52],[0,-.62],[-.13,-.52]].map(v => new THREE.Vector2(...v)))); k.p(flag,0xe39a2a,e*.86,F+1.72,-1.7,{b:1,g:0xf7c04e}); k.p(B(.28,.03,.03),GOLD,e*.86,F+1.72,-1.7); tassel(k,e*.86,F+1.08,-1.7,.6);
+  const lx = e*.96, lz = -1.42; k.p(new THREE.LatheGeometry([[0,0],[.13,0],[.14,.03],[.05,.07],[.035,.16],[.06,.2],[.03,.26],[.02,.86],[0,.88]].map(v => new THREE.Vector2(...v)),16),GOLD,lx,F,lz);
+  const fire = (x,y,z) => { k.p(new THREE.LatheGeometry([[0,0],[.028,.01],[.035,.03],[0,.035]].map(v => new THREE.Vector2(...v)),10),0xf0b040,x,y,z); k.p(S(.024,1),0xff9a2e,x,y+.065,z,{s:[1,1.9,1],g:0xfff3b0,b:1}); };
+  for(const [h,r,n] of [[.26,.18,6],[.5,.13,5],[.72,.085,4]]){ k.p(Y(r,r*.8,.02,18),GOLD,lx,F+h,lz); for(let i=0;i<n;i++) fire(lx+Math.cos(i/n*TAU)*r*.82,F+h+.01,lz+Math.sin(i/n*TAU)*r*.82); } fire(lx,F+.88,lz); fire(e*.64,F+.5,-1.75); }
+ k.p(B(2.5,.1,.17),0xb83a2e,0,F+1.82,-.76); k.p(B(2.24,.025,.18),GOLD,0,F+1.76,-.755); k.p(B(4,.38,.08),0xa8352c,0,F+2.05,-.8); k.p(B(4,2.2,.08),0xa8352c,0,F+1.1,-2.5);
+ // inside: floor, ceiling, back wall with the sun, altar cloth in folds, the empty seat
+ k.p(B(3.86,.02,1.7),0xb5603a,0,F+.005,-1.62,{g:0xc9743f}); k.p(B(3.86,.03,1.7),0x5e1a15,0,F+2.0,-1.62);
+ k.p(B(3.86,2,.03),0x7a1810,0,F+1,-2.33,{b:1}); sheet([[-1.24,F+1.92,-2.3],[1.24,F+1.92,-2.3],[-1.24,F+.02,-2.3],[1.24,F+.02,-2.3]],[214,264,476,368]);
+ { const P = [], I = [], n = 72, w = .72, d = .24, path = t => { const l = 2*w+2*d*1, s = t*l; return s<d ? [-w,-d+s] : s<d+2*w ? [-w+s-d,0] : [w,-(s-d-2*w)]; }; for(let i=0;i<=n;i++){ const [x,z] = path(i/n), f = Math.sin(i*1.05)*.018; P.push(x*.97,.46,z, x*1.03+(Math.abs(x)===w?f:0),.02,z+.03+(Math.abs(x)<w?f:0)); if(i<n){ const a = i*2; I.push(a,a+1,a+2,a+2,a+1,a+3); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setIndex(I); g.computeVertexNormals(); k.p(g,0x9c1518,0,F,-1.6,{g:0xcf2a26}); k.p(g,GOLD,0,F-.002,-1.594,{s:[1.004,.09,1.004]}); k.p(B(1.46,.03,.5),0xc42823,0,F+.475,-1.84); k.p(B(1.48,.012,.52),GOLD,0,F+.455,-1.84); }
+ { const y = F+.49, z = -1.9, G = 0xe5a63a; k.p(B(.5,.05,.28),G,0,y+.2,z); k.p(B(.46,.06,.24),0xc98a2c,0,y+.15,z); k.p(B(.42,.34,.03),0xd9962f,0,y+.42,z-.12,{g:0xf6c455}); for(const e of [-1,1]){ k.p(B(.045,.2,.045),G,e*.23,y+.1,z+.11); k.p(B(.045,.62,.045),G,e*.23,y+.31,z-.12); k.p(U([[e*.25,y+.4,z-.1],[e*.27,y+.39,z+.04],[e*.27,y+.36,z+.12],[e*.27,y+.3,z+.13]],.024,10,6),G); k.p(S(.034,1),G,e*.27,y+.3,z+.13); k.p(B(.035,.16,.035),G,e*.25,y+.28,z+.08); k.p(D(.035,.016,12),G,e*.21,y+.64,z-.12); } k.p(U([[-.23,y+.6,z-.12],[-.1,y+.67,z-.12],[0,y+.7,z-.12],[.1,y+.67,z-.12],[.23,y+.6,z-.12]],.03,14,7),G); k.p(S(.045,2),0xffd978,0,y+.7,z-.11); }
+ // plaque, leaning out a little from the beam
+ { const y0 = YY(380), y1 = YY(256), w = .93; k.p(B(w*2,y1-y0,.07),0x8f221c,0,(y0+y1)/2,-.05,{r:[0,0,0]}); sheet([[-w,y1,-.01],[w,y1,-.01],[-w,y0,-.01],[w,y0,-.01]],[702,264,392,120]); }
+ // bronze censer on the ground before the steps
+ { const z = 1.5, G = 0xc7923a, L = 0xf0c566, bowl = [[0,.2],[.16,.2],[.29,.28],[.34,.4],[.31,.5],[.25,.56],[.25,.6],[.31,.62],[.31,.66],[.26,.66],[.24,.6],[0,.6]]; k.p(new THREE.LatheGeometry(bowl.map(v => new THREE.Vector2(...v)),28),G,0,0,z,{g:L}); k.p(Y(.24,.24,.02,24),0x8a7a6a,0,.61,z); k.p(D(.33,.012,28),L,0,.46,z,{r:[Math.PI/2,0,0]});
+  for(let i=0;i<3;i++){ const a = i/3*TAU+Math.PI/2, c = Math.cos(a), s = Math.sin(a); k.p(U([[c*.2,.26,z+s*.2],[c*.27,.17,z+s*.27],[c*.25,.07,z+s*.25],[c*.29,.02,z+s*.29]],.05,10,8),G); }
+  for(let i=0;i<8;i++){ const a = i/8*TAU+.4; k.p(D(.045,.014,12),L,Math.cos(a)*.34,.4,z+Math.sin(a)*.34,{r:[0,Math.PI/2-a,0]}); }
+  for(const e of [-1,1]){ k.p(U([[e*.3,.42,z],[e*.42,.44,z],[e*.46,.54,z],[e*.42,.64,z]],.035,12,8),G); k.p(D(.06,.03,14),L,e*.4,.68,z); k.p(S(.035,1),L,e*.4,.68,z); }
+  for(const x of [-.09,0,.09]){ k.p(Y(.011,.011,.42,6),0xc62f28,x,.8,z); k.p(S(.017,1),0xff8a3a,x,1.02,z,{b:1}); } }
+ const g = new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); g.setIndex(idx); const m = new THREE.Mesh(g,pic); k.group(house); house.add(m); return m; }

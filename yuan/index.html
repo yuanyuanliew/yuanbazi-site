@@ -122,7 +122,7 @@ body:has(#fallback){overflow:hidden}
 <script src="/2027yard/yard-count.js?v=2"></script>
 <script type="module">
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
-import * as solid from '/2027yard/solid.js?v=7';
+import * as solid from '/2027yard/solid.js?v=8';
 import {koiPond} from '/2027yard/pond.js?v=2';
 import {building} from '/2027yard/buildings.js?v=1';
 import {friends} from '/2027yard/friends.js?v=3';
@@ -305,7 +305,7 @@ function tree(x,z,s){ solid.tree(scene,x,z,s,x*1.7+z); shade(x,z,4.2*s); solids.
 function shade(x,z,w,o=.55){ const sh = add(new THREE.PlaneGeometry(w,w),new THREE.MeshBasicMaterial({map:glowTex,color:0x1a0f0a,transparent:true,opacity:o,depthWrite:false}),x,.075,z); sh.rotation.x = -Math.PI/2; sh.renderOrder = -1; }
 solid.wishTree(scene,picture('/2027yard/bark.webp'),-8.5,-1); shade(-8.5,-1,7.4); solids.push([-8.5,-1,2]);
 for(const [x,z] of [[-7.1,0],[-7.1,-2]]) glow(0xffc070,1,x,1,z,.3);
-tree(13,-13.5,1.1,true); tree(-13,4,1,true); tree(13,6,.9,false); tree(-11,-10,1.1,false); tree(12,-3,.8,false);
+tree(13,-13.5,1.1,true); tree(-13,4,1,true); tree(13.6,4.2,.9,false); tree(-11,-10,1.1,false); tree(12,-3,.8,false);
 sign('许愿树',-7,1.5,1.3);
 function plant(x,z,i){ card('pot'+i%4,x,z,1.15,[269,213,246,250][i%4]/360); }
 for(const [i,[x,z]] of [[-3.3,12],[3.3,12],[-4.4,13.8],[4.4,13.8],[-6,13.9],[6,13.9],[-4.6,-12],[4.6,-12],[-5.4,-15],[5.4,-15],[-13,2],[-13,-4],[13,5],[13,-1],[-4,-4.5],[4.8,-3]].entries()){ plant(x,z,i); solids.push([x,z,.4]); }
@@ -622,25 +622,19 @@ button,.card,section,.panel,.step{border-radius:20px!important}
 if(TAISUI){
  const hx = 9.6, hz = 8, turn = -Math.PI/2+.5, nx = Math.sin(turn), nz = Math.cos(turn), W = 5.6, H = W*885/1200;
  const house = new THREE.Group(); house.position.set(hx,0,hz); house.rotation.y = turn; scene.add(house);
- const face = add(new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial({map:picture('/2027yard/taisui.webp'),transparent:true,alphaTest:.4,fog:false}),0,H/2,0,house); blockers.push(house);
- { /* a real body behind the painted front, so it is still a house from the side */
-  const m = c => new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.28,roughness:.75,side:THREE.DoubleSide});
-  const red = m(0xa8352c), pillar = m(0xc2483a), beige = m(0xdcc3a2), gold = m(0xcf9f52);
-  box(4.85,.58,2.6,beige,0,.29,-1.36,house); box(4.3,2.4,2.2,red,0,1.78,-1.36,house); box(4.5,.2,2.4,gold,0,2.9,-1.36,house);
-  for(const x of [-2.16,2.16]){ for(const z of [-.34,-2.45]) cyl(.14,.16,2.3,pillar,x,1.73,z,house);
-   const w = add(new THREE.PlaneGeometry(1,1),winMat,x*1.008,1.85,-1.36,house); w.rotation.y = Math.PI/2; }
-  hipRoof(house,0,-1.36,2.7,1.31,2.93,3.8,0x39405f); }
+ solid.shrine(house,picture('/2027yard/shrine.webp')); blockers.push(house); shade(hx+nx*1.5,hz+nz*1.5,1.1);
+ for(const x of [-2.045,2.045]){ const w = add(new THREE.PlaneGeometry(1,1),winMat,x,1.85,-1.5,house); w.rotation.y = Math.PI/2; }
  const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
  const draw = () => { g.clearRect(0,0,512,128); g.font = '700 92px "LXGW WenKai TC","Kaiti SC",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffe9b0'; g.shadowColor = '#4a130d'; g.shadowOffsetY = 5; g.fillText('敬岁阁',256,66); t.needsUpdate = true; };
  draw(); document.fonts?.load('700 92px "LXGW WenKai TC"','敬岁阁').then(draw); // the plaque in the picture is left blank for this
- add(new THREE.PlaneGeometry(W*.27,W*.27/4),new THREE.MeshBasicMaterial({map:t,transparent:true,fog:false}),0,H*(1-.357),.03,house).renderOrder = 1;
+ add(new THREE.PlaneGeometry(W*.27,W*.27/4),new THREE.MeshBasicMaterial({map:t,transparent:true,fog:false}),0,H*(1-.357),.005,house).renderOrder = 1; solids.push([hx+nx*1.5,hz+nz*1.5,.4]);
  for(const x of [-1.8,0,1.8]) solids.push([hx+x*Math.cos(turn),hz-x*Math.sin(turn),.9]);
  for(const x of [-1.5,0,1.5]) solids.push([hx+x*Math.cos(turn)-nx*1.7,hz-x*Math.sin(turn)-nz*1.7,.9]);
  const n = spots.push({x:hx+nx*2,z:hz+nz*2,r:2.6,label:'进敬岁阁谢太岁',hit:[hx,1.8,hz,2],go(){ me.rotation.y = turn+Math.PI; $('map').hidden = true; frame.onload = null; frame.style.visibility = 'hidden'; frame.src = (document.documentElement.lang==='zh-Hant'?'/zh-hant':'')+'/gratitude/'; sheet.classList.add('hall'); sheet.hidden = false;
   // show it as soon as there is something to show: waiting for every picture and font left phones on a dark screen
   clearInterval(opening); setTimeout(() => { frame.style.visibility = ''; },5000); opening = setInterval(() => { const d = frame.contentDocument; if(!sheet.classList.contains('hall')) return clearInterval(opening); if(!d?.body?.firstElementChild || !d.location.pathname.includes('gratitude')) return; clearInterval(opening); d.head.insertAdjacentHTML('beforeend','<style>'+HALL_SKIN+'</style>'); frame.style.visibility = ''; },60); strikeBell(); }}) - 1;
  stand.push([hx+nx*2.8,hz+nz*2.8]);
- sign('敬岁阁 →',3,9.5,1.5);
+ sign('敬岁阁 →',3,10.9,1.5);
  const b = document.createElement('button'); b.type = 'button'; b.textContent = '敬岁阁'; b.onclick = () => { say('往敬岁阁走去。',2000); arrive(n); yaw = turn; pitch = .16; }; $('map').append(b);
 }
 const strikeChime = () => [1046,1318,1568].forEach((n,i) => tone(n,1.6,.08,i*.14));
