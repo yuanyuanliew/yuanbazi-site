@@ -46,6 +46,7 @@ button,a.pill{font:inherit;color:inherit;border:1px solid #ffffff38;background:#
 #photo button{font-size:17px}
 #teabox{position:fixed;left:12px;right:calc(12px + var(--vr,0px));margin:auto;max-width:390px;bottom:calc(76px + var(--vb,0px) + env(safe-area-inset-bottom));z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:22px 20px;text-align:center}
 #teabox[hidden]{display:none}
+#tea-out{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#tea-out[hidden],#tea-more[hidden]{display:none}#tea-wa{display:grid;place-items:center;min-height:44px;border-radius:18px;padding:12px 4px;background:#2f6b45;color:#fff8ea;font-weight:700;text-decoration:none}#tea-url{grid-column:1/-1;margin:0;font-size:12px;word-break:break-all;user-select:all;-webkit-user-select:all}
 #teabox h2{grid-column:1/-1;margin:0 0 4px;text-align:left;font:700 22px "LXGW WenKai","LXGW WenKai TC","Songti SC",serif}
 #teabox button{border-radius:18px;padding:12px 4px;background:#9a453a;color:#fff8ea;font-weight:700}
 #teabox small{display:block;font-weight:400;font-size:12px;opacity:.85}
@@ -103,13 +104,13 @@ body:has(#fallback){overflow:hidden}
 <div id="top"><a class="pill" href="/">‹ 官网</a><button type="button" class="pill" id="snap">📷 拍照</button><a class="pill" id="lang" href="../zh-hant/yuan/">繁</a><button id="night" type="button" aria-label="日夜">🌙</button><button id="mute" type="button">🔊</button></div>
 <div id="here" hidden></div>
 <div id="say" aria-live="polite"></div>
-<div id="teabox" hidden><h2>奉一杯茶</h2><button type="button" id="tea-me">给自己<small>坐下歇一歇</small></button><button type="button" id="tea-guest">请院里人<small>小满、阿福</small></button><button type="button" id="tea-send">送给朋友<small>发一条链接</small></button><button type="button" id="tea-close" aria-label="关闭">✕</button></div>
+<div id="teabox" hidden><h2>奉一杯茶</h2><button type="button" id="tea-me">给自己<small>坐下歇一歇</small></button><button type="button" id="tea-guest">请院里人<small>小满、阿福</small></button><button type="button" id="tea-send">送给朋友<small>发一条链接</small></button><div id="tea-out" hidden><a id="tea-wa" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="tea-copy">复制链接</button><button type="button" id="tea-more">其他 App</button><p id="tea-url"></p></div><button type="button" id="tea-close" aria-label="关闭">✕</button></div>
 <div id="photo" hidden><button type="button" id="shoot">📷 拍照</button><button type="button" id="chant" hidden>🔔 听静心音</button><button type="button" id="incense" hidden><svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:-4px;margin-right:4px" aria-hidden="true"><g stroke="#e8b878" stroke-width="1.4" stroke-linecap="round"><path d="M8.5 15V8M12 15V6M15.5 15V8"/></g><g fill="#ff7a3c"><circle cx="8.5" cy="7.6" r="1.3"/><circle cx="12" cy="5.6" r="1.3"/><circle cx="15.5" cy="7.6" r="1.3"/></g><path d="M12 3.6c-1.6-1 1.2-1.7-.2-2.9" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/><path d="M4.5 14.5h15c-.3 4-2.6 6-4.5 6.5H9c-1.9-.5-4.2-2.5-4.5-6.5z" fill="#e2b04a"/><path d="M8 21l-1 2.3M16 21l1 2.3" stroke="#e2b04a" stroke-width="1.8" stroke-linecap="round"/></svg>上香</button><button type="button" id="lesson-go">📿 做功课</button><button type="button" id="rise">起身</button></div>
 <button id="act" type="button" hidden></button>
 <div id="walkbar" hidden><button type="button" id="pause">⏸ 停下看看</button></div>
 <div id="lesson" hidden><b id="lesson-n"></b><progress id="lesson-p" max="9" value="0"></progress></div>
-<div id="namebox" class="pop" hidden><form class="box"><button type="button" class="x" aria-label="关闭">✕</button><h3>在小院里怎么称呼你？</h3><label for="namein">名字 </label><input id="namein" maxlength="6" autocomplete="off" required><small>只存在你这台手机，别人看不到。</small><button type="submit" class="go">就叫这个</button></form></div>
-<div id="privbox" class="pop" hidden><div class="box"><button type="button" class="x" aria-label="关闭">✕</button><h3>私隐说明</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg><div><b>只记次数</b>用来把小院做得更好，不记你是谁。</div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.4-3.600 2.600-5.500 5.500-5.500s5.100 1.900 5.500 5.500M15.500 5.200a3.200 3.200 0 010 5.600M17 14.300c2 .700 3.200 2.500 3.500 5.200"/></svg><div><b>院里只用花名</b>别人看到花名和小人，离开就消失。</div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 017 0v2.500"/></svg><div><b>不收个人资料</b>名字、生日、愿望，我们都不收。</div></li></ul><details><summary>了解更多</summary><p>我们统计：到访次数、来源平台、手机或电脑、语言、去过的地方、做过的事、停留时间和卡片次数。</p><p>你的手机会记住花名和「来过小院」，清除浏览器资料就会删除。</p><p>浏览器开了「请勿跟踪」，就不统计。</p><p>使用的服务：Cloudflare、Google Fonts。</p></details><button type="button" class="go">知道了</button></div></div>
+<div id="namebox" class="pop" hidden><form class="box"><button type="button" class="x" aria-label="关闭">✕</button><h3>在小院里怎么称呼你？</h3><label for="namein">名字 </label><input id="namein" maxlength="6" autocomplete="off" required><small>院里其他人看得到。别写全名和电话。</small><button type="submit" class="go">就叫这个</button></form></div>
+<div id="privbox" class="pop" hidden><div class="box"><button type="button" class="x" aria-label="关闭">✕</button><h3>私隐说明</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg><div><b>只记次数</b>用来把小院做得更好，不记你是谁。</div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.4-3.600 2.600-5.500 5.500-5.500s5.100 1.900 5.500 5.500M15.500 5.200a3.200 3.200 0 010 5.600M17 14.300c2 .700 3.200 2.500 3.500 5.200"/></svg><div><b>院里看得到你的名字</b>别人看到你取的名字（没改就是花名）和小人，离开就消失。</div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 017 0v2.500"/></svg><div><b>不收个人资料</b>名字、生日、愿望，我们都不收。</div></li></ul><details><summary>了解更多</summary><p>我们统计：到访次数、来源平台、手机或电脑、语言、去过的地方、做过的事、停留时间和卡片次数。</p><p>你的手机会记住花名和「来过小院」，清除浏览器资料就会删除。</p><p>浏览器开了「请勿跟踪」，就不统计。</p><p>使用的服务：Cloudflare、Google Fonts。</p></details><button type="button" class="go">知道了</button></div></div>
 <div id="skybox" class="pop" hidden><form class="box"><button type="button" class="x" aria-label="关闭">✕</button><h3>放一盏天灯</h3><p>说不出口的话，写给天灯。</p><label for="skyin">写一句愿望 <em>0 / 10</em></label><input id="skyin" autocomplete="off" placeholder="例如：愿妈妈睡得好"><small>只出现在你这盏灯上，不保存，别人看不到。可以不写。</small><button type="submit" class="go">放上去</button></form></div>
 <div id="wishbox" class="pop" hidden><form class="box">
 <button type="button" class="x" aria-label="关闭">✕</button><h3>挂一块许愿牌</h3><p>把心里的话写在木牌上。</p>
@@ -128,7 +129,7 @@ import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
 import * as solid from '/2027yard/solid.js?v=15';
 import {koiPond} from '/2027yard/pond.js?v=2';
 import {building} from '/2027yard/buildings.js?v=1';
-import {friends} from '/2027yard/friends.js?v=3';
+import {friends} from '/2027yard/friends.js?v=4';
 const $ = id => document.getElementById(id);
 const count = (k,every) => window.yardCount?.(k,every); // anonymous tallies, see yard-count.js
 const rand = (a,b) => a + Math.random()*(b-a);
@@ -448,11 +449,13 @@ me.position.set(...startAt(startNo<0?Math.random()*12|0:startNo));
 for(const b of $('privbox').querySelectorAll('button')) b.onclick = () => { $('privbox').hidden = true; };
 $('privbox').onclick = e => { if(e.target===$('privbox')) $('privbox').hidden = true; };
 $('privacy').onclick = () => { $('map').hidden = true; $('privbox').hidden = false; };
+// a name is shown to others only if it was saved after the box started saying so
+function sharedName(){ try{ return localStorage.getItem('yuanbazi-yard-name-shared') ? localStorage.getItem('yuanbazi-yard-name') : ''; }catch{ return ''; } }
 const namebox = $('namebox'), namein = $('namein');
 function rename(){ namein.value = myTag.text; namebox.hidden = false; namein.select(); }
 namebox.querySelector('.x').onclick = () => { namebox.hidden = true; };
 namebox.onclick = e => { if(e.target===namebox) namebox.hidden = true; };
-namebox.firstElementChild.onsubmit = e => { e.preventDefault(); namebox.hidden = true; const n = namein.value.trim(); if(!n) return; count('do:name'); myTag.text = n; myTag.write(n); try{ localStorage.setItem('yuanbazi-yard-name',n); }catch{} };
+namebox.firstElementChild.onsubmit = e => { e.preventDefault(); namebox.hidden = true; const n = namein.value.trim(); if(!n) return; if(/\d{4}|http|www|[.@/]/i.test(n)) return say('这个名字不能用，请换一个。',3000); count('do:name'); myTag.text = n; myTag.write(n); try{ localStorage.setItem('yuanbazi-yard-name',n); localStorage.setItem('yuanbazi-yard-name-shared','1'); }catch{} others.rename(n); };
 
 // a white rabbit that tags along, and a cat asleep on the pavilion step
 const rabbit = new THREE.Group(); scene.add(rabbit); rabbit.position.set(1.4,0,15);
@@ -772,13 +775,16 @@ const goHall = lesson => { if(pose==='hall'){ if(lesson) startLesson(); return; 
 $('bow').onclick = () => goHall(true); $('gohall').onclick = () => goHall(false);
 $('pause').onclick = () => { if(paused){ [target,...route] = paused; paused = null; $('pause').textContent = '⏸ 停下看看'; }
  else { paused = [target,...route]; target = null; route = []; $('pause').textContent = '▶ 继续走'; say('慢慢看。拖动可以转头。',3000); } };
-const shutTea = () => { $('teabox').hidden = true; };
+const shutTea = () => { $('teabox').hidden = true; $('tea-out').hidden = true; };
 $('tea-close').onclick = shutTea;
 $('tea-me').onclick = () => { count('tea:me'); shutTea(); sitForTea(); };
 $('tea-guest').onclick = () => { count('tea:guest'); shutTea(); haveTea(); const who = Math.random()<.5?'小满':'阿福'; say(who+'：谢谢你的茶。愿你今天顺顺的。',5000); strikeChime(); };
-$('tea-send').onclick = async () => { const url = location.origin+location.pathname.replace(/[^/]*$/,'')+'tea/#tea='+encodeURIComponent(myTag.text), text = myTag.text+'在元气小院请你喝一杯茶。';
- try{ if(matchMedia('(pointer:coarse)').matches && navigator.share) await navigator.share({title:'请你喝茶',text,url}); else { await navigator.clipboard.writeText(text+' '+url); say('链接复制好了，发给朋友吧。',4000); } count('tea:send',true); shutTea(); }
- catch(e){ if(e.name!=='AbortError') prompt('复制这条链接发给朋友',url); } };
+// always show the ways to send it: a share sheet or clipboard alone can do nothing inside some in-app browsers
+const teaUrl = () => location.origin+location.pathname.replace(/[^/]*$/,'')+'tea/#tea='+encodeURIComponent(myTag.text), teaText = () => myTag.text+'在元气小院请你喝一杯茶。';
+$('tea-send').onclick = () => { $('tea-out').hidden = false; $('tea-url').textContent = teaUrl(); $('tea-wa').href = 'https://wa.me/?text='+encodeURIComponent(teaText()+' '+teaUrl()); $('tea-more').hidden = !navigator.share; };
+$('tea-wa').onclick = () => { count('tea:send',true); setTimeout(shutTea,300); };
+$('tea-copy').onclick = async () => { try{ await navigator.clipboard.writeText(teaText()+' '+teaUrl()); count('tea:send',true); shutTea(); say('链接复制好了，发给朋友吧。',4000); }catch{ say('复制不了。长按下面的链接来复制。',5000); } };
+$('tea-more').onclick = () => navigator.share({title:'请你喝茶',text:teaText(),url:teaUrl()}).then(() => { count('tea:send',true); shutTea(); },e => { if(e.name!=='AbortError') say('这里开不了分享。请用复制链接。',5000); });
 // a cup somebody sent
 if(location.hash.startsWith('#tea=')){ count('tea:open'); let who = ''; try{ who = decodeURIComponent(location.hash.slice(5)).slice(0,8); }catch{} setTimeout(() => { arrive(11,() => { shutTea(); sitForTea(); setTimeout(() => say((who||'有位朋友')+'请你喝一杯茶。',8000),2500); }); },1200); }
 // ---------- loop ----------
@@ -795,7 +801,7 @@ function tapPerson(){ let best = null, far = 1e9; const test = (o,go) => { const
  villagers.forEach((v,i) => test(v.p.root,() => { if(!greet(['小满','阿福'][i],v.p.root.position)) return; v.bow = now+3.6; v.quiet = now+25; setTimeout(() => say(['小满：合十。愿你平安喜乐。','阿福：合十。慢慢走，慢慢看。'][i],4000),1500); }));
  if(!best || (me.visible && ray.ray.distanceToPoint(me.position.clone().setY(me.position.y+1))<.45)) return false; $('map').hidden = true; best(); return true; }
 // other visitors online right now, see friends.js
-let cameAt = -99; const others = friends({scene,person,nameTag,palms,floorY,armPose,names:flowers,mine:startNo,start:n => { const p = startAt(n); return [p[0],p[2]]; },me,pose:() => bowing?'bow':pose,
+let cameAt = -99; const others = friends({scene,person,nameTag,palms,floorY,armPose,names:flowers,mine:startNo,myName:sharedName,start:n => { const p = startAt(n); return [p[0],p[2]]; },me,pose:() => bowing?'bow':pose,
  onHere(n){ $('here').hidden = n<2; $('here').textContent = '👥 院里 '+n+' 位'; if(n>1) count('do:met'); },
  onCome(name){ if(now-cameAt<20 || !sheet.hidden) return; cameAt = now; say(name+' 来到小院。点一下，送个合十。',4500); },
  onHi(name,id){ reply = {id,name,until:now+12}; strikeChime(); say(name+[' 向你合十。愿你今天顺顺的。',' 向你合十。愿你平安。',' 向你合十。很高兴遇见你。'][Math.random()*3|0],5000); },
