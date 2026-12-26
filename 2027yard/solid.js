@@ -2,6 +2,7 @@
 // Everything here stays put while the visitor walks around it. Each piece is merged into one or two meshes to stay light on phones.
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
 import {size,parts} from '/2027yard/lights-parts.js?v=1';
+import {statue as statueParts} from '/2027yard/altar-parts.js?v=1';
 
 const V = (x,y,z) => new THREE.Vector3(x,y,z), C = c => new THREE.Color(c), TAU = Math.PI*2;
 let seed = 7; const rnd = (a=0,b=1) => { seed = (seed*16807)%2147483647; return a+(b-a)*(seed-1)/2147483646; }; // same shapes on every visit
@@ -194,6 +195,56 @@ export function flowerBed(scene,painted,x,z,a,b,tall,mid,low){ let s = Math.abs(
  const ring = (list,f,n,k) => { for(let i=0;i<n;i++){ const t = (i+.5*R())/n*TAU; plant(list[i%list.length],Math.cos(t)*a*f,Math.sin(t)*b*f,k); } };
  ring(mid,.55,Math.round((a+b)*2),.95); ring(low,.86,Math.round((a+b)*2.6),.95);
  return out; }
+
+// ---------- the altar in the meditation hall ----------
+// a flat carved lotus on an upright panel
+function rosette(k,x,y,z,s){ for(const [n,l,o,c] of [[8,1,0,0xd9983a],[8,.62,.5,0xf6cf86]]) for(let i=0;i<n;i++) k.p(petal,c,x,y,z+(o?.012:0),{r:[0,0,(i+o)/n*TAU],s:[s*l*.9,s*l,s*.3]}); k.p(S(s*.16,2),GOLD,x,y,z+.012); }
+// a round floor cushion with a lotus stitched on top
+let cushKit; export function cushion(scene,x,y,z){ if(!cushKit){ const k = cushKit = new Kit(); k.p(new THREE.LatheGeometry([[0,0],[.47,0],[.55,.045],[.56,.085],[.5,.14],[.3,.155],[0,.16]].map(v => new THREE.Vector2(...v)),40),0xc9a57c,0,0,0,{g:0xdcbd95}); k.p(D(.36,.008,40),0xa9835c,0,.151,0,{r:[Math.PI/2,0,0]}); }
+ return cushKit.group(scene,x,y,z); }
+
+// the statue: the owner's painting on a body that bulges like the real figure, with a plain robe behind; h is its height, y its foot
+export function statue(scene,front,back,x,y,z,h){ const {cols,rows,step,grid,w,h:H} = statueParts, q = h/H, CH = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', g = new THREE.Group();
+ for(const [f,m] of [[1,front],[-1,back]]){ const pos = [], uv = [], idx = []; for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){ pos.push((i*step-w/2)*q,(H-j*step)*q,f*CH.indexOf(grid[j*cols+i])/61*200*q); uv.push(i*step/w,1-j*step/H); }
+  for(let j=0;j<rows-1;j++) for(let i=0;i<cols-1;i++){ const a = j*cols+i, b = a+cols; idx.push(a,b,a+1,a+1,b,b+1); }
+  const s = new THREE.BufferGeometry(); s.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); s.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); s.setIndex(idx); g.add(new THREE.Mesh(s,m)); }
+ const k = new Kit(), cy = (H-215)*q, R = 212*q; // the halo stands behind the head as its own disc
+ k.p(new THREE.RingGeometry(0,R*.55,48),0xfff3d6,0,cy,-.16,{b:1}); k.p(new THREE.RingGeometry(R*.55,R,64),0xfbdfae,0,cy,-.16,{b:1}); k.p(D(R,.035,72),GOLD,0,cy,-.15); k.p(D(R*.9,.01,64),GOLD,0,cy,-.15); k.p(D(R*.56,.008,56),0xf0c878,0,cy,-.15);
+ for(let i=0;i<24;i++) k.p(petal,0xf6cf86,Math.sin(i/24*TAU)*R*.6,cy+Math.cos(i/24*TAU)*R*.6,-.155,{r:[0,0,-i/24*TAU],s:[R*.2,R*.27,.02],g:0xffe9bd,b:1});
+ k.p(Y(.03,.03,cy-R,8),GOLD,0,(cy-R)/2,-.17); k.group(g); g.position.set(x,y,z); scene.add(g); return g; }
+
+// the round incense burner on its stand, sand level with y+.97
+export function censer(scene,x,y,z){ const k = new Kit(), L = pts => new THREE.LatheGeometry(pts.map(v => new THREE.Vector2(...v)),32);
+ k.p(L([[0,0],[.25,0],[.26,.04],[.2,.08],[.09,.16],[.07,.36],[.1,.5],[.22,.6],[.24,.64],[0,.64]]),0x8a3a2c,0,0,0,{g:0xa5523a}); for(const [r,h] of [[.255,.04],[.08,.34],[.24,.63]]) k.p(D(r,.012,32),GOLD,0,h,0,{r:[Math.PI/2,0,0]});
+ k.p(L([[0,.7],[.14,.7],[.25,.77],[.28,.85],[.24,.92],[.26,.98],[.3,.99],[.3,1.01],[.25,1.01],[.25,.96]]),0xb07a2c,0,0,0,{g:0xe6b552}); k.p(Y(.25,.25,.02,28),0xe8d8b4,0,.965); for(let i=0;i<3;i++){ const a = i/3*TAU+.5; k.p(Y(.035,.022,.1,10),0xb07a2c,Math.cos(a)*.15,.68,Math.sin(a)*.15); }
+ for(const e of [-1,1]) k.p(U([[e*.25,.88,0],[e*.36,.9,0],[e*.37,1.06,0],[e*.27,1.08,0]],.022,12,7),0xd09a3c); rosette(k,0,.85,.275,.09); return k.group(scene,x,y,z); }
+
+// back wall with a round window looking out, screens either side, a long carved table with offerings
+export function altar(scene,x,y,z,view){ const k = new Kit(), WOODEN = 0x8d6244, PLASTER = 0xeadcc4, WY = 3.2, R = 1.95;
+ const wall = new THREE.Shape([[-7,0],[7,0],[7,6],[-7,6]].map(v => new THREE.Vector2(...v))); wall.holes.push(new THREE.Path([...Array(72)].map((_,i) => new THREE.Vector2(Math.cos(-i/72*TAU)*R,WY+Math.sin(-i/72*TAU)*R))));
+ k.p(new THREE.ExtrudeGeometry(wall,{depth:.3,bevelEnabled:false}),PLASTER,0,0,0,{g:0xf4ead6});
+ const sky = new THREE.CircleGeometry(R+.12,56), u = sky.attributes.uv; for(let i=0;i<u.count;i++) u.setXY(i,.06+u.getX(i)*.25,.02+u.getY(i)*.96); const pane = new THREE.Mesh(sky,view); pane.position.set(x,y+WY,z+.02); scene.add(pane);
+ k.p(D(R+.03,.11,80),WOODEN,0,WY,.32);
+ // lit paper screens
+ for(const e of [-1,1]){ const cx = e*4.35, w = 2.3, bar = (dx,yy,a,b,t=.07,c=WOODEN) => k.p(B(a,b,t),c,cx+dx,yy,.37); k.p(B(w,4.9,.04),0xf8e2b8,cx,2.75,.32,{g:0xfdf0d4,b:1}); for(const s of [-1,1]) bar(s*w/2,2.75,.12,5.04,.12); for(const yy of [.25,1.35,5.25]) bar(0,yy,w,.1,.1); bar(0,.8,w-.1,1,.06,WOODEN);
+  for(const dx of [-.66,-.22,.22,.66]) bar(dx,3.3,.04,3.8); for(const yy of [2.3,4.3]) bar(0,yy,w,.04);
+  for(const px of [2.75,5.85]){ k.p(Y(.19,.19,5.6,24),WOODEN,e*px,2.9,.42); k.p(Y(.25,.33,.26,24),PALE,e*px,.15,.42); } }
+ k.p(B(14,.3,.3),WOODEN,0,5.72,.45); k.p(B(14,.14,.06),WOODEN,0,.07,.33);
+ // the table: a plain wooden altar table with curled ends
+ const tz = 1.35, top = .95, deep = 1.5, L = 5.6, TIMBER = 0xb47c52; k.p(B(L,.11,deep),TIMBER,0,top-.055,tz); for(const e of [-1,1]) k.p(Y(.1,.1,deep,22),TIMBER,e*(L/2),top+.045,tz,{r:[Math.PI/2,0,0]});
+ k.p(B(L-.5,.16,deep-.12),WOODEN,0,top-.2,tz); k.p(B(L-.7,.56,deep-.26),0x9c6a47,0,.4,tz); k.p(B(L-.4,.12,deep-.06),WOODEN,0,.06,tz);
+ for(const e of [-1,1]) for(const dz of [-1,1]) k.p(U([[e*(L/2-.3),.86,tz+dz*(deep/2-.1)],[e*(L/2-.22),.62,tz+dz*(deep/2-.05)],[e*(L/2-.33),.3,tz+dz*(deep/2-.1)],[e*(L/2-.2),.1,tz+dz*(deep/2-.05)]],.065,16,10),TIMBER);
+ // statue base
+ k.p(Y(1.02,1.1,.09,48),0xb5763a,0,top+.05,tz-.28,{s:[1,1,.52]}); k.p(Y(1.06,1.06,.025,48),GOLD,0,top+.1,tz-.28,{s:[1,1,.52]});
+ // offerings: lotus lamps, vases, fruit, cups of water
+ for(const e of [-1,1]){ const oz = tz+.38; k.p(Y(.15,.19,.05,28),GOLD,e*1.75,top+.025,oz); k.p(Y(.07,.12,.1,24),GOLD,e*1.75,top+.09,oz); k.p(Y(.15,.08,.05,28),GOLD,e*1.75,top+.15,oz); lotus(k,e*1.75,top+.17,oz,.3,0xfff0c4,0xf58aa0); k.p(S(.07,2),0xfff2b8,e*1.75,top+.27,oz,{s:[1,1.5,1],b:1});
+  if(e<0){ const vx = e*2.35, vz = tz-.1; k.p(new THREE.LatheGeometry([[0,0],[.1,0],[.12,.03],[.19,.18],[.18,.3],[.09,.42],[.075,.5],[.12,.56],[.1,.56]].map(v => new THREE.Vector2(...v)),28),0xe9ddc8,vx,top,vz,{g:0xfffaf0}); k.p(D(.187,.01,30),GOLD,vx,top+.2,vz,{r:[Math.PI/2,0,0]}); k.p(D(.118,.01,24),GOLD,vx,top+.56,vz,{r:[Math.PI/2,0,0]});
+  for(const [dx,dy,dz,s,o] of [[0,.62,0,.22,1],[-.2,.42,.06,.16,0],[.2,.48,-.04,.17,1],[.06,.32,.16,.14,0]]){ k.p(U([[vx,top+.5,vz],[vx+dx*.4,top+.55+dy*.5,vz+dz*.4],[vx+dx,top+.55+dy,vz+dz]],.013,10,6),0x6f9a3a); lotus(k,vx+dx,top+.54+dy,vz+dz,s,0xffeef0,0xee7f9c,false,o?[[6,.15,.85],[8,.6,1],[8,1.05,.95]]:[[6,.05,1],[6,.2,.9]]); }
+  for(const [a,t] of [[.6,1.1],[2.4,1.2],[4.2,1],[5.4,1.25]]) k.p(petal,0x5f8f35,vx,top+.5,vz,{r:[t,a,0],s:[.4,.4,.4],g:0xa3c55a}); }
+  if(e<0) continue; const fx = e*2.35; k.p(Y(.24,.13,.05,28),0xf3e6cf,fx,top+.12,oz); k.p(Y(.07,.11,.1,20),0xf3e6cf,fx,top+.05,oz); k.p(D(.24,.01,32),GOLD,fx,top+.145,oz,{r:[Math.PI/2,0,0]}); const c = e>0?[0xf08a2c,0xf7a94a]:[0xf49a8a,0xfbd3a8];
+  for(const [dx,dy,dz] of [[-.1,.22,.07],[.1,.22,.07],[0,.22,-.1],[0,.37,.01]]){ k.p(S(.1,2),c[0],fx+dx,top+dy,oz+dz,{g:c[1],s:[1,e>0?.92:1.05,1]}); k.p(petal,0x6f9a3a,fx+dx,top+dy+.09,oz+dz,{r:[1.1,dx*20,0],s:.1}); } }
+ k.p(B(.62,.03,.2),0x7a3826,0,top+.03,tz+.52); k.p(B(.64,.012,.22),GOLD,0,top+.045,tz+.52); for(const dx of [-.2,0,.2]){ k.p(Y(.06,.035,.075,20),0xfaf4e8,dx,top+.085,tz+.52); k.p(Y(.052,.052,.006,18),0xbfe0e6,dx,top+.118,tz+.52,{b:1}); k.p(D(.06,.006,20),GOLD,dx,top+.122,tz+.52,{r:[Math.PI/2,0,0]}); }
+ return k.group(scene,x,y,z); }
 
 // the inside of the meditation hall's front wall: wood panels below, cream plaster with lattice windows above, a carved beam over the doorway. Front faces +z, floor at 0
 export function hallFront(scene,x,y,z,turn){ const k = new Kit(), DARK = 0x6d2f25, POST = 0x9c352e, PLASTER = 0xeed3ac, W = 6.86;
