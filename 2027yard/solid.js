@@ -2,7 +2,7 @@
 // Everything here stays put while the visitor walks around it. Each piece is merged into one or two meshes to stay light on phones.
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
 import {size,parts} from '/2027yard/lights-parts.js?v=1';
-import {statue as statueParts} from '/2027yard/altar-parts.js?v=2';
+import {statue as statueParts} from '/2027yard/statue-model.js?v=2';
 
 const V = (x,y,z) => new THREE.Vector3(x,y,z), C = c => new THREE.Color(c), TAU = Math.PI*2;
 let seed = 7; const rnd = (a=0,b=1) => { seed = (seed*16807)%2147483647; return a+(b-a)*(seed-1)/2147483646; }; // same shapes on every visit
@@ -203,19 +203,37 @@ function rosette(k,x,y,z,s){ for(const [n,l,o,c] of [[8,1,0,0xd9983a],[8,.62,.5,
 let cushKit; export function cushion(scene,x,y,z){ if(!cushKit){ const k = cushKit = new Kit(); k.p(new THREE.LatheGeometry([[0,0],[.47,0],[.55,.045],[.56,.085],[.5,.14],[.3,.155],[0,.16]].map(v => new THREE.Vector2(...v)),40),0xc9a57c,0,0,0,{g:0xdcbd95}); k.p(D(.36,.008,40),0xa9835c,0,.151,0,{r:[Math.PI/2,0,0]}); }
  return cushKit.group(scene,x,y,z); }
 
-// the statue: the owner's painting on a body that bulges like the real figure, with a plain robe behind; h is its height, y its foot
-export function statue(scene,front,back,x,y,z,h){ const {cols,rows,step,grid,snap,w,h:H} = statueParts, q = h/H, CH = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', g = new THREE.Group();
- // front and back meet along the outline, so the body is closed all round
- for(const [f,m] of [[1,front],[-1,back]]){ const pos = [], uv = [], idx = []; let n = 0; for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){ const c = grid[j*cols+i]; let px = i*step, py = j*step; if(c==='-'){ px += CH.indexOf(snap[n++])-30; py += CH.indexOf(snap[n++])-30; } pos.push((px-w/2)*q,(H-py)*q,c==='-'?0:f*CH.indexOf(c)/61*200*q); uv.push(px/w,1-py/H); }
-  for(let j=0;j<rows-1;j++) for(let i=0;i<cols-1;i++){ const a = j*cols+i, b = a+cols; if([a,b,a+1,b+1].some(v => grid[v]!=='0' && grid[v]!=='-')) idx.push(a,b,a+1,a+1,b,b+1); }
-  const s = new THREE.BufferGeometry(); s.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); s.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); s.setIndex(idx); s.computeVertexNormals();
-  const nz = s.attributes.normal, col = []; for(let i=0;i<nz.count;i++){ const v = .8+.2*Math.min(1,Math.abs(nz.getZ(i))*1.5); col.push(v,v*.985,v*.96); } s.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); // the sides turn a little darker
-  g.add(new THREE.Mesh(s,new THREE.MeshBasicMaterial({map:m.map,color:m.color,vertexColors:true,side:THREE.DoubleSide}))); }
- const flat = new THREE.Mesh(new THREE.PlaneGeometry(w*q,h).translate(0,h/2,0),front); front.side = THREE.DoubleSide; g.add(flat); // willow leaves and other thin edges
- const k = new Kit(), cy = (H-215)*q, R = 212*q; // the halo stands behind the head as its own disc
- k.p(new THREE.RingGeometry(0,R*.55,48),0xfff3d6,0,cy,-.16,{b:1}); k.p(new THREE.RingGeometry(R*.55,R,64),0xfbdfae,0,cy,-.16,{b:1}); k.p(D(R,.035,72),GOLD,0,cy,-.15); k.p(D(R*.9,.01,64),GOLD,0,cy,-.15); k.p(D(R*.56,.008,56),0xf0c878,0,cy,-.15);
- for(let i=0;i<24;i++) k.p(petal,0xf6cf86,Math.sin(i/24*TAU)*R*.6,cy+Math.cos(i/24*TAU)*R*.6,-.155,{r:[0,0,-i/24*TAU],s:[R*.2,R*.27,.02],g:0xffe9bd,b:1});
- k.p(Y(.03,.03,cy-R,8),GOLD,0,(cy-R)/2,-.17); k.group(g); g.position.set(x,y,z); scene.add(g); return g; }
+// the statue: a solid shaped from the four views of the same figure (statue.bin), painted by projecting those views back onto it; h is its height, y its foot
+export function statue(scene,front,x,y,z,h){ const {y0,cx,views,w,h:H} = statueParts, q = h/H, g = new THREE.Group();
+ const load = k => { const t = new THREE.TextureLoader().load('/2027yard/guanyin-view-'+k+'.webp?v=6'); t.colorSpace = THREE.SRGBColorSpace; return {value:t}; };
+ const at = (k,v) => new THREE.Vector4(v.cx/v.w,1/(v.s*v.w),v.y0/v.h,1/(v.s*v.h)); // centre, width and height of a view, per px of the front painting
+ const mat = new THREE.ShaderMaterial({side:THREE.DoubleSide,
+  uniforms:{q:{value:q},foot:{value:new THREE.Vector3(w/2-cx,H-y0,0)},fm:load('front'),bm:load('back'),lm:load('left'),rm:load('right'),tint:{value:front.color},bv:{value:at('b',views.back)},lv:{value:at('l',views.left)},rv:{value:at('r',views.right)}},
+  vertexShader:'attribute vec4 seen; varying vec4 vSeen; uniform float q; uniform vec3 foot; varying vec2 vUv; varying vec3 vPx, vN; void main(){ vSeen = seen; vec3 p = position/q; vUv = vec2(p.x/700.+.5,p.y/1320.); vPx = vec3(p.x+foot.x,foot.y-p.y,p.z); vN = normal; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+  fragmentShader:`uniform sampler2D fm,bm,lm,rm; uniform vec3 tint; uniform vec4 bv,lv,rv; varying vec2 vUv; varying vec3 vPx, vN; varying vec4 vSeen;
+   vec3 view(sampler2D t,vec4 v,float across){ return texture2D(t,vec2(v.x+across*v.y,1.-(v.z+vPx.y*v.w))).rgb; }
+   void main(){ vec4 f = texture2D(fm,vUv); vec3 n = normalize(vN);
+    // each point takes its colour from the views that can see it, mostly the one it faces
+    float face = step(125.,vPx.y)*step(vPx.y,240.)*step(0.,vPx.z), low = smoothstep(1150.,1190.,vPx.y);
+    vec2 d = normalize(n.xz+vec2(0.,1e-4)); vec4 k = vec4(max(d.y,0.)*mix(1.05,1.2,face),max(-d.y,0.),max(d.x,0.),max(-d.x,0.)); k = k*k; k = k*k*k; k = mix(k,k*k*k,face)*smoothstep(.35,.8,vSeen);
+    vec3 c = (f.rgb*k.x + view(bm,bv,-vPx.x)*k.y + view(lm,lv,-vPx.z)*k.z + view(rm,rv,vPx.z)*k.w + mix(vec3(.79,.61,.48),vec3(.27,.33,.13),low)*2e-3)/(k.x+k.y+k.z+k.w+2e-3);
+    float light = max(0.,dot(n,normalize(vec3(-.35,.45,.82))));
+    gl_FragColor = vec4(c*tint*(.9+.12*light),1.);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+   }`});
+ fetch('/2027yard/statue.bin?v=8').then(r => r.arrayBuffer()).then(buf => { const [n,t] = new Uint32Array(buf,0,2), p = new Int16Array(buf,8+n*4,n*3), s = new THREE.BufferGeometry();
+  s.setAttribute('position',new THREE.Float32BufferAttribute(Float32Array.from(p,v => v/20*q),3)); s.setAttribute('seen',new THREE.BufferAttribute(new Uint8Array(buf,8,n*4),4,true)); s.setIndex(new THREE.BufferAttribute(new Uint16Array(buf,8+n*10,t*3),1)); s.computeVertexNormals(); g.add(new THREE.Mesh(s,mat)); });
+ // the willow sprig is a flat cut-out held in front of the hand, so its leaves stay crisp
+ { const [x0,a0,x1,a1] = statueParts.willow, t = new THREE.TextureLoader().load('/2027yard/guanyin-willow.webp?v=6'); t.colorSpace = THREE.SRGBColorSpace; const leaf = new THREE.Mesh(new THREE.PlaneGeometry((x1-x0)*q,(a1-a0)*q),new THREE.MeshBasicMaterial({map:t,color:front.color,alphaTest:.5,side:THREE.DoubleSide})); leaf.position.set(((x0+x1)/2-w/2)*q,(H-(a0+a1)/2)*q,140*q); leaf.rotation.y = .5; g.add(leaf); }
+ // the halo: a soft ring of light behind the head
+ const c = document.createElement('canvas'); c.width = c.height = 512; const t = c.getContext('2d'), r = t.createRadialGradient(256,256,0,256,256,256);
+ for(const [at,col] of [[0,'rgba(255,246,214,.95)'],[.55,'rgba(255,230,165,.8)'],[.78,'rgba(245,190,90,.9)'],[.86,'rgba(255,224,150,.45)'],[1,'rgba(255,220,140,0)']]) r.addColorStop(at,col);
+ t.fillStyle = r; t.fillRect(0,0,512,512); t.strokeStyle = '#c98f2c';
+ for(const [rad,lw] of [[208,12],[186,4],[128,4]]){ t.lineWidth = lw; t.beginPath(); t.arc(256,256,rad,0,TAU); t.stroke(); }
+ const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace;
+ const halo = new THREE.Mesh(new THREE.PlaneGeometry(520*q,520*q),new THREE.MeshBasicMaterial({map,transparent:true,depthWrite:false,side:THREE.DoubleSide})); halo.position.set((cx-w/2)*q,(H-215)*q,-176*q); g.add(halo);
+ g.position.set(x,y,z); scene.add(g); return g; }
 
 // the round incense burner on its stand, sand level with y+.97
 export function censer(scene,x,y,z){ const k = new Kit(), L = pts => new THREE.LatheGeometry(pts.map(v => new THREE.Vector2(...v)),32);
@@ -238,6 +256,8 @@ export function altar(scene,x,y,z,view){ const k = new Kit(), WOODEN = 0x8d6244,
  const tz = 1.35, top = .95, deep = 1.5, L = 5.6, TIMBER = 0xb47c52; k.p(B(L,.11,deep),TIMBER,0,top-.055,tz); for(const e of [-1,1]) k.p(Y(.1,.1,deep,22),TIMBER,e*(L/2),top+.045,tz,{r:[Math.PI/2,0,0]});
  k.p(B(L-.5,.16,deep-.12),WOODEN,0,top-.2,tz); k.p(B(L-.7,.56,deep-.26),0x9c6a47,0,.4,tz); k.p(B(L-.4,.12,deep-.06),WOODEN,0,.06,tz);
  for(const e of [-1,1]) for(const dz of [-1,1]) k.p(U([[e*(L/2-.3),.86,tz+dz*(deep/2-.1)],[e*(L/2-.22),.62,tz+dz*(deep/2-.05)],[e*(L/2-.33),.3,tz+dz*(deep/2-.1)],[e*(L/2-.2),.1,tz+dz*(deep/2-.05)]],.065,16,10),TIMBER);
+ // a plain cloth over the middle of the table, falling down the front
+ k.p(B(2.5,.012,deep+.02),0x8e2f2a,0,top+.006,tz); k.p(B(2.5,.5,.012),0x8e2f2a,0,top-.25,tz+deep/2+.016,{g:0xa93c33}); for(const [yy,h] of [[top-.44,.03],[top-.49,.012]]) k.p(B(2.5,h,.006),GOLD,0,yy,tz+deep/2+.026); for(const e of [-1,1]) k.p(B(.03,.5,.006),GOLD,e*1.2,top-.25,tz+deep/2+.026);
  // statue base
  k.p(Y(1.02,1.1,.09,48),0xb5763a,0,top+.05,tz-.28,{s:[1,1,.52]}); k.p(Y(1.06,1.06,.025,48),GOLD,0,top+.1,tz-.28,{s:[1,1,.52]});
  // offerings: lotus lamps, vases, fruit, cups of water

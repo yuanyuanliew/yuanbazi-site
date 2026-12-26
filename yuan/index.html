@@ -126,7 +126,7 @@ body:has(#fallback){overflow:hidden}
 <script src="/2027yard/yard-count.js?v=3"></script>
 <script type="module">
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
-import * as solid from '/2027yard/solid.js?v=15';
+import * as solid from '/2027yard/solid.js?v=17';
 import {koiPond} from '/2027yard/pond.js?v=2';
 import {building} from '/2027yard/buildings.js?v=1';
 import {friends} from '/2027yard/friends.js?v=6';
@@ -956,8 +956,8 @@ fx.push(() => { shine.forEach((g,i) => g.material.opacity = .24+Math.sin(now*2+i
 // ---------- meditation hall: its own room, far from the garden ----------
 const HX = 0, HZ = -32.2, hallSeats = [], hallStart = scene.children.length;
 { const wood = 0x8a4a36, red = 0x9c352e;
- box(14,.2,18,wood,HX,-.02,1); for(let x=-6;x<=6;x+=1.5) box(.03,.01,18,0x6d3527,HX+x,.09,1); // above the lawn, or the two flicker
- box(14,6,.3,0x3a2440,HX,3,-8); for(const x of [-7,7]) box(.3,6,18,0xd9c7a8,HX+x,3,1); box(14,.3,18,0x2c1a22,HX,6,1); /* the front wall has a doorway and two round windows cut right through, so the garden shows from inside */
+ box(14,.2,18,wood,HX,-.02,1); // above the lawn, or the two flicker
+ box(14,6,.3,0x3a2440,HX,3,-8); for(const x of [-7,7]) box(.3,6,18,0xd9c7a8,HX+x,3,1); add(new THREE.BoxGeometry(14,.3,18),new THREE.MeshBasicMaterial({color:0x2c1a22}),HX,6,1); /* unlit, so no orange hot spot overhead */ /* the front wall has a doorway and two round windows cut right through, so the garden shows from inside */
  { const W = new THREE.Shape([[-7,0],[-1.1,0],[-1.1,3.6],[1.1,3.6],[1.1,0],[7,0],[7,6],[-7,6]].map(([a,b]) => new THREE.Vector2(a,b)));
   const petal = a => Math.max(.436,...[0,1,2,3].map(i => { const d = .3705, t = a-i*Math.PI/2, q = .305*.305-d*d*Math.sin(t)**2; return q<0 ? 0 : d*Math.cos(t)+Math.sqrt(q); }));
   for(const x of [-5.71,5.73]) W.holes.push(new THREE.Path([...Array(96)].map((_,i) => { const a = -i/96*Math.PI*2; return new THREE.Vector2(x+Math.cos(a)*petal(a),1.85+Math.sin(a)*petal(a)); })));
@@ -968,9 +968,21 @@ const HX = 0, HZ = -32.2, hallSeats = [], hallStart = scene.children.length;
    for(const x of [-1.56,1.56]) solid.hangLamp(scene,1,HX+x,3.2,9.4,1.1);
    for(const x of [-3.03,3.03]){ potted('lotus',HX+x,.08,9.05,1.5); solids.push([HX+x,HZ+9.15,.35]); } wallBits = scene.children.slice(from).filter(o => o!==hallWall); }
  for(const z of [-6,-2,2,6]){ for(const x of [-6.4,6.4]) cyl(.22,.24,6,0x8d6244,HX+x,3,z); box(13.4,.2,.26,0x7a5238,HX,5.6,z); }
+ // quiet surfaces, not more ornaments: grained boards, one woven mat, wood panelling and one lattice window a side
+ { const flat = (w,d,map,x,y,z) => { const m = add(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({map,roughness:.92}),x,y,z); m.rotation.x = -Math.PI/2; return m; };
+   flat(13.9,17.9,canvasTex(1024,g => { for(let i=0;i<10;i++){ const x = i*102.4; g.fillStyle = ['#8a4a36','#844533','#90503a'][i%3]; g.fillRect(x,0,103,1024); for(let j=0;j<26;j++){ g.strokeStyle = j%2 ? '#6d352740' : '#b06a4a33'; g.lineWidth = rand(1,3); const u = x+rand(4,98); g.beginPath(); g.moveTo(u,0); g.bezierCurveTo(u+rand(-9,9),340,u+rand(-9,9),680,u+rand(-4,4),1024); g.stroke(); } g.fillStyle = '#5a2c20'; g.fillRect(x,0,3,1024); } }),HX,.097,1);
+   flat(9.6,8,canvasTex(512,g => { g.fillStyle = '#c9b085'; g.fillRect(0,0,512,512); for(let y=0;y<512;y+=6) for(let x=0;x<512;x+=12){ g.fillStyle = (x/12+y/6)%2 ? '#b89c70' : '#d6c097'; g.fillRect(x+rand(-1,1),y,11,4); } g.strokeStyle = '#6e3a2c'; g.lineWidth = 16; g.strokeRect(8,8,496,496); g.lineWidth = 3; g.strokeRect(26,26,460,460); }),HX,.105,-.6);
+   const panel = solidMat(0x7d4a34), rail = solidMat(0x5e3424), paper = new THREE.MeshBasicMaterial({color:0xffe9bd});
+   for(const s of [-1,1]){ const x = HX+s*6.8;
+     add(new THREE.BoxGeometry(.08,1.6,18),panel,x,.88,1);
+     for(const y of [.2,1.72]) add(new THREE.BoxGeometry(.16,.14,18),rail,x-s*.03,y,1);
+     for(let z=-7.4;z<=9.6;z+=1.3) add(new THREE.BoxGeometry(.13,1.45,.09),rail,x-s*.02,.96,z);
+     add(new THREE.CircleGeometry(1.15,48),paper,x,3.4,0).rotation.y = -s*Math.PI/2;
+     add(new THREE.TorusGeometry(1.17,.1,8,48),rail,x-s*.05,3.4,0).rotation.y = Math.PI/2;
+     for(const u of [-.5,0,.5]){ const len = 2*Math.sqrt(1.15**2-u*u); add(new THREE.BoxGeometry(.05,len,.05),rail,x-s*.04,3.4,u); add(new THREE.BoxGeometry(.05,.05,len),rail,x-s*.045,3.4+u,0); }
+     const pool = add(new THREE.PlaneGeometry(4.6,3.6),new THREE.MeshBasicMaterial({map:glowTex,color:0xffcf8a,opacity:.3,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}),HX+s*4.4,.115,0); pool.rotation.x = -Math.PI/2; } }
  // the altar: wall, window, table and statue are real shapes (solid.altar, solid.statue)
- const still = (file,color) => new THREE.MeshBasicMaterial({map:picture('/2027yard/'+file+'.webp?v=2'),alphaTest:.5,color});
- solid.altar(scene,HX,.08,-7.84,new THREE.MeshBasicMaterial({map:picture('/2027yard/sky.webp'),color:0xf6ece6})); solid.statue(scene,still('guanyin-front',0xf6efe8),still('guanyin-back',0xf0e4d8),HX,1.13,-6.77,4.35);
+ solid.altar(scene,HX,.08,-7.84,new THREE.MeshBasicMaterial({map:picture('/2027yard/sky.webp'),color:0xf6ece6})); solid.statue(scene,{color:new THREE.Color(0xf6efe8)},HX,1.19,-6.77,4.35);
  potted('magnolia',HX+3.5,.08,-6.7,1.75);
  // flat against the wall: a sprite here tilts through the statue and leaves a hard line across it
  { const g = add(new THREE.PlaneGeometry(6,6),new THREE.MeshBasicMaterial({map:glowTex,color:0xffd9a0,opacity:.13,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}),HX,4.1,-7.1); g.renderOrder = 1; }
