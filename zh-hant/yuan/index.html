@@ -131,7 +131,7 @@ import {koiPond} from '/2027yard/pond.js?v=2';
 import {building} from '/2027yard/buildings.js?v=1';
 import {friends} from '/2027yard/friends.js?v=6';
 import {skyLanternBody} from '/2027yard/skylantern.js?v=2';
-import {flowerStage} from '/2027yard/flowerstage.js?v=1';
+import {flowerStage,ivy} from '/2027yard/flowerstage.js?v=10';
 import {sleepingCat,whiteRabbit} from '/2027yard/cat.js?v=3';
 const $ = id => document.getElementById(id);
 const count = (k,every) => window.yardCount?.(k,every); // anonymous tallies, see yard-count.js
@@ -217,7 +217,7 @@ function hipRoof(p,x,zc,hw,hd,y0,y1,color){ const tile = solidMat(color), gold =
  line(at(rings[0]).concat([at(rings[0])[0]]),.06,gold); line([[x-hw*.52,y1+.08,zc],[x,y1,zc],[x+hw*.52,y1+.08,zc]],.09,gold);
  for(const k of [-.66,-.33,0,.33,.66]) for(const e of [-1,1]){ line(rings.map(([w,d,y]) => [x+e*w,y+.03,zc+k*d]),.04,tile); line(rings.map(([w,d,y]) => [x+k*w,y+.03,zc+e*d]),.04,tile); } }
 // moon gate: one painted gate; only the round opening is see-through
-{ const k = .00745, gw = 1300*k, gh = 817*k, cy = (817-507)*k, face = add(new THREE.PlaneGeometry(gw,gh),painted('moongate-clean'),0,gh/2,13);
+{ const k = .00745, gw = 1300*k, gh = 817*k, cy = (817-507)*k, face = add(new THREE.PlaneGeometry(gw,gh),painted('moongate-tidy'),0,gh/2,13);
  const cast = face.raycast.bind(face); face.raycast = (ray,hits) => { const found = []; cast(ray,found); for(const h of found) if(!(Math.hypot(h.point.x,h.point.y-cy)<255*k || (Math.abs(h.point.x)<.9 && h.point.y<cy))) hits.push(h); };
  blockers.push(face);
  const c = document.createElement('canvas'); c.width = 1024; c.height = 260; const g = c.getContext('2d'), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
@@ -332,7 +332,7 @@ tree(13,-13.5,1.1,true); tree(-13,4,1,true); tree(13.6,4.2,.9,false); tree(-13.6
 sign('許願樹',-7,1.5,1.3);
 const potted = (kind,x,y,z,h) => cards.push(solid.paintedPot(scene,kind,painted('plant-'+kind),x,y,z,h));
 function plant(x,z,i){ card('pot'+i%4,x,z,1.15,[269,213,246,250][i%4]/360); }
-for(const [i,[x,z]] of [[-3.3,12],[3.3,12],[-4.6,-12],[4.6,-12],[-5.4,-15],[5.4,-15],[-13,2],[-13,-4],[13,5],[13,-1],[-4,-4.5],[4.8,-3]].entries()){ plant(x,z,i); solids.push([x,z,.4]); }
+for(const [i,[x,z]] of [[-3.3,12],[3.3,12],[-4.6,-12],[4.6,-12],[-5.4,-15],[5.4,-15],[-13,2],[-13,-4],[13,5],[13,-1],[-4,-4.5],[4.8,-3]].entries()){ if(i===4) continue; plant(x,z,i); solids.push([x,z,.4]); } // 4 was hot pink by the back wall, and the two sides need not match
 const zodiacImg = new THREE.TextureLoader().load('/2027yard/zodiac.webp',() => zodiacCells.forEach(t => t.needsUpdate = true)), zodiacCells = [];
 const figs = [];
 function zodiacCell(i){ const t = zodiacImg.clone(); t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(.25,1/3); t.offset.set((i%4)*.25,1-(Math.floor(i/4)+1)/3); zodiacCells.push(t); return t; }
@@ -370,10 +370,12 @@ const winMat = new THREE.MeshBasicMaterial({map:picture('/2027yard/win.webp'),tr
 for(const x of [-5.71,5.73]) add(new THREE.PlaneGeometry(1.888,1.885),winMat,x,-.9,.02,temple);
 for(let i=1;i<=4;i++) box(5.2,.25*i,.65,i%2?0xf3dfc8:0xead0b4,0,.125*i,-19.2-.65*(i-.5));
 box(5.2,1,.5,0xf3dfc8,0,.5,-22);
-for(const sx of [-1,1]){ flowerStage(scene,painted,sx*7.9,-16.05); shade(sx*7.9,-15.7,5.4,.45); for(let i=0;i<5;i++) solids.push([sx*7.9+(i-2)*.95,-15.5,.45]); }
+ivy(scene,picture,2.88,3.54,12.42,Math.PI,1.05); // courtyard side of the gate, one side only: roots tucked under the eave so it hangs from the wall top
+flowerStage(scene,picture); for(const sx of [-1,1]){ shade(sx*8.2,-15.8,5,.4); for(let i=0;i<5;i++) solids.push([sx*7.9+(i-2)*.95,-15.5,.45]); }
 // flower beds: either side of the moon gate, inside and out, and along the side walls
 const bedAt = (x,z,a,b,...k) => { cards.push(...solid.flowerBed(scene,painted,x,z,a,b,...k)); shade(x,z,Math.max(a,b)*2.6,.4); const n = Math.max(1,Math.round(Math.max(a,b)/Math.min(a,b))), r = Math.min(a,b); for(let i=0;i<n;i++){ const u = n>1 ? (i/(n-1)-.5)*2*(Math.max(a,b)-r) : 0; solids.push([x+(a>b?u:0),z+(a>b?0:u),r]); } };
 for(const s of [-1,1]){ bedAt(s*5.3,14.6,1.8,.95,['hydrangea'],['hosta','fern'],['ground','border']);
+ { const [k,x,z,h] = s<0 ? ['magnolia',-1.95,13.6,1.35] : ['nandina',2.05,13.7,1.0]; potted(k,x,0,z,h); shade(x,z,1.1,.4); solids.push([x,z,.3]); } // a pot at each gate post, not a matching pair
  for(const [z,back] of [[13.55,'bamboo'],[12.4,'camellia']]){ bedAt(s*3.45,z,1.15,.48,['camellia','hydrangea'],['hosta','coleus'],['daisy','marigold','succulent']); bedAt(s*4.75,z,.62,.45,[back],['fern','hosta'],['ground','border']); } // real beds at the foot of the gate, where its painted bushes used to be
  bedAt(s*12.3,-1,.95,2.6,['bamboo'],['fern','hosta'],['ground','border']); }
 // how high the ground is under someone: steps and hall up the back, the pavilion floor on the way
