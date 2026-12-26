@@ -29,6 +29,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#d9c4dd;color:#fff8ee;font:15px/1.5 system-ui,sans-serif;user-select:none;-webkit-user-select:none}
 canvas{display:block;touch-action:none}
+body>canvas{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh}
+#top,#bar,#act,#photo{touch-action:none}
 button,a.pill{font:inherit;color:inherit;border:1px solid #ffffff38;background:#6e3f3acc;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:99px;padding:11px 18px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-block}
 [hidden]{display:none!important}
 #top{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));display:flex;justify-content:space-between;pointer-events:none}
@@ -44,7 +46,7 @@ button,a.pill{font:inherit;color:inherit;border:1px solid #ffffff38;background:#
 #teabox h2{grid-column:1/-1;margin:0 0 4px;text-align:left;font:700 22px "LXGW WenKai TC","Songti SC",serif}
 #teabox button{border-radius:18px;padding:12px 4px;background:#9a453a;color:#fff8ea;font-weight:700}
 #teabox small{display:block;font-weight:400;font-size:12px;opacity:.85}
-#say{position:fixed;left:50%;top:22%;transform:translateX(-50%);text-align:center;font:700 21px/1.7 "LXGW WenKai TC","Songti SC","Noto Serif SC",serif;text-shadow:0 2px 12px #000;pointer-events:none;opacity:0;transition:opacity .7s;width:min(92vw,520px)}
+#say{position:fixed;left:50%;top:16%;transform:translateX(-50%);width:max-content;max-width:min(92vw,520px);padding:9px 22px;border-radius:24px;background:#6e3f3ae0;color:#fff8ea;text-align:center;text-wrap:balance;font:700 19px/1.65 "LXGW WenKai TC","Songti SC","Noto Serif SC",serif;pointer-events:none;opacity:0;transition:opacity .7s}
 #say.on{opacity:1}
 #sheet{position:fixed;inset:0;z-index:6;background:#171233a8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
 /* one card for every popup: sheet, wish tag, tea */
@@ -131,8 +133,12 @@ document.body.prepend(renderer.domElement);
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0xe9c4c8,34,100);
 const camera = new THREE.PerspectiveCamera(60,1,.1,300);
-const fit = () => { renderer.setSize(innerWidth,innerHeight); camera.aspect = innerWidth/innerHeight; camera.fov = camera.aspect < 1 ? 70 : 56; camera.updateProjectionMatrix(); };
-addEventListener('resize',fit); fit();
+const fit = () => { const c = renderer.domElement, w = c.clientWidth, h = c.clientHeight; renderer.setSize(w,h,false); camera.aspect = w/h; camera.fov = camera.aspect < 1 ? 70 : 56; camera.updateProjectionMatrix(); };
+addEventListener('resize',fit); new ResizeObserver(fit).observe(renderer.domElement); fit();
+// iPhone: no page zoom, and never stay scrolled off centre (after the keyboard, or a drag that starts on a button)
+for(const t of ['gesturestart','gesturechange']) document.addEventListener(t,e => e.preventDefault(),{passive:false});
+const recentre = () => { if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) && (scrollX || scrollY)) scrollTo(0,0); };
+addEventListener('scroll',recentre); addEventListener('focusout',() => setTimeout(recentre,60));
 
 scene.add(new THREE.HemisphereLight(0xfbe8ff,0x8f9c78,2.1));
 const moonLight = new THREE.DirectionalLight(0xffd4b0,1.3); moonLight.position.set(-10,9,14); scene.add(moonLight);
@@ -242,7 +248,9 @@ function cord(points){ add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(poi
 const hues = [0xff9a86,0xffbf82,0xff9fb8,0xffd47a,0xcfe8b8];
 /* painted lotus lantern hung by its ring from the cord */
 function lantern(x,y,z){ const n = lanterns.length%3, h = 1.25, top = y+.2, g = solid.hangLamp(scene,n,x,top-h/2,z); lanterns.push({g,halo:glow(0xffc27a,.55,x,top-h*.3,z,.3),p:rand(0,6)}); }
-for(const z of [9,3,-5]){ cord([...Array(9)].map((_,i) => [-3.4+i/8*6.8,4.72-Math.sin(i/8*Math.PI)*.45,z])); cyl(.09,.11,4.6,0x4b2b28,-3.4,2.3,z); cyl(.09,.11,4.6,0x4b2b28,3.4,2.3,z); solids.push([-3.4,z,.25],[3.4,z,.25]); for(let i=0;i<7;i++){ const t = (i+.5)/7; lantern(-3.4+t*6.8,4.5-Math.sin(t*Math.PI)*.45,z,.68); } }
+// lotus lamps line both sides of the path, front post to back post, so the way to the gate stays open
+for(const x of [-3.4,3.4]){ for(const z of [9,3,-5]){ cyl(.09,.11,4.7,0x4b2b28,x,2.35,z); solids.push([x,z,.25]); }
+ for(const [a,b] of [[9,3],[3,-5]]){ const sag = t => Math.sin(t*Math.PI)*.45, n = Math.round((a-b)/1.35); cord([...Array(9)].map((_,i) => [x,4.65-sag(i/8),a+(b-a)*i/8])); for(let i=0;i<n;i++){ const t = (i+.5)/n; lantern(x,4.43-sag(t),a+(b-a)*t,.68); } } }
 function stoneLamp(x,z){ solid.stoneLamp(scene,x,z); shade(x,z,1.7); glow(0xffc070,1.6,x,.85,z,.28); solids.push([x,z,.4]); }
 for(const [x,z] of [[-3.4,15],[3.4,15],[-1.9,11],[1.9,7],[-1.9,1],[1.9,-3],[-1.9,-8],[1.9,-8]]) stoneLamp(x,z);
 const warm = (x,y,z,i) => { const l = new THREE.PointLight(0xffb474,i*.35,14,1.6); l.position.set(x,y,z); scene.add(l); };
@@ -278,7 +286,7 @@ const fish = new THREE.Group(); fish.position.set(10,1.3,-10.2); scene.add(fish)
 ball(.42,0xa9673a,0,0,0,fish,2).scale.set(1.15,.85,.95); box(.75,.07,.1,0x3d2112,0,-.08,.38,fish);
 solids.push([8,-10.3,.6],[10,-10.2,.7]);
 dropKiosks();
-// side strings taken out: they stood in front of the painted pieces; the three strings across the path stay
+// side strings taken out: they stood in front of the painted pieces; the lotus lamps run along the path instead
 // ---------- koi pond ----------
 const pond = {x:8,z:2,r:3.4};
 const koi = koiPond(scene,painted,pond);
@@ -444,7 +452,7 @@ el.onpointermove = e => { const last = pointers.get(e.pointerId); if(!last) retu
  if(pointers.size===1){ moved += Math.abs(dx)+Math.abs(dy); yaw -= dx*.006; pitch = THREE.MathUtils.clamp(pitch+dy*.004,-.2,.42); }
  else { const [a,b] = [...pointers.values()], d = Math.hypot(a[0]-b[0],a[1]-b[1]); if(pinch) zoom((pinch-d)*.03); pinch = d; } };
 el.onpointerup = el.onpointercancel = e => { pointers.delete(e.pointerId); pinch = 0; if(e.type!=='pointerup' || moved>8) return;
- ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1),camera);
+ ray.setFromCamera(new THREE.Vector2(e.clientX/el.clientWidth*2-1,-e.clientY/el.clientHeight*2+1),camera);
  if(me.visible && ray.intersectObject(myTag).length) return rename();
  if(tapPerson()) return;
  if(me.position.z>-22 && tapThing()) return;
@@ -494,7 +502,9 @@ const strikeBell = () => { for(const [f,v] of [[164,.25],[165.4,.18],[328,.12],[
 
 // ---------- things to do ----------
 let sayTimer;
-function say(text,ms=3200){ const s = $('say'); s.textContent = text; s.classList.add('on'); clearTimeout(sayTimer); sayTimer = setTimeout(() => s.classList.remove('on'),ms); }
+// one sentence a line, a long one breaks at its commas; no stop at the end of a line
+function sayLines(text,max){ return (text.length<=10 ? [text] : text.match(/[^。！？；]+[。！？；]*/g)).flatMap(t => t.length>max+1 ? t.split('，') : [t]).map(t => t.trim().replace(/[。，；]$/,'')); }
+function say(text,ms=3200){ const s = $('say'); s.replaceChildren(...sayLines(text,Math.floor((Math.min(innerWidth*.92,520)-44)/19)).map(t => { const d = document.createElement('div'); d.textContent = t; return d; })); s.classList.add('on'); clearTimeout(sayTimer); sayTimer = setTimeout(() => s.classList.remove('on'),ms); }
 let swingAt = -9, fishAt = -9, now = 0, feed = 0;
 // ---------- little things to do on the open ground ----------
 // pitch-pot: throw an arrow into the jar
@@ -901,6 +911,6 @@ function setNight(on){ night = on; stars.visible = on;
  $('night').textContent = on?'☀️':'🌙'; }
 const hour = new Date().getHours(); setNight(new URLSearchParams(location.search).get('sky')==='night' || hour>=19 || hour<7);
 $('night').onclick = () => setNight(!night);
-window.yard = {others,rename,myTag,villagers,rabbit,me,camera,spots,set(v){ if(v.yaw!==undefined) yaw = v.yaw; if(v.dist) dist = v.dist; }}; // for testing
+window.yard = {say,others,rename,myTag,villagers,rabbit,me,camera,spots,set(v){ if(v.yaw!==undefined) yaw = v.yaw; if(v.dist) dist = v.dist; }}; // for testing
 </script>
 </html>
