@@ -116,6 +116,7 @@ body:has(#fallback){overflow:hidden}
 <div class="stage"><div class="tag"><i></i><span></span></div></div>
 <label for="wishin">寫一個願望 <em>0 / 6</em></label><input id="wishin" autocomplete="off" placeholder="例如：家人平安">
 <small>只存在你這臺手機，別人看不到。</small><button type="submit" class="go" disabled>寫好，掛上去</button></form></div>
+<div id="fade"></div>
 <div id="map" hidden><button type="button" id="gohall">靜心堂</button><button type="button" data-go="5.1,-2.2">富貴燈</button><button type="button" data-go="-5.6,-1">許願樹</button><button type="button" data-go="4,2">錦鯉池</button><button type="button" data-go="-8,8">生肖花園</button><button type="button" data-go="-10,-3.6">天燈臺</button><button type="button" data-go="-6.2,-13.4">茶座</button><button type="button" id="privacy">🔒 私隱說明</button></div>
 <div id="bar"><button id="where" type="button">🗺 去哪裡</button><button id="hands" type="button">🙏 合十</button><button id="bow" type="button">🙇 鞠躬</button><button id="sit" type="button">🧘 靜坐</button></div>
 <div id="sheet" hidden><div class="box"><button type="button" class="x" id="shut" aria-label="回小院">✕<span> 回小院</span></button><iframe title="小院功能"></iframe></div></div>
@@ -606,7 +607,7 @@ const spots = [
  {x:rack.x,z:rack.z,r:2.6,label:'掛一塊許願牌',hit:[-6.5,1.4,1.6,1.3],go(){ hangWish(); }},
  {x:tea.x,z:tea.z,r:2.6,label:'奉一杯茶',hit:[tea.x,.8,tea.z,.8],go(){ $('teabox').hidden = false; }},
   {x:bench.x,z:bench.z+.9,r:1.8,label:'坐下拍照',hit:[bench.x,.8,bench.z,1],go(){ sitDown(); }},
- {x:5.1,z:-2.2,r:2.2,label:'在花開富貴燈下許個願',hit:[tw.x,2.4,tw.z,1.6],go(){ yaw = -.75; pitch = .13; dist = 5.4; strikeChime(); setPose('hands',4); say('心裡想一件事。燈替你亮着。',5000); }},
+ {x:5.1,z:-2.2,r:2.2,label:'在花開富貴燈下許個願',hit:[tw.x,2.4,tw.z,1.6],go(){ yaw = -.75; pitch = .13; dist = 5.4; strikeChime(); setPose('hands',4); lightArch(); say('燈一盞一盞亮了。你的願望，它替你照著。',6000); }},
 ];
 for(const i of [0,1,4,5,7,8,10,12]) Object.assign(spots[i],{r:0,hit:null}); // no longer offered: bell, fish drum, 飛星, 八字, seeds, pitch-pot, bench
 // side hall for 太歲. It shows the year-end thank-you page, so it closes itself at 立春 2027 (04/02) until the 安太歲 version is wired in
@@ -894,9 +895,21 @@ renderer.setAnimationLoop(() => {
 });
 // ---------- good fortune lanterns (no tower: a pagoda of lamps reads as offering lamps) ----------
 solids.push([tw.x,tw.z,1.9]);
-solid.fortune(scene,painted('/2027yard/lights-parts'),tw.x,tw.z,-.7); shade(tw.x,tw.z,6);
+const arch = solid.fortune(scene,painted('/2027yard/lights-parts'),tw.x,tw.z,-.7); shade(tw.x,tw.z,6);
 const shine = [[0,3.1,2.4],[-1.2,2.6,1.3],[1.2,2.6,1.3],[0,.9,1.8]].map(([x,y,n]) => glow(0xffc35a,n,tw.x+x*.7,y,tw.z+x*.7,.28));
 { const l = new THREE.PointLight(0xffb45a,9,9,1.6); l.position.set(tw.x,2.4,tw.z+1.8); scene.add(l); }
+// a wish under the arch lights it, lamp by lamp from the pot up to the big lantern, with gold sparks rising
+const wishLamps = [[0,1.3,1.5],[-1.3,2.05,1.1],[1.2,2.05,1.1],[-.55,2.3,.8],[.5,2.3,.8],[-1,2.75,1.3],[1,2.75,1.3],[-1.8,2.95,1.1],[1.75,2.95,1.1],[0,3.2,2.3]].map(([x,y,n]) => { const g = glow(0xffa628,n,x,y,.55,0); arch.add(g); return g; });
+const wishSparks = Array.from({length:18},() => { const g = glow(0xffe08a,.16,0,0,.7,0); arch.add(g); return g; });
+let wishT = 99, wishOn = false, borrowedNight = false;
+// by day the sky turns to evening while the wish is lit, so the lamps can be seen lighting; it goes back after
+const dusk = on => { const f = $('fade'); f.style.opacity = .85; setTimeout(() => { setNight(on); f.style.opacity = 0; },600); };
+function lightArch(){ wishT = 0; if(wishOn) return; wishOn = true;
+ if(!night){ borrowedNight = true; dusk(true); }
+ fx.push(dt => { wishT += dt; const fade = Math.max(0,Math.min(1,(30-wishT)/5));
+  wishLamps.forEach((g,i) => { const k = Math.max(0,Math.min(1,(wishT-.5-i*.28)*2.5)); g.material.opacity = fade*k*(.55+.35*Math.max(0,1-(wishT-.5-i*.28))+.05*Math.sin(wishT*5+i*2)); });
+  wishSparks.forEach((g,i) => { const k = (wishT*.22+i/18)%1; g.position.set(Math.sin(i*7.3)*1.9+Math.sin(wishT+i)*.12,.6+k*3.6,.7); g.material.opacity = wishT>3 ? fade*Math.sin(k*Math.PI)*.9 : 0; });
+  if(wishT<30) return false; wishOn = false; if(borrowedNight){ borrowedNight = false; dusk(false); } return true; }); }
 fx.push(() => { shine.forEach((g,i) => g.material.opacity = .24+Math.sin(now*2+i*1.7)*.08); return false; });
 // ---------- meditation hall: its own room, far from the garden ----------
 const HX = 0, HZ = -32.2, hallSeats = [], hallStart = scene.children.length;
@@ -946,7 +959,7 @@ function setNight(on){ night = on; stars.visible = on;
  scene.background.set(on?0x23285a:0xc4addd); koi.night(on);
  $('night').textContent = on?'☀️':'🌙'; }
 const hour = new Date().getHours(); setNight(new URLSearchParams(location.search).get('sky')==='night' || hour>=19 || hour<7);
-$('night').onclick = () => setNight(!night);
+$('night').onclick = () => { borrowedNight = false; setNight(!night); };
 window.yard = {say,others,rename,myTag,villagers,rabbit,me,camera,spots,set(v){ if(v.yaw!==undefined) yaw = v.yaw; if(v.dist) dist = v.dist; }}; // for testing
 </script>
 </html>
