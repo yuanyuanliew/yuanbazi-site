@@ -894,6 +894,8 @@ renderer.setAnimationLoop(() => {
  look.set(me.position.x,me.position.y+1.35,me.position.z);
  eye.set(look.x+Math.sin(yaw+calm)*Math.cos(pitch)*dist,look.y+Math.sin(pitch)*dist,look.z+Math.cos(yaw+calm)*Math.cos(pitch)*dist);
  eye.y = Math.max(.4,eye.y);
+ // inside the meditation hall the camera stops at the side posts, back wall and ceiling, and stays out of the statue; the front is left open
+ if(me.position.z<HZ+9.7){ eye.x = THREE.MathUtils.clamp(eye.x,HX-5.8,HX+5.8); eye.z = Math.max(eye.z,HZ-(Math.abs(eye.x-HX)<1.4?5.6:7)); eye.y = Math.min(eye.y,5.3); }
  camera.position.lerp(eye,Math.min(1,dt*9));
  const first = dist<1; me.visible = !first;
  if(first) camera.lookAt(camera.position.x-Math.sin(yaw)*Math.cos(pitch),camera.position.y-Math.sin(pitch),camera.position.z-Math.cos(yaw)*Math.cos(pitch)); else camera.lookAt(look);
