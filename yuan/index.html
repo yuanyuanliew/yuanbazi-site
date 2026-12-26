@@ -125,7 +125,7 @@ body:has(#fallback){overflow:hidden}
 <script src="/2027yard/yard-count.js?v=2"></script>
 <script type="module">
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
-import * as solid from '/2027yard/solid.js?v=8';
+import * as solid from '/2027yard/solid.js?v=9';
 import {koiPond} from '/2027yard/pond.js?v=2';
 import {building} from '/2027yard/buildings.js?v=1';
 import {friends} from '/2027yard/friends.js?v=3';
@@ -310,6 +310,7 @@ solid.wishTree(scene,picture('/2027yard/bark.webp'),-8.5,-1); shade(-8.5,-1,7.4)
 for(const [x,z] of [[-7.1,0],[-7.1,-2]]) glow(0xffc070,1,x,1,z,.3);
 tree(13,-13.5,1.1,true); tree(-13,4,1,true); tree(13.6,4.2,.9,false); tree(-11,-10,1.1,false); tree(12,-3,.8,false);
 sign('许愿树',-7,1.5,1.3);
+const potted = (kind,x,y,z,h) => cards.push(solid.paintedPot(scene,kind,painted('plant-'+kind),x,y,z,h));
 function plant(x,z,i){ card('pot'+i%4,x,z,1.15,[269,213,246,250][i%4]/360); }
 for(const [i,[x,z]] of [[-3.3,12],[3.3,12],[-4.4,13.8],[4.4,13.8],[-6,13.9],[6,13.9],[-4.6,-12],[4.6,-12],[-5.4,-15],[5.4,-15],[-13,2],[-13,-4],[13,5],[13,-1],[-4,-4.5],[4.8,-3]].entries()){ plant(x,z,i); solids.push([x,z,.4]); }
 const zodiacImg = new THREE.TextureLoader().load('/2027yard/zodiac.webp',() => zodiacCells.forEach(t => t.needsUpdate = true)), zodiacCells = [];
@@ -343,13 +344,13 @@ queueMicrotask(() => { for(let i=1;i<hallRoad.length;i++){ const [ax,az] = hallR
  for(const [x,z,c] of [[-2.2,-16.3,0],[2.2,-16.3,1],[-2.2,-18,2],[2.2,-18,3]]){ cyl(.05,.07,.8,0x5a332d,x,.4,z); lotus(x,.95,z,hues[c],.8); glow(0xffb060,1.3,x,1,z,.45); } });
 // the great hall, standing beyond the back wall at the end of the path
 const temple = building('temple',new THREE.MeshBasicMaterial({map:picture('/2027yard/temple-parts.webp'),transparent:true,alphaTest:.45,fog:false}),19,8.7); temple.position.set(0,3.75,-22); scene.add(temple);
-for(const x of [-3.95,-2.165,2.165,3.95]){ cyl(.33,.39,.2,0xecd6bd,x,1,-21.55,scene,20); cyl(.3,.3,.07,0xd9a441,x,1.13,-21.55,scene,20); }
-for(const s of [-1,1]){ solid.pottedPlant(scene,s*3.2,.9,-21,1,s); const l = solid.stoneLamp(scene,s*5.05,-20.5); l.scale.setScalar(1.25); glow(0xffc070,2,s*5.05,1.05,-20.4,.3); shade(s*5.05,-20.5,2); } blockers.push(temple);
+let hallWall, wallBits; const templeFeet = []; for(const x of [-3.95,-2.165,2.165,3.95]) templeFeet.push(cyl(.33,.39,.2,0xecd6bd,x,1,-21.55,scene,20),cyl(.3,.3,.07,0xd9a441,x,1.13,-21.55,scene,20));
+for(const s of [-1,1]){ potted('pine',s*3.2,.9,-21,1.75); const l = solid.stoneLamp(scene,s*5.05,-20.5); l.scale.setScalar(1.25); glow(0xffc070,2,s*5.05,1.05,-20.4,.3); shade(s*5.05,-20.5,2); } blockers.push(temple);
 const winMat = new THREE.MeshBasicMaterial({map:picture('/2027yard/win.webp'),transparent:true,alphaTest:.02,depthWrite:false,side:THREE.DoubleSide,fog:false});
 for(const x of [-5.71,5.73]) add(new THREE.PlaneGeometry(1.888,1.885),winMat,x,-.9,.02,temple);
 for(let i=1;i<=4;i++) box(5.2,.25*i,.65,i%2?0xf3dfc8:0xead0b4,0,.125*i,-19.2-.65*(i-.5));
 box(5.2,1,.5,0xf3dfc8,0,.5,-22);
-for(const sx of [-1,1]) [[4,1,1.5],[5.6,2,1.2],[7.4,0,1.6]].forEach(([x,i,h]) => card('pot'+i,sx*x,-16.4,h,[269,213,246,250][i]/360));
+for(const sx of [-1,1]) { potted('nandina',sx*4,0,-16.4,1.6); potted('magnolia',sx*6.4,0,-16.4,1.8); }
 // how high the ground is under someone: steps and hall up the back, the pavilion floor on the way
 const floorY = (x,z) => z<=-21.8 ? 1.1 : z<-19.2 && Math.abs(x)<2.8 ? .25*Math.ceil((-19.2-z)/.65) : Math.abs(x)<4 && z<-11 && z>-16 ? .4 : Math.abs(x)<1.5 && z<-10.1 && z>=-11 ? .2 : 0;
 
@@ -888,7 +889,8 @@ renderer.setAnimationLoop(() => {
  // any wall standing between the camera and the visitor is simply not drawn
  for(const w of blockers) w.visible = true;
  for(const h of [.3,1.3]){ const from = look.clone().setY(me.position.y+h), to = camera.position.clone().sub(from); sight.set(from,to.clone().normalize()); sight.far = to.length();
-  for(const hit of sight.intersectObjects(blockers,true)){ let o = hit.object; while(o && !blockers.includes(o)) o = o.parent; if(o) o.visible = false; } }
+  for(const hit of sight.intersectObjects(blockers,true)){ let o = hit.object; while(o && !blockers.includes(o)) o = o.parent; if(o===temple && Math.abs(hit.point.x)<1.05 && hit.point.y<4.4) continue; /* looking in through the open door: keep the painted front */ if(o) o.visible = false; } }
+ for(const b of templeFeet) b.visible = temple.visible; if(!temple.visible) hallWall.visible = false; for(const b of wallBits) b.visible = hallWall.visible; // when the front would hide the visitor, all of it steps aside
  { const c = camera.position.z+6, v = me.position.z+6, near = c*v<0 && Math.abs(c)<4 && Math.abs(camera.position.x)>1.15, m = stoneGate.material; m.opacity += ((near?Math.max(.08,(Math.abs(c)-2)/2):1)-m.opacity)*Math.min(1,dt*8); m.depthWrite = m.opacity>.9; m.alphaTest = .45*m.opacity; }
  for(let i=fx.length-1;i>=0;i--) if(fx[i](dt)) fx.splice(i,1);
  renderer.render(scene,camera);
@@ -919,12 +921,12 @@ const HX = 0, HZ = -32.2, hallSeats = [], hallStart = scene.children.length;
  { const W = new THREE.Shape([[-7,0],[-1.1,0],[-1.1,3.6],[1.1,3.6],[1.1,0],[7,0],[7,6],[-7,6]].map(([a,b]) => new THREE.Vector2(a,b)));
   const petal = a => Math.max(.436,...[0,1,2,3].map(i => { const d = .3705, t = a-i*Math.PI/2, q = .305*.305-d*d*Math.sin(t)**2; return q<0 ? 0 : d*Math.cos(t)+Math.sqrt(q); }));
   for(const x of [-5.71,5.73]) W.holes.push(new THREE.Path([...Array(96)].map((_,i) => { const a = -i/96*Math.PI*2; return new THREE.Vector2(x+Math.cos(a)*petal(a),1.85+Math.sin(a)*petal(a)); })));
-  blockers.push(add(new THREE.ExtrudeGeometry(W,{depth:.3,bevelEnabled:false,curveSegments:40}),0x9a4a3c,HX,0,9.85));
+  const from = scene.children.length; blockers.push(hallWall = add(new THREE.ExtrudeGeometry(W,{depth:.3,bevelEnabled:false,curveSegments:40}),0x9a4a3c,HX,0,9.85));
   for(const x of [-5.71,5.73]) add(new THREE.PlaneGeometry(1.888,1.885),winMat,HX+x,1.85,9.83);
   for(const x of [-1.25,1.25]) box(.22,3.7,.12,0xc9973f,HX+x,1.85,9.82); box(2.72,.22,.12,0xc9973f,HX,3.7,9.82);
   solid.hallFront(scene,HX,.08,9.84,Math.PI); { const b = words('静心',HX,4.72,9.5,2.1); b.rotation.y = Math.PI; } // name board over the door
    for(const x of [-1.56,1.56]) solid.hangLamp(scene,1,HX+x,3.2,9.4,1.1);
-   for(const x of [-3.03,3.03]){ solid.pottedPlant(scene,HX+x,.08,9.15,.95,x); solids.push([HX+x,HZ+9.15,.35]); } }
+   for(const x of [-3.03,3.03]){ potted('lotus',HX+x,.08,9.05,1.5); solids.push([HX+x,HZ+9.15,.35]); } wallBits = scene.children.slice(from).filter(o => o!==hallWall); }
  for(const z of [-6,-2,2,6]){ for(const x of [-6.4,6.4]) cyl(.28,.3,6,red,HX+x,3,z); box(13.4,.25,.3,0x6d2a26,HX,5.6,z); }
  add(new THREE.PlaneGeometry(12,5.3),new THREE.MeshBasicMaterial({map:picture('/2027yard/wall.webp'),color:0xe8ddd6}),HX,2.65,-7.8);
  add(new THREE.PlaneGeometry(2.55,4.8),new THREE.MeshBasicMaterial({map:picture('/2027yard/guanyin.webp'),transparent:true,alphaTest:.5,color:0xf2ebe4}),HX,3.15,-7.1); glow(0xffd9a0,5,HX,4.2,-7.3,.3);

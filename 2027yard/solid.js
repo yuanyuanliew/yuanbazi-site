@@ -165,6 +165,23 @@ let potKit; export function pottedPlant(scene,x,y,z,s=1,turn=0){ if(!potKit){ co
   for(let i=0;i<17;i++){ const a = i*2.4, t = .18+(i/17)*.95, l = 1.05-(i/17)*.3; k.p(petal,0x5d8a30,Math.sin(a)*.05,.6,Math.cos(a)*.05,{r:[t,a,0],s:[.42*l,l,l*(1+t*.6)],g:0xa9cc5a}); } }
  return potKit.group(scene,x,y,z,turn,s); }
 
+// potted plants from the owner's paintings: the pot is a real round (or six-sided) body with the painted pattern wrapped around it, the plant stands in it.
+// Returns the plant so the page can keep it facing the visitor. Sizes are for a plant 1 tall. Textures: /2027yard/plant-<kind>.webp
+const POTS = {pine:{split:.6975,strip:.7025,w:.8038,dx:.0008,lo:.2661,soil:0x6d7a22,hex:0,prof:[[.2363,.2912],[.2578,.2779],[.2586,.2637],[.2468,.2496],[.2495,.2363],[.2577,.2221],[.2637,.208],[.2674,.1947],[.2692,.1805],[.2697,.1664],[.2683,.1531],[.2654,.1389],[.2606,.1248],[.2545,.1115],[.2462,.0973],[.2357,.0832],[.2235,.0699],[.2077,.0557],[.1882,.0416],[.1804,.0283],[.1829,.0141],[.178,.0]]},
+ lotus:{split:.6714,strip:.6768,w:.7602,dx:.0082,lo:.3853,soil:0x7fa9b4,hex:0,prof:[[.2562,.4143],[.2648,.395],[.2532,.3749],[.2635,.3556],[.2818,.3356],[.295,.3163],[.3038,.2962],[.3088,.2762],[.3116,.2569],[.3118,.2368],[.3102,.2175],[.3065,.1975],[.3014,.1782],[.2941,.1581],[.2849,.1381],[.2739,.1188],[.2599,.0987],[.2436,.0794],[.2249,.0594],[.2065,.0401],[.1952,.02],[.185,.0]]},
+ nandina:{split:.7201,strip:.7247,w:.7151,dx:.0084,lo:.2716,soil:0x6d7a22,hex:1,prof:[[.1997,.3017],[.2029,.2877],[.1932,.273],[.1838,.2591],[.1818,.2444],[.1797,.2304],[.1774,.2158],[.1754,.2011],[.1737,.1872],[.1714,.1725],[.1697,.1585],[.1676,.1439],[.1655,.1299],[.1639,.1152],[.1616,.1006],[.1596,.0866],[.1573,.0719],[.1549,.058],[.148,.0433],[.1328,.0293],[.1391,.0147],[.1425,.0]]},
+ magnolia:{split:.7236,strip:.7282,w:.7096,dx:.0014,lo:.2647,soil:0x6d7a22,hex:0,prof:[[.1942,.2855],[.201,.2723],[.1978,.2585],[.185,.2453],[.1893,.2315],[.1953,.2176],[.2017,.2044],[.2041,.1906],[.2057,.1774],[.2065,.1635],[.2052,.1497],[.2056,.1365],[.2008,.1227],[.1975,.1088],[.1931,.0956],[.1869,.0818],[.1797,.0686],[.1702,.0547],[.1584,.0409],[.1448,.0277],[.1377,.0139],[.1356,.0]]}};
+const potGeos = {};
+export function paintedPot(scene,kind,mat,x,y,z,h){ const P = POTS[kind], n = P.hex?6:4, seg = P.hex?1:8, top = P.prof[0];
+ const geo = potGeos[kind] ||= (() => { const pos = [], uv = [], idx = [], v = f => 1-(P.strip+(.996-P.strip)*f), rows = [[top[0]*.84,P.lo,.03],[top[0]*.86,top[1],.03],...P.prof.map(([r,y]) => [r,y,(top[1]-y)/top[1]])];
+  for(let s=0;s<n;s++){ const base = pos.length/3; for(const [r,y,f] of rows) for(let i=0;i<=seg;i++){ const t = i/seg, a = (s-.5+t)/n*TAU; pos.push(Math.sin(a)*r,y,Math.cos(a)*r); uv.push(s%2?1-t:t,v(f)); }
+   for(let j=0;j<rows.length-1;j++) for(let i=0;i<seg;i++){ const a = base+j*(seg+1)+i, b = a+seg+1; idx.push(a,b,a+1,a+1,b,b+1); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx);
+  const leaf = new THREE.PlaneGeometry(P.w,1-P.lo).translate(P.dx,(1+P.lo)/2,0), q = leaf.attributes.uv; for(let i=0;i<q.count;i++) q.setY(i,1-P.split*(1-q.getY(i)));
+  return {g,leaf,soil:new THREE.CircleGeometry(top[0]*.86,P.hex?6:28).rotateX(-Math.PI/2).translate(0,P.lo+.004,0)}; })();
+ const pot = new THREE.Group(); pot.add(new THREE.Mesh(geo.g,mat),new THREE.Mesh(geo.soil,new THREE.MeshBasicMaterial({color:P.soil}))); pot.position.set(x,y,z); pot.scale.setScalar(h); scene.add(pot);
+ const leaf = new THREE.Mesh(geo.leaf,mat); leaf.position.set(x,y,z); leaf.scale.setScalar(h); scene.add(leaf); return leaf; }
+
 // the inside of the meditation hall's front wall: wood panels below, cream plaster with lattice windows above, a carved beam over the doorway. Front faces +z, floor at 0
 export function hallFront(scene,x,y,z,turn){ const k = new Kit(), DARK = 0x6d2f25, POST = 0x9c352e, PLASTER = 0xeed3ac, W = 6.86;
  const field = new THREE.Shape([[1.36,.95],[W,.95],[W,3.95],[1.36,3.95]].map(v => new THREE.Vector2(...v))); field.holes.push(new THREE.Path().absarc(5.72,1.85,.93,0,TAU,true));
