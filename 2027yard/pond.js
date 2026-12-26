@@ -2,7 +2,7 @@
 // over it, and the koi are bodies that bend as they swim just below the surface. Shared by both languages.
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
 import {nx,ny,grid} from '/2027yard/pond-height.js?v=1';
-import {lotusPlant} from '/2027yard/solid.js?v=4';
+import {lotusPlant} from '/2027yard/solid.js?v=6';
 
 const CH = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', TOP = .19; // TOP: height of the water surface
 

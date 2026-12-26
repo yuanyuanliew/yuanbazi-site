@@ -39,8 +39,8 @@ function redLamp(k,x,y,z,r,big=false){ k.p(S(r,big?3:2),0xf5603a,x,y,z,{s:[1,.84
  if(big) for(let i=0;i<10;i++) k.p(U([[0,-r*.82,r*.3],[0,-r*.45,r*.87],[0,0,r*1.02],[0,r*.45,r*.87],[0,r*.82,r*.3]],.014,12,5),GOLD,x,y,z,{r:[0,i/10*TAU,0]});
  k.p(Y(r*.36,r*.42,r*.5,14),0xf0b946,x,y-r*1.15,z); }
 // a tiled roof on n sides: prof is [[radius,height]...] from eave to top, corners sweep up
-function roof(k,n,off,prof,lift,tile,ribs,ribR,ridgeR){ const c = new THREE.CatmullRomCurve3(prof.map(([r,y]) => V(r,y,0))), rows = 9, cols = 8;
- const at = (i,u,t,up=0) => { const q = c.getPoint(t), a = off+i/n*TAU, b = off+(i+1)/n*TAU, e = Math.abs(2*u-1)**4*lift*(1-t)**3; return [(Math.cos(a)*(1-u)+Math.cos(b)*u)*q.x*(1+e*.25),q.y+e+up,(Math.sin(a)*(1-u)+Math.sin(b)*u)*q.x*(1+e*.25)]; };
+function roof(k,n,off,prof,lift,tile,ribs,ribR,ridgeR,sx=1,sz=1){ const c = new THREE.CatmullRomCurve3(prof.map(([r,y]) => V(r,y,0))), rows = 9, cols = 8;
+ const at = (i,u,t,up=0) => { const q = c.getPoint(t), a = off+i/n*TAU, b = off+(i+1)/n*TAU, e = Math.abs(2*u-1)**4*lift*(1-t)**3; return [(Math.cos(a)*(1-u)+Math.cos(b)*u)*q.x*(1+e*.25)*sx,q.y+e+up,(Math.sin(a)*(1-u)+Math.sin(b)*u)*q.x*(1+e*.25)*sz]; };
  for(let i=0;i<n;i++){ const pos = [], idx = []; for(let j=0;j<=rows;j++) for(let m=0;m<=cols;m++) pos.push(...at(i,m/cols,j/rows)); for(let j=0;j<rows;j++) for(let m=0;m<cols;m++){ const a = j*(cols+1)+m, b = a+cols+1; idx.push(a,b,a+1,a+1,b,b+1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); k.p(g,tile);
   for(let m=0;m<ribs;m++){ const u = (m+.5)/ribs, end = .2+.78*(1-Math.abs(2*u-1)); k.p(U([0,.33,.66,1].map(t => at(i,u,t*end,ribR*.5)),ribR,8,6),tile); k.p(S(ribR*1.25,1),tile,...at(i,u,0,ribR*.5)); }
@@ -149,3 +149,18 @@ export function lotusPlant(parent,x,y,z,s,open,turn){ const k = new Kit(), up = 
  if(open){ for(const [n,t,l,o] of [[6,.12+.3*open,.72,0],[8,.22+.62*open,.92,.5],[9,.3+.98*open,1,.2]]) for(let i=0;i<n;i++) k.p(petal,base,0,h,0,{r:[t,(i+o)/n*TAU,0],s:[.36*l,.36*l,.36*l],g:tip}); k.p(Y(.07,.045,.07,14),0xe8c545,0,h+.07,0,{g:0xf7dc6b}); for(let i=0;i<14;i++){ const a = i/14*TAU; k.p(U([[Math.cos(a)*.05,.03,Math.sin(a)*.05],[Math.cos(a)*.1,.1,Math.sin(a)*.1]],.006,4,4),0xf6b93a,0,h,0); k.p(S(.013,1),0xffdf7a,Math.cos(a)*.1,h+.105,Math.sin(a)*.1); } }
  else { for(let i=0;i<7;i++) k.p(petal,base,0,h-.02,0,{r:[-.1,i/7*TAU,0],s:[.26,.36,.3],g:tip}); k.p(S(.075,2),0xf4a5b8,0,h+.1,0,{s:[1,1.7,1],g:tip}); for(let i=0;i<5;i++) k.p(petal,0x7fa53f,0,h-.03,0,{r:[.12,i/5*TAU,0],s:[.2,.14,.2]}); }
  return k.group(parent,x,y,z,turn,s*1.35); }
+
+// the open pavilion on the way to the great hall: two tiled roofs, painted beams, lattice under the eaves
+export function greatPavilion(scene,x,z){ const k = new Kit(), q = Math.PI/4, R2 = Math.SQRT2;
+ for(const dx of [-3.3,3.3]) for(const dz of [-1.9,1.9]){ k.p(Y(.2,.2,3.2,18),RED,dx,2,dz); k.p(Y(.26,.34,.24,18),PALE,dx,.52,dz); k.p(Y(.235,.235,.09,18),GOLD,dx,.7,dz); k.p(Y(.235,.235,.12,18),GOLD,dx,3.22,dz); k.p(B(.7,.16,.7),0x9c352c,dx,3.56,dz); }
+ for(const dz of [-1.9,1.9]){ k.p(B(6.9,.24,.2),RED,0,3.42,dz); k.p(B(6.9,.04,.23),GOLD,0,3.29,dz); for(let i=0;i<4;i++) lattice(k,-2.4+i*1.6,3.02,dz,1.5,.42,0,RED,.045); }
+ for(const dx of [-3.3,3.3]){ k.p(B(.2,.24,4),RED,dx,3.42,0); k.p(B(.23,.04,4),GOLD,dx,3.29,0); for(const dz of [-.95,.95]) lattice(k,dx,3.02,dz,1.7,.42,Math.PI/2,RED,.045); }
+ k.p(B(7.6,.05,4.9),0xe9b98c,0,3.68,0); for(let i=-3;i<=3;i++) k.p(B(.1,.1,4.9),0xb84a3a,i*1.1,3.62,0); for(const dz of [-1.2,0,1.2]) k.p(B(7.6,.1,.1),0xb84a3a,0,3.61,dz); // coffered ceiling
+ roof(k,4,q,[[R2,3.72],[1.12,3.86],[.8,4.16],[.56,4.62],[.46,4.86]],.38,TILE,13,.06,.07,4.35,3.05);
+ k.p(B(3.7,.5,2.5),0xf0d9b8,0,4.98,0); for(const dz of [-1.27,1.27]) for(const dx of [-.92,.92]) lattice(k,dx,4.98,dz,1.7,.36,0,RED,.05); for(const dx of [-1.87,1.87]) lattice(k,dx,4.98,0,2.2,.36,Math.PI/2,RED,.05);
+ roof(k,4,q,[[R2,5.22],[1.1,5.36],[.74,5.66],[.4,6.1],[.1,6.5]],.32,TILE,9,.055,.065,2.55,1.85);
+ k.p(Y(.12,.26,.16,14),GOLD,0,6.54); k.p(S(.21,2),GOLD,0,6.76); k.p(S(.07,1),GOLD,0,7); return k.group(scene,x,0,z); }
+
+let potKit; export function pottedPlant(scene,x,y,z,s=1,turn=0){ if(!potKit){ const k = potKit = new Kit(); seed = 33; k.p(new THREE.LatheGeometry([[.2,0],[.3,.1],[.38,.3],[.34,.5],[.27,.58],[.32,.63],[.32,.68],[.26,.68],[.26,.6]].map(v => new THREE.Vector2(...v)),26),0xe9cda6,0,0,0,{g:0xf8e8cd}); k.p(D(.335,.014,24),0xd9a441,0,.42,0,{r:[Math.PI/2,0,0]}); k.p(Y(.27,.27,.03,18),0x6b4a32,0,.62);
+  for(let i=0;i<17;i++){ const a = i*2.4, t = .18+(i/17)*.95, l = 1.05-(i/17)*.3; k.p(petal,0x5d8a30,Math.sin(a)*.05,.6,Math.cos(a)*.05,{r:[t,a,0],s:[.42*l,l,l*(1+t*.6)],g:0xa9cc5a}); } }
+ return potKit.group(scene,x,y,z,turn,s); }

@@ -118,8 +118,9 @@ body:has(#fallback){overflow:hidden}
 <script src="/2027yard/yard-count.js?v=1"></script>
 <script type="module">
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
-import * as solid from '/2027yard/solid.js?v=5';
-import {koiPond} from '/2027yard/pond.js?v=1';
+import * as solid from '/2027yard/solid.js?v=6';
+import {koiPond} from '/2027yard/pond.js?v=2';
+import {building} from '/2027yard/buildings.js?v=1';
 import {friends} from '/2027yard/friends.js?v=2';
 const $ = id => document.getElementById(id);
 const count = (k,every) => window.yardCount?.(k,every); // anonymous tallies, see yard-count.js
@@ -255,8 +256,8 @@ function roof(x,y,z,w,d){ const g = new THREE.Group(); g.position.set(x,y,z); g.
  for(let i=0;i<4;i++){ const a = i*Math.PI/2+Math.PI/4; const curve = new THREE.CatmullRomCurve3(eave.map(v => new THREE.Vector3(Math.sin(a)*v.x,v.y+.02,Math.cos(a)*v.x))); add(new THREE.TubeGeometry(curve,20,.018,5),0xd8a860,0,0,0,g); ball(.04,0xd8a860,Math.sin(a)*1.02,.24,Math.cos(a)*1.02,g); }
  box(1.25,.14,1.25,0x9a4038,0,-.02,0,g); ball(.07,0xd8a860,0,1.08,0,g,2).scale.y = 1.6; }
 box(8,.4,5,0xf1ddc4,0,.2,-13.5); box(3,.2,.9,0xf1ddc4,0,.1,-10.6);
-for(const x of [-3.3,3.3]) for(const z of [-11.6,-15.4]){ cyl(.2,.22,3.3,0xbd5040,x,2,z); solids.push([x,z,.35]); }
-roof(0,3.7,-13.5,7.4,4.8); roof(0,4.9,-13.5,4,2.8);
+for(const x of [-3.3,3.3]) for(const z of [-11.6,-15.4]) solids.push([x,z,.35]);
+solid.greatPavilion(scene,0,-13.5);
 // back pavilion: open right through, the tea table stands to the left of the path
 const dropTable = mark(); // taken out, 25/12: fewer places
 const teaX = -2.2;
@@ -317,22 +318,16 @@ add(new THREE.CylinderGeometry(85,85,44,64,1,true),new THREE.MeshBasicMaterial({
 scene.background = new THREE.Color(0xc4addd);
 const nightTex = picture('night.webp',{wrapS:THREE.MirroredRepeatWrapping}); nightTex.repeat.x = 2;
 // stone gate half way up the path
-const stoneGate = add(new THREE.PlaneGeometry(8.25,5.5),new THREE.MeshBasicMaterial({map:picture('gate.webp'),transparent:true,alphaTest:.02,side:THREE.DoubleSide}),0,2.72,-6);
+const stoneGate = building('gate',new THREE.MeshBasicMaterial({map:picture('/2027yard/gate-parts.webp'),transparent:true,alphaTest:.45}),8.25,5.5,true); stoneGate.position.set(0,2.72,-6); scene.add(stoneGate);
 for(const x of [1.85,2.4,2.95,3.5,4]) solids.push([x,-6,.35],[-x,-6,.35]); // pillars and side walls: only the arch is open
-stoneGate.position.z = -5.62;
-const gateParts = new THREE.Group(); gateParts.position.set(0,0,-6); scene.add(gateParts);
-{ const red = solidMat(0xc2483a), beige = solidMat(0xdcc3a2);
- const back = add(new THREE.PlaneGeometry(8.25,5.5),stoneGate.material,0,2.72,-.38,gateParts); back.rotation.y = Math.PI;
- for(const x of [-2.04,2.04]){ cyl(.2,.22,3.5,red,x,1.95,0,gateParts); box(.72,.5,.8,beige,x,.25,0,gateParts); }
- for(const x of [-3.35,3.35]){ box(.22,2.3,.68,red,x+(x<0?-.0:0),1.15,0,gateParts); hipRoof(gateParts,x*.9,0,1.05,.4,2.55,3.3,0xc4604c); }
- box(4.4,.4,.55,red,0,3.75,0,gateParts); hipRoof(gateParts,0,0,2.45,.42,4.0,4.85,0xc4604c); }
-const gateMats = []; gateParts.traverse(o => { if(o.material && o.material!==stoneGate.material){ o.material.transparent = true; gateMats.push(o.material); } });
 const hallRoad = [[0,-9],[0,-19]];
 queueMicrotask(() => { for(let i=1;i<hallRoad.length;i++){ const [ax,az] = hallRoad[i-1], [bx,bz] = hallRoad[i], n = Math.ceil(Math.hypot(bx-ax,bz-az)/.8);
   for(let k=1;k<=n;k++) stone(ax+(bx-ax)*k/n+rand(-.15,.15),az+(bz-az)*k/n,rand(.45,.55)); }
  for(const [x,z,c] of [[-2.2,-16.3,0],[2.2,-16.3,1],[-2.2,-18,2],[2.2,-18,3]]){ cyl(.05,.07,.8,0x5a332d,x,.4,z); lotus(x,.95,z,hues[c],.8); glow(0xffb060,1.3,x,1,z,.45); } });
 // the great hall, standing beyond the back wall at the end of the path
-const temple = add(new THREE.PlaneGeometry(19,8.7),new THREE.MeshBasicMaterial({map:picture('temple.webp?v=4'),transparent:true,alphaTest:.4,fog:false}),0,3.75,-22); blockers.push(temple);
+const temple = building('temple',new THREE.MeshBasicMaterial({map:picture('/2027yard/temple-parts.webp'),transparent:true,alphaTest:.45,fog:false}),19,8.7); temple.position.set(0,3.75,-22); scene.add(temple);
+for(const x of [-3.95,-2.165,2.165,3.95]){ cyl(.33,.39,.2,0xecd6bd,x,1,-21.55,scene,20); cyl(.3,.3,.07,0xd9a441,x,1.13,-21.55,scene,20); }
+for(const s of [-1,1]){ solid.pottedPlant(scene,s*3.2,.9,-21,1,s); const l = solid.stoneLamp(scene,s*5.05,-20.5); l.scale.setScalar(1.25); glow(0xffc070,2,s*5.05,1.05,-20.4,.3); shade(s*5.05,-20.5,2); } blockers.push(temple);
 const winMat = new THREE.MeshBasicMaterial({map:picture('win.webp'),transparent:true,alphaTest:.02,depthWrite:false,side:THREE.DoubleSide,fog:false});
 for(const x of [-5.71,5.73]) add(new THREE.PlaneGeometry(1.888,1.885),winMat,x,-.9,.02,temple);
 for(let i=1;i<=4;i++) box(5.2,.25*i,.65,i%2?0xf3dfc8:0xead0b4,0,.125*i,-19.2-.65*(i-.5));
@@ -849,7 +844,7 @@ renderer.setAnimationLoop(() => {
  for(const w of blockers) w.visible = true;
  for(const h of [.3,1.3]){ const from = look.clone().setY(me.position.y+h), to = camera.position.clone().sub(from); sight.set(from,to.clone().normalize()); sight.far = to.length();
   for(const hit of sight.intersectObjects(blockers,true)){ let o = hit.object; while(o && !blockers.includes(o)) o = o.parent; if(o) o.visible = false; } }
- { const c = camera.position.z+6, v = me.position.z+6, near = c*v<0 && Math.abs(c)<4, m = stoneGate.material; m.opacity += ((near?Math.max(.08,(Math.abs(c)-2)/2):1)-m.opacity)*Math.min(1,dt*8); m.depthWrite = m.opacity>.9; for(const o of gateMats){ o.opacity = m.opacity; o.depthWrite = m.depthWrite; } }
+ { const c = camera.position.z+6, v = me.position.z+6, near = c*v<0 && Math.abs(c)<4 && Math.abs(camera.position.x)>1.15, m = stoneGate.material; m.opacity += ((near?Math.max(.08,(Math.abs(c)-2)/2):1)-m.opacity)*Math.min(1,dt*8); m.depthWrite = m.opacity>.9; m.alphaTest = .45*m.opacity; }
  for(let i=fx.length-1;i>=0;i--) if(fx[i](dt)) fx.splice(i,1);
  renderer.render(scene,camera);
 });
