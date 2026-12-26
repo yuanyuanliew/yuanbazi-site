@@ -125,7 +125,7 @@ body:has(#fallback){overflow:hidden}
 <script src="/2027yard/yard-count.js?v=2"></script>
 <script type="module">
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
-import * as solid from '/2027yard/solid.js?v=14';
+import * as solid from '/2027yard/solid.js?v=15';
 import {koiPond} from '/2027yard/pond.js?v=2';
 import {building} from '/2027yard/buildings.js?v=1';
 import {friends} from '/2027yard/friends.js?v=3';
@@ -180,6 +180,12 @@ const picture = (file,opts) => { const t = new THREE.TextureLoader().load(file);
 // painted pieces: flat pictures; the standing ones turn to face whoever is looking
 const cards = [];
 const blockers = []; // things the camera must not look through
+const hides = []; // [parts, boxes, how faint] trees and roofs: boxes stand in for the leaves and tiles, so gaps between blossoms never make them flicker
+const vol = (x,z,y0,y1,rx,rz=rx) => new THREE.Box3(new THREE.Vector3(x-rx,y0,z-rz),new THREE.Vector3(x+rx,y1,z+rz));
+// fade a tree or roof to a faint outline while it stands in front of the visitor, and back again
+function ghost(h,dt){ const to = h.block?h[2]||.08:1, was = h.o ??= 1; if(was===to) return; h.o = Math.abs(to-was)<.02 ? to : was+(to-was)*Math.min(1,dt*8);
+ if(!h.mats){ const own = new Map(); for(const p of h[0]) p.traverse(o => { if(!o.material) return; const copy = m => { if(!own.has(m)) own.set(m,{m:m.clone(),o:m.opacity,a:m.alphaTest,t:m.transparent,d:m.depthWrite}); return own.get(m).m; }; o.material = Array.isArray(o.material) ? o.material.map(copy) : copy(o.material); }); h.mats = [...own.values()]; } // own copies: other trees share the originals
+ for(const {m,o,a,t,d} of h.mats){ m.opacity = o*h.o; m.alphaTest = a*h.o; const see = t || h.o<1; if(m.transparent!==see){ m.transparent = see; m.depthWrite = d && !see; m.needsUpdate = true; } } }
 const paintedMats = {}, painted = file => paintedMats[file] ||= new THREE.MeshBasicMaterial({map:picture((file[0]==='/'?'':'/2027yard/')+file+'.webp'),transparent:true,alphaTest:.45,color:0xf4e9e4,side:THREE.DoubleSide});
 function card(file,x,z,h,ratio){ const m = add(new THREE.PlaneGeometry(h*ratio,h),painted(file),x,h/2-.03,z); cards.push(m); /* trees and stands stay put, even in front of the camera: vanishing looked broken */
  if(!/^(hang|lotus)/.test(file)){ const sh = add(new THREE.PlaneGeometry(h*ratio*.95,h*ratio*.5),new THREE.MeshBasicMaterial({map:glowTex,color:0x1a0f0a,transparent:true,opacity:.55,depthWrite:false}),x,.075,z); sh.rotation.x = -Math.PI/2; sh.renderOrder = -1; }
@@ -274,7 +280,7 @@ function roof(x,y,z,w,d){ const g = new THREE.Group(); g.position.set(x,y,z); g.
  box(1.25,.14,1.25,0x9a4038,0,-.02,0,g); ball(.07,0xd8a860,0,1.08,0,g,2).scale.y = 1.6; }
 box(8,.4,5,0xf1ddc4,0,.2,-13.5); box(3,.2,.9,0xf1ddc4,0,.1,-10.6);
 for(const x of [-3.3,3.3]) for(const z of [-11.6,-15.4]) solids.push([x,z,.35]);
-solid.greatPavilion(scene,0,-13.5);
+hides.push([[solid.greatPavilion(scene,0,-13.5)],[vol(0,-13.5,3.4,5.2,4.3,3),vol(0,-13.5,5.2,6.8,2.5,1.8)]]);
 // back pavilion: open right through, the tea table stands to the left of the path
 const dropTable = mark(); // taken out, 25/12: fewer places
 const teaX = -2.2;
@@ -303,16 +309,17 @@ solids.push([pond.x,pond.z,pond.r+.65]);
 
 // ---------- wish tree, trees, mountains, sky ----------
 const petalColor = [0xffc4cc,0xf9a3ac,0xffdfdc];
-function tree(x,z,s){ solid.tree(scene,x,z,s,x*1.7+z); shade(x,z,4.2*s); solids.push([x,z,.7*s]); }
+function tree(x,z,s){ hides.push([[solid.tree(scene,x,z,s,x*1.7+z)],[vol(x,z,1.8*s,4.6*s,2*s),vol(x,z,0,1.9*s,.45*s)],.03]); shade(x,z,4.2*s); solids.push([x,z,.7*s]); }
 // solid bodies live in solid.js and stay put while you walk around them
 function shade(x,z,w,o=.55){ const sh = add(new THREE.PlaneGeometry(w,w),new THREE.MeshBasicMaterial({map:glowTex,color:0x1a0f0a,transparent:true,opacity:o,depthWrite:false}),x,.075,z); sh.rotation.x = -Math.PI/2; sh.renderOrder = -1; }
-solid.wishTree(scene,picture('/2027yard/bark.webp'),-8.5,-1); shade(-8.5,-1,7.4); solids.push([-8.5,-1,2]);
+const wishParts = [solid.wishTree(scene,picture('/2027yard/bark.webp'),-8.5,-1)]; const wishTreeHide = [wishParts,[vol(-8.5,-1,2.6,6,2.8),vol(-8.5,-1,0,2.6,.65)],.03], wishFrom = cards.length; hides.push(wishTreeHide); shade(-8.5,-1,7.4); solids.push([-8.5,-1,2]);
 { const low = [['daisy',.5,1.433],['coleus',.46,1.648],['marigold',.46,1.507],['hosta',.56,1.081]]; for(let i=0;i<6;i++){ const t = 1.3+i*.74, [k,h,r] = low[3]; cards.push(add(new THREE.PlaneGeometry(h*r,h).translate(0,h/2,0),painted('bed-'+k),-8.5+Math.cos(t)*1.72,.5,-1+Math.sin(t)*1.72)); } } // flowers round the foot of the wishing tree
 for(const a of [.62,-.62]){ const x = -8.5+Math.cos(a)*1.66, z = -1+Math.sin(a)*1.66; cards.push(add(new THREE.PlaneGeometry(1.45*0.632,1.45).translate(0,.725,0),painted('lamp-lotus'),x,.52,z)); glow(0xffc27a,.7,x,1.4,z,.28); } // painted lotus lamps beside the steps
 // what hangs from the wishing tree: lanterns, wish plaques and ribbon knots, on the strings solid.wishTree draws
 for(let i=0;i<15;i++){ const a = i/15*Math.PI*2+.12, r = [2.3,1.75,2.55][i%3], x = -8.5+Math.cos(a)*r, z = -1+Math.sin(a)*r, y = i%3 ? 2.5 : 2.55;
  const [n,h,w] = i%3===0 ? ['lantern',1,0.481] : i%3===2 ? ['ribbon',.95,0.466] : i%2 ? ['peace',1,0.316] : ['ruyi',1,0.312];
- cards.push(add(new THREE.PlaneGeometry(h*w,h).translate(0,-h/2,0),painted('hang-'+n),x,y+.42,z)); if(!(i%3)) glow(0xffd27a,.6,x,y-.05,z,.26); }
+ cards.push(add(new THREE.PlaneGeometry(h*w,h).translate(0,-h/2,0),painted('hang-'+n),x,y+.42,z)); if(!(i%3)) wishParts.push(glow(0xffd27a,.6,x,y-.05,z,.26)); }
+wishParts.push(...cards.slice(wishFrom)); // what hangs on the tree and grows at its foot fades with it
 for(const [x,z] of [[-7.1,0],[-7.1,-2]]) glow(0xffc070,1,x,1,z,.3);
 tree(13,-13.5,1.1,true); tree(-13,4,1,true); tree(13.6,4.2,.9,false); tree(-13.6,-9,1.1,false); tree(12,-3,.8,false);
 sign('许愿树',-7,1.5,1.3);
@@ -592,7 +599,7 @@ wishbox.onclick = e => { if(e.target===wishbox) wishbox.hidden = true; };
 wishbox.querySelector('form').onsubmit = e => { e.preventDefault(); const w = wishText().join(''); if(!w) return; count('do:wish'); wishbox.hidden = true; wishes = [...wishes,w].slice(-6); try{ localStorage.setItem('yuanbazi-yard-wishes',JSON.stringify(wishes)); }catch{} inkTags(); strikeChime(); say('挂好了。这块牌只有你自己看得到。',4500); };
 // tea corner inside the courtyard, left of the path in front of the great hall
 const tea = {x:-7.6,z:-13.6};
-solid.teaSet(scene,tea.x-1,tea.z-.5); shade(tea.x-1,tea.z-.5,3); solids.push([tea.x-1,tea.z-.5,.9]); solid.pavilion(scene,tea.x-4,tea.z-1,.5); shade(tea.x-4,tea.z-1,6); solids.push([tea.x-4,tea.z-1,1.8]); solid.bench(scene,tea.x+.15,tea.z+1.05); shade(tea.x+.15,tea.z+1.05,2.4); solids.push([tea.x+.15,tea.z+.9,.45]); sign('茶座',tea.x-3.1,tea.z+1.5,1.3);
+solid.teaSet(scene,tea.x-1,tea.z-.5); shade(tea.x-1,tea.z-.5,3); solids.push([tea.x-1,tea.z-.5,.9]); hides.push([[solid.pavilion(scene,tea.x-4,tea.z-1,.5)],[vol(tea.x-4,tea.z-1,2.3,4.3,1.9)]]); shade(tea.x-4,tea.z-1,6); solids.push([tea.x-4,tea.z-1,1.8]); solid.bench(scene,tea.x+.15,tea.z+1.05); shade(tea.x+.15,tea.z+1.05,2.4); solids.push([tea.x+.15,tea.z+.9,.45]); sign('茶座',tea.x-3.1,tea.z+1.5,1.3);
 solid.bench(scene,tea.x-1.75,tea.z+1.05); shade(tea.x-1.75,tea.z+1.05,2.4); solids.push([tea.x-1.75,tea.z+.9,.45]); // second bench, so four can have tea together
 const teaSeats = [tea.x-.35,tea.x+.65,tea.x-1.25,tea.x-2.25];
 const teaLines = ['茶还热着，先坐一会。','今天辛苦了。','慢一点也没关系。','喝完这一口再想。'];
@@ -902,8 +909,11 @@ renderer.setAnimationLoop(() => {
  for(const fl of flies) fl.s.position.set(fl.x+Math.sin(now*.4+fl.p),1+Math.sin(now*.9+fl.p)*.5,fl.z+Math.cos(now*.3+fl.p));
  // any wall standing between the camera and the visitor is simply not drawn
  for(const w of blockers) w.visible = true;
+ for(const h of hides) h.block = false;
  for(const h of [.3,1.3]){ const from = look.clone().setY(me.position.y+h), to = camera.position.clone().sub(from); sight.set(from,to.clone().normalize()); sight.far = to.length();
+  for(const h of hides) if(h[1].some(b => sight.ray.intersectBox(b,eye) && eye.distanceTo(from)<sight.far)) h.block = true;
   for(const hit of sight.intersectObjects(blockers,true)){ let o = hit.object; while(o && !blockers.includes(o)) o = o.parent; if(o===temple && Math.abs(hit.point.x)<1.05 && hit.point.y<4.4) continue; /* looking in through the open door: keep the painted front */ if(o) o.visible = false; } }
+ for(const h of hides) ghost(h,dt); for(const t of tags) t.visible = wishTreeHide.o>.5; // wish boards go with the tree
  for(const b of templeFeet) b.visible = temple.visible; if(!temple.visible) hallWall.visible = false; for(const b of wallBits) b.visible = hallWall.visible; // when the front would hide the visitor, all of it steps aside
  { const c = camera.position.z+6, v = me.position.z+6, near = c*v<0 && Math.abs(c)<4 && Math.abs(camera.position.x)>1.15, m = stoneGate.material; m.opacity += ((near?Math.max(.08,(Math.abs(c)-2)/2):1)-m.opacity)*Math.min(1,dt*8); m.depthWrite = m.opacity>.9; m.alphaTest = .45*m.opacity; }
  for(let i=fx.length-1;i>=0;i--) if(fx[i](dt)) fx.splice(i,1);
@@ -943,7 +953,7 @@ const HX = 0, HZ = -32.2, hallSeats = [], hallStart = scene.children.length;
    for(const x of [-3.03,3.03]){ potted('lotus',HX+x,.08,9.05,1.5); solids.push([HX+x,HZ+9.15,.35]); } wallBits = scene.children.slice(from).filter(o => o!==hallWall); }
  for(const z of [-6,-2,2,6]){ for(const x of [-6.4,6.4]) cyl(.22,.24,6,0x8d6244,HX+x,3,z); box(13.4,.2,.26,0x7a5238,HX,5.6,z); }
  // the altar: wall, window, table and statue are real shapes (solid.altar, solid.statue)
- const still = (file,color) => new THREE.MeshBasicMaterial({map:picture('/2027yard/'+file+'.webp'),alphaTest:.5,color});
+ const still = (file,color) => new THREE.MeshBasicMaterial({map:picture('/2027yard/'+file+'.webp?v=2'),alphaTest:.5,color});
  solid.altar(scene,HX,.08,-7.84,new THREE.MeshBasicMaterial({map:picture('/2027yard/sky.webp'),color:0xf6ece6})); solid.statue(scene,still('guanyin-front',0xf6efe8),still('guanyin-back',0xf0e4d8),HX,1.13,-6.77,4.35);
  potted('magnolia',HX+3.5,.08,-6.7,1.75);
  // flat against the wall: a sprite here tilts through the statue and leaves a hard line across it
@@ -980,6 +990,6 @@ function setNight(on){ night = on; stars.visible = on;
  $('night').textContent = on?'☀️':'🌙'; }
 const hour = new Date().getHours(); setNight(new URLSearchParams(location.search).get('sky')==='night' || hour>=19 || hour<7);
 $('night').onclick = () => { borrowedNight = false; setNight(!night); };
-window.yard = {sitForTea,say,others,rename,myTag,villagers,rabbit,me,camera,spots,set(v){ if(v.yaw!==undefined) yaw = v.yaw; if(v.dist) dist = v.dist; }}; // for testing
+window.yard = {sitForTea,say,others,rename,myTag,villagers,rabbit,me,camera,spots,set(v){ if(v.yaw!==undefined) yaw = v.yaw; if(v.dist) dist = v.dist; if(v.pitch) pitch = v.pitch; }}; // for testing
 </script>
 </html>

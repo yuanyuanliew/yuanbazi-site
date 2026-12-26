@@ -2,7 +2,7 @@
 // Everything here stays put while the visitor walks around it. Each piece is merged into one or two meshes to stay light on phones.
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
 import {size,parts} from '/2027yard/lights-parts.js?v=1';
-import {statue as statueParts} from '/2027yard/altar-parts.js?v=1';
+import {statue as statueParts} from '/2027yard/altar-parts.js?v=2';
 
 const V = (x,y,z) => new THREE.Vector3(x,y,z), C = c => new THREE.Color(c), TAU = Math.PI*2;
 let seed = 7; const rnd = (a=0,b=1) => { seed = (seed*16807)%2147483647; return a+(b-a)*(seed-1)/2147483646; }; // same shapes on every visit
@@ -204,10 +204,14 @@ let cushKit; export function cushion(scene,x,y,z){ if(!cushKit){ const k = cushK
  return cushKit.group(scene,x,y,z); }
 
 // the statue: the owner's painting on a body that bulges like the real figure, with a plain robe behind; h is its height, y its foot
-export function statue(scene,front,back,x,y,z,h){ const {cols,rows,step,grid,w,h:H} = statueParts, q = h/H, CH = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', g = new THREE.Group();
- for(const [f,m] of [[1,front],[-1,back]]){ const pos = [], uv = [], idx = []; for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){ pos.push((i*step-w/2)*q,(H-j*step)*q,f*CH.indexOf(grid[j*cols+i])/61*200*q); uv.push(i*step/w,1-j*step/H); }
-  for(let j=0;j<rows-1;j++) for(let i=0;i<cols-1;i++){ const a = j*cols+i, b = a+cols; idx.push(a,b,a+1,a+1,b,b+1); }
-  const s = new THREE.BufferGeometry(); s.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); s.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); s.setIndex(idx); g.add(new THREE.Mesh(s,m)); }
+export function statue(scene,front,back,x,y,z,h){ const {cols,rows,step,grid,snap,w,h:H} = statueParts, q = h/H, CH = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', g = new THREE.Group();
+ // front and back meet along the outline, so the body is closed all round
+ for(const [f,m] of [[1,front],[-1,back]]){ const pos = [], uv = [], idx = []; let n = 0; for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){ const c = grid[j*cols+i]; let px = i*step, py = j*step; if(c==='-'){ px += CH.indexOf(snap[n++])-30; py += CH.indexOf(snap[n++])-30; } pos.push((px-w/2)*q,(H-py)*q,c==='-'?0:f*CH.indexOf(c)/61*200*q); uv.push(px/w,1-py/H); }
+  for(let j=0;j<rows-1;j++) for(let i=0;i<cols-1;i++){ const a = j*cols+i, b = a+cols; if([a,b,a+1,b+1].some(v => grid[v]!=='0' && grid[v]!=='-')) idx.push(a,b,a+1,a+1,b,b+1); }
+  const s = new THREE.BufferGeometry(); s.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); s.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); s.setIndex(idx); s.computeVertexNormals();
+  const nz = s.attributes.normal, col = []; for(let i=0;i<nz.count;i++){ const v = .8+.2*Math.min(1,Math.abs(nz.getZ(i))*1.5); col.push(v,v*.985,v*.96); } s.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); // the sides turn a little darker
+  g.add(new THREE.Mesh(s,new THREE.MeshBasicMaterial({map:m.map,color:m.color,vertexColors:true,side:THREE.DoubleSide}))); }
+ const flat = new THREE.Mesh(new THREE.PlaneGeometry(w*q,h).translate(0,h/2,0),front); front.side = THREE.DoubleSide; g.add(flat); // willow leaves and other thin edges
  const k = new Kit(), cy = (H-215)*q, R = 212*q; // the halo stands behind the head as its own disc
  k.p(new THREE.RingGeometry(0,R*.55,48),0xfff3d6,0,cy,-.16,{b:1}); k.p(new THREE.RingGeometry(R*.55,R,64),0xfbdfae,0,cy,-.16,{b:1}); k.p(D(R,.035,72),GOLD,0,cy,-.15); k.p(D(R*.9,.01,64),GOLD,0,cy,-.15); k.p(D(R*.56,.008,56),0xf0c878,0,cy,-.15);
  for(let i=0;i<24;i++) k.p(petal,0xf6cf86,Math.sin(i/24*TAU)*R*.6,cy+Math.cos(i/24*TAU)*R*.6,-.155,{r:[0,0,-i/24*TAU],s:[R*.2,R*.27,.02],g:0xffe9bd,b:1});
