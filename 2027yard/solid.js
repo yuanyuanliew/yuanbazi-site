@@ -1,0 +1,141 @@
+// Solid bodies for the courtyard: trees, pavilion, lamps, tea corner. Shared by /2027yard/ and /zh-hant/2027yard/.
+// Everything here stays put while the visitor walks around it. Each piece is merged into one or two meshes to stay light on phones.
+import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
+import {size,parts} from '/2027yard/lights-parts.js?v=1';
+
+const V = (x,y,z) => new THREE.Vector3(x,y,z), C = c => new THREE.Color(c), TAU = Math.PI*2;
+let seed = 7; const rnd = (a=0,b=1) => { seed = (seed*16807)%2147483647; return a+(b-a)*(seed-1)/2147483646; }; // same shapes on every visit
+const RED = 0xb8352c, GOLD = 0xe0a63e, STONE = 0xc9a98a, PALE = 0xdcc2a4, WOOD = 0x8f4630, SLATE = 0x575a6b, TILE = 0xb8433a, LEAF = 0x86a63a, CREAM = 0xf0e0c4;
+
+// painted look: a little of each colour glows by itself, so the shaded side never goes grey
+const lit = new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7,side:THREE.DoubleSide});
+lit.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance += vColor.rgb*.3;'); };
+const bright = new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide});
+
+function merge(list,withUv){ const pos = [], nor = [], extra = []; for(const g of list){ pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); extra.push(...g.attributes[withUv?'uv':'color'].array); }
+ const m = new THREE.BufferGeometry(); m.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); m.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3)); m.setAttribute(withUv?'uv':'color',new THREE.Float32BufferAttribute(extra,withUv?2:3)); return m; }
+
+// collects coloured parts, then hands back merged geometry
+class Kit {
+ constructor(){ this.lit = []; this.bright = []; }
+ // o: r rotation [x,y,z], s scale, g second colour at the top, b glows
+ p(geo,color,x=0,y=0,z=0,o={}){ const g = geo.index ? geo.toNonIndexed() : geo.clone(), p = g.attributes.position, a = C(color), b = C(o.g??color), c = new THREE.Color(), col = [];
+  g.computeBoundingBox(); const lo = g.boundingBox.min.y, h = g.boundingBox.max.y-lo||1; for(let i=0;i<p.count;i++){ c.lerpColors(a,b,(p.getY(i)-lo)/h); col.push(c.r,c.g,c.b); }
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); const s = o.s??1;
+  g.applyMatrix4(new THREE.Matrix4().compose(V(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(...(o.r||[0,0,0]),'YXZ')),Array.isArray(s)?V(...s):V(s,s,s))); this[o.b?'bright':'lit'].push(g); return this; }
+ geos(){ return this.done ||= [[this.lit,lit],[this.bright,bright]].filter(([l]) => l.length).map(([l,m]) => [merge(l),m]); }
+ group(parent,x=0,y=0,z=0,turn=0,scale=1){ const g = new THREE.Group(); for(const [geo,m] of this.geos()) g.add(new THREE.Mesh(geo,m)); g.position.set(x,y,z); g.rotation.y = turn; g.scale.setScalar(scale); parent.add(g); return g; }
+}
+const B = (w,h,d) => new THREE.BoxGeometry(w,h,d), Y = (a,b,h,n=14) => new THREE.CylinderGeometry(a,b,h,n), S = (r,d=2) => new THREE.SphereGeometry(r,8*d,5*d), D = (r,t,n=18) => new THREE.TorusGeometry(r,t,6,n);
+const U = (pts,r,n=14,s=6) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => V(...p))),n,r,s);
+const petal = (() => { const rows = [[0,.1],[.3,.27],[.62,.29],[.85,.17],[1,0]], pos = [], idx = []; rows.forEach(([t,w]) => { for(const s of [-1,0,1]) pos.push(s*w,t,-.3*t*t-(s?.09*w/.3:0)); }); for(let j=0;j<4;j++) for(let i=0;i<2;i++){ const a = j*3+i; idx.push(a,a+1,a+3,a+3,a+1,a+4); }
+ const g = new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return g; })();
+
+// ---------- shared pieces ----------
+function lotus(k,x,y,z,s,inner,outer,b=true,rings=[[8,.3,.8],[9,.75,1],[9,1.2,1.05]]){ rings.forEach(([n,tilt,l],j) => { for(let i=0;i<n;i++) k.p(petal,inner,x,y,z,{r:[tilt,(i+j*.5)/n*TAU,0],s:[s*l*.95,s*l,s*l],g:outer,b}); }); }
+function tassel(k,x,y,z,s,c=0xe9b44a){ k.p(S(.035,1),GOLD,x,y,z,{s}); k.p(Y(.03,.075,.3,10),c,x,y-.18*s,z,{s}); }
+function knot(k,x,y,z,s){ for(const [dx,dy] of [[.05,0],[-.05,0],[0,.05],[0,-.05]]) k.p(D(.05,.016,10),0xd23a32,x+dx*s,y+dy*s,z,{s}); }
+function redLamp(k,x,y,z,r,big=false){ k.p(S(r,big?3:2),0xf5603a,x,y,z,{s:[1,.84,1],g:0xc9241c,b:1}); for(const e of [-1,1]) k.p(Y(r*.46,r*.46,r*.2,14),GOLD,x,y+e*r*.84,z);
+ if(big) for(let i=0;i<10;i++) k.p(U([[0,-r*.82,r*.3],[0,-r*.45,r*.87],[0,0,r*1.02],[0,r*.45,r*.87],[0,r*.82,r*.3]],.014,12,5),GOLD,x,y,z,{r:[0,i/10*TAU,0]});
+ k.p(Y(r*.36,r*.42,r*.5,14),0xf0b946,x,y-r*1.15,z); }
+// a tiled roof on n sides: prof is [[radius,height]...] from eave to top, corners sweep up
+function roof(k,n,off,prof,lift,tile,ribs,ribR,ridgeR){ const c = new THREE.CatmullRomCurve3(prof.map(([r,y]) => V(r,y,0))), rows = 9, cols = 8;
+ const at = (i,u,t,up=0) => { const q = c.getPoint(t), a = off+i/n*TAU, b = off+(i+1)/n*TAU, e = Math.abs(2*u-1)**4*lift*(1-t)**3; return [(Math.cos(a)*(1-u)+Math.cos(b)*u)*q.x*(1+e*.25),q.y+e+up,(Math.sin(a)*(1-u)+Math.sin(b)*u)*q.x*(1+e*.25)]; };
+ for(let i=0;i<n;i++){ const pos = [], idx = []; for(let j=0;j<=rows;j++) for(let m=0;m<=cols;m++) pos.push(...at(i,m/cols,j/rows)); for(let j=0;j<rows;j++) for(let m=0;m<cols;m++){ const a = j*(cols+1)+m, b = a+cols+1; idx.push(a,b,a+1,a+1,b,b+1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); k.p(g,tile);
+  for(let m=0;m<ribs;m++){ const u = (m+.5)/ribs, end = .2+.78*(1-Math.abs(2*u-1)); k.p(U([0,.33,.66,1].map(t => at(i,u,t*end,ribR*.5)),ribR,8,6),tile); k.p(S(ribR*1.25,1),tile,...at(i,u,0,ribR*.5)); }
+  const e = at(i,0,0,ridgeR), a = off+i/n*TAU, r = ridgeR*3; k.p(U([[e[0]+Math.cos(a)*r*.6,e[1]+r*1.5,e[2]+Math.sin(a)*r*.6],[e[0]+Math.cos(a)*r,e[1]+r*.6,e[2]+Math.sin(a)*r],...[0,.25,.5,.75,1].map(t => at(i,0,t,ridgeR))],ridgeR,18,7),GOLD); k.p(S(ridgeR*1.6,1),GOLD,e[0]+Math.cos(a)*r*.5,e[1]+r*1.5,e[2]+Math.sin(a)*r*.5);
+  k.p(U([0,.25,.5,.75,1].map(u => at(i,u,0,-ridgeR)),ridgeR*.8,10,6),0x9c352c); } }
+// lattice panel, width w, height h, centred
+function lattice(k,x,y,z,w,h,turn,c=RED,t=.035){ const put = (dx,dy,a,b) => k.p(B(a,b,t),c,x+Math.cos(turn)*dx,y+dy,z-Math.sin(turn)*dx,{r:[0,turn,0]}); for(const e of [-1,1]){ put(0,e*h/2,w,t); put(e*w/2,0,t,h); put(e*w*.3,0,t,h); put(e*w*.16,h*.18,w*.28,t); put(e*w*.4,-h*.12,w*.2,t); } put(0,-h*.18,w*.36,t); put(0,.34*h,t,h*.32); }
+
+// ---------- trees ----------
+let bark; const fold = v => 1-Math.abs((v%2+2)%2-1);
+// a limb: a tube whose thickness follows rad(t); ridges twist around it. Bark is sampled from the wish tree painting.
+function limb(pts,rad,n=9,ridge=0,rows=10){ const c = new THREE.CatmullRomCurve3(pts), f = c.computeFrenetFrames(rows), pos = [], uv = [], idx = [];
+ for(let j=0;j<=rows;j++){ const t = j/rows, p = c.getPointAt(t); for(let i=0;i<=n;i++){ const a = i/n*TAU, r = rad(t)*(1+ridge*Math.cos(6*a+t*5)), q = p.clone().addScaledVector(f.normals[j],Math.cos(a)*r).addScaledVector(f.binormals[j],Math.sin(a)*r);
+   pos.push(q.x,q.y,q.z); uv.push((470+150*fold(i/n*4))/1100,1-(640+220*fold(t*1.6))/1066); } }
+ for(let j=0;j<rows;j++) for(let i=0;i<n;i++){ const a = j*(n+1)+i, b = a+n+1; idx.push(a,a+1,b,b,a+1,b+1); }
+ const g = new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals(); return g.toNonIndexed(); }
+const flower = (() => { const fp = [], fc = [], deep = C(0xe8607c), edge = C(0xffd0d6), yolk = C(0xffc93c), put = (x,y,z,c) => { fp.push(x,y,z); fc.push(c.r,c.g,c.b); };
+ for(let k=0;k<5;k++){ const at = u => { const a = k*1.2566+u*.66, r = 1-.5*Math.abs(u)**3-.1*Math.exp(-u*u*18); return [Math.cos(a)*r,Math.sin(a)*r,.3*r*r+k*.012]; }; for(let j=0;j<6;j++){ put(0,0,0,deep); put(...at(j/3-1),edge); put(...at((j+1)/3-1),edge); } }
+ for(let j=0;j<6;j++){ const a = j*1.0472, b = a+1.0472; put(0,0,.2,yolk); put(Math.cos(a)*.2,Math.sin(a)*.2,.09,yolk); put(Math.cos(b)*.2,Math.sin(b)*.2,.09,yolk); }
+ const g = new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(fp,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(fc,3)); return g; })();
+const leaf = (() => { const g = new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,.3,.5,.1,0,.5,0, 0,.5,0,.3,.5,.1,0,1.1,.12, 0,0,0,0,.5,0,-.3,.5,.1, 0,.5,0,0,1.1,.12,-.3,.5,.1],3)); g.computeVertexNormals(); return g; })();
+const leafMat = new THREE.MeshStandardMaterial({color:0x8fae3e,emissive:0x8fae3e,emissiveIntensity:.25,roughness:.8,side:THREE.DoubleSide});
+function many(T,geo,m,list,size,tints){ const o = new THREE.Object3D(), Z = V(0,0,1), im = new THREE.InstancedMesh(geo,m,list.length);
+ list.forEach(([p,d,s],i) => { o.position.copy(p); o.quaternion.setFromUnitVectors(Z,d.clone().add(V(rnd(-.4,.4),rnd(-.4,.4),rnd(-.4,.4))).normalize()); o.rotateZ(rnd(0,TAU)); o.scale.setScalar(s||rnd(...size)); o.updateMatrix(); im.setMatrixAt(i,o.matrix); if(tints) im.setColorAt(i,C(tints[rnd()*tints.length|0]).multiplyScalar(.86+.14*d.y)); }); im.computeBoundingSphere(); T.add(im); }
+// hundreds of five-petal flowers over the blobs [x,y,z,r]; density is flowers per unit of r²
+function blossom(T,k,blobs,density,size,tints,extra=[],fill=.86){ const list = [...extra], leaves = []; for(const b of blobs){ k.p(S(b[3]*fill,2),0xd0607a,b[0],b[1],b[2],{g:0xe88498}); const n = Math.round(density*b[3]**2);
+  for(let i=0;i<n;i++){ const y = 1-2*(i+.5)/n, r = Math.sqrt(1-y*y), a = i*2.39996, d = V(Math.cos(a)*r,y,Math.sin(a)*r), p = V(b[0],b[1],b[2]).addScaledVector(d,b[3]*rnd(.88,1.02)); if(blobs.some(o => o!==b && Math.hypot(p.x-o[0],p.y-o[1],p.z-o[2])<o[3]*.86)) continue; list.push([p,d]); if(rnd()<.2) leaves.push([p,d]); } }
+ many(T,flower,bright,list,size,tints); many(T,leaf,leafMat,leaves,[size[0],size[1]*.95]); }
+
+export function wishTree(scene,map,x,z){ bark ||= new THREE.MeshStandardMaterial({map,emissive:0x6b3a20,emissiveIntensity:.3,roughness:.9,side:THREE.DoubleSide});
+ seed = 7; const T = new THREE.Group(), k = new Kit(), wood = [], extra = []; T.position.set(x,0,z); scene.add(T);
+ k.p(Y(2.05,2.1,.42,40),STONE,0,.21); k.p(Y(2.14,2.14,.13,40),PALE,0,.46); k.p(B(.34,.36,1.3),PALE,2.2,.18); k.p(B(.34,.18,1.3),STONE,2.5,.09); for(const e of [-.75,.75]) k.p(B(.72,.44,.2),PALE,2.32,.22,e);
+ wood.push(limb([V(0,.4,0),V(.12,1.2,.1),V(-.1,2.1,-.06),V(.05,3.1,0)],t => .47+.62*(1-t)**5+.1*t,42,.1,26));
+ for(let i=0;i<8;i++){ const a = i/8*TAU+.3, l = rnd(1.35,1.75), b = a+rnd(-.35,.35); wood.push(limb([V(Math.cos(a)*.45,1.05,Math.sin(a)*.45),V(Math.cos(a)*.85,.68,Math.sin(a)*.85),V(Math.cos(b)*l,.5,Math.sin(b)*l)],t => .24*(1-t)+.04,8,0,8)); }
+ const blobs = [[0,4.35,0,1.25],[.1,5.1,0,.95]]; for(let i=0;i<8;i++){ const a = i/8*TAU+.2; blobs.push([Math.cos(a)*1.95,3.75+(i%2?.22:-.12),Math.sin(a)*1.95,i%2?.9:1]); } for(let i=0;i<5;i++){ const a = i/5*TAU; blobs.push([Math.cos(a)*1.1,4.6,Math.sin(a)*1.1,.98]); }
+ blobs.slice(2,10).forEach(([x,y,z]) => wood.push(limb([V(x*.08,2.35,z*.08),V(x*.42,2.95,z*.42),V(x*.8,3.15,z*.8),V(x*1.05,y,z*1.05)],t => .25*(1-t)+.06,9,.05)));
+ for(let i=0;i<9;i++){ const a = .65+i/9*5.4, x = Math.cos(a)*1.72, z = Math.sin(a)*1.72; k.p(S(.24,1),LEAF,x,.6,z,{s:[1,.7,1]}); for(let j=0;j<4;j++){ const d = V(rnd(-1,1),rnd(.5,1),rnd(-1,1)).normalize(); extra.push([V(x,.6,z).addScaledVector(d,.25),d,.13]); } }
+ blossom(T,k,blobs,95,[.19,.35],[0xfff4f2,0xffe4e4,0xffd2d6,0xffc2c9],extra);
+ for(let i=0;i<15;i++){ const a = i/15*TAU+.12, r = [2.3,1.75,2.55][i%3], x = Math.cos(a)*r, z = Math.sin(a)*r, y = i%3?2.5:2.55, turn = Math.PI/2-a; k.p(Y(.012,.012,.9,5),RED,x,y+.5,z);
+  if(i%3===0){ k.p(S(.2,2),0xffd56a,x,y,z,{g:0xffeeb0,b:1}); for(const e of [-1,1]) k.p(Y(.1,.1,.06,12),GOLD,x,y+e*.2,z); tassel(k,x,y-.27,z,.9,0xd23a32); }
+  else if(i%3===1){ k.p(B(.24,.44,.03),GOLD,x,y-.05,z,{r:[0,turn,0]}); k.p(B(.19,.39,.05),RED,x,y-.05,z,{r:[0,turn,0]}); k.p(S(.05,1),RED,x,y+.24,z); }
+  else for(const e of [-1,1]) k.p(B(.09,.75,.012),0xd23a32,x+e*.05,y-.1,z,{r:[0,turn+e*.4,e*.14]}); }
+ for(const a of [.62,-.62]){ const x = Math.cos(a)*1.72, z = Math.sin(a)*1.72; k.p(Y(.13,.18,.3,8),STONE,x,.66,z); k.p(Y(.22,.2,.07,8),PALE,x,.84,z); k.p(B(.24,.24,.24),0xffd98a,x,.99,z,{b:1}); k.p(Y(.06,.33,.16,8),STONE,x,1.19,z); k.p(S(.07,1),PALE,x,1.31,z); }
+ T.add(new THREE.Mesh(merge(wood,true),bark)); k.group(T); return T; }
+
+// the garden cherry: leaning trunk, open branches, rocks at the foot. Built once, then copied.
+let cherry; export function tree(scene,x,z,s,turn){ if(!cherry){ seed = 21; cherry = new THREE.Group(); const k = new Kit(), wood = [];
+  wood.push(limb([V(0,-.05,0),V(-.25,.6,.05),V(.12,1.25,.1),V(.05,2,0)],t => .24+.3*(1-t)**4,26,.11,18));
+  for(let i=0;i<6;i++){ const a = i/6*TAU+.5, l = rnd(.7,1.05); wood.push(limb([V(Math.cos(a)*.2,.4,Math.sin(a)*.2),V(Math.cos(a)*.5,.14,Math.sin(a)*.5),V(Math.cos(a)*l,.01,Math.sin(a)*l)],t => .13*(1-t)+.03,7,0,6)); }
+  const blobs = [[0,3.75,0,.78],[.5,3.45,.4,.62],[-.55,3.4,-.35,.66]]; for(let i=0;i<7;i++){ const a = i/7*TAU+.4, r = rnd(1.25,1.6), y = rnd(2.35,3.05); blobs.push([Math.cos(a)*r,y,Math.sin(a)*r,rnd(.5,.66)]); wood.push(limb([V(0,1.6+rnd(0,.3),0),V(Math.cos(a)*r*.45,2.1,Math.sin(a)*r*.45),V(Math.cos(a)*r,y,Math.sin(a)*r)],t => .15*(1-t)+.035,7,.05,8)); }
+  wood.push(limb([V(.05,1.9,0),V(-.05,2.7,.05),V(0,3.6,0)],t => .2*(1-t)+.05,8,.05,8)); const extra = [];
+  for(const [a,r] of [[.4,.3],[1.3,.2],[2.7,.27],[3.6,.18],[5,.24]]){ k.p(S(r,2),0xa89a90,Math.cos(a)*1.05,r*.4,Math.sin(a)*1.05,{s:[1.25,.8,1],g:0xc9bbae,r:[0,a,0]}); const b = a+.4; k.p(S(.2,2),LEAF,Math.cos(b)*.95,.1,Math.sin(b)*.95,{s:[1,.7,1]}); for(let j=0;j<2;j++){ const d = V(rnd(-1,1),1,rnd(-1,1)).normalize(); extra.push([V(Math.cos(b)*.95,.12,Math.sin(b)*.95).addScaledVector(d,.2),d,.1]); } }
+  blossom(cherry,k,blobs,190,[.16,.28],[0xffe6ea,0xffc2ce,0xff9fb4,0xff8aa4],extra,.72); cherry.add(new THREE.Mesh(merge(wood,true),bark)); k.group(cherry); }
+ const t = cherry.clone(); t.position.set(x,0,z); t.rotation.y = turn; t.scale.setScalar(s); scene.add(t); return t; }
+
+// ---------- buildings and lamps ----------
+export function pavilion(scene,x,z,turn=0){ const k = new Kit(), corner = i => [Math.cos(i*TAU/6),Math.sin(i*TAU/6)];
+ k.p(Y(1.92,2,.34,6),STONE,0,.17,0,{r:[0,Math.PI/6,0]}); k.p(Y(2.02,2.02,.08,6),PALE,0,.36,0,{r:[0,Math.PI/6,0]}); [[.27,1.85],[.18,2.1],[.09,2.35]].forEach(([h,d]) => k.p(B(1.25,h,.3),PALE,0,h/2,d)); for(const e of [-1,1]) k.p(B(.16,.32,.85),STONE,e*.71,.16,2.05);
+ for(let i=0;i<6;i++){ const [a,b] = corner(i), [c,d] = corner(i+1), R = 1.6, mx = (a+c)/2*R, mz = (b+d)/2*R, t = Math.atan2(-(d-b),c-a);
+  k.p(Y(.1,.1,2.15,14),RED,a*R,1.45,b*R); k.p(Y(.13,.17,.16,14),GOLD,a*R,.47,b*R); k.p(Y(.12,.12,.07,14),GOLD,a*R,2.36,b*R); k.p(B(R,.17,.13),RED,mx,2.48,mz,{r:[0,t,0]}); k.p(B(R*.98,.03,.15),GOLD,mx,2.38,mz,{r:[0,t,0]}); lattice(k,mx,2.23,mz,R*.86,.22,t);
+  if(i!==1) lattice(k,mx,.72,mz,R*.86,.46,t); k.p(Y(.008,.008,.22,5),RED,a*1.82,2.36,b*1.82); redLamp(k,a*1.82,2.12,b*1.82,.14); tassel(k,a*1.82,1.93,b*1.82,.5,0xd23a32); }
+ roof(k,6,0,[[2.2,2.5],[1.6,2.72],[1,3.05],[.5,3.5],[.12,3.95]],.3,SLATE,7,.055,.06); k.p(Y(.12,.24,.14,14),GOLD,0,3.97); k.p(S(.2,2),GOLD,0,4.2); k.p(S(.06,1),GOLD,0,4.42); return k.group(scene,x,0,z,turn); }
+
+let lampKit; export function stoneLamp(scene,x,z,turn=0){ if(!lampKit){ const k = lampKit = new Kit(); k.p(B(.66,.1,.66),STONE,0,.05); k.p(B(.52,.3,.52),PALE,0,.24); k.p(B(.62,.07,.62),STONE,0,.42); k.p(B(.38,.42,.38),0xffb84d,0,.67,0,{g:0xffe69a,b:1});
+  for(let i=0;i<4;i++){ const t = i*Math.PI/2, sx = Math.sin(t), cx = Math.cos(t); k.p(B(.05,.46,.05),RED,.2*(cx+sx),.68,.2*(cx-sx)); lattice(k,sx*.2,.67,cx*.2,.36,.38,t,0x8f2f26,.022); k.p(D(.085,.016,14),STONE,sx*.262,.25,cx*.262,{r:[0,t,0]}); k.p(B(.44,.04,.05),GOLD,sx*.2,.9,cx*.2,{r:[0,t,0]}); }
+  roof(k,4,Math.PI/4,[[.58,.92],[.4,1],[.22,1.12],[.05,1.27]],.09,TILE,5,.024,.024); k.p(Y(.05,.08,.05,10),GOLD,0,1.28); k.p(S(.065,1),GOLD,0,1.36);
+  for(const [a,r] of [[.2,.13],[2.3,.15],[3.9,.11]]){ k.p(S(r,2),0xb3a497,Math.cos(a)*.5,r*.4,Math.sin(a)*.5,{s:[1.2,.8,1]}); k.p(S(.12,1),LEAF,Math.cos(a+.5)*.5,.08,Math.sin(a+.5)*.5); k.p(S(.045,1),0xff9db0,Math.cos(a+.5)*.56,.18,Math.sin(a+.5)*.56); } }
+ return lampKit.group(scene,x,0,z,turn); }
+
+// hanging lotus lamp, 1.25 tall, centred on its own middle
+const hangKits = [], HUES = [[0xffe7b8,0xf0608a],[0xffd98a,0xf07a35],[0xfff0b0,0xf7bd4c]];
+export function hangLamp(scene,n,x,y,z,s=1){ const k = hangKits[n] ||= (() => { const k = new Kit(); k.p(Y(.01,.01,.14,5),RED,0,.56); k.p(D(.035,.01,10),GOLD,0,.47); k.p(Y(.03,.085,.09,12),GOLD,0,.4); lotus(k,0,.06,0,.32,HUES[n][0],HUES[n][1]); for(let i=0;i<7;i++) k.p(petal,0x5f8a34,0,.06,0,{r:[1.75,i/7*TAU,0],s:.2}); k.p(S(.04,1),GOLD,0,0); knot(k,0,-.13,0,1); tassel(k,0,-.26,0,1,n?0xe9b44a:0xd23a32); return k; })(); return k.group(scene,x,y,z,0,s); }
+
+export function skyBase(scene,x,z){ const k = new Kit(); k.p(Y(.88,.92,.3,36),STONE,0,.15); k.p(Y(.95,.95,.06,36),PALE,0,.31); for(const r of [.72,.4]) k.p(D(r,.018,36),0xc9a988,0,.345,0,{r:[Math.PI/2,0,0]}); for(let i=0;i<14;i++) k.p(D(.07,.014,10),PALE,Math.sin(i/14*TAU)*.91,.15,Math.cos(i/14*TAU)*.91,{r:[0,i/14*TAU,0]});
+ for(const [dx,dz,s,a,b] of [[.1,-.3,1,0xffa54a,0xd8352a],[-.35,0,.68,0xffd27a,0xffefc4],[.38,.14,.55,0xffa24a,0xd8352a]]){ const g = new THREE.LatheGeometry([[.13,0],[.19,.12],[.26,.34],[.25,.5],[.17,.62]].map(v => new THREE.Vector2(...v)),10); k.p(g,a,dx,.36,dz,{s,g:b,b:1}); k.p(D(.135,.018,14),0xb5762f,dx,.37,dz,{s,r:[Math.PI/2,0,0]}); }
+ return k.group(scene,x,0,z); }
+
+export function bench(scene,x,z){ const k = new Kit(); k.p(B(1.8,.07,.6),WOOD,0,.42); k.p(B(1.7,.07,.5),0x7a3826,0,.36); for(const e of [-1,1]){ for(const d of [-.24,.24]){ k.p(B(.12,.36,.1),WOOD,e*.8,.18,d); k.p(B(.18,.05,.14),0x7a3826,e*.82,.025,d); } k.p(U([[e*.84,.45,.26],[e*.88,.66,.24],[e*.87,.68,0],[e*.84,.82,-.27]],.045,14,7),WOOD); k.p(S(.065,1),WOOD,e*.88,.66,.26); k.p(B(.52,.09,.44),CREAM,e*.5,.49,.03); k.p(B(.05,.5,.05),WOOD,e*.84,.66,-.27); }
+ lattice(k,0,.68,-.27,1.6,.36,0,WOOD,.04); k.p(U([[-.86,.88,-.27],[-.5,.92,-.27],[-.3,.99,-.27],[.3,.99,-.27],[.5,.92,-.27],[.86,.88,-.27]],.045,24,7),WOOD); lattice(k,0,.29,.24,1.3,.1,0,WOOD,.03); k.p(D(.05,.018,12),GOLD,0,.3,.28); return k.group(scene,x,0,z); }
+
+export function teaSet(scene,x,z){ const k = new Kit(); k.p(Y(.66,.66,.06,36),WOOD,0,.78); k.p(D(.66,.03,36),0xa65a3c,0,.78,0,{r:[Math.PI/2,0,0]}); k.p(Y(.55,.55,.1,24),0x7a3826,0,.7); k.p(B(.34,.012,1.34),CREAM,0,.817); for(const e of [-1,1]) k.p(B(.34,.24,.012),CREAM,0,.7,e*.675);
+ for(let i=0;i<4;i++){ const a = i*Math.PI/2+.785; k.p(B(.08,.7,.08),WOOD,Math.cos(a)*.46,.35,Math.sin(a)*.46); } k.p(D(.42,.025,24),WOOD,0,.22,0,{r:[Math.PI/2,0,0]});
+ for(let i=0;i<4;i++){ const a = i*Math.PI/2+.785, x = Math.cos(a)*.98, z = Math.sin(a)*.98; k.p(Y(.2,.2,.05,18),WOOD,x,.42,z); k.p(Y(.21,.2,.07,18),CREAM,x,.47,z); k.p(Y(.21,.22,.05,18),0x7a3826,x,.03,z); for(let j=0;j<7;j++){ const b = j/7*TAU; k.p(U([[Math.cos(b)*.18,.04,Math.sin(b)*.18],[Math.cos(b)*.25,.22,Math.sin(b)*.25],[Math.cos(b)*.18,.41,Math.sin(b)*.18]],.022,6,5),WOOD,x,0,z); } k.p(D(.21,.012,18),GOLD,x,.05,z,{r:[Math.PI/2,0,0]});
+  const c = i*Math.PI/2; k.p(Y(.07,.045,.075,12),0x8d4434,Math.cos(c)*.42,.86,Math.sin(c)*.42); k.p(Y(.06,.06,.01,12),0xd98a35,Math.cos(c)*.42,.896,Math.sin(c)*.42); k.p(Y(.1,.08,.015,14),0x7a3826,Math.cos(c)*.42,.825,Math.sin(c)*.42); }
+ k.p(Y(.2,.2,.03,20),0x7a3826,.1,.83,-.12); k.p(S(.13,2),0x8d4434,.1,.94,-.12,{s:[1,.82,1]}); k.p(Y(.06,.07,.03,12),0x7a3826,.1,1.05,-.12); k.p(S(.025,1),0x7a3826,.1,1.08,-.12); k.p(U([[-.01,.92,-.12],[-.08,.95,-.12],[-.12,1.03,-.12]],.02,8,6),0x8d4434); k.p(D(.065,.016,14),0x8d4434,.25,.95,-.12);
+ k.p(S(.08,2),CREAM,-.2,.9,-.2); k.p(Y(.035,.045,.05,10),CREAM,-.2,.98,-.2); for(const [dx,dy,dz] of [[-.14,.3,.02],[.06,.36,.05],[-.02,.24,-.1],[.14,.24,0]]){ k.p(U([[-.2,1,-.2],[-.2+dx*.5,1+dy*.6,-.2+dz*.5],[-.2+dx,1+dy,-.2+dz]],.008,6,5),0x6b3a20); for(let j=0;j<5;j++) k.p(petal,0xff8fa8,-.2+dx,1+dy,-.2+dz,{r:[1,j/5*TAU,0],s:.07,g:0xffdbe1}); }
+ k.p(Y(.12,.09,.025,14),0xfaf0e0,0,.835,.2); for(const [dx,dz,c] of [[-.045,.2,0xf3bf4a],[.045,.2,0xf39aa8],[0,.25,0xf3bf4a],[0,.15,0xf39aa8]]) k.p(Y(.038,.038,.035,8),c,dx,.865,dz); return k.group(scene,x,0,z); }
+
+// the good fortune stand: the original painting, cut into its parts and puffed up so each has real thickness (lights-parts.js)
+export function fortune(scene,mat,x,z,turn){ const g = new THREE.Group(), k = new Kit(), Q = 4.6/1095, pos = [], uv = [], idx = [], CH = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+ const put = ([px,py,w,h,u,v,,grid],pz,flat) => { const nx = w/8+1, ny = h/8+1; for(const f of flat?[Math.sign(pz)]:[1,-1]){ const base = pos.length/3; for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){ pos.push((px+i*8-548)*Q,(1078-py-j*8)*Q,pz+f*CH.indexOf(grid[j*nx+i])*4*Q); uv.push((u+i*8)/size[0],1-(v+j*8)/size[1]); }
+   for(let j=0;j<ny-1;j++) for(let i=0;i<nx-1;i++){ const a = base+j*nx+i, b = a+nx; if(!flat && !['0000'].includes(grid[a-base]+grid[a-base+1]+grid[b-base]+grid[b-base+1]) || flat) idx.push(a,b,a+1,a+1,b,b+1); } } };
+ for(const p of parts){ const flat = !/[^0]/.test(p[7]), z = p[6]; put(p,z,flat); if(flat || z>.5) put(p,-z,flat); } // the plinth and peonies show on both sides
+ const m = new THREE.BufferGeometry(); m.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); m.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); m.setIndex(idx); g.add(new THREE.Mesh(m,mat));
+ // plinth and posts behind the painting
+ k.p(B(4.42,.19,1.5),0x9c211d,0,.17); k.p(B(4.46,.05,1.54),GOLD,0,.29); k.p(B(3.3,.22,1.58),0x9c211d,0,.13); k.p(B(3.34,.05,1.59),GOLD,0,.265);
+ for(const e of [-1,1]){ const px = e*1.51; k.p(Y(.135,.135,3.3,20),0xa5211d,px,1.95); for(const [y,r] of [[3.34,.17],[3.42,.155],[3.26,.155],[.36,.19]]) k.p(Y(r,r,.07,20),GOLD,px,y); }
+ g.position.set(x,0,z); g.rotation.y = turn; scene.add(g); k.group(g); return g; }

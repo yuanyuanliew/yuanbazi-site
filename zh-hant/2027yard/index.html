@@ -39,21 +39,22 @@ button,a.pill{font:inherit;color:inherit;border:1px solid #ffffff38;background:#
 #photo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));display:flex;gap:10px;white-space:nowrap}
 #photo[hidden]{display:none}
 #photo button{font-size:17px}
-#teabox{position:fixed;left:12px;right:12px;margin:auto;max-width:390px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px;border-radius:24px;background:#fbf3e8f2;color:#66302d;text-align:center}
+#teabox{position:fixed;left:12px;right:12px;margin:auto;max-width:390px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:22px 20px;text-align:center}
 #teabox[hidden]{display:none}
-#teabox h2{grid-column:1/-1;margin:0;font:700 22px "LXGW WenKai TC","Songti SC",serif}
-#teabox button{border-radius:18px;padding:12px 4px;background:#813d38;color:#fff;font-weight:700}
+#teabox h2{grid-column:1/-1;margin:0 0 4px;text-align:left;font:700 22px "LXGW WenKai TC","Songti SC",serif}
+#teabox button{border-radius:18px;padding:12px 4px;background:#9a453a;color:#fff8ea;font-weight:700}
 #teabox small{display:block;font-weight:400;font-size:12px;opacity:.85}
-#teabox #tea-close{grid-column:1/-1;background:transparent;color:#66302d;border-color:#66302d44}
 #say{position:fixed;left:50%;top:22%;transform:translateX(-50%);text-align:center;font:700 21px/1.7 "LXGW WenKai TC","Songti SC","Noto Serif SC",serif;text-shadow:0 2px 12px #000;pointer-events:none;opacity:0;transition:opacity .7s;width:min(92vw,520px)}
 #say.on{opacity:1}
 #sheet{position:fixed;inset:0;z-index:6;background:#171233a8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
-#sheet .box{display:flex;flex-direction:column;width:min(460px,100%);height:min(780px,100%);background:#f8f5ed;border-radius:24px;overflow:hidden;box-shadow:0 18px 50px #0007}
+/* one card for every popup: sheet, wish tag, tea */
+#sheet .box,.pop .box,#teabox{border-radius:26px;background:linear-gradient(160deg,#fff9ef,#f8e6d8);border:1px solid #ffffffb0;box-shadow:0 24px 60px #0006;color:#5c2f2a;animation:pop .28s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+#sheet .x,.pop .x,#teabox #tea-close{position:absolute;right:14px;top:14px;z-index:1;width:36px;height:36px;min-height:0;margin:0;padding:0;border-radius:50%;background:#f1dccb;color:#5c2f2a;border:0;font-size:16px}
+#sheet .box{position:relative;display:flex;flex-direction:column;width:min(400px,100%);height:240px;max-height:100%;overflow:hidden;transition:height .2s}
 #sheet iframe{flex:1;border:0;width:100%}
-#sheet button{align-self:flex-end;margin:10px 12px 4px;padding:8px 14px;min-height:40px;background:#813d38;color:#fff}
-#sheet.hall{padding:0;background:#241018;animation:enter 1.6s ease both} #sheet.hall .box{height:100%;border-radius:0;background:#2a1418} #sheet.hall button{background:#813d38}
+#sheet.hall{padding:0;background:#241018;animation:enter 1.6s ease both} #sheet.hall .box{width:min(460px,100%);height:100%;border:0;border-radius:0;background:#2a1418;animation:none} #sheet.hall .x{position:static;align-self:flex-end;width:auto;height:auto;min-height:40px;margin:10px 12px 4px;padding:8px 14px;border-radius:999px;background:#813d38;color:#fff} #sheet:not(.hall) .x span{display:none}
 @keyframes enter{from{opacity:0}to{opacity:1}}
-@media (max-width:600px){#sheet{padding:0;align-items:flex-end} #sheet .box{height:88%;border-radius:24px 24px 0 0}}
 #fallback{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);text-align:center;color:#66302d}
 #fallback{z-index:30;width:min(280px,80vw)}
 body:has(#fallback){overflow:hidden}
@@ -77,40 +78,41 @@ body:has(#fallback){overflow:hidden}
 #photo{left:0;right:0;transform:none;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 8px}
 #photo button{padding-left:12px;padding-right:12px}
 [hidden]{display:none!important}
-#wishbox{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:16px;background:#1a0f1e80;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-#wishbox .box{position:relative;width:min(360px,100%);max-height:100%;overflow:auto;box-sizing:border-box;padding:22px 20px;border-radius:26px;background:linear-gradient(160deg,#fff9efee,#f8e6d8ee);border:1px solid #ffffffb0;box-shadow:0 24px 60px #0006;color:#5c2f2a}
-#wishbox h3{margin:0 0 4px;font-size:22px}#wishbox p{margin:0 0 12px;opacity:.75;font-size:14px}
-#wishbox .x{position:absolute;right:14px;top:14px;width:36px;height:36px;padding:0;border-radius:50%;background:#5c2f2a14;color:#5c2f2a;border:0}
-#wishbox .stage{display:flex;justify-content:center;height:232px;border-radius:20px;background:radial-gradient(circle at 50% 30%,#6a4a86,#2b2450);overflow:hidden}
-#wishbox .tag{position:relative;margin-top:34px;width:68px;height:184px;border-radius:14px;background:repeating-linear-gradient(92deg,#0000 0 6px,#7a42201f 6px 8px),linear-gradient(105deg,#e0a86a,#b97a43);box-shadow:inset 0 0 0 3px #f3d29a66,0 12px 24px #0007,0 0 40px #ffb86040;transform-origin:50% -34px;animation:sway 4s ease-in-out infinite}
-#wishbox .tag i{position:absolute;left:50%;top:-34px;width:2px;height:44px;background:#e8bd72}
-#wishbox .tag span{position:absolute;inset:16px 0 0;margin:auto;width:1.2em;font:700 24px/1.12 "LXGW WenKai TC","Kaiti SC",serif;color:#fff3d2;text-align:center;word-break:break-all;text-shadow:0 1px 3px #5c2f2a}
+.pop{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:16px;background:#1a0f1e80;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pop .box{position:relative;width:min(360px,100%);max-height:100%;overflow:auto;box-sizing:border-box;padding:22px 20px}
+.pop h3{margin:0 0 4px;font:700 22px "LXGW WenKai TC","Kaiti SC",serif}.pop p{margin:0 0 12px;opacity:.75;font-size:14px}
+.pop .stage{display:flex;justify-content:center;height:232px;border-radius:20px;background:radial-gradient(circle at 50% 30%,#6a4a86,#2b2450);overflow:hidden}
+.pop .tag{position:relative;margin-top:34px;width:68px;height:184px;border-radius:14px;background:repeating-linear-gradient(92deg,#0000 0 6px,#7a42201f 6px 8px),linear-gradient(105deg,#e0a86a,#b97a43);box-shadow:inset 0 0 0 3px #f3d29a66,0 12px 24px #0007,0 0 40px #ffb86040;transform-origin:50% -34px;animation:sway 4s ease-in-out infinite}
+.pop .tag i{position:absolute;left:50%;top:-34px;width:2px;height:44px;background:#e8bd72}
+.pop .tag span{position:absolute;inset:16px 0 0;margin:auto;width:1.2em;font:700 24px/1.12 "LXGW WenKai TC","Kaiti SC",serif;color:#fff3d2;text-align:center;word-break:break-all;text-shadow:0 1px 3px #5c2f2a}
 @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-#wishbox label{display:flex;justify-content:space-between;margin:14px 2px 6px;font-weight:700}#wishbox em{font-style:normal;font-weight:400;opacity:.6}
-#wishbox input{width:100%;box-sizing:border-box;padding:12px 14px;font:inherit;font-size:17px;border-radius:14px;border:2px solid #e8c9a8;background:#fff}
-#wishbox small{display:block;margin:8px 2px 12px;opacity:.65}
-#wishbox .go{width:100%;padding:14px;font-size:17px;border:0;border-radius:999px;background:#9a453a;color:#fff8ea}#wishbox .go:disabled{opacity:.4}
+.pop label{display:flex;justify-content:space-between;margin:14px 2px 6px;font-weight:700}.pop em{font-style:normal;font-weight:400;opacity:.6}
+.pop input{width:100%;box-sizing:border-box;padding:12px 14px;font:inherit;font-size:17px;border-radius:14px;border:2px solid #e8c9a8;background:#fff}
+.pop small{display:block;margin:8px 2px 12px;opacity:.65}
+.pop .go{width:100%;padding:14px;font-size:17px;border:0;border-radius:999px;background:#9a453a;color:#fff8ea}.pop .go:disabled{background:#dcc3ae;color:#5a3a2e}
 #fade{position:fixed;inset:0;background:#1a0f1e;opacity:0;transition:opacity .6s;pointer-events:none;z-index:8}
 </style>
 <div id="top"><a class="pill" href="/">‹ 官網</a><button type="button" class="pill" id="snap">📷 拍照</button><a class="pill" id="lang" href="../../2027yard/">简</a><button id="night" type="button" aria-label="日夜">🌙</button><button id="mute" type="button">🔊</button></div>
 <div id="say" aria-live="polite"></div>
-<div id="teabox" hidden><h2>奉一杯茶</h2><button type="button" id="tea-me">給自己<small>坐下歇一歇</small></button><button type="button" id="tea-guest">請院裡人<small>小滿、阿福</small></button><button type="button" id="tea-send">送給朋友<small>發一條鏈接</small></button><button type="button" id="tea-close">關閉</button></div>
+<div id="teabox" hidden><h2>奉一杯茶</h2><button type="button" id="tea-me">給自己<small>坐下歇一歇</small></button><button type="button" id="tea-guest">請院裡人<small>小滿、阿福</small></button><button type="button" id="tea-send">送給朋友<small>發一條鏈接</small></button><button type="button" id="tea-close" aria-label="關閉">✕</button></div>
 <div id="photo" hidden><button type="button" id="shoot">📷 拍照</button><button type="button" id="chant" hidden>🔔 聽靜心音</button><button type="button" id="incense" hidden><svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:-4px;margin-right:4px" aria-hidden="true"><g stroke="#e8b878" stroke-width="1.4" stroke-linecap="round"><path d="M8.5 15V8M12 15V6M15.5 15V8"/></g><g fill="#ff7a3c"><circle cx="8.5" cy="7.6" r="1.3"/><circle cx="12" cy="5.6" r="1.3"/><circle cx="15.5" cy="7.6" r="1.3"/></g><path d="M12 3.6c-1.6-1 1.2-1.7-.2-2.9" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/><path d="M4.5 14.5h15c-.3 4-2.6 6-4.5 6.5H9c-1.9-.5-4.2-2.5-4.5-6.5z" fill="#e2b04a"/><path d="M8 21l-1 2.3M16 21l1 2.3" stroke="#e2b04a" stroke-width="1.8" stroke-linecap="round"/></svg>上香</button><button type="button" id="lesson-go">📿 做功課</button><button type="button" id="rise">起身</button></div>
 <button id="act" type="button" hidden></button>
 <div id="walkbar" hidden><button type="button" id="pause">⏸ 停下看看</button></div>
 <div id="lesson" hidden><b id="lesson-n"></b><progress id="lesson-p" max="9" value="0"></progress></div>
-<div id="wishbox" hidden><form class="box">
+<div id="namebox" class="pop" hidden><form class="box"><button type="button" class="x" aria-label="關閉">✕</button><h3>在小院裡怎麼稱呼你？</h3><label for="namein">名字 </label><input id="namein" maxlength="6" autocomplete="off" required><small>只存在你這臺手機，別人看不到。</small><button type="submit" class="go">就叫這個</button></form></div>
+<div id="wishbox" class="pop" hidden><form class="box">
 <button type="button" class="x" aria-label="關閉">✕</button><h3>掛一塊許願牌</h3><p>把心裡的話寫在木牌上。</p>
 <div class="stage"><div class="tag"><i></i><span></span></div></div>
 <label for="wishin">寫一個願望 <em>0 / 6</em></label><input id="wishin" autocomplete="off" placeholder="例如：家人平安">
 <small>只存在你這臺手機，別人看不到。</small><button type="submit" class="go" disabled>寫好，掛上去</button></form></div>
-<div id="map" hidden><button type="button" id="gohall">靜心堂</button><button type="button" data-go="5.1,-2.2">富貴燈</button><button type="button" data-go="-5.6,-1">許願樹</button><button type="button" data-go="4,2">錦鯉池</button><button type="button" data-go="-8,8">生肖花園</button><button type="button" data-go="-10,-3.6">天燈臺</button><button type="button" data-go="-4.8,16.6">茶座</button></div>
+<div id="map" hidden><button type="button" id="gohall">靜心堂</button><button type="button" data-go="5.1,-2.2">富貴燈</button><button type="button" data-go="-5.6,-1">許願樹</button><button type="button" data-go="4,2">錦鯉池</button><button type="button" data-go="-8,8">生肖花園</button><button type="button" data-go="-10,-3.6">天燈臺</button><button type="button" data-go="-6.2,-13.4">茶座</button></div>
 <div id="bar"><button id="where" type="button">🗺 去哪裡</button><button id="hands" type="button">🙏 合十</button><button id="bow" type="button">🙇 鞠躬</button><button id="sit" type="button">🧘 靜坐</button></div>
-<div id="sheet" hidden><div class="box"><button type="button" id="shut">✕ 回小院</button><iframe title="小院功能"></iframe></div></div>
+<div id="sheet" hidden><div class="box"><button type="button" class="x" id="shut" aria-label="回小院">✕<span> 回小院</span></button><iframe title="小院功能"></iframe></div></div>
 <div id="fallback"><i></i>往小院走去…<b></b></div>
 <script>{ const n = Math.random()*12|0; document.querySelector('#fallback i').style.backgroundPosition = (n%4)*100/3+'% '+(n/4|0)*50+'%'; }</script>
 <script type="module">
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
+import * as solid from '/2027yard/solid.js?v=3';
 const $ = id => document.getElementById(id);
 const rand = (a,b) => a + Math.random()*(b-a);
 const renderer = new THREE.WebGLRenderer({antialias:true});
@@ -229,9 +231,9 @@ function lotus(x,y,z,color,s=1){ const g = new THREE.Group(); g.position.set(x,y
 function cord(points){ add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p))),24,.014,5),0x3c211d); }
 const hues = [0xff9a86,0xffbf82,0xff9fb8,0xffd47a,0xcfe8b8];
 /* painted lotus lantern hung by its ring from the cord */
-function lantern(x,y,z){ const n = lanterns.length%3, h = 1.25, g = card('hang'+n,x,z,h,[0.458, 0.452, 0.454][n]), top = y+.2; g.position.y = top-h/2; lanterns.push({g,halo:glow(0xffc27a,.55,x,top-h*.3,z,.3),p:rand(0,6)}); }
+function lantern(x,y,z){ const n = lanterns.length%3, h = 1.25, top = y+.2, g = solid.hangLamp(scene,n,x,top-h/2,z); lanterns.push({g,halo:glow(0xffc27a,.55,x,top-h*.3,z,.3),p:rand(0,6)}); }
 for(const z of [9,3,-5]){ cord([...Array(9)].map((_,i) => [-3.4+i/8*6.8,4.72-Math.sin(i/8*Math.PI)*.45,z])); cyl(.09,.11,4.6,0x4b2b28,-3.4,2.3,z); cyl(.09,.11,4.6,0x4b2b28,3.4,2.3,z); solids.push([-3.4,z,.25],[3.4,z,.25]); for(let i=0;i<7;i++){ const t = (i+.5)/7; lantern(-3.4+t*6.8,4.5-Math.sin(t*Math.PI)*.45,z,.68); } }
-function stoneLamp(x,z){ card('stonelamp',x,z,1.35,422/500); glow(0xffc070,1.6,x,.85,z,.28); solids.push([x,z,.4]); }
+function stoneLamp(x,z){ solid.stoneLamp(scene,x,z); shade(x,z,1.7); glow(0xffc070,1.6,x,.85,z,.28); solids.push([x,z,.4]); }
 for(const [x,z] of [[-3.4,15],[3.4,15],[-1.9,11],[1.9,7],[-1.9,1],[1.9,-3],[-1.9,-8],[1.9,-8]]) stoneLamp(x,z);
 const warm = (x,y,z,i) => { const l = new THREE.PointLight(0xffb474,i*.35,14,1.6); l.position.set(x,y,z); scene.add(l); };
 warm(0,3,15,22); warm(0,3,9,22); warm(0,3,-4,22); warm(0,3.4,-12,30); warm(-8,3,-1,18);
@@ -277,8 +279,12 @@ for(const [dx,dz,n,h,ratio] of [[-1.7,-1.1,0,.8,420/361],[1.6,-1.4,1,.75,420/378
 
 // ---------- wish tree, trees, mountains, sky ----------
 const petalColor = [0xffc4cc,0xf9a3ac,0xffdfdc];
-function tree(x,z,s){ card('tree',x,z,4.6*s,799/800); solids.push([x,z,.55*s]); }
-card('wishtree',-8.5,-1,6,1100/1066); solids.push([-8.5,-1,1.3]); tree(13,-13.5,1.1,true); tree(-13,4,1,true); tree(13,6,.9,false); tree(-11,-10,1.1,false); tree(12,-3,.8,false);
+function tree(x,z,s){ solid.tree(scene,x,z,s,x*1.7+z); shade(x,z,4.2*s); solids.push([x,z,.7*s]); }
+// solid bodies live in solid.js and stay put while you walk around them
+function shade(x,z,w,o=.55){ const sh = add(new THREE.PlaneGeometry(w,w),new THREE.MeshBasicMaterial({map:glowTex,color:0x1a0f0a,transparent:true,opacity:o,depthWrite:false}),x,.075,z); sh.rotation.x = -Math.PI/2; }
+solid.wishTree(scene,painted('wishtree').map,-8.5,-1); shade(-8.5,-1,7.4); solids.push([-8.5,-1,2]);
+for(const [x,z] of [[-7.1,0],[-7.1,-2]]) glow(0xffc070,1,x,1,z,.3);
+tree(13,-13.5,1.1,true); tree(-13,4,1,true); tree(13,6,.9,false); tree(-11,-10,1.1,false); tree(12,-3,.8,false);
 sign('許願樹',-7,1.5,1.3);
 function plant(x,z,i){ card('pot'+i%4,x,z,1.15,[269,213,246,250][i%4]/360); }
 for(const [i,[x,z]] of [[-3.3,12],[3.3,12],[-4.4,13.8],[4.4,13.8],[-6,13.9],[6,13.9],[-4.6,-12],[4.6,-12],[-5.4,-15],[5.4,-15],[-13,2],[-13,-4],[13,5],[13,-1],[-4,-4.5],[4.8,-3]].entries()){ plant(x,z,i); solids.push([x,z,.4]); }
@@ -397,7 +403,11 @@ const flowers = ['小桂花','小茉莉','小海棠','小鈴蘭','小杏花','�
 let myName; try{ myName = localStorage.getItem('yuanbazi-yard-name'); }catch{}
 myName ||= flowers[Math.random()*flowers.length|0];
 const myTag = nameTag(hero,myName,true); myTag.text = myName;
-function rename(){ const n = prompt('在小院裡怎麼稱呼你？',myTag.text)?.trim().slice(0,6); if(!n) return; myTag.text = n; myTag.write(n); try{ localStorage.setItem('yuanbazi-yard-name',n); }catch{} }
+const namebox = $('namebox'), namein = $('namein');
+function rename(){ namein.value = myTag.text; namebox.hidden = false; namein.select(); }
+namebox.querySelector('.x').onclick = () => { namebox.hidden = true; };
+namebox.onclick = e => { if(e.target===namebox) namebox.hidden = true; };
+namebox.firstElementChild.onsubmit = e => { e.preventDefault(); namebox.hidden = true; const n = namein.value.trim(); if(!n) return; myTag.text = n; myTag.write(n); try{ localStorage.setItem('yuanbazi-yard-name',n); }catch{} };
 
 // a white rabbit that tags along, and a cat asleep on the pavilion step
 const rabbit = new THREE.Group(); scene.add(rabbit); rabbit.position.set(1.4,0,15);
@@ -443,8 +453,8 @@ const pickAnimal = i => { const f = figs[i], y = f.position.y; let t = 0; strike
  fx.push(dt => { t += dt*3; f.position.y = y+Math.sin(Math.min(1,t)*Math.PI)*.45; if(t<1) return false; f.position.y = y; return true; });
  setTimeout(() => open('#z='+i),350); };
 // where to stand for each thing, in the order of the spots list: 鐘 木魚 魚 樹 飛星 八字 生肖 種子 壺 燈 牌 茶
-const stand = [[7.9,-7.8],[10.2,-7.8],[4.2,2],[-7,-1],[0,-10.2],[-9,-7.8],[-9,10.6],[7.3,8.5],[5,12.2],[-9.6,-3.4],[-6.5,3.2],[-4.6,16.4],[-2.2,5.9],[5.1,-2.2]];
-function arrive(i,then){ walkTo(stand[i][0],stand[i][1],() => { yaw = 0; spots[i].go(); then?.(); }); }
+const stand = [[7.9,-7.8],[10.2,-7.8],[4.2,2],[-5.6,-1],[0,-10.2],[-9,-7.8],[-9,10.6],[7.3,8.5],[5,12.2],[-9.6,-3.4],[-6.5,3.2],[-6.2,-13.4],[-2.2,5.9],[5.1,-2.2]];
+function arrive(i,then){ walkTo(stand[i][0],stand[i][1],() => { yaw = 0; (spots[i].come||spots[i].go).call(spots[i]); then?.(); }); }
 // name boards are doors too
 const boards = {'飛星亭':4,'八字亭':5,'鐘鼓亭':0,'許願樹':3,'生肖花園':6,'種子園':7,'投壺':8,'天燈臺':9,'許願牌':10,'茶座':11}, boardMeshes = [];
 function tapThing(){
@@ -459,7 +469,7 @@ function tapThing(){
  $('map').hidden = true; setPose(null); best(); return true; }
 $('where').onclick = () => $('map').hidden = !$('map').hidden;
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
- const spot = {'0,-9.5':4,'-8.6,-7':5,'8.8,-7':0,'-5.6,-1':3,'4,2':2,'-8,8':6,'8,9':7,'4,11.8':8,'-10,-3.6':9,'-6.2,3.2':10,'-4.8,16.6':11,'-2.2,5.9':12,'5.1,-2.2':13}[b.dataset.go];
+ const spot = {'0,-9.5':4,'-8.6,-7':5,'8.8,-7':0,'-5.6,-1':3,'4,2':2,'-8,8':6,'8,9':7,'4,11.8':8,'-10,-3.6':9,'-6.2,3.2':10,'-6.2,-13.4':11,'-2.2,5.9':12,'5.1,-2.2':13}[b.dataset.go];
  if(spot!==undefined) return arrive(spot);
  const [x,z] = b.dataset.go.split(',').map(Number);
  say('帶你去'+b.textContent+'。',1800); walkTo(x,z); });
@@ -495,7 +505,7 @@ function pitchArrow(){ if(flying) return; flying = true; const hitIt = Math.rand
 dropPot();
 // sky lanterns
 const launch = {x:-11,z:-4.5};
-card('skybase',launch.x-1.3,launch.z+1,1.4,700/556); solids.push([launch.x-1.3,launch.z+1,.6]); sign('天燈臺',launch.x-1.2,launch.z-.4,1.5);
+solid.skyBase(scene,launch.x-1.3,launch.z+1); shade(launch.x-1.3,launch.z+1,2.6); solids.push([launch.x-1.3,launch.z+1,.8]); sign('天燈臺',launch.x-1.2,launch.z-.4,1.5);
 // painted sky lanterns, one blessing word on each
 const skyMats = [0,1].map(i => new THREE.MeshBasicMaterial({map:picture('sky'+i+'.webp'),transparent:true,alphaTest:.02,depthWrite:false,side:THREE.DoubleSide,fog:false}));
 function lettered(word){ const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.font = '700 170px "LXGW WenKai TC","Kaiti SC",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 8; g.strokeStyle = '#ffe9b0'; g.strokeText(word,128,136); g.fillStyle = '#8e1f16'; g.fillText(word,128,136);
@@ -508,8 +518,11 @@ function floatOne(word,x,y,z,size,wait,rise){ const g = new THREE.Group(); g.pos
   g.position.y += dt*rise*(.6+Math.min(t,12)*.07); g.position.x += Math.sin(t*.6+x)*dt*.25; g.rotation.y = Math.atan2(camera.position.x-g.position.x,camera.position.z-g.position.z); g.rotation.z = Math.sin(t*.9+z)*.07;
   const lit = .85+.15*Math.sin(t*11)*Math.sin(t*7), left = Math.max(0,Math.min(1,t*2,(24-t)/5)); flame.material.opacity = .8*lit*left; halo.material.opacity = .36*lit*left; skin.opacity = ink.opacity = left;
   if(t<24) return false; scene.remove(g); skin.dispose(); ink.map.dispose(); ink.dispose(); return true; }); }
-let skyNext = 0; // one lantern at a time: the next can go up 2 minutes later
-function skyLantern(){ const left = Math.ceil((skyNext-Date.now())/1000); if(left>0){ say('這盞天燈還在天上。下一盞請再等 '+(left>60?'2 分鐘':left+' 秒')+'。',4200); return; } skyNext = Date.now()+120000;
+// arriving only shows the place; the button sends the lantern. One at a time, three a day, so each one means something
+let skyNext = 0; const skyDay = new Date().toDateString(), skySent = () => { try{ const [d,n] = (localStorage.getItem('yuanbazi-yard-sky')||'').split('|'); return d===skyDay?+n:0; }catch{ return 0; } };
+let skyToday = skySent(); const skyLabel = () => Date.now()<skyNext ? '🏮 看著它慢慢飛遠…' : skyToday>=3 ? '今天的三盞都放好了' : '放一盞天燈';
+function skyLantern(){ if(Date.now()<skyNext) return say('讓這一盞先飛遠，再放下一盞。',3500); if(skyToday>=3) return say('三盞都在天上了。願望放好，明天再來。',4500);
+ skyNext = Date.now()+25000; skyToday++; try{ localStorage.setItem('yuanbazi-yard-sky',skyDay+'|'+skyToday); }catch{}
  floatOne('福',launch.x,.9,launch.z,1.15,0,.6);
  ['安','順','喜','寧','康','和'].forEach((w,i) => floatOne(w,launch.x-5+i*2.1,.6+i%3*.5,launch.z-4-i%2*3,.55+i%3*.12,1.6+i*.9,.55+i%3*.08)); // a few drift up after yours
  strikeChime(); say('天燈起了。心裡想着的事，慢慢放上去。',5000); }
@@ -528,9 +541,9 @@ wishin.oninput = () => { const t = wishText(); wishbox.querySelector('span').tex
 wishbox.querySelector('.x').onclick = () => wishbox.hidden = true;
 wishbox.onclick = e => { if(e.target===wishbox) wishbox.hidden = true; };
 wishbox.querySelector('form').onsubmit = e => { e.preventDefault(); const w = wishText().join(''); if(!w) return; wishbox.hidden = true; wishes = [...wishes,w].slice(-6); try{ localStorage.setItem('yuanbazi-yard-wishes',JSON.stringify(wishes)); }catch{} hangTags(); strikeChime(); say('掛好了。這塊牌只有你自己看得到。',4500); };
-// tea corner outside the moon gate
-const tea = {x:-6,z:16.2};
-card('teaset',tea.x-1.1,tea.z-.2,1.9,700/657); solids.push([tea.x-1.1,tea.z-.2,.6]); card('pavilion',-9,15.2,4.4,850/900); solids.push([-9,15.2,1.3]); card('bench',tea.x+.15,tea.z+1.05,1,640/337); solids.push([tea.x,tea.z,.65]); sign('茶座',tea.x-1.4,tea.z,1.3);
+// tea corner inside the courtyard, left of the path in front of the great hall
+const tea = {x:-7.6,z:-13.6};
+solid.teaSet(scene,tea.x-1,tea.z-.5); shade(tea.x-1,tea.z-.5,3); solids.push([tea.x-1,tea.z-.5,.9]); solid.pavilion(scene,tea.x-4,tea.z-1,.5); shade(tea.x-4,tea.z-1,6); solids.push([tea.x-4,tea.z-1,1.8]); solid.bench(scene,tea.x+.15,tea.z+1.05); shade(tea.x+.15,tea.z+1.05,2.4); solids.push([tea.x+.15,tea.z+.9,.45]); sign('茶座',tea.x-1.7,tea.z+1.3,1.3);
 const teaLines = ['茶還熱着，先坐一會。','今天辛苦了。','慢一點也沒關係。','喝完這一口再想。'];
 // drinking your own cup: walk to the front of the tea bench, then sit on it
 function sitForTea(){ const x = tea.x+.15, z = tea.z+1.05; setPose(null); $('map').hidden = true;
@@ -539,22 +552,22 @@ function sitForTea(){ const x = tea.x+.15, z = tea.z+1.05; setPose(null); $('map
  route = []; target = new THREE.Vector3(x,0,z+.8); going = true; onArrive = sit; $('walkbar').hidden = false; $('pause').textContent = '⏸ 停下看看'; }
 const cup = new THREE.Group(); cup.position.set(0,.8,.42); cup.visible = false; me.add(cup); cyl(.085,.06,.11,0xf6efe2,0,0,0,cup,20); cyl(.074,.074,.012,0xb8741f,0,.055,0,cup,20);
 function haveTea(){ cup.visible = true; tone(660,.4,.08); say(teaLines[Math.random()*teaLines.length|0],5000); let t = 0;
- const puffs = [0,1,2].map(i => { const p = glow(0xffffff,.3,tea.x-1.1,1.65,tea.z,.5); scene.add(p); return p; });
- fx.push(dt => { t += dt; puffs.forEach((p,i) => { const k = (t*.5+i/3)%1; p.position.y = 1.65+k*.8; p.material.opacity = .5*(1-k); }); if(t<8) return false; puffs.forEach(p => scene.remove(p)); return true; }); }
+ const puffs = [0,1,2].map(i => { const p = glow(0xffffff,.3,tea.x-.9,1.2,tea.z-.6,.5); scene.add(p); return p; });
+ fx.push(dt => { t += dt; puffs.forEach((p,i) => { const k = (t*.5+i/3)%1; p.position.y = 1.2+k*.8; p.material.opacity = .5*(1-k); }); if(t<8) return false; puffs.forEach(p => scene.remove(p)); return true; }); }
 
 const spots = [
  {x:7.4,z:-9,r:3.2,label:'撞鐘',hit:[8,3,-10.3,.9],go(){ swingAt = now; strikeBell(); say('聽着鐘聲，慢慢吐一口氣。',4500); }},
  {x:10.6,z:-8.6,r:3.2,label:'敲木魚',hit:[10,1.3,-10.2,.8],go(){ fishAt = now; tone(540,.2,.4); tone(810,.12,.15); say('心定 +1',900); }},
  {x:pond.x,z:pond.z,r:5,label:'喂錦鯉，收一張祝福',hit:[8,.2,2,2.6],go(){ feed = now+5; tone(900,.15,.1); tone(1300,.15,.08,.12); say('魚兒游過來了，帶來一句祝福。'); setTimeout(() => open('blessing'),1800); }},
- {x:-8.5,z:-1,r:3.8,label:'在許願樹下許願',hit:[-8.5,3,-1,1.6],go(){ yaw = Math.PI/2; pitch = .16; dist = 6; strikeChime(); hangWish(); }},
+ {x:-8.5,z:-1,r:3.8,label:'在許願樹下許願',hit:[-8.5,3,-1,1.6],go(){ yaw = Math.PI/2; pitch = .05; dist = 8; strikeChime(); hangWish(); }},
  {x:0,z:-12,r:3.6,label:'看 2027 流年飛星',hit:[0,2,-13.6,1.5],go(){ open('stars'); }},
  {x:-9,z:-9,r:3.4,label:'排我的八字',hit:[-9,1.4,-10.5,1.4],go(){ window.open('https://app.yuanbazi.com/bazi?lang=hant','_blank','noopener'); }},
  {x:-9,z:8,r:3.4,label:'翻生肖流年卡',go(){ open('choose'); }} /* always let them pick: a shared phone must not hand over someone else's animal */,
  {x:9,z:9,r:3.4,label:'種下一件小事',hit:[9,.6,9,1.6],go(){ open('seeds'); }},
  {x:jar.x,z:jar.z,r:2.8,label:'投一支箭',hit:[5,.6,10.4,.7],go(){ pitchArrow(); }},
- {x:launch.x,z:launch.z,r:2.6,label:'放一盞天燈',hit:[-11,.4,-4.5,1],go(){ yaw = 2.3; pitch = .04; dist = 7; skyLantern(); }},
+ {x:launch.x,z:launch.z,r:2.6,get label(){ return skyLabel(); },hit:[-11,.4,-4.5,1],come(){ yaw = 2.3; pitch = .04; dist = 7; say('想好一個心願，再按「放一盞天燈」。',4500); },go(){ skyLantern(); }},
  {x:rack.x,z:rack.z,r:2.6,label:'掛一塊許願牌',hit:[-6.5,1.4,1.6,1.3],go(){ hangWish(); }},
- {x:tea.x,z:tea.z,r:2.6,label:'奉一杯茶',hit:[-6,.8,16.2,.8],go(){ $('teabox').hidden = false; }},
+ {x:tea.x,z:tea.z,r:2.6,label:'奉一杯茶',hit:[tea.x,.8,tea.z,.8],go(){ $('teabox').hidden = false; }},
   {x:bench.x,z:bench.z+.9,r:1.8,label:'坐下拍照',hit:[bench.x,.8,bench.z,1],go(){ sitDown(); }},
  {x:5.1,z:-2.2,r:2.2,label:'在花開富貴燈下許個願',hit:[tw.x,2.4,tw.z,1.6],go(){ yaw = -.75; pitch = .13; dist = 5.4; strikeChime(); setPose('hands',4); say('心裡想一件事。燈替你亮着。',5000); }},
 ];
@@ -612,8 +625,11 @@ $('mute').onclick = () => { muted = !muted; if(master) master.gain.value = muted
 let begun = false;
 addEventListener('pointerdown',() => { if(!begun){ begun = true; startSound(); if(muted) master.gain.value = 0; } },{capture:true});
 const sheet = $('sheet'), frame = sheet.querySelector('iframe');
-function open(view){ $('map').hidden = true; frame.src = 'tools.html?embed' + (view.startsWith('#') ? view : '#v='+view); sheet.hidden = false; }
-const shut = () => { frame.onload = null; frame.style.visibility = ''; sheet.classList.remove('hall'); sheet.hidden = true; frame.src = 'about:blank'; };
+function open(view){ $('map').hidden = true; frame.src = 'tools.html?embed' + (view.startsWith('#') ? view : '#v='+view); sheet.hidden = false;
+ // the card is as tall as what is in it
+ frame.onload = () => { const d = frame.contentDocument, box = frame.parentElement; if(!d?.querySelector('.shell') || sheet.classList.contains('hall')) return; const fit = () => { if(!sheet.classList.contains('hall') && !sheet.hidden) box.style.height = Math.ceil(d.querySelector('.shell').getBoundingClientRect().height)+2+'px'; }; new frame.contentWindow.ResizeObserver(fit).observe(d.querySelector('.shell')); fit(); }; }
+setTimeout(() => ['tools.html?embed','/2027yard/vendor/lunar-1.7.7.js'].forEach(u => fetch(u).catch(() => {})),6000); // popups open at once
+const shut = () => { frame.onload = null; frame.style.visibility = ''; frame.parentElement.style.height = ''; sheet.classList.remove('hall'); sheet.hidden = true; frame.src = 'about:blank'; };
 $('shut').onclick = shut;
 sheet.addEventListener('click',e => { if(e.target===sheet) shut(); }); // tap outside the card
 addEventListener('message',e => { if(e.origin===location.origin && e.data==='yard-close') shut(); });
@@ -760,7 +776,7 @@ renderer.setAnimationLoop(() => {
  if(satAt && me.position.distanceTo(satAt)>1.1) satAt = null;
  if(!pose && !seated && !offering && !satAt && !going && !target && !len){ const c = cushions.find(([x,z]) => Math.hypot(me.position.x-x,me.position.z-z)<.7); if(c) sitHall(...c); }
  // villagers and rabbit
- for(const v of villagers){ const o = v.p.root, to = v.path[v.i], vx = to[0]-o.position.x, vz = to[1]-o.position.z, d = Math.hypot(vx,vz), close = o.position.distanceTo(me.position)<1.7;
+ for(const v of villagers){ const o = v.p.root, to = v.path[v.i], vx = to[0]-o.position.x, vz = to[1]-o.position.z, d = Math.hypot(vx,vz)||.001, close = o.position.distanceTo(me.position)<1.7;
   if(close && now>v.quiet){ say(v.line); v.quiet = now+25; }
   if(d<.2) v.i = (v.i+1)%v.path.length;
   if(!close){ o.position.x += vx/d*dt*.9; o.position.z += vz/d*dt*.9; }
@@ -800,12 +816,7 @@ renderer.setAnimationLoop(() => {
 });
 // ---------- good fortune lanterns (no tower: a pagoda of lamps reads as offering lamps) ----------
 solids.push([tw.x,tw.z,1.9]);
-{ const g = new THREE.Group(); g.position.set(tw.x,0,tw.z); g.rotation.y = -.7; scene.add(g);
- const H = 4.6, W = H*1100/1095, red = solidMat(0xb23b30), gold = solidMat(0xcf9f52);
- for(const z of [.3,-.3]){ const f = add(new THREE.PlaneGeometry(W,H),painted('lights'),0,H/2-.03,z,g); if(z<0) f.rotation.y = Math.PI; }
- box(W*.9,.32,.9,red,0,.16,0,g); box(W*.93,.07,.93,gold,0,.34,0,g);
- for(const x of [-1,1]){ cyl(.11,.11,H*.68,red,x*W*.34,H*.34+.2,0,g); box(.34,.16,.7,gold,x*W*.34,H*.72,0,g); }
- box(W*.5,.14,.6,red,0,H*.87,0,g); ball(.16,gold,0,H*.99,0,g,2); }
+solid.fortune(scene,painted('/2027yard/lights-parts'),tw.x,tw.z,-.7); shade(tw.x,tw.z,6);
 const shine = [[0,3.1,2.4],[-1.2,2.6,1.3],[1.2,2.6,1.3],[0,.9,1.8]].map(([x,y,n]) => glow(0xffc35a,n,tw.x+x*.7,y,tw.z+x*.7,.28));
 { const l = new THREE.PointLight(0xffb45a,9,9,1.6); l.position.set(tw.x,2.4,tw.z+1.8); scene.add(l); }
 fx.push(() => { shine.forEach((g,i) => g.material.opacity = .24+Math.sin(now*2+i*1.7)*.08); return false; });
@@ -820,7 +831,7 @@ const HX = 0, HZ = -32.2, hallSeats = [], hallStart = scene.children.length;
   blockers.push(add(new THREE.ExtrudeGeometry(W,{depth:.3,bevelEnabled:false,curveSegments:40}),0x9a4a3c,HX,0,9.85));
   for(const x of [-5.71,5.73]) add(new THREE.PlaneGeometry(1.888,1.885),winMat,HX+x,1.85,9.83);
   for(const x of [-1.25,1.25]) box(.22,3.7,.12,0xc9973f,HX+x,1.85,9.82); box(2.72,.22,.12,0xc9973f,HX,3.7,9.82);
-  for(const x of [-1.9,1.9]) card('hang1',HX+x,9.3,1.5,.452).position.y = 3.4; }
+  for(const x of [-1.9,1.9]) solid.hangLamp(scene,1,HX+x,3.4,9.4,1.2); }
  for(const z of [-6,-2,2,6]){ for(const x of [-6.4,6.4]) cyl(.28,.3,6,red,HX+x,3,z); box(13.4,.25,.3,0x6d2a26,HX,5.6,z); }
  add(new THREE.PlaneGeometry(12,5.3),new THREE.MeshBasicMaterial({map:picture('wall.webp'),color:0xe8ddd6}),HX,2.65,-7.8);
  add(new THREE.PlaneGeometry(2.55,4.8),new THREE.MeshBasicMaterial({map:picture('guanyin.webp'),transparent:true,alphaTest:.5,color:0xf2ebe4}),HX,3.15,-7.1); glow(0xffd9a0,5,HX,4.2,-7.3,.3);

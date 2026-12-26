@@ -71,6 +71,28 @@
 .names{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 4px}.names label{display:grid;gap:4px;font-size:14px;font-weight:600;min-width:0}
 .names input{min-width:0;min-height:45px;padding:9px;border-radius:9px;border:1px solid #bdbaa7;background:#fffdf6;color:var(--ink);font:inherit;font-size:16px}
 </style>
+<script>
+// inside the courtyard popup: mark it before anything is drawn, so the old front page never shows
+if (new URLSearchParams(location.search).has('embed')) { document.documentElement.classList.add('embed'); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&display=swap'; document.head.append(l); }
+</script>
+<style>
+/* popup skin: same card as the wish tag popup in index.html */
+.embed{--ink:#5c2f2a;--red:#9a453a;--line:#e8c9a8;--serif:"LXGW WenKai TC","Kaiti SC","Songti SC",serif;background:transparent}
+.embed body{background:transparent;visibility:hidden}.embed.ready body{visibility:visible;animation:rise .3s both}
+.embed header,.embed footer,.embed .shell~div,.embed main~div,.embed #welcome,.embed [data-return],.embed #back{display:none!important}
+.embed .shell{padding:0 20px}.embed .stage{max-width:none;padding:22px 0;animation:none}
+.embed h1:focus,.embed h2:focus,.embed h3:focus{outline:0}
+.embed .eyebrow{font-size:13px;letter-spacing:.08em;color:#875048}.embed .stage>.eyebrow,.embed .blessing-layout .eyebrow{padding-right:44px}
+.embed h2{font-size:24px;line-height:1.35;margin:2px 44px 6px 0}.embed .card h2{margin-right:0}.embed h3,.embed .spring-heading{font-size:20px;line-height:1.4}
+.embed .intro,.embed .note,.embed .card dd{color:#75504a}.embed .intro{font-size:14px;margin-bottom:12px}
+.embed .card,.embed .destination,.embed .palace,.embed .animal,.embed .animal:nth-child(n){background:#fffaf2;border:1px solid var(--line);border-radius:18px;box-shadow:none;color:var(--ink)}
+.embed .card{margin:0 0 14px;padding:18px}.embed .animal{padding:8px 4px}.embed .grid{gap:8px;margin:12px 0 0}
+.embed .animal:hover,.embed .destination:hover,.embed .palace:hover{border-color:var(--red)}
+.embed .palace[aria-pressed=true],.embed .spring-path .destination[aria-pressed=true]{background:#f8dccb;border-color:var(--red);box-shadow:none}
+.embed .primary,.embed .secondary{border-radius:999px;box-shadow:none;text-align:center;padding:12px 18px;font-size:16px}.embed .primary{background:var(--red);border-color:var(--red);color:#fff8ea}.embed .secondary{background:#fffaf2;color:var(--red)}
+.embed .names input{border:2px solid var(--line);border-radius:14px;background:#fff}
+.embed #wish{position:absolute;opacity:0;pointer-events:none;height:1px;overflow:hidden}/* the card already shows the line */.embed #reply-wish[hidden]+#save-wish{grid-column:1/-1}.embed #result .card{background:none;border:0;padding:0}.embed .actions .primary,.embed .actions .secondary{font-size:15px;padding:12px 8px}.embed #result .actions,.embed #seed-result .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.embed .blessing-layout{grid-template-columns:1fr;row-gap:0}.embed .blessing-layout>div{display:contents}.embed .blessing-art{order:1;max-width:290px;margin:4px auto 14px;border-color:var(--line)}.embed .blessing-layout .names,.embed .blessing-layout .actions{order:2}.embed .blessing-layout .actions{margin-top:12px}.embed .blessing-layout .back-row{display:none}
+</style>
 <div class="shell">
 <header><button id="home" type="button"><img class="brand-logo" src="yuanbazi-logo.webp" alt="" width="35" height="35">元元的立春小院</button><span>2027 丁未年　<a href="/zh-hant/2027yard/" lang="zh-Hant">繁</a></span></header>
 <main>
@@ -272,19 +294,26 @@ const wishes = [
  ['愿这一年，','你比去年更喜欢自己。']
 ];
 const wishOrder = wishes.slice();
+// which picture goes with each line, in the order above: g gate, k koi, l lantern, t tea
+wishes.forEach((w,i) => { w.scene = 'ltgttklgklkttkglgtlgklgk'[i]; });
 // shuffled once per visit, then walked in order, so all 24 show before any repeats
-for (let i = wishes.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [wishes[i], wishes[j]] = [wishes[j], wishes[i]]; }
+// and the picture always changes too: shuffle, pull neighbours apart, try again if two alike are left
+do {
+ for (let i = wishes.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [wishes[i], wishes[j]] = [wishes[j], wishes[i]]; }
+ for (let i = 1; i < wishes.length; i++) { const j = wishes.findIndex((w,k) => k >= i && w.scene !== wishes[i-1].scene); if (j > i) [wishes[i], wishes[j]] = [wishes[j], wishes[i]]; }
+} while (wishes.some((w,i) => w.scene === wishes[(i + 1) % wishes.length].scene));
+const cardImages = {};
 // Own Image object for the card: on some phones the hero <img> was not ready to draw (picture missing on the card).
 const courtyardImage = new Image();
 courtyardImage.src = '/2027yard/courtyard.webp';
-(courtyardImage.decode ? courtyardImage.decode() : Promise.reject()).then(paintWish, () => {});
 const brandImage = document.querySelector('header .brand-logo');
 const wishCanvas = byId('wish-art');
 let wishIndex = 0;
+for (const [k,file] of Object.entries({g:'gate',k:'koi',l:'lantern',t:'tea'})) { const im = cardImages[k] = new Image(); im.onload = () => { if (wishes[wishIndex].scene === k) paintWish(); }; im.src = '/2027yard/card-' + file + '.webp'; }
 
 function paintWish() {
  const ctx = wishCanvas.getContext('2d');
- const lines = wishes[wishIndex];
+ const lines = wishes[wishIndex], picture = cardImages[lines.scene];
  const serif = '"Noto Serif SC","Songti SC","STSong",serif';
 
  ctx.fillStyle = '#f7f0e4';
@@ -312,14 +341,14 @@ function paintWish() {
 
  drawNames(ctx,serif);
 
- if (courtyardImage.naturalWidth) {
+ if (picture.naturalWidth) {
   const width = 870;
-  const height = Math.round(width * courtyardImage.naturalHeight / courtyardImage.naturalWidth);
+  const height = Math.round(width * picture.naturalHeight / picture.naturalWidth);
   ctx.save();
   ctx.beginPath();
   if (ctx.roundRect) ctx.roundRect(105,623,width,height,26); else ctx.rect(105,623,width,height);
   ctx.clip();
-  ctx.drawImage(courtyardImage,105,623,width,height);
+  ctx.drawImage(picture,105,623,width,height);
   ctx.restore();
  }
  ctx.fillStyle = '#763631';
@@ -339,7 +368,6 @@ function showWish() {
  paintWish();
 }
 showWish();
-courtyardImage.addEventListener('load',paintWish);
 brandImage.addEventListener('load',paintWish);
 byId('next-wish').onclick = () => {
  wishIndex = (wishIndex + 1) % wishes.length;
@@ -635,40 +663,24 @@ byId('reply-wish').onclick=()=>{
 #animals button:nth-child(4n+2) span:first-child{background-position-x:33.333%}#animals button:nth-child(4n+3) span:first-child{background-position-x:66.667%}#animals button:nth-child(4n) span:first-child{background-position-x:100%}
 .zpic{width:150px;height:150px;margin:0 auto;background:url(zodiac.webp) 0 0/400% 300%}
 #animals button:nth-child(n+5) span:first-child{background-position-y:50%}#animals button:nth-child(n+9) span:first-child{background-position-y:100%}</style>
-<style>.embed h1:focus,.embed h2:focus,.embed h3:focus{outline:0}.embed header,.embed footer,.embed .shell~div,.embed #welcome,.embed .site-foot{display:none!important}</style>
 <script>
 if (new URLSearchParams(location.search).has('embed')) {
- document.documentElement.classList.add('embed');
  document.querySelectorAll('a[href^="/"]').forEach(a => a.target = '_top');
- [...document.querySelectorAll('main ~ div')].forEach(d => d.hidden = true);
- document.querySelectorAll('[data-return],#back').forEach(b => b.onclick = () => parent.postMessage('yard-close', location.origin));
  const view = location.hash.match(/^#v=(\w+)/)?.[1];
  const z = location.hash.match(/^#z=(\d+)/)?.[1];
- if (z !== undefined) { document.querySelectorAll('#animals button')[z].click(); const pic = document.createElement('div'); pic.className = 'zpic'; pic.style.backgroundPosition = (z%4)*100/3 + '% ' + Math.floor(z/4)*50 + '%'; byId('sign').before(pic); }
+ const pic = document.createElement('div'); pic.className = 'zpic'; byId('sign').before(pic);
+ document.querySelectorAll('#animals button').forEach((b,i) => b.addEventListener('click',() => { pic.style.backgroundPosition = (i%4)*100/3 + '% ' + Math.floor(i/4)*50 + '%'; }));
+ if (z !== undefined) document.querySelectorAll('#animals button')[z].click();
  if (view === 'seeds') byId('seed-garden').click(); else if (view) navigate(view);
+ document.documentElement.classList.add('ready');
 }
 </script>
 <script>
 {
  // one way out is enough inside the popup
  const sec = byId('wish').closest('section');
- if (document.documentElement.classList.contains('embed')) { sec.querySelector('.back-row').hidden = true;
+ if (document.documentElement.classList.contains('embed')) { 
   const a = byId('send-wish').parentElement; a.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:10px'; a.querySelectorAll('[data-return]').forEach(b => b.hidden = true); }
- const row = byId('send-wish'), btn = document.createElement('button');
- btn.type = 'button'; btn.className = 'primary'; btn.id = 'story-wish'; btn.textContent = '分享到 IG Story'; row.after(btn);
- btn.onclick = async () => {
-  const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const g = c.getContext('2d');
-  const sky = g.createLinearGradient(0,0,0,1920); sky.addColorStop(0,'#d9c4e4'); sky.addColorStop(.45,'#f8dccb'); sky.addColorStop(1,'#f3e6cf');
-  g.fillStyle = sky; g.fillRect(0,0,1080,1920);
-  g.shadowColor = '#6e3f3a40'; g.shadowBlur = 40; g.shadowOffsetY = 16; g.drawImage(byId('wish-art'),90,330,900,1125); g.shadowColor = 'transparent';
-  g.textAlign = 'center'; g.fillStyle = '#763631'; g.font = '40px "Songti SC",serif'; g.fillText('来小院抽一张 · yuanbazi.com/2027yard',540,1570);
-  const bytes = Uint8Array.from(atob(c.toDataURL('image/png').split(',')[1]),x => x.charCodeAt(0));
-  const file = new File([bytes],'yuanbazi-story.png',{type:'image/png'});
-  const save = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); btn.textContent = '图已存好，打开 IG 发 Story'; };
-  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files:[file]})) {
-   try { await navigator.share({files:[file]}); } catch (e) { if (e.name !== 'AbortError') save(); }
-  } else save();
- };
 }
 </script>
 </html>
