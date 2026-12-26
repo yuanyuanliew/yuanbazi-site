@@ -164,3 +164,22 @@ export function greatPavilion(scene,x,z){ const k = new Kit(), q = Math.PI/4, R2
 let potKit; export function pottedPlant(scene,x,y,z,s=1,turn=0){ if(!potKit){ const k = potKit = new Kit(); seed = 33; k.p(new THREE.LatheGeometry([[.2,0],[.3,.1],[.38,.3],[.34,.5],[.27,.58],[.32,.63],[.32,.68],[.26,.68],[.26,.6]].map(v => new THREE.Vector2(...v)),26),0xe9cda6,0,0,0,{g:0xf8e8cd}); k.p(D(.335,.014,24),0xd9a441,0,.42,0,{r:[Math.PI/2,0,0]}); k.p(Y(.27,.27,.03,18),0x6b4a32,0,.62);
   for(let i=0;i<17;i++){ const a = i*2.4, t = .18+(i/17)*.95, l = 1.05-(i/17)*.3; k.p(petal,0x5d8a30,Math.sin(a)*.05,.6,Math.cos(a)*.05,{r:[t,a,0],s:[.42*l,l,l*(1+t*.6)],g:0xa9cc5a}); } }
  return potKit.group(scene,x,y,z,turn,s); }
+
+// the inside of the meditation hall's front wall: wood panels below, cream plaster with lattice windows above, a carved beam over the doorway. Front faces +z, floor at 0
+export function hallFront(scene,x,y,z,turn){ const k = new Kit(), DARK = 0x6d2f25, POST = 0x9c352e, PLASTER = 0xeed3ac, W = 6.86;
+ const field = new THREE.Shape([[1.36,.95],[W,.95],[W,3.95],[1.36,3.95]].map(v => new THREE.Vector2(...v))); field.holes.push(new THREE.Path().absarc(5.72,1.85,.93,0,TAU,true));
+ const side = new THREE.ShapeGeometry(field,40);
+ for(const e of [-1,1]){ k.p(side,PLASTER,0,0,.02,{s:[e,1,1],g:0xf7e4c4});
+  k.p(B(W-1.36,.95,.07),WOOD,e*(W+1.36)/2,.475,.035); k.p(B(W-1.36,.16,.12),DARK,e*(W+1.36)/2,.08,.06); k.p(B(W-1.36,.09,.13),DARK,e*(W+1.36)/2,.95,.065); k.p(B(W-1.36,.025,.14),GOLD,e*(W+1.36)/2,.89,.07);
+  for(const [cx,w] of [[2.32,1.1],[3.7,1.1],[5.1,1.0],[6.2,.9]]){ k.p(B(w,.54,.03),DARK,e*cx,.5,.08); k.p(B(w-.1,.44,.03),0xa65a3c,e*cx,.5,.09); k.p(D(.11,.014,20),GOLD,e*cx,.5,.112); k.p(D(.055,.012,14),GOLD,e*cx,.5,.112); }
+  for(const px of [1.56,4.5,6.72]){ k.p(Y(.13,.13,3.95,18),POST,e*px,1.975,.07); k.p(Y(.17,.19,.2,18),STONE,e*px,.1,.07); k.p(Y(.15,.15,.05,18),GOLD,e*px,3.78,.07); }
+  // the tall lattice window, with lamplight behind the paper
+  k.p(B(1.62,2.1,.03),0xffd89a,e*3.03,2.42,.04,{b:1,g:0xfff0cc}); lattice(k,e*3.03,2.42,.08,1.5,1.98,0,POST,.055); for(const f of [-1,1]){ k.p(B(.11,2.3,.1),WOOD,e*3.03+f*.82,2.42,.08); k.p(B(1.76,.11,.1),WOOD,e*3.03,2.42+f*1.1,.08); k.p(B(1.76,.025,.12),GOLD,e*3.03,2.42+f*1.04,.08); }
+  k.p(B(1.94,.09,.2),DARK,e*3.03,1.24,.1);
+  k.p(D(.98,.055,44),POST,e*5.72,1.85,.05); k.p(D(1.045,.018,44),GOLD,e*5.72,1.85,.05);
+  // cloud brackets under the beam, both sides of the door
+  k.p(U([[e*1.42,3.35,.14],[e*1.3,3.6,.16],[e*1.08,3.66,.16],[e*.98,3.56,.16],[e*1.08,3.5,.16]],.035,18,7),GOLD); }
+ k.p(B(W*2,.34,.24),POST,0,4.1,.12); for(const h of [3.95,4.25]) k.p(B(W*2,.035,.27),GOLD,0,h,.13);
+ for(let i=-6;i<=6;i++) if(Math.abs(i)>1) k.p(D(.09,.016,4),GOLD,i*1.03,4.1,.245);
+ k.p(B(W*2,1.1,.03),0xf3d5a2,0,4.86,.03,{g:0xe2b98a}); for(let i=-4;i<=4;i++) if(i) lattice(k,i*1.5+(i>0?.05:-.05),4.86,.07,1.36,.96,0,POST,.045); k.p(B(W*2,.2,.2),DARK,0,5.5,.1);
+ return k.group(scene,x,y,z,turn); }
