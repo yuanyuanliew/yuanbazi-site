@@ -191,7 +191,7 @@ const ground = add(new THREE.CircleGeometry(90,48),new THREE.MeshStandardMateria
 function stone(x,z,r){ const i = Math.random()*3|0, m = lying('step'+i,r*2.1,r*2.1*[208,213,202][i]/300,x,.03+Math.random()*.008,z); m.rotation.y = rand(-.5,.5); }
 for(let z=17;z>-13;z-=.95){ stone(rand(-.25,.25)-.55,z,rand(.45,.6)); stone(rand(-.25,.25)+.55,z-.45,rand(.45,.6)); }
 for(let i=1;i<9;i++){ stone(-i*.95,-1+rand(-.2,.2),.45); stone(i*.95,2+rand(-.2,.2),.45); }
-function wall(x,z,len,turn){ const g = new THREE.Group(); blockers.push(g); g.position.set(x,0,z); g.rotation.y = turn; scene.add(g); box(len,2.2,.5,0xf6dfbe,0,1.1,0,g); box(len+.2,.3,.9,0xbd5a48,0,2.35,0,g); box(len,.5,.56,0xd8a085,0,.25,0,g); }
+function wall(x,z,len,turn){ const g = new THREE.Group(); blockers.push(g); g.position.set(x,turn?.012:0,z); g.rotation.y = turn; scene.add(g); box(len,2.2,.5,0xf6dfbe,0,1.1,0,g); box(len+.2,.3,.9,0xbd5a48,0,2.35,0,g); box(len+.04,.5,.56,0xd8a085,0,.25,0,g); }
 wall(-9.85,13,10.5,0); wall(9.85,13,10.5,0); wall(-8.9,-17,12.2,0); wall(8.9,-17,12.2,0); wall(-15,-2,30,Math.PI/2); wall(15,-2,30,Math.PI/2);
 // bodies behind the paintings, so buildings keep their shape from the side
 const solidMat = c => new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.28,roughness:.75,side:THREE.DoubleSide});
