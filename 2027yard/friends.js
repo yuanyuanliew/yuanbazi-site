@@ -1,8 +1,8 @@
 // Other visitors who are in the courtyard right now. Sends only: which flower name, where, which pose. Nothing is stored.
 // If the connection fails the courtyard simply stays as it was. Server: Qimen-Chart-Tool/tool/yard/worker.js
-const COATS = [0x8fbfa4,0xa9a3d6,0xe2a05c,0x7fa8c9,0xd98a9c,0xc9b458,0x9a7fb8,0x6fae9c,0xe08a6a], HAIR = [0x4a302a,0x5a3a2e,0x6b5348], BUNS = [[[0,.52,-.08]],[[-.36,.38,-.05],[.36,.38,-.05]],[[0,.4,-.34]]];
+const COATS = [0xe2a05c,0x7fa8c9,0xd98a9c,0xc9b458,0x9a7fb8,0x5f9ea0,0xe08a6a,0x8c9b5a,0xb77f6a], HAIR = [0x4a302a,0x5a3a2e,0x6b5348], BUNS = [[[0,.52,-.08]],[[-.36,.38,-.05],[.36,.38,-.05]],[[0,.4,-.34]]];
 const POSE = {hands:1,bench:2,hall:3,bow:4};
-export function friends({scene,person,nameTag,palms,floorY,armPose,names,mine,me,pose,moved,onHere,onCome,onSky}){
+export function friends({scene,person,nameTag,palms,floorY,armPose,names,mine,me,pose,moved,onHere,onCome,onSky,onHi}){
  const local = location.hostname==='localhost', url = local ? new URLSearchParams(location.search).get('room') : location.hostname==='yuanbazi.com' && 'wss://yard.yuanbazi.com/ws';
  const here = new Map(), spare = []; let ws = null, tries = 0, timer = 0, sent = '', next = 0;
  const body = () => { const k = spare.length ? null : here.size; if(k===null) return spare.pop(); const p = person(COATS[k%COATS.length],0xfff0d0,HAIR[k%3],BUNS[k%3]); p.root.scale.setScalar(.95); p.palms = palms.clone(); p.body.add(p.palms); p.tag = nameTag(p,''); p.step = 0; return p; };
@@ -13,13 +13,14 @@ export function friends({scene,person,nameTag,palms,floorY,armPose,names,mine,me
   s.onopen = () => { tries = 0; sent = ''; };
   s.onmessage = e => { if(s!==ws) return; const m = JSON.parse(e.data);
    if(m.all){ empty(); m.all.forEach(add); } else if(m.on){ const p = add(m.on); if(p) onCome(p.name); } else if(m.off) drop(m.off);
-   else if(m.at){ const p = here.get(m.at[0]); if(p) p.to = {x:m.at[1],z:m.at[2],p:m.at[3]}; } else if(m.sky){ const p = here.get(m.sky); if(p) onSky(p.name); } };
+   else if(m.at){ const p = here.get(m.at[0]); if(p) p.to = {x:m.at[1],z:m.at[2],p:m.at[3]}; } else if(m.hi){ const p = here.get(m.hi); if(p){ p.look = 4; onHi(p.name,m.hi); } } else if(m.sky){ const p = here.get(m.sky); if(p) onSky(p.name); } };
   s.onclose = () => { if(s!==ws) return; ws = null; empty(); if(tries<4) timer = setTimeout(join,4000*3**tries++); }; }
  const leave = () => { clearTimeout(timer); const s = ws; ws = null; s?.close(); empty(); };
  let away = 0; document.addEventListener('visibilitychange',() => { clearTimeout(away); if(document.hidden) away = setTimeout(leave,20000); else { tries = 0; join(); } });
  addEventListener('pagehide',leave); addEventListener('pageshow',e => { if(e.persisted) join(); });
  setTimeout(join,2500);
  return {
+  hi(id){ if(ws?.readyState===1) ws.send(JSON.stringify({hi:id})); },
   sky(){ if(ws?.readyState===1) ws.send('{"sky":1}'); },
   size: () => here.size, list: here,
   update(dt,now){
@@ -28,6 +29,7 @@ export function friends({scene,person,nameTag,palms,floorY,armPose,names,mine,me
     if(d>9 || (sit && d<.6)){ o.position.x = p.to.x; o.position.z = p.to.z; }
     else if(d>.05){ const k = Math.min(1,dt*Math.max(3.2,d*2.2)/d); o.position.x += dx*k; o.position.z += dz*k; p.step += dt*9; walk = Math.sin(p.step); const a = Math.atan2(dx,dz)-o.rotation.y; o.rotation.y += Math.atan2(Math.sin(a),Math.cos(a))*Math.min(1,dt*10); }
     if(sit && d<.6) o.rotation.y = p.to.p===3?Math.PI:0;
+    if(p.look>0 && !walk){ p.look -= dt; if(!sit){ const a = Math.atan2(me.position.x-o.position.x,me.position.z-o.position.z)-o.rotation.y; o.rotation.y += Math.atan2(Math.sin(a),Math.cos(a))*Math.min(1,dt*6); } } // turns to whoever they greet
     const y = p.to.p===2?.02:floorY(o.position.x,o.position.z); o.position.y += (y-o.position.y)*Math.min(1,dt*12);
     p.tag.visible = o.position.distanceTo(me.position)<14; // names do not shine through far walls
     const together = !walk && p.to.p>0 && p.to.p<4; armPose(p.arms,together,walk); p.palms.visible = together;

@@ -119,7 +119,7 @@ body:has(#fallback){overflow:hidden}
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
 import * as solid from '/2027yard/solid.js?v=4';
 import {koiPond} from '/2027yard/pond.js?v=1';
-import {friends} from '/2027yard/friends.js?v=1';
+import {friends} from '/2027yard/friends.js?v=2';
 const $ = id => document.getElementById(id);
 const count = (k,every) => window.yardCount?.(k,every); // anonymous tallies, see yard-count.js
 const rand = (a,b) => a + Math.random()*(b-a);
@@ -402,6 +402,7 @@ const villagers = [
  {p:person(0xa9a3d6,0xfff0d0,0x6b5348,[[0,.4,-.34]]),path:[[3.4,-3],[5,-6],[9,-6.5],[11,-3],[12,5],[5,7],[1,4]],line:'钟鼓亭在右边，去敲一下。'},
 ];
 villagers.forEach(v => { v.i = 0; v.p.root.position.set(v.path[0][0],0,v.path[0][1]); v.p.root.scale.setScalar(.95); v.quiet = 0; });
+villagers.forEach(v => { v.p.palms = palms.clone(); v.p.body.add(v.p.palms); });
 villagers.forEach((v,i) => nameTag(v.p,['小满','阿福'][i]));
 // the visitor gets a flower name, kept only on their own phone; tap it to change
 const flowers = ['小桂花','小茉莉','小海棠','小铃兰','小杏花','小荷叶','小竹子','小枇杷','小芙蓉','小紫藤','小梅花','小百合','小樱花','小石榴','小薄荷','小橘子','小山茶','小水仙','小丁香','小芦苇','小银杏','小木兰','小莲蓬','小葡萄']; // others see these by number, so both languages keep the same order
@@ -449,6 +450,7 @@ el.onpointermove = e => { const last = pointers.get(e.pointerId); if(!last) retu
 el.onpointerup = el.onpointercancel = e => { pointers.delete(e.pointerId); pinch = 0; if(e.type!=='pointerup' || moved>8) return;
  ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1),camera);
  if(me.visible && ray.intersectObject(myTag).length) return rename();
+ if(tapPerson()) return;
  if(me.position.z>-22 && tapThing()) return;
  let hit = ray.ray.intersectPlane(floor,new THREE.Vector3()); const up = ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-1.1),new THREE.Vector3()); if(up && up.z<-21.8) hit = up; if(!hit) return;
  route = []; $('map').hidden = true; target = hit; marker.position.set(hit.x,hit.y+.1,hit.z); marker.material.opacity = 1; setPose(null); };
@@ -734,10 +736,19 @@ const armPose = (arms,on,walk) => arms.forEach((g,i) => { const side = i?1:-1;
   if(on) g.quaternion.setFromUnitVectors(new THREE.Vector3(side*.135,-.32,0).normalize(),new THREE.Vector3(-side*.2,.06,.3).normalize());
   else g.rotation.set(side*walk*.5,0,0);
   g.children[1].visible = !on; });
+// tap somebody to greet them: turn, palms together; they are told and can greet back
+let reply = null, facing = null, greetAt = -9;
+function greet(name,at,id){ if(offering || bowing) return; if(now-greetAt<3.2) return say('刚刚送过了，等一下再送。',2000); greetAt = now; reply = null; facing = {at,until:now+3.2};
+ if(pose!=='hall' && !seated){ target = null; setPose('hands',3.2); } tone(880,2,.08); say('向 '+name+' 合十。',3000); if(id){ others.hi(id); count('do:hi'); } return true; }
+function tapPerson(){ let best = null, far = 1e9; const test = (o,go) => { const c = o.position.clone().setY(o.position.y+1), d = ray.ray.distanceToPoint(c), along = c.distanceTo(ray.ray.origin); if(d<.6 && along<far && along<16){ best = go; far = along; } };
+ for(const [id,p] of others.list) test(p.root,() => greet(p.name,p.root.position,id));
+ villagers.forEach((v,i) => test(v.p.root,() => { if(!greet(['小满','阿福'][i],v.p.root.position)) return; v.bow = now+3.6; v.quiet = now+25; setTimeout(() => say(['小满：合十。愿你平安喜乐。','阿福：合十。慢慢走，慢慢看。'][i],4000),1500); }));
+ if(!best || (me.visible && ray.ray.distanceToPoint(me.position.clone().setY(me.position.y+1))<.45)) return false; $('map').hidden = true; best(); return true; }
 // other visitors online right now, see friends.js
 let cameAt = -99; const others = friends({scene,person,nameTag,palms,floorY,armPose,names:flowers,mine:flowers.indexOf(myName),me,pose:() => bowing?'bow':pose,
  onHere(n){ $('here').hidden = n<2; $('here').textContent = '👥 院里 '+n+' 位'; if(n>1) count('do:met'); },
- onCome(name){ if(now-cameAt<20 || !sheet.hidden) return; cameAt = now; say(name+' 来到小院。',3000); },
+ onCome(name){ if(now-cameAt<20 || !sheet.hidden) return; cameAt = now; say(name+' 来到小院。点一下，送个合十。',4500); },
+ onHi(name,id){ reply = {id,name,until:now+12}; strikeChime(); say(name+[' 向你合十。愿你今天顺顺的。',' 向你合十。愿你平安。',' 向你合十。很高兴遇见你。'][Math.random()*3|0],5000); },
  onSky(name){ floatOne('福',launch.x+rand(-1.2,1.2),.9,launch.z+rand(-1,1),1.05,0,.6); if(sheet.hidden) say(name+' 放了一盏天灯。',4000); }});
 const sight = new THREE.Raycaster(), fx = [], clock = new THREE.Clock(), dummy = new THREE.Object3D(), look = new THREE.Vector3(), eye = new THREE.Vector3();
 let step = 0;
@@ -775,7 +786,7 @@ renderer.setAnimationLoop(() => {
  legs.forEach(l => l.visible = pose!=='sit');
  // after a moment standing still, turn round and smile at whoever is holding the phone
  idle = len?0:idle+dt;
- if(pose!=='bench' && pose!=='hall' && (idle>1.5||pose)){ const want = Math.atan2(camera.position.x-me.position.x,camera.position.z-me.position.z); me.rotation.y += Math.atan2(Math.sin(want-me.rotation.y),Math.cos(want-me.rotation.y))*Math.min(1,dt*4); }
+ if(pose!=='bench' && pose!=='hall' && (idle>1.5||pose)){ const to = facing && now<facing.until ? facing.at : camera.position, want = Math.atan2(to.x-me.position.x,to.z-me.position.z); me.rotation.y += Math.atan2(Math.sin(want-me.rotation.y),Math.cos(want-me.rotation.y))*Math.min(1,dt*4); }
  hero.face(pose!==null || offering || (idle>1.8 && idle<4));
  marker.material.opacity = Math.max(0,marker.material.opacity-dt*(target?0:2)); marker.scale.setScalar(1+Math.sin(now*6)*.08);
 
@@ -784,6 +795,8 @@ renderer.setAnimationLoop(() => {
  near = spots.filter(p => gap(p)<p.r).sort((a,b) => gap(a)-gap(b))[0] || null;
  if(me.position.z<-22.4) count('go:hall');
  if(me.position.z<-22.4) near = {label:'🚶 走回院子',go(){ walkTo(0,-8.5,() => { yaw = 0; }); }};
+ if(reply && (now>reply.until || !others.list.has(reply.id))) reply = null;
+ if(reply) near = {label:'🙏 回礼给 '+reply.name,go(){ const p = others.list.get(reply.id); if(p) greet(p.name,p.root.position,reply.id); }};
  $('act').hidden = going || !!seated || pose==='hall' || !near || !sheet.hidden || !$('map').hidden; if(near) $('act').textContent = near.label;
 
  if(pose==='hall'){ target = null; route = []; marker.material.opacity = 0; }
@@ -794,13 +807,13 @@ renderer.setAnimationLoop(() => {
  if(satAt && me.position.distanceTo(satAt)>1.1) satAt = null;
  if(!pose && !seated && !offering && !satAt && !going && !target && !len){ const c = cushions.find(([x,z]) => Math.hypot(me.position.x-x,me.position.z-z)<.7); if(c) sitHall(...c); }
  // villagers and rabbit
- for(const v of villagers){ const o = v.p.root, to = v.path[v.i], vx = to[0]-o.position.x, vz = to[1]-o.position.z, d = Math.hypot(vx,vz)||.001, close = o.position.distanceTo(me.position)<1.7;
+ for(const v of villagers){ const o = v.p.root, to = v.path[v.i], vx = to[0]-o.position.x, vz = to[1]-o.position.z, d = Math.hypot(vx,vz)||.001, bow = now<(v.bow||0), close = bow || o.position.distanceTo(me.position)<1.7;
   if(close && now>v.quiet){ say(v.line); v.quiet = now+25; }
   if(d<.2) v.i = (v.i+1)%v.path.length;
   if(!close){ o.position.x += vx/d*dt*.9; o.position.z += vz/d*dt*.9; }
   v.p.face(close);
   const face = close?Math.atan2(me.position.x-o.position.x,me.position.z-o.position.z):Math.atan2(vx,vz); o.rotation.y += Math.atan2(Math.sin(face-o.rotation.y),Math.cos(face-o.rotation.y))*Math.min(1,dt*6);
-  const sw = close?0:Math.sin(now*5.5+v.path.length); v.p.legs[0].rotation.x = sw*.45; v.p.legs[1].rotation.x = -sw*.45; v.p.arms[0].rotation.x = -sw*.35; v.p.arms[1].rotation.x = sw*.35; }
+  const sw = close?0:Math.sin(now*5.5+v.path.length); v.p.legs[0].rotation.x = sw*.45; v.p.legs[1].rotation.x = -sw*.45; v.p.arms[0].rotation.x = -sw*.35; v.p.arms[1].rotation.x = sw*.35; armPose(v.p.arms,bow,-sw*.7); v.p.palms.visible = bow; }
  const rx = me.position.x+.9-rabbit.position.x, rz = me.position.z+.3-rabbit.position.z, rd = Math.hypot(rx,rz);
  if(rd>.9){ rabbit.position.x += rx/rd*dt*Math.min(3,rd); rabbit.position.z += rz/rd*dt*Math.min(3,rd); rabbit.rotation.y = Math.atan2(rx,rz); }
  rabbit.position.y = floorY(rabbit.position.x,rabbit.position.z); paws.forEach((g,i) => g.rotation.x = rd>.9 ? Math.sin(now*11+(i===1||i===2?Math.PI:0))*.55 : 0); // walks, diagonal pairs together
