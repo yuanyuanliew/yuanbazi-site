@@ -130,7 +130,7 @@ import * as solid from '/2027yard/solid.js?v=15';
 import {koiPond} from '/2027yard/pond.js?v=2';
 import {building} from '/2027yard/buildings.js?v=1';
 import {friends} from '/2027yard/friends.js?v=4';
-import {sleepingCat} from '/2027yard/cat.js?v=1';
+import {sleepingCat,whiteRabbit} from '/2027yard/cat.js?v=2';
 const $ = id => document.getElementById(id);
 const count = (k,every) => window.yardCount?.(k,every); // anonymous tallies, see yard-count.js
 const rand = (a,b) => a + Math.random()*(b-a);
@@ -459,14 +459,10 @@ namebox.onclick = e => { if(e.target===namebox) namebox.hidden = true; };
 namebox.firstElementChild.onsubmit = e => { e.preventDefault(); namebox.hidden = true; const n = namein.value.trim(); if(!n) return; if(/\d{4}|http|www|[.@/]/i.test(n)) return say('这个名字不能用，请换一个。',3000); count('do:name'); myTag.text = n; myTag.write(n); try{ localStorage.setItem('yuanbazi-yard-name',n); localStorage.setItem('yuanbazi-yard-name-shared','1'); }catch{} others.rename(n); };
 
 // a white rabbit that tags along, and a cat asleep on the pavilion step
-const rabbit = new THREE.Group(); scene.add(rabbit); rabbit.position.set(1.4,0,15);
-sphere(.2,0xf4efe8,0,.22,0,rabbit).scale.set(1,.95,1.2); sphere(.14,0xf4efe8,0,.45,.18,rabbit);
-for(const x of [-.06,.06]){ capsule(.035,.17,0xf4efe8,x,.66,.14,rabbit).rotation.z = -x*3; sphere(.018,0x7a2a2a,x,.48,.305,rabbit); }
-sphere(.07,0xffffff,0,.24,-.25,rabbit);
-const paws = [[-.1,.11],[.1,.11],[-.11,-.13],[.11,-.13]].map(([x,z]) => { const g = new THREE.Group(); g.position.set(x,.16,z); rabbit.add(g); capsule(.045,.07,0xf4efe8,0,-.08,0,g); return g; });
+const furLayers = matchMedia('(pointer:coarse)').matches?10:14, {rabbit,paws} = whiteRabbit(furLayers*.7|0); scene.add(rabbit); rabbit.position.set(1.4,0,15);
 const cat = new THREE.Group(); cat.position.set(2.6,.42,-11.4); cat.rotation.y = -.15; scene.add(cat);
 add(new THREE.CylinderGeometry(.54,.56,.05,40),soft(0x8a3b32),0,.025,.03,cat);
-const catFig = sleepingCat(matchMedia('(pointer:coarse)').matches?10:14); catFig.position.y = .045; cat.add(catFig);
+const catFig = sleepingCat(furLayers); catFig.position.y = .045; cat.add(catFig);
 solids.push([2.6,-11.4,.4]);
 
 // warm pools of light on the ground, a moon on the water
