@@ -83,7 +83,7 @@ export function wishTree(scene,map,x,z){ bark ||= new THREE.MeshStandardMaterial
   if(i%3===0){ k.p(S(.2,2),0xffd56a,x,y,z,{g:0xffeeb0,b:1}); for(const e of [-1,1]) k.p(Y(.1,.1,.06,12),GOLD,x,y+e*.2,z); tassel(k,x,y-.27,z,.9,0xd23a32); }
   else if(i%3===1){ k.p(B(.24,.44,.03),GOLD,x,y-.05,z,{r:[0,turn,0]}); k.p(B(.19,.39,.05),RED,x,y-.05,z,{r:[0,turn,0]}); k.p(S(.05,1),RED,x,y+.24,z); }
   else for(const e of [-1,1]) k.p(B(.09,.75,.012),0xd23a32,x+e*.05,y-.1,z,{r:[0,turn+e*.4,e*.14]}); }
- for(const a of [.62,-.62]){ const lamp = stoneLamp(scene,x+Math.cos(a)*1.66,z+Math.sin(a)*1.66,Math.PI/2-a); lamp.position.y = .52; lamp.scale.setScalar(.7); }
+ // the lamps either side of the steps are the owner's painted lotus lamp, set by the page
  T.add(new THREE.Mesh(merge(wood,true),bark)); k.group(T); return T; }
 
 // the garden cherry: leaning trunk, open branches, rocks at the foot. Built once, then copied.

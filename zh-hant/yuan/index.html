@@ -125,7 +125,7 @@ body:has(#fallback){overflow:hidden}
 <script src="/2027yard/yard-count.js?v=2"></script>
 <script type="module">
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
-import * as solid from '/2027yard/solid.js?v=10';
+import * as solid from '/2027yard/solid.js?v=11';
 import {koiPond} from '/2027yard/pond.js?v=2';
 import {building} from '/2027yard/buildings.js?v=1';
 import {friends} from '/2027yard/friends.js?v=3';
@@ -308,6 +308,7 @@ function tree(x,z,s){ solid.tree(scene,x,z,s,x*1.7+z); shade(x,z,4.2*s); solids.
 function shade(x,z,w,o=.55){ const sh = add(new THREE.PlaneGeometry(w,w),new THREE.MeshBasicMaterial({map:glowTex,color:0x1a0f0a,transparent:true,opacity:o,depthWrite:false}),x,.075,z); sh.rotation.x = -Math.PI/2; sh.renderOrder = -1; }
 solid.wishTree(scene,picture('/2027yard/bark.webp'),-8.5,-1); shade(-8.5,-1,7.4); solids.push([-8.5,-1,2]);
 { const low = [['daisy',.5,1.433],['coleus',.46,1.648],['marigold',.46,1.507],['hosta',.56,1.081]]; for(let i=0;i<11;i++){ const t = 1.12+i*.4, [k,h,r] = low[i%4]; cards.push(add(new THREE.PlaneGeometry(h*r,h).translate(0,h/2,0),painted('bed-'+k),-8.5+Math.cos(t)*1.72,.5,-1+Math.sin(t)*1.72)); } } // flowers round the foot of the wishing tree
+for(const a of [.62,-.62]){ const x = -8.5+Math.cos(a)*1.66, z = -1+Math.sin(a)*1.66; cards.push(add(new THREE.PlaneGeometry(1.45*0.632,1.45).translate(0,.725,0),painted('lamp-lotus'),x,.52,z)); glow(0xffc27a,.7,x,1.4,z,.28); } // painted lotus lamps beside the steps
 for(const [x,z] of [[-7.1,0],[-7.1,-2]]) glow(0xffc070,1,x,1,z,.3);
 tree(13,-13.5,1.1,true); tree(-13,4,1,true); tree(13.6,4.2,.9,false); tree(-11,-10,1.1,false); tree(12,-3,.8,false);
 sign('許願樹',-7,1.5,1.3);
