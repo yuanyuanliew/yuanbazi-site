@@ -71,13 +71,14 @@
 .names{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 4px}.names label{display:grid;gap:4px;font-size:14px;font-weight:600;min-width:0}
 .names input{min-width:0;min-height:45px;padding:9px;border-radius:9px;border:1px solid #bdbaa7;background:#fffdf6;color:var(--ink);font:inherit;font-size:16px}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css"><style>body,button,input,textarea,select{font-family:"LXGW WenKai","LXGW WenKai TC","PingFang SC",sans-serif!important}</style>
 <script>
 // inside the courtyard popup: mark it before anything is drawn, so the old front page never shows
 if (new URLSearchParams(location.search).has('embed')) { document.documentElement.classList.add('embed'); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&display=swap'; document.head.append(l); }
 </script>
 <style>
 /* popup skin: same card as the wish tag popup in index.html */
-.embed{--ink:#5c2f2a;--red:#9a453a;--line:#e8c9a8;--serif:"LXGW WenKai TC","Kaiti SC","Songti SC",serif;background:transparent}
+.embed{--ink:#5c2f2a;--red:#9a453a;--line:#e8c9a8;--serif:"LXGW WenKai","LXGW WenKai TC","Kaiti SC","Songti SC",serif;background:transparent}
 .embed body{background:transparent;visibility:hidden}.embed.ready body{visibility:visible;animation:rise .3s both}
 .embed header,.embed footer,.embed .shell~div,.embed main~div,.embed #welcome,.embed [data-return],.embed #back{display:none!important}
 .embed .shell{padding:0 20px}.embed .stage{max-width:none;padding:22px 0;animation:none}
@@ -351,6 +352,9 @@ const courtyardImage = new Image();
 if (!document.documentElement.classList.contains('embed')) courtyardImage.src = '/2027yard/courtyard.webp';
 const brandImage = document.querySelector('header .brand-logo');
 const wishCanvas = byId('wish-art');
+const CARDFONT = '"LXGW WenKai","LXGW WenKai TC",serif';
+// canvases draw with whatever font has arrived: ask for these glyphs and draw again when they land
+function fontsReady(text,again) { const f = '700 40px "LXGW WenKai","LXGW WenKai TC"'; if (document.fonts && !document.fonts.check(f,text)) document.fonts.load(f,text).then(again,() => {}); }
 const sceneFiles = {g:'gate',k:'koi',l:'lantern',t:'tea',m:'meal',h:'home',c:'chairs',r:'care',n:'nook',b:'friends'};
 function sceneImage(k) { // fetched when a card needs it, not all ten at once
  if (!cardImages[k]) { const im = cardImages[k] = new Image(); im.onload = () => { if (deck[wishIndex].scene === k) paintWish(); }; im.src = '/2027yard/card-' + sceneFiles[k] + '.webp'; }
@@ -358,6 +362,7 @@ function sceneImage(k) { // fetched when a card needs it, not all ten at once
 }
 
 function paintWish() {
+ fontsReady(document.body.textContent + deck[wishIndex].join(''),paintWish);
  const ctx = wishCanvas.getContext('2d');
  const lines = deck[wishIndex], picture = sceneImage(lines.scene);
  const serif = '"Noto Serif SC","Songti SC","STSong",serif';
@@ -370,10 +375,10 @@ function paintWish() {
  ctx.textAlign = 'center';
  if (brandImage.naturalWidth) ctx.drawImage(brandImage,492,91,96,96);
  ctx.fillStyle = '#763631';
- ctx.font = '30px ' + serif;
+ ctx.font = '30px ' + CARDFONT;
  ctx.fillText('元气小院',540,234);
  ctx.fillStyle = '#636b53';
- ctx.font = '26px system-ui,sans-serif';
+ ctx.font = '26px ' + CARDFONT;
  ctx.fillText(cardLine,540,285);
  ctx.strokeStyle = '#b86d62';
  ctx.beginPath();
@@ -382,7 +387,7 @@ function paintWish() {
  ctx.stroke();
 
  ctx.fillStyle = '#66302d';
- ctx.font = 'bold 58px ' + serif;
+ ctx.font = 'bold 58px ' + CARDFONT;
  lines.forEach((line,index) => ctx.fillText(line,540,445 + index * 100,872));
 
  drawNames(ctx,serif);
@@ -398,10 +403,10 @@ function paintWish() {
   ctx.restore();
  }
  ctx.fillStyle = '#763631';
- ctx.font = '28px ' + serif;
+ ctx.font = '28px ' + CARDFONT;
  ctx.fillText('元元・八字命理',540,1251);
  ctx.fillStyle = '#61674f';
- ctx.font = '23px system-ui,sans-serif';
+ ctx.font = '23px ' + CARDFONT;
  ctx.fillText('yuanbazi.com',540,1285);
  const download = byId('save-wish');
  download.href = wishCanvas.toDataURL('image/png');
@@ -585,9 +590,9 @@ function chartCard() {
  ctx.strokeStyle = '#cfad93'; ctx.lineWidth = 2; ctx.strokeRect(48,48,984,1254);
  if (brandImage.naturalWidth) ctx.drawImage(brandImage,492,96,96,96);
  ctx.textAlign = 'center';
- ctx.fillStyle = '#763631'; ctx.font = 'bold 66px ' + serif;
+ ctx.fillStyle = '#763631'; ctx.font = 'bold 66px ' + CARDFONT;
  ctx.fillText(byId('bazi-chart').querySelector('h3').textContent,540,282);
- ctx.fillStyle = '#3d3a33'; ctx.font = '32px system-ui,sans-serif';
+ ctx.fillStyle = '#3d3a33'; ctx.font = '32px ' + CARDFONT;
  ctx.fillText(byId('bazi-details').textContent,540,342);
  const cards = [...byId('bazi-pillars').children];
  const tall = cards.some(card => card.querySelectorAll('strong').length > 1);
@@ -598,33 +603,34 @@ function chartCard() {
   ctx.fillStyle = day ? '#e4ebdbf5' : '#fffdf4ed'; ctx.fill();
   ctx.strokeStyle = day ? '#9daa87' : '#d0ae93'; ctx.lineWidth = 2; ctx.stroke();
   const [label,...rest] = card.children;
-  ctx.fillStyle = '#503631'; ctx.font = '30px system-ui,sans-serif';
+  ctx.fillStyle = '#503631'; ctx.font = '30px ' + CARDFONT;
   ctx.fillText(label.textContent,x + 102,top + 54);
   const values = card.querySelectorAll('strong'), alts = card.querySelectorAll('.pillar-alt');
-  if (values.length === 0) { ctx.font = '30px system-ui,sans-serif'; ctx.fillText(rest[0] ? rest[0].textContent : '',x + 102,top + 150); }
-  else if (values.length === 1) { ctx.font = 'bold 86px ' + serif; ctx.fillText(values[0].textContent,x + 102,top + 165,184); }
+  if (values.length === 0) { ctx.font = '30px ' + CARDFONT; ctx.fillText(rest[0] ? rest[0].textContent : '',x + 102,top + 150); }
+  else if (values.length === 1) { ctx.font = 'bold 86px ' + CARDFONT; ctx.fillText(values[0].textContent,x + 102,top + 165,184); }
   else values.forEach((v,k) => {
-   ctx.font = 'bold 58px ' + serif; ctx.fillText(v.textContent,x + 102,top + 122 + k * 100,184);
-   ctx.font = '22px system-ui,sans-serif'; ctx.fillText(alts[k] ? alts[k].textContent : '',x + 102,top + 152 + k * 100);
+   ctx.font = 'bold 58px ' + CARDFONT; ctx.fillText(v.textContent,x + 102,top + 122 + k * 100,184);
+   ctx.font = '22px ' + CARDFONT; ctx.fillText(alts[k] ? alts[k].textContent : '',x + 102,top + 152 + k * 100);
   });
  });
  let y = top + h + 24;
  box(108,y,864,84,16); ctx.fillStyle = '#fff8edec'; ctx.fill();
- ctx.textAlign = 'left'; ctx.fillStyle = '#3d3a33'; ctx.font = '36px system-ui,sans-serif';
+ ctx.textAlign = 'left'; ctx.fillStyle = '#3d3a33'; ctx.font = '36px ' + CARDFONT;
  ctx.fillText(byId('bazi-day-master').textContent,140,y + 55);
  const note = byId('bazi-chart-note');
  if (!note.hidden) {
   y += 100; box(108,y,864,72,16); ctx.fillStyle = '#fff8edec'; ctx.fill();
-  ctx.fillStyle = '#606252'; ctx.font = '24px system-ui,sans-serif';
+  ctx.fillStyle = '#606252'; ctx.font = '24px ' + CARDFONT;
   ctx.fillText(note.textContent,132,y + 45,816);
  }
- ctx.textAlign = 'center'; ctx.font = '30px system-ui,sans-serif';
+ ctx.textAlign = 'center'; ctx.font = '30px ' + CARDFONT;
  const brand = byId('bazi-chart').querySelector('.bazi-brand').textContent, bw = ctx.measureText(brand).width + 60;
  box(540 - bw / 2,1206,bw,60,30); ctx.fillStyle = '#fff7e9e8'; ctx.fill();
  ctx.fillStyle = '#542b28'; ctx.fillText(brand,540,1247);
  return c.toDataURL('image/png');
 }
 function readyChartDownload(date) {
+ fontsReady(document.body.textContent,() => readyChartDownload(date));
  const link = byId('save-chart');
  link.href = chartCard();
  link.download = 'yuanbazi-bazi-chart-' + date + '.png';
