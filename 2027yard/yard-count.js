@@ -10,7 +10,7 @@
   // every: count each time (sending a card); otherwise once per visit, so numbers read as "how many visits did this"
   const count = window.yardCount = (k, every) => { if (off || (!every && seen.has(k))) return; if (!every) { seen.add(k); set(sessionStorage, 'yard-seen', JSON.stringify([...seen])); } wait[k] = (wait[k] || 0) + 1; };
   addEventListener('visibilitychange', () => { if (document.hidden) flush(); }); addEventListener('pagehide', flush);
-  if (!location.pathname.includes('/2027yard')) { // home page
+  if (!location.pathname.includes('/yuan/')) { // home page
     if (seen.has('visit')) document.addEventListener('click', e => { if (e.target.closest('a[href*="wa.me"]')) { count('out:wa'); flush(); } }, true);
     return;
   }

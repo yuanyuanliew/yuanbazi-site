@@ -29,7 +29,7 @@ button,a.pill{font:inherit;color:inherit;border:1px solid #ffffff38;background:#
 #card p{font:700 25px/1.7 "Songti SC","Noto Serif SC",serif;margin:0 0 22px}
 #card a.pill,#card button{background:#813d38;margin:4px;color:#fff}
 </style>
-<div id="top"><a class="pill" href="/2027yard/">‹ 离开</a><a class="pill" id="lang" href="hant/">繁</a><button id="mute" type="button">🔊</button></div>
+<div id="top"><a class="pill" href="/yuan/">‹ 离开</a><a class="pill" id="lang" href="hant/">繁</a><button id="mute" type="button">🔊</button></div>
 <div id="say" aria-live="polite"></div>
 <button id="act" type="button" hidden></button>
 <div id="map" hidden><button type="button" data-go="0,-9">钟鼓亭</button><button type="button" data-go="4,2">锦鲤池</button><button type="button" data-go="-5.6,-1">许愿树</button><button type="button" data-go="0,9">月门</button></div>
@@ -245,7 +245,7 @@ const spots = [
  {x:-1.6,z:-12,r:3.6,label:'撞钟',go(){ swingAt = now; strikeBell(); say('听着钟声，慢慢吐一口气。',4500); }},
  {x:1.7,z:-11.6,r:3.4,label:'敲木鱼',go(){ fishAt = now; tone(540,.2,.4); tone(810,.12,.15); say('心定 +1',900); }},
  {x:pond.x,z:pond.z,r:5,label:'喂锦鲤',go(){ feed = now+5; tone(900,.15,.1); tone(1300,.15,.08,.12); say('鱼儿游过来了。'); }},
- {x:-8.5,z:-1,r:3.8,label:'许愿树下抽一张祝福',go(){ const i = Math.random()*wishes.length|0; $('wish').textContent = wishes[i]; $('send').href = '/2027yard/#card='+i; $('card').hidden = false; strikeChime(); }},
+ {x:-8.5,z:-1,r:3.8,label:'许愿树下抽一张祝福',go(){ const i = Math.random()*wishes.length|0; $('wish').textContent = wishes[i]; $('send').href = '/yuan/#card='+i; $('card').hidden = false; strikeChime(); }},
 ];
 const strikeChime = () => [1046,1318,1568].forEach((n,i) => tone(n,1.6,.08,i*.14));
 let near = null;
