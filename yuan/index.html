@@ -215,7 +215,7 @@ function hipRoof(p,x,zc,hw,hd,y0,y1,color){ const tile = solidMat(color), gold =
  line(at(rings[0]).concat([at(rings[0])[0]]),.06,gold); line([[x-hw*.52,y1+.08,zc],[x,y1,zc],[x+hw*.52,y1+.08,zc]],.09,gold);
  for(const k of [-.66,-.33,0,.33,.66]) for(const e of [-1,1]){ line(rings.map(([w,d,y]) => [x+e*w,y+.03,zc+k*d]),.04,tile); line(rings.map(([w,d,y]) => [x+k*w,y+.03,zc+e*d]),.04,tile); } }
 // moon gate: one painted gate; only the round opening is see-through
-{ const k = .00745, gw = 1300*k, gh = 817*k, cy = (817-507)*k, face = add(new THREE.PlaneGeometry(gw,gh),painted('moongate'),0,gh/2,13);
+{ const k = .00745, gw = 1300*k, gh = 817*k, cy = (817-507)*k, face = add(new THREE.PlaneGeometry(gw,gh),painted('moongate-plain'),0,gh/2,13);
  const cast = face.raycast.bind(face); face.raycast = (ray,hits) => { const found = []; cast(ray,found); for(const h of found) if(!(Math.hypot(h.point.x,h.point.y-cy)<255*k || (Math.abs(h.point.x)<.9 && h.point.y<cy))) hits.push(h); };
  blockers.push(face);
  const c = document.createElement('canvas'); c.width = 1024; c.height = 260; const g = c.getContext('2d'), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
@@ -369,7 +369,7 @@ for(const sx of [-1,1]) { potted('magnolia',sx*6.4,0,-16.4,1.8); }
 // flower beds: either side of the moon gate, inside and out, and along the side walls
 const bedAt = (x,z,a,b,...k) => { cards.push(...solid.flowerBed(scene,painted,x,z,a,b,...k)); shade(x,z,Math.max(a,b)*2.6,.4); const n = Math.max(1,Math.round(Math.max(a,b)/Math.min(a,b))), r = Math.min(a,b); for(let i=0;i<n;i++){ const u = n>1 ? (i/(n-1)-.5)*2*(Math.max(a,b)-r) : 0; solids.push([x+(a>b?u:0),z+(a>b?0:u),r]); } };
 for(const s of [-1,1]){ bedAt(s*5.3,14.6,1.8,.95,['hydrangea'],['hosta','fern'],['ground','border']);
- for(const z of [13.6,12.4]) bedAt(s*4.15,z,.95,.45,['camellia','hydrangea'],['hosta','coleus'],['daisy','marigold','succulent']); // in front of the painted bushes on the gate, which blur up close
+ for(const [z,back] of [[13.55,'bamboo'],[12.4,'camellia']]){ bedAt(s*3.45,z,1.15,.48,['camellia','hydrangea'],['hosta','coleus'],['daisy','marigold','succulent']); bedAt(s*4.75,z,.62,.45,[back],['fern','hosta'],['ground','border']); } // real beds at the foot of the gate, where its painted bushes used to be
  bedAt(s*12.3,-1,.95,2.6,['bamboo'],['fern','hosta'],['ground','border']); }
 // how high the ground is under someone: steps and hall up the back, the pavilion floor on the way
 const floorY = (x,z) => z<=-21.8 ? 1.1 : z<-19.2 && Math.abs(x)<2.8 ? .25*Math.ceil((-19.2-z)/.65) : Math.abs(x)<4 && z<-11 && z>-16 ? .4 : Math.abs(x)<1.5 && z<-10.1 && z>=-11 ? .2 : 0;
