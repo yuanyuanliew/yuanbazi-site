@@ -77,13 +77,13 @@ export function wishTree(scene,map,x,z){ bark ||= new THREE.MeshStandardMaterial
  for(let i=0;i<8;i++){ const a = i/8*TAU+.3, l = rnd(1.35,1.75), b = a+rnd(-.35,.35); wood.push(limb([V(Math.cos(a)*.45,1.05,Math.sin(a)*.45),V(Math.cos(a)*.85,.68,Math.sin(a)*.85),V(Math.cos(b)*l,.5,Math.sin(b)*l)],t => .24*(1-t)+.04,8,0,8)); }
  const blobs = [[0,4.35,0,1.25],[.1,5.1,0,.95]]; for(let i=0;i<8;i++){ const a = i/8*TAU+.2; blobs.push([Math.cos(a)*1.95,3.75+(i%2?.22:-.12),Math.sin(a)*1.95,i%2?.9:1]); } for(let i=0;i<5;i++){ const a = i/5*TAU; blobs.push([Math.cos(a)*1.1,4.6,Math.sin(a)*1.1,.98]); }
  blobs.slice(2,10).forEach(([x,y,z]) => wood.push(limb([V(x*.08,2.35,z*.08),V(x*.42,2.95,z*.42),V(x*.8,3.15,z*.8),V(x*1.05,y,z*1.05)],t => .25*(1-t)+.06,9,.05)));
- for(let i=0;i<9;i++){ const a = .65+i/9*5.4, x = Math.cos(a)*1.72, z = Math.sin(a)*1.72; k.p(S(.24,1),LEAF,x,.6,z,{s:[1,.7,1]}); for(let j=0;j<4;j++){ const d = V(rnd(-1,1),rnd(.5,1),rnd(-1,1)).normalize(); extra.push([V(x,.6,z).addScaledVector(d,.25),d,.13]); } }
+ // the low planting round the trunk is painted flowers, set by the page
  blossom(T,k,blobs,95,[.19,.35],[0xfff4f2,0xffe4e4,0xffd2d6,0xffc2c9],extra);
  for(let i=0;i<15;i++){ const a = i/15*TAU+.12, r = [2.3,1.75,2.55][i%3], x = Math.cos(a)*r, z = Math.sin(a)*r, y = i%3?2.5:2.55, turn = Math.PI/2-a; k.p(Y(.012,.012,.9,5),RED,x,y+.5,z);
   if(i%3===0){ k.p(S(.2,2),0xffd56a,x,y,z,{g:0xffeeb0,b:1}); for(const e of [-1,1]) k.p(Y(.1,.1,.06,12),GOLD,x,y+e*.2,z); tassel(k,x,y-.27,z,.9,0xd23a32); }
   else if(i%3===1){ k.p(B(.24,.44,.03),GOLD,x,y-.05,z,{r:[0,turn,0]}); k.p(B(.19,.39,.05),RED,x,y-.05,z,{r:[0,turn,0]}); k.p(S(.05,1),RED,x,y+.24,z); }
   else for(const e of [-1,1]) k.p(B(.09,.75,.012),0xd23a32,x+e*.05,y-.1,z,{r:[0,turn+e*.4,e*.14]}); }
- for(const a of [.62,-.62]){ const x = Math.cos(a)*1.72, z = Math.sin(a)*1.72; k.p(Y(.13,.18,.3,8),STONE,x,.66,z); k.p(Y(.22,.2,.07,8),PALE,x,.84,z); k.p(B(.24,.24,.24),0xffd98a,x,.99,z,{b:1}); k.p(Y(.06,.33,.16,8),STONE,x,1.19,z); k.p(S(.07,1),PALE,x,1.31,z); }
+ for(const a of [.62,-.62]){ const lamp = stoneLamp(scene,x+Math.cos(a)*1.66,z+Math.sin(a)*1.66,Math.PI/2-a); lamp.position.y = .52; lamp.scale.setScalar(.7); }
  T.add(new THREE.Mesh(merge(wood,true),bark)); k.group(T); return T; }
 
 // the garden cherry: leaning trunk, open branches, rocks at the foot. Built once, then copied.
@@ -181,6 +181,21 @@ export function paintedPot(scene,kind,mat,x,y,z,h){ const P = POTS[kind], n = P.
   return {g,leaf,soil:new THREE.CircleGeometry(top[0]*.86,P.hex?6:28).rotateX(-Math.PI/2).translate(0,P.lo+.004,0)}; })();
  const pot = new THREE.Group(); pot.add(new THREE.Mesh(geo.g,mat),new THREE.Mesh(geo.soil,new THREE.MeshBasicMaterial({color:P.soil}))); pot.position.set(x,y,z); pot.scale.setScalar(h); scene.add(pot);
  const leaf = new THREE.Mesh(geo.leaf,mat); leaf.position.set(x,y,z); leaf.scale.setScalar(h); scene.add(leaf); return leaf; }
+
+// flower beds: a ring of real stones round a low mound of soil, the owner's painted plants set in layers (tall in the middle, low at the edge)
+// so they slide past each other as the visitor walks. Returns the plants; the page turns them to face the visitor. Textures: /2027yard/bed-<kind>.webp
+const BED = {bamboo:[2.3,.676],hydrangea:[1.15,1.133],camellia:[1.2,1.099],iris:[1.25,.662],hosta:[.8,1.081],fern:[.7,1.505],daisy:[.62,1.433],marigold:[.6,1.507],coleus:[.62,1.648],ground:[.34,5.297],border:[.4,4.741],succulent:[.34,4.291]};
+const bedGeos = {}, bedStone = new THREE.DodecahedronGeometry(1,1), bedSoil = new THREE.SphereGeometry(1,24,8,0,TAU,0,Math.PI/2);
+export function flowerBed(scene,painted,x,z,a,b,tall,mid,low){ let s = Math.abs(x*31+z*17)%97+1; const R = () => (s = s*48271%2147483647)/2147483647, out = [];
+ const plant = (kind,px,pz,k=1) => { const [h,r] = BED[kind], g = bedGeos[kind] ||= new THREE.PlaneGeometry(h*r,h).translate(0,h/2,0), m = new THREE.Mesh(g,painted('bed-'+kind)); m.position.set(x+px,.16,z+pz); m.scale.setScalar(k*(.9+R()*.2)); scene.add(m); out.push(m); };
+ const mound = new THREE.Mesh(bedSoil,new THREE.MeshStandardMaterial({color:0x7a5138,roughness:1})); mound.position.set(x,0,z); mound.scale.set(a,.24,b); scene.add(mound);
+ const n = Math.round((a+b)*7), stones = new THREE.InstancedMesh(bedStone,new THREE.MeshStandardMaterial({roughness:.85,flatShading:true}),n), o = new THREE.Object3D(), c = new THREE.Color();
+ for(let i=0;i<n;i++){ const t = i/n*TAU; o.position.set(x+Math.cos(t)*a,.1,z+Math.sin(t)*b); o.scale.set(.2+R()*.07,.13+R()*.07,.2+R()*.07); o.rotation.set(R(),R()*3,R()); o.updateMatrix(); stones.setMatrixAt(i,o.matrix); stones.setColorAt(i,c.set([0xcbbcaa,0xbba998,0xd9ccbb][i%3])); } scene.add(stones);
+ const long = a>b, L = Math.max(a,b), along = (u,v,kind,k) => plant(kind,long?u:v,long?v:u,k);
+ const nt = Math.max(1,Math.round(L/1.3)); for(let i=0;i<nt;i++) along((i-(nt-1)/2)*(L*1.1/nt),(R()-.5)*.2,tall[i%tall.length]);
+ const ring = (list,f,n,k) => { for(let i=0;i<n;i++){ const t = (i+.5*R())/n*TAU; plant(list[i%list.length],Math.cos(t)*a*f,Math.sin(t)*b*f,k); } };
+ ring(mid,.55,Math.round((a+b)*2),.95); ring(low,.86,Math.round((a+b)*2.6),.95);
+ return out; }
 
 // the inside of the meditation hall's front wall: wood panels below, cream plaster with lattice windows above, a carved beam over the doorway. Front faces +z, floor at 0
 export function hallFront(scene,x,y,z,turn){ const k = new Kit(), DARK = 0x6d2f25, POST = 0x9c352e, PLASTER = 0xeed3ac, W = 6.86;

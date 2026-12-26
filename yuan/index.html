@@ -125,7 +125,7 @@ body:has(#fallback){overflow:hidden}
 <script src="/2027yard/yard-count.js?v=2"></script>
 <script type="module">
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
-import * as solid from '/2027yard/solid.js?v=9';
+import * as solid from '/2027yard/solid.js?v=10';
 import {koiPond} from '/2027yard/pond.js?v=2';
 import {building} from '/2027yard/buildings.js?v=1';
 import {friends} from '/2027yard/friends.js?v=3';
@@ -307,12 +307,13 @@ function tree(x,z,s){ solid.tree(scene,x,z,s,x*1.7+z); shade(x,z,4.2*s); solids.
 // solid bodies live in solid.js and stay put while you walk around them
 function shade(x,z,w,o=.55){ const sh = add(new THREE.PlaneGeometry(w,w),new THREE.MeshBasicMaterial({map:glowTex,color:0x1a0f0a,transparent:true,opacity:o,depthWrite:false}),x,.075,z); sh.rotation.x = -Math.PI/2; sh.renderOrder = -1; }
 solid.wishTree(scene,picture('/2027yard/bark.webp'),-8.5,-1); shade(-8.5,-1,7.4); solids.push([-8.5,-1,2]);
+{ const low = [['daisy',.5,1.433],['coleus',.46,1.648],['marigold',.46,1.507],['hosta',.56,1.081]]; for(let i=0;i<11;i++){ const t = 1.12+i*.4, [k,h,r] = low[i%4]; cards.push(add(new THREE.PlaneGeometry(h*r,h).translate(0,h/2,0),painted('bed-'+k),-8.5+Math.cos(t)*1.72,.5,-1+Math.sin(t)*1.72)); } } // flowers round the foot of the wishing tree
 for(const [x,z] of [[-7.1,0],[-7.1,-2]]) glow(0xffc070,1,x,1,z,.3);
 tree(13,-13.5,1.1,true); tree(-13,4,1,true); tree(13.6,4.2,.9,false); tree(-11,-10,1.1,false); tree(12,-3,.8,false);
 sign('许愿树',-7,1.5,1.3);
 const potted = (kind,x,y,z,h) => cards.push(solid.paintedPot(scene,kind,painted('plant-'+kind),x,y,z,h));
 function plant(x,z,i){ card('pot'+i%4,x,z,1.15,[269,213,246,250][i%4]/360); }
-for(const [i,[x,z]] of [[-3.3,12],[3.3,12],[-4.4,13.8],[4.4,13.8],[-6,13.9],[6,13.9],[-4.6,-12],[4.6,-12],[-5.4,-15],[5.4,-15],[-13,2],[-13,-4],[13,5],[13,-1],[-4,-4.5],[4.8,-3]].entries()){ plant(x,z,i); solids.push([x,z,.4]); }
+for(const [i,[x,z]] of [[-3.3,12],[3.3,12],[-4.6,-12],[4.6,-12],[-5.4,-15],[5.4,-15],[-13,2],[-13,-4],[13,5],[13,-1],[-4,-4.5],[4.8,-3]].entries()){ plant(x,z,i); solids.push([x,z,.4]); }
 const zodiacImg = new THREE.TextureLoader().load('/2027yard/zodiac.webp',() => zodiacCells.forEach(t => t.needsUpdate = true)), zodiacCells = [];
 const figs = [];
 function zodiacCell(i){ const t = zodiacImg.clone(); t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(.25,1/3); t.offset.set((i%4)*.25,1-(Math.floor(i/4)+1)/3); zodiacCells.push(t); return t; }
@@ -351,6 +352,12 @@ for(const x of [-5.71,5.73]) add(new THREE.PlaneGeometry(1.888,1.885),winMat,x,-
 for(let i=1;i<=4;i++) box(5.2,.25*i,.65,i%2?0xf3dfc8:0xead0b4,0,.125*i,-19.2-.65*(i-.5));
 box(5.2,1,.5,0xf3dfc8,0,.5,-22);
 for(const sx of [-1,1]) { potted('nandina',sx*4,0,-16.4,1.6); potted('magnolia',sx*6.4,0,-16.4,1.8); }
+// flower beds: either side of the moon gate, inside and out, and along the side walls
+const bedAt = (x,z,a,b,...k) => { cards.push(...solid.flowerBed(scene,painted,x,z,a,b,...k)); shade(x,z,Math.max(a,b)*2.6,.4); const n = Math.max(1,Math.round(Math.max(a,b)/Math.min(a,b))), r = Math.min(a,b); for(let i=0;i<n;i++){ const u = n>1 ? (i/(n-1)-.5)*2*(Math.max(a,b)-r) : 0; solids.push([x+(a>b?u:0),z+(a>b?0:u),r]); } };
+for(const s of [-1,1]){ bedAt(s*5.3,14.6,1.8,.95,['hydrangea','camellia'],['iris','hosta','daisy'],['ground','marigold','border']);
+ bedAt(s*5.6,11.2,1.6,.85,['camellia','iris'],['hosta','coleus','fern'],['succulent','daisy','ground']);
+ for(const z of [13.6,12.4]) bedAt(s*4.15,z,.95,.45,['camellia','hydrangea'],['hosta','coleus'],['daisy','marigold','succulent']); // in front of the painted bushes on the gate, which blur up close
+ bedAt(s*12.3,-1,.95,2.6,['bamboo'],['camellia','hydrangea','fern','iris'],['marigold','border','coleus','daisy']); }
 // how high the ground is under someone: steps and hall up the back, the pavilion floor on the way
 const floorY = (x,z) => z<=-21.8 ? 1.1 : z<-19.2 && Math.abs(x)<2.8 ? .25*Math.ceil((-19.2-z)/.65) : Math.abs(x)<4 && z<-11 && z>-16 ? .4 : Math.abs(x)<1.5 && z<-10.1 && z>=-11 ? .2 : 0;
 
