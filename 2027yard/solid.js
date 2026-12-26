@@ -139,3 +139,13 @@ export function fortune(scene,mat,x,z,turn){ const g = new THREE.Group(), k = ne
  k.p(B(4.42,.19,1.5),0x9c211d,0,.17); k.p(B(4.46,.05,1.54),GOLD,0,.29); k.p(B(3.3,.22,1.58),0x9c211d,0,.13); k.p(B(3.34,.05,1.59),GOLD,0,.265);
  for(const e of [-1,1]){ const px = e*1.51; k.p(Y(.135,.135,3.3,20),0xa5211d,px,1.95); for(const [y,r] of [[3.34,.17],[3.42,.155],[3.26,.155],[.36,.19]]) k.p(Y(r,r,.07,20),GOLD,px,y); }
  g.position.set(x,0,z); g.rotation.y = turn; scene.add(g); k.group(g); return g; }
+
+// a lotus standing in the pond: open 1 = full bloom, 0 = bud; leaves float around it
+export function lotusPlant(parent,x,y,z,s,open,turn){ const k = new Kit(), up = open?.3:.46, tip = 0xee6f96, base = 0xffe9e4;
+ const pad = r => { const pos = [0,0,0], idx = [], n = 34; for(let i=0;i<=n;i++){ const a = .14+i/n*(TAU-.28), w = r*(1+.045*Math.sin(a*7)); pos.push(Math.cos(a)*w*.55,.004,Math.sin(a)*w*.55,Math.cos(a)*w,.03+.018*Math.sin(a*5),Math.sin(a)*w); if(i<n){ const b = 1+i*2; idx.push(0,b+2,b,b,b+2,b+1,b+1,b+2,b+3); } } const g = new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return g; };
+ for(const [dx,dz,r,a] of [[-.24,.2,.44,.4],[.36,.1,.33,2.6],[.02,-.38,.29,4.4]]){ k.p(pad(r),0x5f8f35,dx,.015,dz,{r:[0,a,0],g:0xa3c55a}); for(let i=1;i<8;i++){ const v = i/8*TAU; k.p(U([[0,.012,0],[Math.cos(v)*r*.5,.016,Math.sin(v)*r*.5],[Math.cos(v)*r*.9,.036,Math.sin(v)*r*.9]],.005,6,4),0xb9d574,dx,.012,dz,{r:[0,a,0]}); } }
+ for(const [dx,dz] of [[-.36,.28],[-.14,.32],[.42,.02]]) k.p(S(.022,2),0xe9fbf4,dx,.05,dz,{s:[1,.6,1],b:1}); // drops on the leaves
+ k.p(Y(.018,.022,up,8),0x6f9a3a,0,up/2,0); const h = up;
+ if(open){ for(const [n,t,l,o] of [[6,.12+.3*open,.72,0],[8,.22+.62*open,.92,.5],[9,.3+.98*open,1,.2]]) for(let i=0;i<n;i++) k.p(petal,base,0,h,0,{r:[t,(i+o)/n*TAU,0],s:[.36*l,.36*l,.36*l],g:tip}); k.p(Y(.07,.045,.07,14),0xe8c545,0,h+.07,0,{g:0xf7dc6b}); for(let i=0;i<14;i++){ const a = i/14*TAU; k.p(U([[Math.cos(a)*.05,.03,Math.sin(a)*.05],[Math.cos(a)*.1,.1,Math.sin(a)*.1]],.006,4,4),0xf6b93a,0,h,0); k.p(S(.013,1),0xffdf7a,Math.cos(a)*.1,h+.105,Math.sin(a)*.1); } }
+ else { for(let i=0;i<7;i++) k.p(petal,base,0,h-.02,0,{r:[-.1,i/7*TAU,0],s:[.26,.36,.3],g:tip}); k.p(S(.075,2),0xf4a5b8,0,h+.1,0,{s:[1,1.7,1],g:tip}); for(let i=0;i<5;i++) k.p(petal,0x7fa53f,0,h-.03,0,{r:[.12,i/5*TAU,0],s:[.2,.14,.2]}); }
+ return k.group(parent,x,y,z,turn,s*1.35); }
