@@ -9,7 +9,7 @@ function hairMap(){ // each hair is a small cone of alpha: tall in the middle, n
   const N = 256, G = 34, d = new Uint8Array(N*N*4); let s = 11; const r = () => (s = s*16807%2147483647)/2147483647, a = new Float32Array(N*N);
   for(let gy=0;gy<G;gy++) for(let gx=0;gx<G;gx++){ const cx = (gx+r())*N/G, cy = (gy+r())*N/G, h = .55+.45*r();
     for(let y=-5;y<=5;y++) for(let x=-5;x<=5;x++){ const px = Math.round(cx)+x, py = Math.round(cy)+y, i = ((py+N)%N)*N+(px+N)%N; a[i] = Math.max(a[i],h*(1-Math.hypot(px-cx,py-cy)/5.2)); } }
-  for(let i=0;i<N*N;i++){ d[i*4] = d[i*4+1] = d[i*4+2] = 255; d[i*4+3] = a[i]*255; }
+  for(let i=0;i<N*N;i++){ d[i*4] = d[i*4+1] = d[i*4+2] = 255; d[i*4+3] = Math.max(.07,a[i])*255; } // never fully clear, or the skin under the hair gets pinholes
   const t = new THREE.DataTexture(d,N,N); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; }
 
 // skin(u,v) gives a point, u runs along the part and v goes round it
