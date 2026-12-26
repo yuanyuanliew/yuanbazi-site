@@ -392,7 +392,7 @@ function nameTag(p,name,mine){
 const hero = person(0xd9675a,0xfbe3ad,0x4a302a,[[0,.52,-.08]]);
 const me = hero.root, body = hero.body, legs = hero.legs, arms = hero.arms;
 // palms pressed together, fingertips up, shown only while bowing hands or sitting
-const palms = new THREE.Group(); palms.position.set(0,.74,.31); palms.rotation.x = .2; palms.visible = false; body.add(palms);
+const palms = new THREE.Group(); palms.position.set(0,.87,.33); palms.rotation.x = .2; palms.visible = false; body.add(palms);
 for(const side of [-1,1]) sphere(.08,0xfbdcc0,side*.032,0,0,palms).scale.set(.55,1.45,.8);
 me.position.set(0,0,17); me.rotation.y = Math.PI;
 
@@ -558,7 +558,7 @@ function sitForTea(){ const x = tea.x+.15, z = tea.z+1.05; setPose(null); $('map
  const sit = () => { seated = {yaw,pitch,dist}; target = null; route = []; me.position.set(x,.02,z+.14); me.rotation.y = 0; yaw = 0; pitch = .2; dist = 5; pose = 'bench'; poseEnd = 1e9; $('photo').hidden = false; $('lesson-go').hidden = true; haveTea(); };
  if(Math.hypot(me.position.x-x,me.position.z-z-.8)<.5) return sit();
  route = []; target = new THREE.Vector3(x,0,z+.8); going = true; onArrive = sit; $('walkbar').hidden = false; $('pause').textContent = '⏸ 停下看看'; }
-const cup = new THREE.Group(); cup.position.set(0,.8,.42); cup.visible = false; me.add(cup); cyl(.085,.06,.11,0xf6efe2,0,0,0,cup,20); cyl(.074,.074,.012,0xb8741f,0,.055,0,cup,20);
+const cup = new THREE.Group(); cup.position.set(0,.9,.43); cup.visible = false; me.add(cup); cyl(.085,.06,.11,0xf6efe2,0,0,0,cup,20); cyl(.074,.074,.012,0xb8741f,0,.055,0,cup,20);
 function haveTea(){ cup.visible = true; tone(660,.4,.08); say(teaLines[Math.random()*teaLines.length|0],5000); let t = 0;
  const puffs = [0,1,2].map(i => { const p = glow(0xffffff,.3,tea.x-.9,1.2,tea.z-.6,.5); scene.add(p); return p; });
  fx.push(dt => { t += dt; puffs.forEach((p,i) => { const k = (t*.5+i/3)%1; p.position.y = 1.2+k*.8; p.material.opacity = .5*(1-k); }); if(t<8) return false; puffs.forEach(p => scene.remove(p)); return true; }); }
@@ -731,7 +731,7 @@ $('tea-send').onclick = async () => { const url = location.origin+location.pathn
 if(location.hash.startsWith('#tea=')){ count('tea:open'); let who = ''; try{ who = decodeURIComponent(location.hash.slice(5)).slice(0,8); }catch{} setTimeout(() => { arrive(11,() => { shutTea(); sitForTea(); setTimeout(() => say((who||'有位朋友')+'請你喝一杯茶。',8000),2500); }); },1200); }
 // ---------- loop ----------
 const armPose = (arms,on,walk) => arms.forEach((g,i) => { const side = i?1:-1;
-  if(on) g.quaternion.setFromUnitVectors(new THREE.Vector3(side*.135,-.32,0).normalize(),new THREE.Vector3(-side*.21,-.08,.3).normalize());
+  if(on) g.quaternion.setFromUnitVectors(new THREE.Vector3(side*.135,-.32,0).normalize(),new THREE.Vector3(-side*.2,.06,.3).normalize());
   else g.rotation.set(side*walk*.5,0,0);
   g.children[1].visible = !on; });
 // other visitors online right now, see friends.js
