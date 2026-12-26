@@ -52,7 +52,8 @@ button,a.pill{font:inherit;color:inherit;border:1px solid #ffffff38;background:#
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
 #sheet .x,.pop .x,#teabox #tea-close{position:absolute;right:14px;top:14px;z-index:1;width:36px;height:36px;min-height:0;margin:0;padding:0;border-radius:50%;background:#f1dccb;color:#5c2f2a;border:0;font-size:16px}
 #sheet .box{position:relative;display:flex;flex-direction:column;width:min(400px,100%);height:240px;max-height:100%;overflow:hidden;transition:height .2s}
-#sheet iframe{flex:1;border:0;width:100%}
+#sheet iframe{flex:1;border:0;width:100%;position:relative}
+#sheet.hall .box::after{content:"正在開門…";position:absolute;left:0;right:0;top:44%;text-align:center;color:#f4dcc4;font:700 20px "LXGW WenKai TC","Kaiti SC",serif}#sheet.hall iframe{z-index:1}
 #sheet.hall{padding:0;background:#241018;animation:enter 1.6s ease both} #sheet.hall .box{width:min(460px,100%);height:100%;border:0;border-radius:0;background:#2a1418;animation:none} #sheet.hall .x{position:static;align-self:flex-end;width:auto;height:auto;min-height:40px;margin:10px 12px 4px;padding:8px 14px;border-radius:999px;background:#813d38;color:#fff} #sheet:not(.hall) .x span{display:none}
 @keyframes enter{from{opacity:0}to{opacity:1}}
 #fallback{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);text-align:center;color:#66302d}
@@ -584,6 +585,7 @@ const spots = [
 for(const i of [0,1,4,5,7,8,10,12]) Object.assign(spots[i],{r:0,hit:null}); // no longer offered: bell, fish drum, 飛星, 八字, seeds, pitch-pot, bench
 // side hall for 太歲. It shows the year-end thank-you page, so it closes itself at 立春 2027 (04/02) until the 安太歲 version is wired in
 const TAISUI = new Date() < new Date('2027-02-04T00:00:00+08:00');
+let opening = 0;
 const HALL_SKIN = `:root,[data-theme="dark"],[data-theme="light"],html[data-big][data-theme]{--bg:#2a1418;--bg2:#35191c;--card:#fbf1e2;--card2:#f4e4d0;--text:#4a2a26;--text2:#5a3833;--muted:#7a5a50;--faint:#937468;--gold:#a9463d;--gold-h:#813d38;--on-gold:#fff6ea;--line:rgba(129,61,56,.2);--line2:rgba(129,61,56,.34);--crimson:#c4554a;--crimson2:#d96d5d}
 body{background:linear-gradient(#2a1418,#5a2c2c 40%,#2a1418)!important;font-family:"LXGW WenKai TC","LXGW WenKai","Kaiti SC",serif!important}
 body>header,header.top,footer,.site-foot{display:none!important}
@@ -618,7 +620,9 @@ if(TAISUI){
  add(new THREE.PlaneGeometry(W*.27,W*.27/4),new THREE.MeshBasicMaterial({map:t,transparent:true,fog:false}),0,H*(1-.357),.03,house);
  for(const x of [-1.8,0,1.8]) solids.push([hx+x*Math.cos(turn),hz-x*Math.sin(turn),.9]);
  for(const x of [-1.5,0,1.5]) solids.push([hx+x*Math.cos(turn)-nx*1.7,hz-x*Math.sin(turn)-nz*1.7,.9]);
- const n = spots.push({x:hx+nx*2,z:hz+nz*2,r:2.6,label:'進敬歲閣謝太歲',hit:[hx,1.8,hz,2],go(){ me.rotation.y = turn+Math.PI; $('map').hidden = true; frame.style.visibility = 'hidden'; frame.onload = () => { const d = frame.contentDocument; if(!d?.location.pathname.includes('gratitude')) return; d.head.insertAdjacentHTML('beforeend','<style>'+HALL_SKIN+'</style>'); frame.style.visibility = ''; }; frame.src = (document.documentElement.lang==='zh-Hant'?'/zh-hant':'')+'/gratitude/'; sheet.classList.add('hall'); sheet.hidden = false; strikeBell(); }}) - 1;
+ const n = spots.push({x:hx+nx*2,z:hz+nz*2,r:2.6,label:'進敬歲閣謝太歲',hit:[hx,1.8,hz,2],go(){ me.rotation.y = turn+Math.PI; $('map').hidden = true; frame.onload = null; frame.style.visibility = 'hidden'; frame.src = (document.documentElement.lang==='zh-Hant'?'/zh-hant':'')+'/gratitude/'; sheet.classList.add('hall'); sheet.hidden = false;
+  // show it as soon as there is something to show: waiting for every picture and font left phones on a dark screen
+  clearInterval(opening); setTimeout(() => { frame.style.visibility = ''; },5000); opening = setInterval(() => { const d = frame.contentDocument; if(!sheet.classList.contains('hall')) return clearInterval(opening); if(!d?.body?.firstElementChild || !d.location.pathname.includes('gratitude')) return; clearInterval(opening); d.head.insertAdjacentHTML('beforeend','<style>'+HALL_SKIN+'</style>'); frame.style.visibility = ''; },60); strikeBell(); }}) - 1;
  stand.push([hx+nx*2.8,hz+nz*2.8]);
  sign('敬歲閣 →',3,9.5,1.5);
  const b = document.createElement('button'); b.type = 'button'; b.textContent = '敬歲閣'; b.onclick = () => { say('往敬歲閣走去。',2000); arrive(n); yaw = turn; pitch = .16; }; $('map').append(b);
@@ -753,7 +757,7 @@ let cameAt = -99; const others = friends({scene,person,nameTag,palms,floorY,armP
 const sight = new THREE.Raycaster(), fx = [], clock = new THREE.Clock(), dummy = new THREE.Object3D(), look = new THREE.Vector3(), eye = new THREE.Vector3();
 let step = 0;
 renderer.setAnimationLoop(() => {
- const dt = Math.min(clock.getDelta(),.05); now += dt;
+ const dt = Math.min(clock.getDelta(),.05); if(!sheet.hidden && sheet.classList.contains('hall')) return; now += dt; // the hall covers the whole screen: let the phone rest
  // walking: tap target or WASD / arrows
  let dx = 0, dz = 0;
  const f = (keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0), s = (keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);
