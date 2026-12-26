@@ -16,7 +16,7 @@
   }
   if (!seen.has('visit')) {
     const ua = navigator.userAgent, r = (() => { try { return new URL(document.referrer).hostname; } catch { return ''; } })(), from = (q.get('utm_source') || '') + ' ' + r;
-    const src = location.hash.startsWith('#card=') ? 'card' : location.hash.startsWith('#tea=') ? 'tea'
+    const src = location.hash.startsWith('#card=') ? 'card' : /^#tea[=-]/.test(location.hash) ? 'tea'
       : [['ig', /instagram|\big\b/i], ['threads', /threads/i], ['fb', /facebook|\bfb\b|FBAN|FBAV/i], ['xhs', /xiaohongshu|xhs|rednote/i], ['tiktok', /tiktok|musical_ly/i], ['wa', /whatsapp|wa\.me/i], ['google', /google/i]].find(([, x]) => x.test(from) || (x.test(ua) && !/google/i.test(x.source)))?.[0]
       || (r === location.hostname ? 'site' : r ? 'other' : 'direct');
     count('visit'); count(get(localStorage, 'yuanbazi-yard-been') ? 'back' : 'new'); count('src:' + src);

@@ -46,7 +46,7 @@ button,a.pill{font:inherit;color:inherit;border:1px solid #ffffff38;background:#
 #photo button{font-size:17px}
 #teabox{position:fixed;left:12px;right:calc(12px + var(--vr,0px));margin:auto;max-width:390px;bottom:calc(76px + var(--vb,0px) + env(safe-area-inset-bottom));z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:22px 20px;text-align:center}
 #teabox[hidden]{display:none}
-#tea-out{grid-column:1/-1;display:grid;gap:10px}#tea-out[hidden],#teabox.sending>#tea-me,#teabox.sending>#tea-guest,#teabox.sending>#tea-send{display:none}#tea-out img{width:100%;height:150px;object-fit:cover;border-radius:16px}#tea-out p{margin:0}#tea-go{min-height:48px;font-size:17px}#teabox #tea-out>small{opacity:.75}#tea-url{grid-column:1/-1;margin:0;font-size:12px;word-break:break-all;user-select:all;-webkit-user-select:all}
+#tea-out{grid-column:1/-1;display:grid;gap:10px}#tea-out[hidden],#teabox.sending>#tea-me,#teabox.sending>#tea-guest,#teabox.sending>#tea-send{display:none}#tea-out img{width:100%;height:150px;object-fit:cover;border-radius:16px}#tea-out p{margin:0}#tea-go{min-height:48px;font-size:17px}#teabox #tea-copy{min-height:40px;padding:6px;background:none;border:0;color:#7a4a42;font-weight:400;font-size:14px;text-decoration:underline;text-underline-offset:3px}#teabox #tea-copy[hidden]{display:none}#tea-url{grid-column:1/-1;margin:0;font-size:12px;word-break:break-all;user-select:all;-webkit-user-select:all}
 #teabox h2{grid-column:1/-1;margin:0 0 4px;text-align:left;font:700 22px "LXGW WenKai TC","LXGW WenKai","Songti SC",serif}
 #teabox button{border-radius:18px;padding:12px 4px;background:#9a453a;color:#fff8ea;font-weight:700}
 #teabox small{display:block;font-weight:400;font-size:12px;opacity:.85}
@@ -104,7 +104,7 @@ body:has(#fallback){overflow:hidden}
 <div id="top"><a class="pill" href="/">‹ 官網</a><button type="button" class="pill" id="snap">📷 拍照</button><a class="pill" id="lang" href="../../yuan/">简</a><button id="night" type="button" aria-label="日夜">🌙</button><button id="mute" type="button">🔊</button></div>
 <div id="here" hidden></div>
 <div id="say" aria-live="polite"></div>
-<div id="teabox" hidden><h2>奉一杯茶</h2><button type="button" id="tea-me">給自己<small>坐下歇一歇</small></button><button type="button" id="tea-guest">請院裡人<small>小滿、阿福</small></button><button type="button" id="tea-send">送給朋友<small>發一條鏈接</small></button><div id="tea-out" hidden><img src="/2027yard/card-tea.webp" alt="" loading="lazy"><p>把這杯茶遞給一位朋友</p><button type="button" id="tea-go">發給朋友</button><small>沒反應？長按下面的連結複製</small><p id="tea-url"></p></div><button type="button" id="tea-close" aria-label="關閉">✕</button></div>
+<div id="teabox" hidden><h2>奉一杯茶</h2><button type="button" id="tea-me">給自己<small>坐下歇一歇</small></button><button type="button" id="tea-guest">請院裡人<small>小滿、阿福</small></button><button type="button" id="tea-send">送給朋友<small>發一條鏈接</small></button><div id="tea-out" hidden><img src="/2027yard/card-tea.webp" alt="" loading="lazy"><p>把這杯茶遞給一位朋友</p><button type="button" id="tea-go">發給朋友</button><button type="button" id="tea-copy" hidden>沒反應？點這裡複製連結</button><p id="tea-url" hidden></p></div><button type="button" id="tea-close" aria-label="關閉">✕</button></div>
 <div id="photo" hidden><button type="button" id="shoot">📷 拍照</button><button type="button" id="chant" hidden>🔔 聽靜心音</button><button type="button" id="incense" hidden><svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:-4px;margin-right:4px" aria-hidden="true"><g stroke="#e8b878" stroke-width="1.4" stroke-linecap="round"><path d="M8.5 15V8M12 15V6M15.5 15V8"/></g><g fill="#ff7a3c"><circle cx="8.5" cy="7.6" r="1.3"/><circle cx="12" cy="5.6" r="1.3"/><circle cx="15.5" cy="7.6" r="1.3"/></g><path d="M12 3.6c-1.6-1 1.2-1.7-.2-2.9" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/><path d="M4.5 14.5h15c-.3 4-2.6 6-4.5 6.5H9c-1.9-.5-4.2-2.5-4.5-6.5z" fill="#e2b04a"/><path d="M8 21l-1 2.3M16 21l1 2.3" stroke="#e2b04a" stroke-width="1.8" stroke-linecap="round"/></svg>上香</button><button type="button" id="lesson-go">📿 做功課</button><button type="button" id="rise">起身</button></div>
 <button id="act" type="button" hidden></button>
 <div id="walkbar" hidden><button type="button" id="pause">⏸ 停下看看</button></div>
@@ -123,7 +123,7 @@ body:has(#fallback){overflow:hidden}
 <div id="sheet" hidden><div class="box"><button type="button" class="x" id="shut" aria-label="回小院">✕<span> 回小院</span></button><iframe title="小院功能"></iframe></div></div>
 <div id="fallback"><i></i>往小院走去…<b></b></div>
 <script>{ const n = Math.random()*12|0; document.querySelector('#fallback i').style.backgroundPosition = (n%4)*100/3+'% '+(n/4|0)*50+'%'; }</script>
-<script src="/2027yard/yard-count.js?v=2"></script>
+<script src="/2027yard/yard-count.js?v=3"></script>
 <script type="module">
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
 import * as solid from '/2027yard/solid.js?v=15';
@@ -775,15 +775,19 @@ const shutTea = () => { $('teabox').hidden = true; $('teabox').classList.remove(
 $('tea-close').onclick = shutTea;
 $('tea-me').onclick = () => { count('tea:me'); shutTea(); sitForTea(); };
 $('tea-guest').onclick = () => { count('tea:guest'); shutTea(); haveTea(); const who = Math.random()<.5?'小滿':'阿福'; say(who+'：謝謝你的茶。願你今天順順的。',5000); strikeChime(); };
-// one button: the phone's share sheet, else copy the link. The link stays on screen for in-app browsers that stay silent
-const teaUrl = () => location.origin+location.pathname.replace(/[^/]*$/,'')+'tea/#tea='+encodeURIComponent(myTag.text), teaText = () => myTag.text+'在元氣小院請你喝一杯茶。';
+// one button: the phone's share sheet, else copy the link. A quiet copy line appears after the first tap, for in-app browsers that stay silent; the link itself shows only if copying fails
+const teaUrl = () => location.origin+location.pathname.replace(/[^/]*$/,'')+'tea/#tea-'+[...Array(myTag.text.length)].map((_,i) => myTag.text.charCodeAt(i).toString(36).padStart(4,'0')).join(''), teaText = () => myTag.text+'在元氣小院請你喝一杯茶。';
 const teaSent = msg => { count('tea:send',true); shutTea(); if(msg) say(msg,4000); };
-const teaCopy = () => navigator.clipboard.writeText(teaText()+' '+teaUrl()).then(() => teaSent('連結複製好了，貼給朋友就行。'),() => say('複製不了。長按下面的連結來複製。',5000));
-$('tea-send').onclick = () => { $('teabox').classList.add('sending'); $('tea-out').hidden = false; $('tea-url').textContent = teaUrl(); };
-$('tea-go').onclick = () => { if(!(matchMedia('(pointer:coarse)').matches && navigator.share)) return teaCopy();
+const teaCopy = async () => { const text = teaText()+' '+teaUrl(); let ok = false;
+ try{ await navigator.clipboard.writeText(text); ok = true; }catch{ const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(t); t.select(); try{ ok = document.execCommand('copy'); }catch{} t.remove(); }
+ if(ok) return teaSent('連結複製好了，貼給朋友就行。'); $('tea-url').textContent = teaUrl(); $('tea-url').hidden = false; say('複製不了。長按下面的連結來複製。',5000); };
+$('tea-copy').onclick = teaCopy;
+$('tea-send').onclick = () => { $('teabox').classList.add('sending'); $('tea-out').hidden = false; $('tea-copy').hidden = $('tea-url').hidden = true; };
+$('tea-go').onclick = () => { $('tea-copy').hidden = false; if(!(matchMedia('(pointer:coarse)').matches && navigator.share)) return teaCopy();
  navigator.share({title:'請你喝茶',text:teaText(),url:teaUrl()}).then(() => teaSent(),e => { if(e.name!=='AbortError') teaCopy(); }); };
 // a cup somebody sent
-if(location.hash.startsWith('#tea=')){ count('tea:open'); let who = ''; try{ who = decodeURIComponent(location.hash.slice(5)).slice(0,8); }catch{} setTimeout(() => { arrive(11,() => { shutTea(); sitForTea(); setTimeout(() => say((who||'有位朋友')+'請你喝一杯茶。',8000),2500); }); },1200); }
+if(/^#tea[=-]/.test(location.hash)){ count('tea:open'); let who = ''; try{ const h = location.hash.slice(5); who = (location.hash[4]==='=' ? decodeURIComponent(h) : (h.match(/[0-9a-z]{4}/g)||[]).map(c => String.fromCharCode(parseInt(c,36))).join('')).slice(0,8); }catch{} // '=' links are the older, longer ones
+  setTimeout(() => { arrive(11,() => { shutTea(); sitForTea(); setTimeout(() => say((who||'有位朋友')+'請你喝一杯茶。',8000),2500); }); },1200); }
 // ---------- loop ----------
 const armPose = (arms,on,walk) => arms.forEach((g,i) => { const side = i?1:-1;
   if(on) g.quaternion.setFromUnitVectors(new THREE.Vector3(side*.135,-.32,0).normalize(),new THREE.Vector3(-side*.2,.06,.3).normalize());
