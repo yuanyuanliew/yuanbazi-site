@@ -986,7 +986,8 @@ stars.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xfff4d6,size
 const moon = new THREE.Mesh(new THREE.CircleGeometry(3.4,32),new THREE.MeshBasicMaterial({color:0xfff0c4,fog:false})); moon.position.set(-22,24,-72); moon.lookAt(0,3,0); stars.add(moon);
 const halo = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffe6b0,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})); halo.position.set(-21.8,23.8,-71.5); halo.scale.setScalar(19); stars.add(halo); scene.add(stars);
 let night;
-function setNight(on){ night = on; stars.visible = on;
+function setNight(on){ night = on; stars.visible = on; rabbit.traverse(o => o.material?.alphaTest && o.material.emissive.set(on ? 0x75604a : 0x2e2620)); // blue night light would turn the white coat purple
+ 
  scene.fog.color.set(on?0x2b2c52:0xe9c4c8); const dome = scene.children.find(o => o.material?.map===skyTex || o.material?.map===nightTex); dome.material.map = on?nightTex:skyTex; moon.visible = halo.visible = false; // the night picture has its own moon
  hemi.color.set(on?0x8f9be8:0xfbe8ff); hemi.groundColor.set(on?0x3a3550:0x8f9c78); hemi.intensity = on?1.15:2.1;
  sun.color.set(on?0x9fb4ff:0xffd4b0); sun.intensity = on?.6:1.3;
