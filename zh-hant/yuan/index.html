@@ -124,7 +124,7 @@ import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
 import * as solid from '/2027yard/solid.js?v=6';
 import {koiPond} from '/2027yard/pond.js?v=2';
 import {building} from '/2027yard/buildings.js?v=1';
-import {friends} from '/2027yard/friends.js?v=2';
+import {friends} from '/2027yard/friends.js?v=3';
 const $ = id => document.getElementById(id);
 const count = (k,every) => window.yardCount?.(k,every); // anonymous tallies, see yard-count.js
 const rand = (a,b) => a + Math.random()*(b-a);
@@ -386,10 +386,11 @@ function person(coat,trim,hair,buns){
  return {root,body,legs,arms,face};
 }
 // floating name pill above a head; me = the visitor's own, with a badge
+const allTags = [];
 function nameTag(p,name,mine){
  const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
- const tag = new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,sizeAttenuation:false})); tag.position.y = 2.2; tag.scale.set(mine?.27:.23,mine?.0675:.0575,1); // same size on screen however close the camera is
- tag.renderOrder = 9; p.root.add(tag);
+ const tag = p.tag = new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,sizeAttenuation:false})); tag.position.y = 2.2; tag.scale.set(mine?.27:.23,mine?.0675:.0575,1); // same size on screen however close the camera is
+ tag.renderOrder = 9; p.root.add(tag); allTags.push(tag);
  tag.write = text => { g.clearRect(0,0,512,128); g.font = '700 58px "LXGW WenKai TC","Kaiti SC",serif';
   const badge = mine?92:0, w = Math.min(500,g.measureText(text).width+badge+76), x = (512-w)/2;
   g.fillStyle = '#fff8eaf2'; g.beginPath(); g.roundRect(x,16,w,96,48); g.fill();
@@ -403,7 +404,7 @@ const me = hero.root, body = hero.body, legs = hero.legs, arms = hero.arms;
 // palms pressed together, fingertips up, shown only while bowing hands or sitting
 const palms = new THREE.Group(); palms.position.set(0,.87,.33); palms.rotation.x = .2; palms.visible = false; body.add(palms);
 for(const side of [-1,1]) sphere(.08,0xfbdcc0,side*.032,0,0,palms).scale.set(.55,1.45,.8);
-me.position.set(0,0,17); me.rotation.y = Math.PI;
+me.rotation.y = Math.PI;
 
 // villagers stroll their own loop and greet whoever comes close
 const villagers = [
@@ -418,6 +419,9 @@ const flowers = ['小桂花','小茉莉','小海棠','小鈴蘭','小杏花','�
 let myName; try{ myName = localStorage.getItem('yuanbazi-yard-name'); }catch{}
 myName ||= flowers[Math.random()*flowers.length|0];
 const myTag = nameTag(hero,myName,true); myTag.text = myName;
+// everyone arrives on a spot of their own in front of the moon gate, by flower number
+const startAt = n => [[-1.65,-.55,.55,1.65][n%4],0,15.5+(n/4|0)%3*1.1], startNo = flowers.indexOf(myName);
+me.position.set(...startAt(startNo<0?Math.random()*12|0:startNo));
 for(const b of $('privbox').querySelectorAll('button')) b.onclick = () => { $('privbox').hidden = true; };
 $('privbox').onclick = e => { if(e.target===$('privbox')) $('privbox').hidden = true; };
 $('privacy').onclick = () => { $('map').hidden = true; $('privbox').hidden = false; };
@@ -567,8 +571,9 @@ const tea = {x:-7.6,z:-13.6};
 solid.teaSet(scene,tea.x-1,tea.z-.5); shade(tea.x-1,tea.z-.5,3); solids.push([tea.x-1,tea.z-.5,.9]); solid.pavilion(scene,tea.x-4,tea.z-1,.5); shade(tea.x-4,tea.z-1,6); solids.push([tea.x-4,tea.z-1,1.8]); solid.bench(scene,tea.x+.15,tea.z+1.05); shade(tea.x+.15,tea.z+1.05,2.4); solids.push([tea.x+.15,tea.z+.9,.45]); sign('茶座',tea.x-1.7,tea.z+1.3,1.3);
 const teaLines = ['茶還熱着，先坐一會。','今天辛苦了。','慢一點也沒關係。','喝完這一口再想。'];
 // drinking your own cup: walk to the front of the tea bench, then sit on it
-function sitForTea(){ const x = tea.x+.15, z = tea.z+1.05; setPose(null); $('map').hidden = true;
- const sit = () => { seated = {yaw,pitch,dist}; target = null; route = []; me.position.set(x,.02,z+.14); me.rotation.y = 0; yaw = 0; pitch = .2; dist = 5; pose = 'bench'; poseEnd = 1e9; $('photo').hidden = false; $('lesson-go').hidden = true; haveTea(); };
+// two cushions, so two people fit side by side
+function sitForTea(){ const z = tea.z+1.05, x = [tea.x-.35,tea.x+.65].find(x => !others.at(x,z+.14,.45)); setPose(null); $('map').hidden = true; if(x===undefined) return say('長椅坐滿了，等一下再來。',4000);
+ const sit = () => { if(others.at(x,z+.14,.45)) return sitForTea(); seated = {yaw,pitch,dist}; target = null; route = []; me.position.set(x,.02,z+.14); me.rotation.y = 0; yaw = 0; pitch = .2; dist = 5; pose = 'bench'; poseEnd = 1e9; $('photo').hidden = false; $('lesson-go').hidden = true; haveTea(); };
  if(Math.hypot(me.position.x-x,me.position.z-z-.8)<.5) return sit();
  route = []; target = new THREE.Vector3(x,0,z+.8); going = true; onArrive = sit; $('walkbar').hidden = false; $('pause').textContent = '⏸ 停下看看'; }
 const cup = new THREE.Group(); cup.position.set(0,.9,.43); cup.visible = false; me.add(cup); cyl(.085,.06,.11,0xf6efe2,0,0,0,cup,20); cyl(.074,.074,.012,0xb8741f,0,.055,0,cup,20);
@@ -644,7 +649,7 @@ $('act').onclick = () => near?.go();
 function setPose(p,seconds=0){ stopGoing(); if(pose==='hall') standUp(); if(seated && p!=='bench'){ ({yaw,pitch,dist} = seated); seated = null; me.position.y = 0; me.position.z += .7; $('photo').hidden = true; $('lesson-go').hidden = false; } pose = p; poseEnd = now+seconds; }
 $('hands').onclick = () => { target = null; setPose('hands',3); tone(880,2,.08); say('合十，問自己一聲好。'); };
 $('sit').onclick = () => { if(pose==='hall' || offering) return; // never sit on the bare floor: walk to the nearest free cushion
- const d = c => Math.hypot(me.position.x-c[0],me.position.z-c[1]), [x,z] = cushions.reduce((a,c) => d(c)<d(a)?c:a);
+ const [x,z] = freeCushion(me.position.x,me.position.z);
  wantLesson = false; say('去找個蒲團坐下。',3000); walkTo(x,z,() => sitHall(x,z)); };
 $('mute').onclick = () => { muted = !muted; if(master) master.gain.value = muted?0:1; $('mute').textContent = muted?'🔇':'🔊'; };
 let begun = false;
@@ -682,7 +687,9 @@ $('chant').onclick = () => { if(chanting) return hush(); $('chant').textContent 
  step(); chanting = setInterval(step,1500); };
 const hallUI = on => { $('incense').hidden = $('shoot').hidden = false; $('incense').hidden = !on; $('shoot').hidden = on; $('photo').hidden = !on; $('chant').hidden = !on; $('sit').parentElement.hidden = on; };
 let satAt = null, wantLesson = false, onArrive = null, going = false, paused = null, lessonT = 0, bowing = false;
-function sitHall(x,z){ stopGoing(); target = null; route = []; me.position.set(x,1.1,z); me.rotation.y = Math.PI; yaw = 0; pitch = .2; dist = 6.5; pose = 'hall'; poseEnd = 1e9; hallUI(true);
+const isFree = c => !others.at(c[0],c[1],.5);
+function freeCushion(x,z){ const d = c => Math.hypot(x-c[0],z-c[1]), c = cushions.filter(isFree); return (c.length?c:cushions).reduce((a,c) => d(c)<d(a)?c:a); }
+function sitHall(x,z){ stopGoing(); [x,z] = freeCushion(x,z); target = null; route = []; me.position.set(x,1.1,z); me.rotation.y = Math.PI; yaw = 0; pitch = .2; dist = 6.5; pose = 'hall'; poseEnd = 1e9; hallUI(true);
  say('坐下了。吸氣，數到四；呼氣，數到六。',7000); if(wantLesson){ wantLesson = false; startLesson(); } }
 function standUp(){ if(pose!=='hall') return; hush(); stopLesson(); pose = null; poseEnd = 0; satAt = me.position.clone(); hallUI(false); }
 // ---------- morning and evening lesson ----------
@@ -729,10 +736,11 @@ $('incense').onclick = () => { if(offering || pose!=='hall') return;
 // every trip is walked: in to the centre path, along it (gate, steps, door), then across
 function walkTo(x,z,done){ setPose(null); $('map').hidden = true; const at = me.position;
  if(Math.hypot(at.x-x,at.z-z)<.7) return done?.();
+ { const o = [[0,0],[1,0],[-1,0],[0,1],[1,1],[-1,1],[0,-1]].find(([a,b]) => !others.at(x+a,z+b,.85)); if(o){ x += o[0]; z += o[1]; } } // somebody stands there: stop beside them
  route = [[0,at.z],[0,z],[x,z]].map(([a,c]) => new THREE.Vector3(a,0,c)); if(Math.abs(at.x)>1 && at.z>13) route.unshift(new THREE.Vector3(0,0,15));
  yaw = z>at.z+3 ? Math.PI : 0; pitch = .16; dist = 6.5; target = route.shift(); going = true; onArrive = done; $('walkbar').hidden = false; $('pause').textContent = '⏸ 停下看看'; }
 const goHall = lesson => { if(pose==='hall'){ if(lesson) startLesson(); return; }
- say('往大殿走去。想看風景，隨時可以停。',4000); walkTo(0,HZ+2,() => sitHall(0,HZ+2)); wantLesson = lesson; };
+ say('往大殿走去。想看風景，隨時可以停。',4000); { const [x,z] = freeCushion(0,HZ+2); walkTo(x,z,() => sitHall(x,z)); } wantLesson = lesson; };
 $('bow').onclick = () => goHall(true); $('gohall').onclick = () => goHall(false);
 $('pause').onclick = () => { if(paused){ [target,...route] = paused; paused = null; $('pause').textContent = '⏸ 停下看看'; }
  else { paused = [target,...route]; target = null; route = []; $('pause').textContent = '▶ 繼續走'; say('慢慢看。拖動可以轉頭。',3000); } };
@@ -755,17 +763,31 @@ let reply = null, facing = null, greetAt = -9;
 function greet(name,at,id){ if(offering || bowing) return; if(now-greetAt<3.2) return say('剛剛送過了，等一下再送。',2000); greetAt = now; reply = null; facing = {at,until:now+3.2};
  if(pose!=='hall' && !seated){ target = null; setPose('hands',3.2); } tone(880,2,.08); say('向 '+name+' 合十。',3000); if(id){ others.hi(id); count('do:hi'); } return true; }
 function tapPerson(){ let best = null, far = 1e9; const test = (o,go) => { const c = o.position.clone().setY(o.position.y+1), d = ray.ray.distanceToPoint(c), along = c.distanceTo(ray.ray.origin); if(d<.6 && along<far && along<16){ best = go; far = along; } };
- for(const [id,p] of others.list) test(p.root,() => greet(p.name,p.root.position,id));
+ for(const [id,p] of others.list) if(p.root.visible) test(p.root,() => greet(p.name,p.root.position,id));
  villagers.forEach((v,i) => test(v.p.root,() => { if(!greet(['小滿','阿福'][i],v.p.root.position)) return; v.bow = now+3.6; v.quiet = now+25; setTimeout(() => say(['小滿：合十。願你平安喜樂。','阿福：合十。慢慢走，慢慢看。'][i],4000),1500); }));
  if(!best || (me.visible && ray.ray.distanceToPoint(me.position.clone().setY(me.position.y+1))<.45)) return false; $('map').hidden = true; best(); return true; }
 // other visitors online right now, see friends.js
-let cameAt = -99; const others = friends({scene,person,nameTag,palms,floorY,armPose,names:flowers,mine:flowers.indexOf(myName),me,pose:() => bowing?'bow':pose,
+let cameAt = -99; const others = friends({scene,person,nameTag,palms,floorY,armPose,names:flowers,mine:startNo,start:n => { const p = startAt(n); return [p[0],p[2]]; },me,pose:() => bowing?'bow':pose,
  onHere(n){ $('here').hidden = n<2; $('here').textContent = '👥 院裡 '+n+' 位'; if(n>1) count('do:met'); },
  onCome(name){ if(now-cameAt<20 || !sheet.hidden) return; cameAt = now; say(name+' 來到小院。點一下，送個合十。',4500); },
  onHi(name,id){ reply = {id,name,until:now+12}; strikeChime(); say(name+[' 向你合十。願你今天順順的。',' 向你合十。願你平安。',' 向你合十。很高興遇見你。'][Math.random()*3|0],5000); },
  onSky(name){ floatOne('福',launch.x+rand(-1.2,1.2),.9,launch.z+rand(-1,1),1.05,0,.6); if(sheet.hidden) say(name+' 放了一盞天燈。',4000); }});
 const sight = new THREE.Raycaster(), fx = [], clock = new THREE.Clock(), dummy = new THREE.Object3D(), look = new THREE.Vector3(), eye = new THREE.Vector3();
-let step = 0;
+let step = 0, nudge = 0;
+// two people who sat down on one seat in the same moment: once a second each tosses a coin, and whoever loses moves to a free one
+let seatCheck = 0;
+function shareSeats(){ if(now<seatCheck) return; seatCheck = now+1; const at = me.position; if(offering || bowing || (pose!=='hall' && pose!=='bench') || !others.at(at.x,at.z,.4) || Math.random()<.5) return;
+ if(pose==='hall') [at.x,at.z] = freeCushion(at.x,at.z); else { const x = [tea.x-.35,tea.x+.65].find(x => !others.at(x,at.z,.45)); if(x===undefined) setPose(null); else at.x = x; } }
+// a visitor standing between the camera and you steps out of the picture until the view is clear again
+const viewLine = new THREE.Line3(), viewAt = new THREE.Vector3(), viewP = new THREE.Vector3();
+function clearView(){ viewLine.start.copy(camera.position); viewLine.end.copy(me.position).y += 1; const mine = viewLine.distance();
+ for(const p of others.list.values()){ viewP.copy(p.root.position).y += 1; const d = viewP.distanceTo(camera.position); viewLine.closestPointToPoint(viewP,true,viewAt); p.root.visible = !(d<3.6 || (d<mine-.5 && viewAt.distanceTo(viewP)<.75)); } }
+// name pills that would cover each other stack upwards, nearest one lowest
+const tagAt = new THREE.Vector3();
+function spreadTags(dt){ const P = camera.projectionMatrix.elements, done = [], list = [];
+ for(const t of allTags){ if(!t.visible || !t.parent.parent || !t.parent.visible) continue; t.getWorldPosition(tagAt); const far = tagAt.distanceTo(camera.position); tagAt.project(camera); if(tagAt.z<1) list.push({t,x:tagAt.x,y:tagAt.y,y0:tagAt.y,w:t.scale.x*P[0],h:t.scale.y*P[5],far:t===myTag?-1:far}); }
+ for(const o of list.sort((a,b) => a.far-b.far)){ let y = o.y; for(const d of done) if(Math.abs(d.x-o.x)<(d.w+o.w)*.37 && Math.abs(d.y-y)<(d.h+o.h)*.42) y = d.y+(d.h+o.h)*.43;
+  o.y = y; done.push(o); done.sort((a,b) => a.y-b.y); const c = .5-(y-o.y0)/o.h; o.t.center.y += (c-o.t.center.y)*Math.min(1,dt*10); } }
 // a phone that cannot keep up gets a slightly softer picture instead of a jerky one: 2 s under 26 frames a second = one step down
 let paceAt = performance.now()+4000, paceN = 0;
 const pace = () => { const t = performance.now(); if(document.hidden || t<paceAt-2000 || t>paceAt+1500){ if(t>paceAt+1500 || document.hidden){ paceAt = t+2000; paceN = 0; } return; } paceN++; if(t<paceAt) return; const fps = paceN/2; paceAt = t+2000; paceN = 0; if(fps<26 && sharp>1){ sharp = Math.max(1,sharp-.35); renderer.setPixelRatio(sharp); paceAt += 1000; } };
@@ -776,6 +798,8 @@ renderer.setAnimationLoop(() => {
  let dx = 0, dz = 0;
  const f = (keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0), s = (keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);
  if(f||s){ target = null; route = []; setPose(null); dx = -Math.sin(yaw)*f+Math.cos(yaw)*s; dz = -Math.cos(yaw)*f-Math.sin(yaw)*s; }
+ else if(!target && !going && !pose && !seated && !offering && idle>.2){ const o = others.apart(me.position.x,me.position.z,nudge); // standing inside somebody: take a step aside
+  if(o){ nudge++; target = new THREE.Vector3(o[0],0,o[1]); } else nudge = 0; }
  else if(target){ dx = target.x-me.position.x; dz = target.z-me.position.z; if(Math.hypot(dx,dz)<.12){ target = route.shift() || null; dx = dz = 0; } }
  const len = Math.hypot(dx,dz);
  if(len){
@@ -808,7 +832,7 @@ renderer.setAnimationLoop(() => {
  hero.face(pose!==null || offering || (idle>1.8 && idle<4));
  marker.material.opacity = Math.max(0,marker.material.opacity-dt*(target?0:2)); marker.scale.setScalar(1+Math.sin(now*6)*.08);
 
- others.update(dt,now);
+ others.update(dt,now); shareSeats(); clearView(); spreadTags(dt);
  const gap = p => Math.hypot(me.position.x-p.x,me.position.z-p.z);
  near = spots.filter(p => gap(p)<p.r).sort((a,b) => gap(a)-gap(b))[0] || null;
  if(me.position.z<-22.4) count('go:hall');
@@ -823,7 +847,7 @@ renderer.setAnimationLoop(() => {
  if(going && !paused && !target && !route.length){ const done = onArrive; stopGoing(); done?.(); }
  // wander close to a free cushion and stop there: you sit down by yourself
  if(satAt && me.position.distanceTo(satAt)>1.1) satAt = null;
- if(!pose && !seated && !offering && !satAt && !going && !target && !len){ const c = cushions.find(([x,z]) => Math.hypot(me.position.x-x,me.position.z-z)<.7); if(c) sitHall(...c); }
+ if(!pose && !seated && !offering && !satAt && !going && !target && !len){ const c = cushions.find(([x,z]) => isFree([x,z]) && Math.hypot(me.position.x-x,me.position.z-z)<.7); if(c) sitHall(...c); }
  // villagers and rabbit
  for(const v of villagers){ const o = v.p.root, to = v.path[v.i], vx = to[0]-o.position.x, vz = to[1]-o.position.z, d = Math.hypot(vx,vz)||.001, bow = now<(v.bow||0), close = bow || o.position.distanceTo(me.position)<1.7;
   if(close && now>v.quiet){ say(v.line); v.quiet = now+25; }
