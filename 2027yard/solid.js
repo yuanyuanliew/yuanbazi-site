@@ -51,10 +51,10 @@ function lattice(k,x,y,z,w,h,turn,c=RED,t=.035){ const put = (dx,dy,a,b) => k.p(
 
 // ---------- trees ----------
 let bark; const fold = v => 1-Math.abs((v%2+2)%2-1);
-// a limb: a tube whose thickness follows rad(t); ridges twist around it. Bark is sampled from the wish tree painting.
+// a limb: a tube whose thickness follows rad(t); ridges twist around it. Bark is a piece cut from the wish tree painting (bark.webp).
 function limb(pts,rad,n=9,ridge=0,rows=10){ const c = new THREE.CatmullRomCurve3(pts), f = c.computeFrenetFrames(rows), pos = [], uv = [], idx = [];
  for(let j=0;j<=rows;j++){ const t = j/rows, p = c.getPointAt(t); for(let i=0;i<=n;i++){ const a = i/n*TAU, r = rad(t)*(1+ridge*Math.cos(6*a+t*5)), q = p.clone().addScaledVector(f.normals[j],Math.cos(a)*r).addScaledVector(f.binormals[j],Math.sin(a)*r);
-   pos.push(q.x,q.y,q.z); uv.push((470+150*fold(i/n*4))/1100,1-(640+220*fold(t*1.6))/1066); } }
+   pos.push(q.x,q.y,q.z); uv.push(.01+.98*fold(i/n*4),.99-.98*fold(t*1.6)); } }
  for(let j=0;j<rows;j++) for(let i=0;i<n;i++){ const a = j*(n+1)+i, b = a+n+1; idx.push(a,a+1,b,b,a+1,b+1); }
  const g = new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals(); return g.toNonIndexed(); }
 const flower = (() => { const fp = [], fc = [], deep = C(0xe8607c), edge = C(0xffd0d6), yolk = C(0xffc93c), put = (x,y,z,c) => { fp.push(x,y,z); fc.push(c.r,c.g,c.b); };
