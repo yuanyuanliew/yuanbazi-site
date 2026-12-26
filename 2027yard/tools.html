@@ -631,6 +631,10 @@ showTaps();
 
 // names travel in the #hash, which is never sent to the server
 byId('card-to').oninput=byId('card-me').oninput=paintWish;
+const count=(k,every)=>parent.yardCount?.(k,every), cardNo=()=>wishOrder.indexOf(wishes[wishIndex]);
+byId('save-wish').addEventListener('click',()=>count('card:save:'+cardNo(),true));
+byId('next-wish').addEventListener('click',()=>count('card:draw'));
+document.querySelector('#result .primary').addEventListener('click',()=>count('out:site'));
 byId('send-wish').onclick=async()=>{
  const p=new URLSearchParams({card:wishOrder.indexOf(wishes[wishIndex])});
  const to=byId('card-to').value.trim(), me=byId('card-me').value.trim();
@@ -640,9 +644,11 @@ byId('send-wish').onclick=async()=>{
  try{
   if(navigator.share)await navigator.share({title:text,text,url});
   else{await navigator.clipboard.writeText(text+' '+url);button.textContent='链接已复制，贴给TA';setTimeout(()=>button.textContent='发给TA',2500);}
+  count('card:send:'+cardNo(),true);
  }catch(e){if(e.name!=='AbortError')prompt('复制这个链接发给TA',url);}
 };
 byId('reply-wish').onclick=()=>{
+ count('card:reply');
  byId('card-to').value=byId('reply-wish').dataset.to;
  byId('card-me').value=byId('reply-wish').dataset.me;
  byId('card-from').hidden=true; byId('reply-wish').hidden=true;
@@ -651,6 +657,7 @@ byId('reply-wish').onclick=()=>{
 };
 {const p=new URLSearchParams(location.hash.slice(1)), wish=wishOrder[p.get('card')];
  if(p.has('card')&&wish){
+  count('card:open:'+p.get('card'));
   const to=(p.get('to')||'').slice(0,8), from=(p.get('from')||'').slice(0,8);
   wishIndex=wishes.indexOf(wish);
   byId('card-to').value=to; byId('card-me').value=from;
@@ -669,7 +676,7 @@ if (new URLSearchParams(location.search).has('embed')) {
  const view = location.hash.match(/^#v=(\w+)/)?.[1];
  const z = location.hash.match(/^#z=(\d+)/)?.[1];
  const pic = document.createElement('div'); pic.className = 'zpic'; byId('sign').before(pic);
- document.querySelectorAll('#animals button').forEach((b,i) => b.addEventListener('click',() => { pic.style.backgroundPosition = (i%4)*100/3 + '% ' + Math.floor(i/4)*50 + '%'; }));
+ document.querySelectorAll('#animals button').forEach((b,i) => b.addEventListener('click',() => { parent.yardCount?.('zodiac:'+i); pic.style.backgroundPosition = (i%4)*100/3 + '% ' + Math.floor(i/4)*50 + '%'; }));
  if (z !== undefined) document.querySelectorAll('#animals button')[z].click();
  if (view === 'seeds') byId('seed-garden').click(); else if (view) navigate(view);
  document.documentElement.classList.add('ready');

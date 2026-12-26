@@ -1,0 +1,36 @@
+// Other visitors who are in the courtyard right now. Sends only: which flower name, where, which pose. Nothing is stored.
+// If the connection fails the courtyard simply stays as it was. Server: Qimen-Chart-Tool/tool/yard/worker.js
+const COATS = [0x8fbfa4,0xa9a3d6,0xe2a05c,0x7fa8c9,0xd98a9c,0xc9b458,0x9a7fb8,0x6fae9c,0xe08a6a], HAIR = [0x4a302a,0x5a3a2e,0x6b5348], BUNS = [[[0,.52,-.08]],[[-.36,.38,-.05],[.36,.38,-.05]],[[0,.4,-.34]]];
+const POSE = {hands:1,bench:2,hall:3,bow:4};
+export function friends({scene,person,nameTag,palms,floorY,armPose,names,mine,me,pose,moved,onHere,onCome,onSky}){
+ const local = location.hostname==='localhost', url = local ? new URLSearchParams(location.search).get('room') : location.hostname==='yuanbazi.com' && 'wss://yard.yuanbazi.com/ws';
+ const here = new Map(), spare = []; let ws = null, tries = 0, timer = 0, sent = '', next = 0;
+ const body = () => { const k = spare.length ? null : here.size; if(k===null) return spare.pop(); const p = person(COATS[k%COATS.length],0xfff0d0,HAIR[k%3],BUNS[k%3]); p.root.scale.setScalar(.95); p.palms = palms.clone(); p.body.add(p.palms); p.tag = nameTag(p,''); p.step = 0; return p; };
+ const add = o => { if(here.has(o.i)) return; const p = body(); p.name = names[o.n]||names[0]; p.tag.text = p.name; p.tag.write(p.name); p.to = o; p.root.position.set(o.x,floorY(o.x,o.z),o.z); p.root.rotation.y = Math.PI; scene.add(p.root); here.set(o.i,p); onHere(here.size+1); return p; };
+ const drop = i => { const p = here.get(i); if(!p) return; here.delete(i); scene.remove(p.root); spare.push(p); onHere(here.size+1); };
+ const empty = () => [...here.keys()].forEach(drop);
+ function join(){ if(!url || ws || document.hidden) return; const s = ws = new WebSocket(url+'?n='+mine);
+  s.onopen = () => { tries = 0; sent = ''; };
+  s.onmessage = e => { if(s!==ws) return; const m = JSON.parse(e.data);
+   if(m.all){ empty(); m.all.forEach(add); } else if(m.on){ const p = add(m.on); if(p) onCome(p.name); } else if(m.off) drop(m.off);
+   else if(m.at){ const p = here.get(m.at[0]); if(p) p.to = {x:m.at[1],z:m.at[2],p:m.at[3]}; } else if(m.sky){ const p = here.get(m.sky); if(p) onSky(p.name); } };
+  s.onclose = () => { if(s!==ws) return; ws = null; empty(); if(tries<4) timer = setTimeout(join,4000*3**tries++); }; }
+ const leave = () => { clearTimeout(timer); const s = ws; ws = null; s?.close(); empty(); };
+ let away = 0; document.addEventListener('visibilitychange',() => { clearTimeout(away); if(document.hidden) away = setTimeout(leave,20000); else { tries = 0; join(); } });
+ addEventListener('pagehide',leave); addEventListener('pageshow',e => { if(e.persisted) join(); });
+ setTimeout(join,2500);
+ return {
+  sky(){ if(ws?.readyState===1) ws.send('{"sky":1}'); },
+  size: () => here.size, list: here,
+  update(dt,now){
+   if(ws?.readyState===1 && now>next){ next = now+.35; const t = JSON.stringify({x:+me.position.x.toFixed(2),z:+me.position.z.toFixed(2),p:POSE[pose()]||0}); if(t!==sent){ ws.send(t); sent = t; } }
+   for(const p of here.values()){ const o = p.root, dx = p.to.x-o.position.x, dz = p.to.z-o.position.z, d = Math.hypot(dx,dz), sit = p.to.p===2||p.to.p===3; let walk = 0;
+    if(d>9 || (sit && d<.6)){ o.position.x = p.to.x; o.position.z = p.to.z; }
+    else if(d>.05){ const k = Math.min(1,dt*Math.max(3.2,d*2.2)/d); o.position.x += dx*k; o.position.z += dz*k; p.step += dt*9; walk = Math.sin(p.step); const a = Math.atan2(dx,dz)-o.rotation.y; o.rotation.y += Math.atan2(Math.sin(a),Math.cos(a))*Math.min(1,dt*10); }
+    if(sit && d<.6) o.rotation.y = p.to.p===3?Math.PI:0;
+    const y = p.to.p===2?.02:floorY(o.position.x,o.position.z); o.position.y += (y-o.position.y)*Math.min(1,dt*12);
+    p.tag.visible = o.position.distanceTo(me.position)<14; // names do not shine through far walls
+    const together = !walk && p.to.p>0 && p.to.p<4; armPose(p.arms,together,walk); p.palms.visible = together;
+    p.legs[0].rotation.x = p.to.p===2&&!walk?-1.25:walk*.6; p.legs[1].rotation.x = p.to.p===2&&!walk?-1.25:-walk*.6;
+    p.body.position.y = p.to.p===3&&!walk?-.38:Math.abs(walk)*.1; p.body.rotation.x += ((p.to.p===4?.85:0)-p.body.rotation.x)*Math.min(1,dt*5); p.face(); } }
+ }; }
