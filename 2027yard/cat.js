@@ -64,9 +64,11 @@ export function sleepingCat(layers=14){ const {fur,mesh} = furrier(layers);
 
   const cat = new THREE.Group(), face = new THREE.Group(); cat.add(mesh(0x3a1c0a),face); face.applyMatrix4(head);
   const plain = (c,r=.6) => new THREE.MeshStandardMaterial({color:c,roughness:r}), brown = plain(0x4a2414), rose = plain(0xe88d80,.4), white = plain(0xfffaf0);
+  const amber = plain(0xe0a02c,.25), dark = plain(0x20100a,.15), shut = new THREE.Group(), open = new THREE.Group(); open.visible = false; face.add(shut,open); cat.userData.eyes = {shut,open};
   const line = (pts,r,m) => face.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),14,r,6),m));
   const on = (x,y,out=.026) => { const k = Math.sqrt(Math.max(0,1-(x/.178)**2-(y/.146)**2)), z = .15*k; return V(x,y,z+.034*step(.02,.14,z)*Math.exp(-((x/.058)**2+((y+.045)/.045)**2))+out); };
-  for(const s of [-1,1]){ line([[.036,-.006],[.05,.006],[.068,.01],[.086,.004],[.1,-.01]].map(([x,y]) => on(s*x,y)),.0034,brown); // closed, smiling eyes
+  for(const s of [-1,1]){ line([[.036,-.006],[.05,.006],[.068,.01],[.086,.004],[.1,-.01]].map(([x,y]) => on(s*x,y)),.0034,brown); shut.add(face.children.at(-1)); // closed, smiling eyes
+    for(const [r,m,x,y,out,sx] of [[.026,amber,.068,.004,.02,1],[.02,dark,.066,.004,.031,.62],[.0055,white,.059,.014,.044,1]]){ const b = new THREE.Mesh(new THREE.SphereGeometry(r,18,14),m); b.position.copy(on(s*x,y,out)); b.scale.set(sx,1,.6); open.add(b); } // open ones, for the visitor who wakes it
     line([on(0,-.052,.028),on(s*.012,-.064,.028),on(s*.03,-.06,.027)],.0024,brown);
     for(const [y,e] of [[-.036,.012],[-.047,-.008],[-.058,-.03]]) line([on(s*.045,y,.018),on(s*.1,y+e*.4,.045),V(s*.215,y+e,.1)],.0009,white); }
   const nose = new THREE.Mesh(new THREE.SphereGeometry(.013,14,10),rose); nose.position.copy(on(0,-.036,.024)); nose.scale.set(1.15,.75,.7); face.add(nose);

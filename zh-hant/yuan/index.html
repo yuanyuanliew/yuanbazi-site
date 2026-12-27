@@ -133,7 +133,8 @@ import {building} from '/2027yard/buildings.js?v=4';
 import {friends} from '/2027yard/friends.js?v=6';
 import {skyLanternBody} from '/2027yard/skylantern.js?v=2';
 import {flowerStage,ivy} from '/2027yard/flowerstage.js?v=10';
-import {sleepingCat,whiteRabbit} from '/2027yard/cat.js?v=3';
+import {sleepingCat,whiteRabbit} from '/2027yard/cat.js?v=4';
+import {catGift} from '/2027yard/cat-gift.js?v=1';
 const $ = id => document.getElementById(id);
 const count = (k,every) => window.yardCount?.(k,every); // anonymous tallies, see yard-count.js
 const rand = (a,b) => a + Math.random()*(b-a);
@@ -500,11 +501,12 @@ el.onpointerup = el.onpointercancel = e => { pointers.delete(e.pointerId); pinch
  if(tapPerson()) return;
  if(me.position.z>-22 && tapThing()) return;
  let hit = ray.ray.intersectPlane(floor,new THREE.Vector3()); const up = ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-1.1),new THREE.Vector3()); if(up && up.z<-21.8) hit = up; if(!hit) return;
+ if(catView){ catView = false; dist = 6.5; pitch = .16; }
  route = []; $('map').hidden = true; target = hit; marker.position.set(hit.x,hit.y+.1,hit.z); marker.material.opacity = 1; setPose(null); };
 const zoom = d => { dist = THREE.MathUtils.clamp(dist+d,.05,10); }; // all the way in = first person
 el.onwheel = e => { e.preventDefault(); zoom(e.deltaY*.008); };
 const keys = new Set();
-let route = [];
+let route = [], catView = false;
 // tap an animal or an object and it happens: no menu in between
 const pickAnimal = i => { const f = figs[i], y = f.position.y; let t = 0; strikeChime();
  fx.push(dt => { t += dt*3; f.position.y = y+Math.sin(Math.min(1,t)*Math.PI)*.45; if(t<1) return false; f.position.y = y; return true; });
@@ -520,6 +522,7 @@ function tapThing(){
  const test = (p,size,go) => { const d = ray.ray.distanceToPoint(p), along = p.distanceTo(ray.ray.origin); if(d<size && along<far && along>size){ /* skip one the camera stands inside */ best = go; far = along; } };
  figs.forEach((f,i) => test(f.position.clone().setY(f.position.y+.4),.42,() => pickAnimal(i)));
  spots.forEach((s,i) => { if(s.hit) test(new THREE.Vector3(...s.hit.slice(0,3)),s.hit[3],() => arrive(i)); });
+ test(cat.position.clone().setY(.7),.6,() => walkTo(2.2,-9.8,() => { nearCat(); pokeCat(); }));
  const board = ray.intersectObjects(boardMeshes)[0];
  if(board && board.distance<far+1) best = () => arrive(boards[board.object.userData.key]);
  if(!best) return false;
@@ -828,7 +831,7 @@ function walkTo(x,z,done){ setPose(null); $('map').hidden = true; const at = me.
  { const o = [[0,0],[1,0],[-1,0],[0,1],[1,1],[-1,1],[0,-1]].find(([a,b]) => !others.at(x+a,z+b,.85)); if(o){ x += o[0]; z += o[1]; } } // somebody stands there: stop beside them
  const short = findWay([at.x,at.z],[x,z]);
  route = (short||[[0,at.z],[0,z],[x,z]]).map(([a,c]) => new THREE.Vector3(a,0,c)); if(!short && Math.abs(at.x)>1 && at.z>13) route.unshift(new THREE.Vector3(0,0,15));
- yaw = z>at.z+3 ? Math.PI : 0; pitch = .16; dist = 6.5; target = route.shift(); going = true; onArrive = done; $('walkbar').hidden = false; $('pause').textContent = '⏸ 停下看看'; }
+ catView = false; yaw = z>at.z+3 ? Math.PI : 0; pitch = .16; dist = 6.5; target = route.shift(); going = true; onArrive = done; $('walkbar').hidden = false; $('pause').textContent = '⏸ 停下看看'; }
 const goHall = lesson => { if(pose==='hall'){ if(lesson) startLesson(); return; }
  say('往大殿走去。想看風景，隨時可以停。',4000); { const [x,z] = freeCushion(0,HZ+2); walkTo(x,z,() => sitHall(x,z)); } wantLesson = lesson; };
 $('bow').onclick = () => goHall(true); $('gohall').onclick = () => goHall(false);
@@ -1004,6 +1007,9 @@ hides.push([arch.children.filter(c => !wishLamps.includes(c) && !wishSparks.incl
 let wishT = 99, wishOn = false, borrowedNight = false;
 // by day the sky turns to evening while the wish is lit, so the lamps can be seen lighting; it goes back after
 const dusk = on => { const f = $('fade'); f.style.opacity = .85; setTimeout(() => { setNight(on); f.style.opacity = 0; },600); };
+const nearCat = () => { yaw = -.25; pitch = .36; dist = .05; catView = true; }; // eye to eye with the cat; the next step on the grass steps back out
+const pokeCat = catGift({gaze(up){ if(up){ yaw = -1.6; pitch = -.2; } else nearCat(); },cat,catFig,fx,glow,scene,say,count,renderer,chime:strikeChime,lantern:floatOne,purr:() => tone(70,.5,.12,0,'triangle'),
+ night(){ if(!night){ borrowedNight = true; dusk(true); } },day(){ if(borrowedNight && !wishOn){ borrowedNight = false; dusk(false); } }});
 function lightArch(){ wishT = 0; if(wishOn) return; wishOn = true;
  if(!night){ borrowedNight = true; dusk(true); }
  fx.push(dt => { wishT += dt; const fade = Math.max(0,Math.min(1,(30-wishT)/5));
