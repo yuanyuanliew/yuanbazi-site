@@ -42,7 +42,7 @@ export function catGift({ cat, catFig, fx, glow, scene, say, chime, purr, lanter
   function won({ code, day: d }) {
     const name = t('红包-', '紅包-') + code; text(t('你的兑换码', '你的兌換碼'), t(`${plus(d, DAYS)} 之前找元元领取。`, `${plus(d, DAYS)} 之前找元元領取。`)); peek.hidden = false;
     const b = document.createElement('b'); b.className = 'code'; b.textContent = name; p.append(b); claim.hidden = true; link.hidden = false;
-    link.href = 'https://wa.me/601116413143?text=' + encodeURIComponent(t(`元元你好，我叫醒了小院的猫！兑换码：${name}，想领 30 分钟八字咨询。`, `元元妳好，我叫醒了小院的貓！兌換碼：${name}，想領 30 分鐘八字諮詢。`));
+    link.href = 'https://wa.me/601116413143?text=' + encodeURIComponent(t(`元元你好，我叫醒了小院的猫！兑换码：${name}，想领 30 分钟线上八字咨询。`, `元元妳好，我叫醒了小院的貓！兌換碼：${name}，想領 30 分鐘線上八字諮詢。`));
   }
   const gone = () => { claim.hidden = peek.hidden = true; text(t('这个月的 3 份礼物都送完了。\n下个月的彩蛋会不一样，记得回来找。', '這個月的 3 份禮物都送完了。\n下個月的彩蛋會不一樣，記得回來找。')); };
   async function gift() {
