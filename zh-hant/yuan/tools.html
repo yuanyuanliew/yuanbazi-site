@@ -99,7 +99,7 @@ if (new URLSearchParams(location.search).has('embed')) { document.documentElemen
 <main>
 <section class="hero" id="welcome">
 <div><div class="eyebrow">立春・十二生肖</div><h1 tabindex="-1">新的一年，<br><em>先看懂自己。</em></h1><p class="intro">排八字、翻生肖流年卡、抽一張錦鯉祝福，<span style="white-space:nowrap">三分鐘就好。</span></p><button type="button" class="primary" id="start">走進小院</button></div>
-<figure class="art"><img src="/2027yard/courtyard.webp" alt="有圓形月門、粉色花樹與錦鯉池的春日小院"><div class="life" aria-hidden="true"><span class="glow l1"></span><span class="glow l2"></span><span class="shimmer"></span><span class="petal p1"></span><span class="petal p2"></span><span class="petal p3"></span><span class="petal p4"></span><span class="petal p5"></span><span class="petal p6"></span><span class="petal p7"></span><span class="petal p8"></span><span class="petal p9"></span><span class="petal p10"></span></div><button type="button" class="spot spot-bazi" id="scene-bazi">八字亭</button><button type="button" class="spot spot-star" id="scene-stars">飛星亭</button><button type="button" class="spot spot-pond" id="scene-pond">錦鯉池</button><button type="button" class="spot spot-gate" id="scene-gate">月門</button></figure>
+<figure class="art"><img loading="lazy" src="/2027yard/courtyard.webp" alt="有圓形月門、粉色花樹與錦鯉池的春日小院"><div class="life" aria-hidden="true"><span class="glow l1"></span><span class="glow l2"></span><span class="shimmer"></span><span class="petal p1"></span><span class="petal p2"></span><span class="petal p3"></span><span class="petal p4"></span><span class="petal p5"></span><span class="petal p6"></span><span class="petal p7"></span><span class="petal p8"></span><span class="petal p9"></span><span class="petal p10"></span></div><button type="button" class="spot spot-bazi" id="scene-bazi">八字亭</button><button type="button" class="spot spot-star" id="scene-stars">飛星亭</button><button type="button" class="spot spot-pond" id="scene-pond">錦鯉池</button><button type="button" class="spot spot-gate" id="scene-gate">月門</button></figure>
 </section>
 <section class="stage" id="courtyard" hidden>
 <h2 tabindex="-1">來小院逛逛</h2>
@@ -230,6 +230,7 @@ const cards = [
 const byId = id => document.getElementById(id);
 const screens = ['welcome','courtyard','choose','result','stars','blessing','seeds','bazi','bell','field'];
 function show(id) {
+ if (id === 'field') window.initField?.();
  for (const screen of screens) byId(screen).hidden = screen !== id;
  window.scrollTo(0,0);
  byId(id).querySelector('h1,h2').focus({preventScroll:true});
@@ -440,15 +441,16 @@ function paintWish() {
   wishBlob = b;
  }, 'image/png');
 }
+let wishShown = false;
 function showWish() {
+ wishShown = true;
  const wish = deck[wishIndex].join('');
  byId('wish').replaceChildren(...deck[wishIndex].map(line => { const part = document.createElement('span'); part.textContent = line; part.style.display = 'inline-block'; return part; })); // break only after the comma, never inside a word
  wishCanvas.setAttribute('aria-label',cardName + '字卡：' + wish);
  paintWish();
  sceneImage(deck[(wishIndex + 1) % deck.length].scene); // have the next one ready
 }
-showWish();
-brandImage.addEventListener('load',paintWish);
+brandImage.addEventListener('load', () => { if (wishShown) paintWish(); });
 document.querySelectorAll('#card-who button').forEach(b => b.onclick = () => { deal(b.dataset.who); showWish(); });
 byId('next-wish').onclick = () => {
  wishIndex = (wishIndex + 1) % deck.length;
@@ -573,7 +575,7 @@ byId('bazi-form').addEventListener('submit',event => {
 
 let entrance;
 function navigate(id) {
- if (id === 'blessing') paintWish();
+ if (id === 'blessing') wishShown ? paintWish() : showWish();
  clearTimeout(entrance);
  byId('welcome').classList.remove('entered','rippling');
  show(id);
@@ -744,6 +746,11 @@ function wishJpegFile() {
  return new File([bytes], 'yuanbazi-blessing-' + (cardNo() + 1) + '.jpg', {type:'image/jpeg'});
 }
 saveBtn.addEventListener('click', e => {
+ const k = deck[wishIndex].scene, pic = sceneImage(k);
+ if (!pic.naturalWidth) { // never hand out a card with the picture missing; refetch if the download failed
+  e.preventDefault(); if (pic.complete) { delete cardImages[k]; paintWish(); }
+  return flashSave('圖片載入中，請稍後再點');
+ }
  count('card:save:'+cardNo(),true);
  e.preventDefault();
  if (matchMedia('(pointer:coarse)').matches) {
@@ -887,14 +894,19 @@ byId('reply-wish').onclick=()=>{
   im.src = src(f[0]);
  }
  for (let i = 0; i < 14; i++) { const t = document.createElement('i'); t.textContent = i % 3 ? '✦' : '✧'; t.setAttribute('aria-hidden','true'); t.style.cssText = 'left:' + (4 + (i*37)%90) + '%;top:' + (8 + (i*53)%84) + '%;font-size:' + (11 + (i*7)%12) + 'px;animation-delay:' + (i%7)*.26 + 's'; byId('field-stage').append(t); }
-'綠色,朱紅,金色'.split(',').forEach((name,i) => { const b = document.createElement('button'), im = new Image(); b.type = 'button'; im.src = src('seedbag-' + ['green','red','gold'][i]); im.alt = ''; b.append(im,name + '種子'); b.onclick = () => { state = {n:state.n, hid:state.hid, since:state.since || Date.now(), done:state.done, t:Date.now()}; if (!write(state)) return say('這個瀏覽器記不住種子，換一個瀏覽器再種。'); parent.yardCount?.('do:plant'); draw(); }; byId('field-bags').append(b); });
+let fieldReady = false;
+window.initField = () => {
+ if (fieldReady) return;
+ fieldReady = true;
+ '綠色,朱紅,金色'.split(',').forEach((name,i) => { const b = document.createElement('button'), im = new Image(); b.type = 'button'; im.src = src('seedbag-' + ['green','red','gold'][i]); im.alt = ''; b.append(im,name + '種子'); b.onclick = () => { state = {n:state.n, hid:state.hid, since:state.since || Date.now(), done:state.done, t:Date.now()}; if (!write(state)) return say('這個瀏覽器記不住種子，換一個瀏覽器再種。'); parent.yardCount?.('do:plant'); draw(); }; byId('field-bags').append(b); });
+ draw();
+};
  // the hidden one comes up one time in ten; otherwise a flower not yet collected, then any
  byId('field-open').onclick = () => { const n = state.n || {}, left = flowers.filter(f => !n[f[0]]), from = left.length ? left : flowers, special = !n.cny && (inCny(state.t) || inCny(Date.now())) && Math.random() < .4, f = special ? CNY : Math.random() < ODDS ? GOLD : from[Math.random()*from.length|0];
   const m = {...n,[f[0]]:(n[f[0]]||0)+1}, done = state.done || ([...flowers,GOLD].every(x => m[x[0]]) && {times:Object.values(m).reduce((a,b) => a+b,0), days:Math.round((midnight(Date.now()) - midnight(state.since || state.t)) / 864e5)}) || undefined;
   state = {n:m, hid:f === GOLD ? state.hid ?? (n.gold ? 0 : Math.random()*HID.length|0) : state.hid, since:state.since, done, last:f[0]}; write(state); parent.yardCount?.('do:bloom'); draw(); };
  byId('field-water').onclick = () => { const p = byId('field-watered'); let w = 0; try { w = +localStorage.getItem('yuanbazi-yard-watered') || 0; localStorage.setItem('yuanbazi-yard-watered', w + 1); } catch {} p.textContent = '💧 ' + WATER[w % WATER.length]; p.hidden = false; };
  byId('field-again').onclick = () => { state = {n:state.n, hid:state.hid, since:state.since, done:state.done}; write(state); draw(); };
- draw();
 }
 </script>
 <script>
