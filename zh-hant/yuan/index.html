@@ -373,7 +373,7 @@ queueMicrotask(() => { for(let i=1;i<hallRoad.length;i++){ const [ax,az] = hallR
 // the great hall, standing beyond the back wall at the end of the path
 const temple = building('temple',new THREE.MeshBasicMaterial({map:picture('/2027yard/temple-parts.webp'),transparent:true,alphaTest:.45,fog:false}),19,8.7); temple.position.set(0,3.75,-22); scene.add(temple);
 let hallWall, wallBits; const templeFeet = []; for(const x of [-3.95,-2.165,2.165,3.95]) templeFeet.push(cyl(.33,.39,.2,0xecd6bd,x,1,-21.55,scene,20),cyl(.3,.3,.07,0xd9a441,x,1.13,-21.55,scene,20));
-for(const s of [-1,1]){ potted('pine',s*3.2,.9,-21,1.75); const l = solid.stoneLamp(scene,s*5.05,-20.5); l.scale.setScalar(1.25); glow(0xffc070,2,s*5.05,1.05,-20.4,.3); shade(s*5.05,-20.5,2); } blockers.push(temple);
+for(const s of [-1,1]){ const n = scene.children.length; potted('pine',s*3.2,.9,-21,1.75); hides.push([scene.children.slice(n),[vol(s*3.2,-21,.9,2.7,.8)]]); const l = solid.stoneLamp(scene,s*5.05,-20.5); l.scale.setScalar(1.25); glow(0xffc070,2,s*5.05,1.05,-20.4,.3); shade(s*5.05,-20.5,2); } blockers.push(temple);
 const winMat = new THREE.MeshBasicMaterial({map:picture('/2027yard/win.webp'),transparent:true,alphaTest:.02,depthWrite:false,side:THREE.DoubleSide,fog:false});
 for(const x of [-5.71,5.73]) add(new THREE.PlaneGeometry(1.888,1.885),winMat,x,-.9,.02,temple);
 for(let i=1;i<=4;i++) box(5.2,.25*i,.65,i%2?0xf3dfc8:0xead0b4,0,.125*i,-19.2-.65*(i-.5));
