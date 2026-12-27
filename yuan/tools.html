@@ -196,7 +196,7 @@ if (new URLSearchParams(location.search).has('embed')) { document.documentElemen
 <div id="field-stage"><b>隐藏款</b><img id="field-pic" alt="" width="220" height="220"></div>
 <div id="field-bags"></div>
 <div class="actions"><button type="button" class="primary" id="field-open" hidden>看看开了什么</button><a class="primary" id="field-save" hidden>存成图片</a><button type="button" class="secondary" id="field-again" hidden>再种一颗</button></div>
-<div class="actions" id="field-wait" hidden><button type="button" class="secondary" id="field-water">💧 浇浇水</button><a class="secondary" id="field-cal" target="_blank" rel="noopener">⏰ 明天提醒我</a></div>
+<div class="actions" id="field-wait" hidden><button type="button" class="secondary" id="field-water">💧 浇水</button></div>
   <div id="field-home" class="field-note" hidden></div>
 <p class="note" id="field-watered" hidden></p>
 <div id="field-win" hidden><p id="field-brag"></p><p class="note"><label>送出好运的是 <input id="field-name" maxlength="8" style="width:9em;border:1.5px solid #d9b896;border-radius:10px;padding:7px 10px;font:inherit;font-size:16px;text-align:center;background:#fffaf2;color:#7a3a32"></label></p></div>
@@ -756,7 +756,7 @@ byId('reply-wish').onclick=()=>{
 {const KEY = 'yuanbazi-yard-field', HOURS = 24, HID = [['gold','富贵花','花语：圆满富贵。','新的一年，富贵盈门、万事圆满。'],['gold-chrys','金菊','花语：长寿吉祥。','新的一年，福寿安康、金运满满。'],['gold-kumquat','金桔','花语：大吉大利。','新的一年，大吉大利、招财进宝。']], GOLD = ['gold'], ODDS = .1, flowers = [['camellia','山茶','花语：谦逊长久。','新的一年，好运常开不谢。'],['hydrangea','绣球','花语：团圆美满。','新的一年，阖家团团圆圆。'],['iris','鸢尾','花语：好消息。','新的一年，喜讯接连报到。'],['magnolia','玉兰','花语：高洁清雅。','新的一年，金玉满堂。'],['marigold','金盏','花语：光明与财气。','新的一年，财气日日进门。'],['daisy','雏菊','花语：纯真快乐。','新的一年，天天笑口常开。'],['peony','牡丹','花语：富贵吉祥。','新的一年，花开富贵。']];
  // new year special: a seed planted from new year's eve 05/02 to the lantern festival 20/02/2027 may come up as this; it is extra, not one of the eight
  const CNY = ['cny','蝴蝶兰','花语：幸福飞来。','新的一年，幸福飞进家门。'], FROM = new Date(2027,1,5).getTime(), TO = new Date(2027,1,21).getTime(), inCny = t => t >= FROM && t < TO;
- const WATER = ['愿你今天，心里松一点。','愿你今天遇到一个好人。','愿你今天吃得香、睡得稳。','愿你今天的忙，都有回报。','愿你今天被温柔对待。','愿你今天有件小事，让你笑出来。','愿你今天说出口的话，有人听见。'];
+ const WATER = ['愿你今天，心里松一点。','愿你今天遇到一个好人。','愿你今天吃得香、睡得稳。','愿你今天的忙，都有回报。','愿你今天被温柔对待。','愿你今天有件小事，让你笑出来。','愿你今天说出口的话，有人听见。','愿你今天，记得好好喝水。','愿你今天走的每一步，都踏实。','愿你今天少一点烦，多一点甜。','愿你今天忙完，有人问你累不累。','愿你今天也对自己温柔一点。'];
  const read = () => { try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch{ return {}; } };
  const write = s => { try{ localStorage.setItem(KEY,JSON.stringify(s)); return true; }catch{ return false; } };
  const src = n => '/2027yard/field/' + (n === 'gold' ? HID[state.hid || 0][0] : n) + '.webp?v=6';
@@ -782,10 +782,6 @@ byId('reply-wish').onclick=()=>{
   else if (ready) say('花苞鼓起来了，','快看看你种出了什么花。');
   else say('种下了。','还要 ' + Math.ceil(HOURS - waited) + ' 小时，','' + dayMonth(state.t + HOURS * 36e5) + ' ' + clock(state.t + HOURS * 36e5) + ' 回来看开什么花。','记在这台手机里，','截个图提醒自己。');
   byId('field-wait').hidden = !(state.t && !ready); byId('field-watered').hidden = true;
-  if (state.t && !ready) { const cal = byId('field-cal'), stamp = t => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g,''), at = state.t + HOURS * 36e5, title = '去元气小院看看你种出什么花', url = 'https://yuanbazi.com/yuan/';
-   if (/Instagram|FBAN|FBAV|Line\/|MicroMessenger/i.test(navigator.userAgent)) cal.href = 'https://wa.me/?text=' + encodeURIComponent('种下的花 ' + dayMonth(at) + ' ' + clock(at) + ' 会开，记得回来看：' + url); // calendars rarely open inside these apps: a note to self does
-   else if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) cal.href = 'https://yard.yuanbazi.com/cal?t=' + at + ''; // the yard worker sends a real calendar file
-   else cal.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + stamp(at) + '/' + stamp(at + 9e5) + '&details=' + encodeURIComponent(url); }
   byId('field-share').hidden = byId('field-win').hidden = !slam; byId('field-prize').hidden = slam; if (slam) slamCard(all);
   const have = all.filter(f => n[f[0]]).length;
   byId('field-count').textContent = slam ? '整套集齐 · 2027 顺顺遂遂' : '集花册 ' + have + '/' + all.length + '，收齐就是大满贯';
@@ -842,7 +838,7 @@ byId('reply-wish').onclick=()=>{
  byId('field-open').onclick = () => { const n = state.n || {}, left = flowers.filter(f => !n[f[0]]), from = left.length ? left : flowers, special = !n.cny && (inCny(state.t) || inCny(Date.now())) && Math.random() < .4, f = special ? CNY : Math.random() < ODDS ? GOLD : from[Math.random()*from.length|0];
   const m = {...n,[f[0]]:(n[f[0]]||0)+1}, done = state.done || ([...flowers,GOLD].every(x => m[x[0]]) && {times:Object.values(m).reduce((a,b) => a+b,0), days:Math.round((midnight(Date.now()) - midnight(state.since || state.t)) / 864e5)}) || undefined;
   state = {n:m, hid:f === GOLD ? state.hid ?? (n.gold ? 0 : Math.random()*HID.length|0) : state.hid, since:state.since, done, last:f[0]}; write(state); parent.yardCount?.('do:bloom'); draw(); };
- byId('field-water').onclick = () => { const p = byId('field-watered'); p.textContent = '💧 ' + WATER[Math.round(midnight(Date.now()) / 864e5) % WATER.length]; p.hidden = false; };
+ byId('field-water').onclick = () => { const p = byId('field-watered'); let w = 0; try { w = +localStorage.getItem('yuanbazi-yard-watered') || 0; localStorage.setItem('yuanbazi-yard-watered', w + 1); } catch {} p.textContent = '💧 ' + WATER[w % WATER.length]; p.hidden = false; };
  byId('field-again').onclick = () => { state = {n:state.n, hid:state.hid, since:state.since, done:state.done}; write(state); draw(); };
  draw();
 }
