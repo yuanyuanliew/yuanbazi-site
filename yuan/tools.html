@@ -368,7 +368,7 @@ const courtyardImage = new Image();
 if (!document.documentElement.classList.contains('embed')) courtyardImage.src = '/2027yard/courtyard.webp';
 const brandImage = document.querySelector('header .brand-logo');
 const wishCanvas = byId('wish-art');
-let wishBlob = null, wishFile = null, wishFileSeq = 0;
+let wishBlob = null, wishFileSeq = 0;
 const CARDFONT = '"LXGW WenKai","LXGW WenKai TC",serif';
 // canvases draw with whatever font has arrived: ask for these glyphs and draw again when they land
 function fontsReady(text,again) { const f = '700 40px "LXGW WenKai","LXGW WenKai TC"'; if (document.fonts && !document.fonts.check(f,text)) document.fonts.load(f,text).then(again,() => {}); }
@@ -429,11 +429,10 @@ function paintWish() {
  download.href = wishCanvas.toDataURL('image/png');
  download.download = fileName;
  const seq = ++wishFileSeq;
- wishBlob = wishFile = null;
+ wishBlob = null;
  wishCanvas.toBlob(b => {
   if (seq !== wishFileSeq || !b) return;
   wishBlob = b;
-  wishFile = new File([b], fileName, {type:'image/png'});
  }, 'image/png');
 }
 function showWish() {
@@ -734,15 +733,23 @@ async function copyOrDownloadWish(blob) {
  } catch {}
  downloadWish();
 }
+function wishJpegFile() {
+ const data = wishCanvas.toDataURL('image/jpeg', .92);
+ const bytes = Uint8Array.from(atob(data.split(',')[1]), x => x.charCodeAt(0));
+ return new File([bytes], 'yuanbazi-blessing-' + (cardNo() + 1) + '.jpg', {type:'image/jpeg'});
+}
 saveBtn.addEventListener('click', e => {
  count('card:save:'+cardNo(),true);
- if (!wishFile || !wishBlob) return;
  e.preventDefault();
- if (navigator.canShare?.({files:[wishFile]})) {
-  navigator.share({files:[wishFile]}).catch(err => {
-   if (err.name !== 'AbortError') copyOrDownloadWish(wishBlob);
-  });
-  return;
+ if (matchMedia('(pointer:coarse)').matches) {
+  let jpg;
+  try { jpg = wishJpegFile(); } catch {}
+  if (jpg && navigator.canShare?.({files:[jpg]})) {
+   navigator.share({files:[jpg]}).catch(err => {
+    if (err.name !== 'AbortError') copyOrDownloadWish(wishBlob);
+   });
+   return;
+  }
  }
  copyOrDownloadWish(wishBlob);
 });
