@@ -666,7 +666,7 @@ function fieldGrow(){ let s = {}; try{ s = JSON.parse(localStorage.getItem('yuan
 fieldGrow();
 const FIELD = spots.push({x:8,z:-10,r:1.6,label:'去花田看看',hit:[8,.9,-12,1.4],go(){ count('go:field'); open('field'); }}) - 1;
 stand[FIELD] = [8,-9.6];
-stand[spots.push({x:10.2,z:-11.2,r:1.1,label:'浇浇水',hit:[10.2,.35,-11.7,.55],go(){ strikeChime(); say('浇过了，明天再来看看。',4500); }}) - 1] = [10.2,-10.4];
+stand[spots.push({x:10.2,z:-11.2,r:1.1,label:'浇浇水',hit:[10.2,.35,-11.7,.55],go(){ strikeChime(); say(['愿你今天，心里松一点。','愿你今天遇到一个好人。','愿你今天吃得香、睡得稳。','愿你今天的忙，都有回报。','愿你今天被温柔对待。','愿你今天有件小事，让你笑出来。','愿你今天说出口的话，有人听见。'][Math.round(new Date().setHours(0,0,0,0)/864e5)%7],4500); }}) - 1] = [10.2,-10.4];
 stand[spots.push({x:5.8,z:-11,r:1.1,label:'咦，有只蜗牛',hit:[5.8,.25,-11.5,.5],go(){ say('慢慢来，花也是这样开的。',4500); }}) - 1] = [5.8,-10.3];
 for(const i of [0,1,4,5,7,8,10,12]) Object.assign(spots[i],{r:0,hit:null}); // no longer offered: bell, fish drum, 飞星, 八字, seeds, pitch-pot, bench
 // side hall for 太岁. It shows the year-end thank-you page, so it closes itself at 立春 2027 (04/02) until the 安太岁 version is wired in

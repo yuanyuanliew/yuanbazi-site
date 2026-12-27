@@ -196,10 +196,13 @@ if (new URLSearchParams(location.search).has('embed')) { document.documentElemen
 <div id="field-stage"><b>隱藏款</b><img id="field-pic" alt="" width="220" height="220"></div>
 <div id="field-bags"></div>
 <div class="actions"><button type="button" class="primary" id="field-open" hidden>看看開了什麼</button><a class="primary" id="field-save" hidden>存成圖片</a><button type="button" class="secondary" id="field-again" hidden>再種一顆</button></div>
+<div class="actions" id="field-wait" hidden><button type="button" class="secondary" id="field-water">💧 澆澆水</button><a class="secondary" id="field-cal" target="_blank" rel="noopener">📅 加進手機日曆</a></div>
+<p class="note" id="field-watered" hidden></p>
 <div id="field-win" hidden><p id="field-brag"></p><p class="note"><label>送出好運的是 <input id="field-name" maxlength="8" style="width:9em;border:1.5px solid #d9b896;border-radius:10px;padding:7px 10px;font:inherit;font-size:16px;text-align:center;background:#fffaf2;color:#7a3a32"></label></p></div>
 <div class="actions"><button type="button" id="field-share" hidden style="border:0;border-radius:24px;padding:13px 26px;background:linear-gradient(100deg,#c98f1c,#ffe9a3 50%,#c98f1c);color:#5a1512;font:inherit;font-weight:700">把這份好運分給朋友</button></div>
 <p class="note" id="field-shared" hidden></p>
-<p class="note" id="field-count"></p><div id="field-got"></div>
+<p class="note" id="field-count"></p>
+<p class="note" id="field-prize">🎁 收齊送你一張「大滿貫好運卡」，<br>寫上你的名字，把好運分給親友。<br>不趕時間，想起來再種就好。</p><div id="field-got"></div><figure id="field-cny" style="margin:0 auto 16px;font-size:13px;text-align:center"><img alt="" width="64" height="64" style="object-fit:contain"><figcaption></figcaption></figure>
 <div class="back-row"><button type="button" class="secondary" data-return="courtyard">回小院</button></div>
 </section>
 </main>
@@ -746,10 +749,13 @@ byId('reply-wish').onclick=()=>{
 #field.rare #field-stage i{display:block;position:absolute;font-style:normal;color:#ffe9a3;text-shadow:0 0 8px #ffd35c;opacity:0;animation:rare-twinkle 1.8s ease-in-out infinite}
 @keyframes rare-in{from{transform:scale(.5);opacity:0}}@keyframes rare-spin{to{rotate:360deg}}@keyframes rare-float{50%{translate:0 -7px}}@keyframes rare-shine{to{background-position:-200% 0}}@keyframes rare-twinkle{50%{opacity:1;scale:1.3}}
 @media (prefers-reduced-motion:reduce){#field.rare #field-stage,#field.rare #field-stage *,#field.rare #field-stage::before{animation:none}#field.rare #field-stage i{opacity:.8}}</style>
-<style>#field-stage #field-pic.low{height:120px;object-fit:cover;object-position:bottom}#field{text-align:center}#field-pic{display:block;margin:8px auto 14px;width:220px;height:220px;object-fit:contain}#field-bags,#field .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:14px}#field-bags button{border:1.5px solid #d9b896;border-radius:14px;background:#fffaf2;color:#7a3a32;padding:8px 10px;width:92px}#field-bags img{display:block;width:100%;height:64px;object-fit:contain}#field-got{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}#field-got figure{margin:0;width:64px;font-size:13px}#field-got img{width:64px;height:64px;object-fit:contain}#field-got .not img{filter:brightness(0);opacity:.18}#field [hidden]{display:none}</style>
+<style>#field-stage #field-pic.low{height:120px;object-fit:cover;object-position:bottom}#field{text-align:center}#field-pic{display:block;margin:8px auto 14px;width:220px;height:220px;object-fit:contain}#field-bags,#field .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:14px}#field-bags button{border:1.5px solid #d9b896;border-radius:14px;background:#fffaf2;color:#7a3a32;padding:8px 10px;width:92px}#field-bags img{display:block;width:100%;height:64px;object-fit:contain}#field-got{display:grid;grid-template-columns:repeat(4,64px);gap:8px 14px;justify-content:center;margin-bottom:16px}#field-got figure{margin:0;width:64px;font-size:13px}#field-got img{width:64px;height:64px;object-fit:contain}#field-got .not img{filter:brightness(0);opacity:.18}#field [hidden]{display:none}</style>
 <script>
 // flower field: one seed per phone, blooms three calendar days later; the same key is read by the courtyard (index.html)
 {const KEY = 'yuanbazi-yard-field', HOURS = 24, HID = [['gold','富貴花','今年好運整朵盛開，','連想都沒想到的也到了。'],['gold-chrys','金菊','今年好運金燦燦，','連想都沒想到的也到了。'],['gold-kumquat','金桔','今年大吉大利，','連想都沒想到的也到了。']], GOLD = ['gold'], ODDS = .1, flowers = [['camellia','山茶','願你慢慢開，','也開得很久。'],['hydrangea','繡球','願你身邊的人，','一直聚在一起。'],['iris','鳶尾','願你等的消息，','帶著好事來。'],['magnolia','玉蘭','願你心裡乾淨，','眼前明亮。'],['marigold','金盞','願你的日子，','天天有點暖。'],['daisy','雛菊','願你保持歡喜，','像第一次那樣。'],['peony','牡丹','願你值得的，','都大大方方到來。']];
+ // new year special: a seed planted from new year's eve 05/02 to the lantern festival 20/02/2027 may come up as this; it is extra, not one of the eight
+ const CNY = ['cny','蝴蝶蘭','過年的好事，','一串一串開給你。'], FROM = new Date(2027,1,5).getTime(), TO = new Date(2027,1,21).getTime(), inCny = t => t >= FROM && t < TO;
+ const WATER = ['願你今天，心裡鬆一點。','願你今天遇到一個好人。','願你今天吃得香、睡得穩。','願你今天的忙，都有回報。','願你今天被溫柔對待。','願你今天有件小事，讓你笑出來。','願你今天說出口的話，有人聽見。'];
  const read = () => { try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch{ return {}; } };
  const write = s => { try{ localStorage.setItem(KEY,JSON.stringify(s)); return true; }catch{ return false; } };
  const src = n => '/2027yard/field/' + (n === 'gold' ? HID[state.hid || 0][0] : n) + '.webp?v=6';
@@ -762,7 +768,7 @@ byId('reply-wish').onclick=()=>{
  function draw() {
   hidden();
   const n = state.n || {}, all = [...flowers,GOLD], slam = all.every(f => n[f[0]]), waited = state.t ? (Date.now() - state.t) / 36e5 : 0;   // hours since the seed went in
-  const ready = !!state.t && waited >= HOURS, bloom = !state.t && all.find(f => f[0] === state.last);
+  const ready = !!state.t && waited >= HOURS, bloom = !state.t && [...all,CNY].find(f => f[0] === state.last);
   const empty = !state.t && !bloom;
   byId('field-bags').hidden = !empty; byId('field-open').hidden = !ready; byId('field-save').hidden = byId('field-again').hidden = !bloom;
   byId('field-pic').hidden = empty;
@@ -773,9 +779,14 @@ byId('reply-wish').onclick=()=>{
   else if (bloom) { say('你種出了' + bloom[1] + '。', bloom[2], bloom[3], ...(slam ? ['集齊了！','今年運氣大滿貫，','2027 年必定順順遂遂、','圓圓滿滿。'] : [])); card(bloom,slam); }
   else if (ready) say('花苞鼓起來了，','快看看你種出了什麼花。');
   else say('種下了。','還要 ' + Math.ceil(HOURS - waited) + ' 小時，','' + dayMonth(state.t + HOURS * 36e5) + ' ' + clock(state.t + HOURS * 36e5) + ' 回來看開什麼花。','記在這台手機裡，','截個圖提醒自己。');
-  byId('field-share').hidden = byId('field-win').hidden = !slam; if (slam) slamCard(all);
+  byId('field-wait').hidden = !(state.t && !ready); byId('field-watered').hidden = true;
+  if (state.t && !ready) { const cal = byId('field-cal'), stamp = t => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g,''), at = state.t + HOURS * 36e5, title = '去元氣小院看看你種出什麼花', url = 'https://yuanbazi.com/zh-hant/yuan/';
+   if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) { cal.download = 'yuanbazi-huatian.ics'; cal.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//yuanbazi//huatian//ZH','BEGIN:VEVENT','UID:' + state.t + '@yuanbazi.com','DTSTAMP:' + stamp(state.t),'DTSTART:' + stamp(at),'DTEND:' + stamp(at + 9e5),'SUMMARY:' + title,'DESCRIPTION:' + url,'URL:' + url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + title,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')); }
+   else cal.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + stamp(at) + '/' + stamp(at + 9e5) + '&details=' + encodeURIComponent(url); }
+  byId('field-share').hidden = byId('field-win').hidden = !slam; byId('field-prize').hidden = slam; if (slam) slamCard(all);
   const have = all.filter(f => n[f[0]]).length;
   byId('field-count').textContent = slam ? '整套集齊 · 2027 順順遂遂' : '集花冊 ' + have + '/' + all.length + '，收齊就是大滿貫';
+  { const fig = byId('field-cny'), im = fig.querySelector('img'); fig.hidden = !n.cny && Date.now() >= TO; im.src = src('cny'); im.style.cssText = n.cny ? 'object-fit:contain' : 'object-fit:contain;filter:brightness(0);opacity:.18'; fig.querySelector('figcaption').textContent = n.cny ? '過年限定・' + CNY[1] + ' ×' + n.cny : '過年限定款：05/02 至 20/02 種下才有機會'; }
   byId('field-got').replaceChildren(...all.map(f => { const fig = document.createElement('figure'), im = new Image(), cap = document.createElement('figcaption'), k = n[f[0]]; im.src = src(f[0]); im.alt = ''; cap.textContent = k ? f[1] + ' ×' + k : f === GOLD ? '隱藏款' : f[1]; if (!k) fig.className = 'not'; fig.append(im,cap); return fig; }));
  }
  // the grand slam card is drawn ahead of the tap (and again when the name changes): phones only open the share sheet straight from a click
@@ -825,9 +836,10 @@ byId('reply-wish').onclick=()=>{
  for (let i = 0; i < 14; i++) { const t = document.createElement('i'); t.textContent = i % 3 ? '✦' : '✧'; t.setAttribute('aria-hidden','true'); t.style.cssText = 'left:' + (4 + (i*37)%90) + '%;top:' + (8 + (i*53)%84) + '%;font-size:' + (11 + (i*7)%12) + 'px;animation-delay:' + (i%7)*.26 + 's'; byId('field-stage').append(t); }
 '綠色,朱紅,金色'.split(',').forEach((name,i) => { const b = document.createElement('button'), im = new Image(); b.type = 'button'; im.src = src('seedbag-' + ['green','red','gold'][i]); im.alt = ''; b.append(im,name + '種子'); b.onclick = () => { state = {n:state.n, hid:state.hid, since:state.since || Date.now(), done:state.done, t:Date.now()}; if (!write(state)) return say('這個瀏覽器記不住種子，換一個瀏覽器再種。'); parent.yardCount?.('do:plant'); draw(); }; byId('field-bags').append(b); });
  // the hidden one comes up one time in ten; otherwise a flower not yet collected, then any
- byId('field-open').onclick = () => { const n = state.n || {}, left = flowers.filter(f => !n[f[0]]), from = left.length ? left : flowers, f = Math.random() < ODDS ? GOLD : from[Math.random()*from.length|0];
+ byId('field-open').onclick = () => { const n = state.n || {}, left = flowers.filter(f => !n[f[0]]), from = left.length ? left : flowers, special = !n.cny && (inCny(state.t) || inCny(Date.now())) && Math.random() < .4, f = special ? CNY : Math.random() < ODDS ? GOLD : from[Math.random()*from.length|0];
   const m = {...n,[f[0]]:(n[f[0]]||0)+1}, done = state.done || ([...flowers,GOLD].every(x => m[x[0]]) && {times:Object.values(m).reduce((a,b) => a+b,0), days:Math.round((midnight(Date.now()) - midnight(state.since || state.t)) / 864e5)}) || undefined;
   state = {n:m, hid:f === GOLD ? state.hid ?? (n.gold ? 0 : Math.random()*HID.length|0) : state.hid, since:state.since, done, last:f[0]}; write(state); parent.yardCount?.('do:bloom'); draw(); };
+ byId('field-water').onclick = () => { const p = byId('field-watered'); p.textContent = '💧 ' + WATER[Math.round(midnight(Date.now()) / 864e5) % WATER.length]; p.hidden = false; };
  byId('field-again').onclick = () => { state = {n:state.n, hid:state.hid, since:state.since, done:state.done}; write(state); draw(); };
  draw();
 }
