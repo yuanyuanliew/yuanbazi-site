@@ -1,8 +1,8 @@
 // The red gate and the great hall in depth. The paintings stay; every piece (roof, posts, walls, lanterns, stones) has its own
 // shape: roofs slope and their tiles stand up, posts are round, walls have thickness. Shared by both languages.
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
-import gate from '/2027yard/gate-parts.js?v=2';
-import temple from '/2027yard/temple-parts.js?v=2';
+import gate from '/2027yard/gate-parts.js?v=3';
+import temple from '/2027yard/temple-parts.js?v=3';
 const CH = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', PICS = {gate,temple};
 
 // w,h: size of the whole painting in metres; both: the same pieces again on the back. Local origin = middle of the painting

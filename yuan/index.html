@@ -129,7 +129,7 @@ body:has(#map:not([hidden])) :is(#walkbar,#act){display:none}
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
 import * as solid from '/2027yard/solid.js?v=18';
 import {koiPond} from '/2027yard/pond.js?v=2';
-import {building} from '/2027yard/buildings.js?v=2';
+import {building} from '/2027yard/buildings.js?v=3';
 import {friends} from '/2027yard/friends.js?v=6';
 import {skyLanternBody} from '/2027yard/skylantern.js?v=2';
 import {flowerStage,ivy} from '/2027yard/flowerstage.js?v=10';
@@ -777,7 +777,7 @@ function stopGoing(){ if(!going) return; going = false; onArrive = null; paused 
 function stopLesson(){ clearInterval(lessonT); lessonT = 0; bowing = false; $('lesson').hidden = true; $('lesson-go').textContent = '📿 做'+lessonName; }
 function startLesson(){ if(lessonT) return stopLesson(); if(offering) return; let n = 0, down = false;
  $('lesson').hidden = false; $('lesson-p').max = BOWS; $('lesson-p').value = 0; $('lesson-n').textContent = lessonName+' 0/'+BOWS; $('lesson-go').textContent = '⏹ 停';
- say(lessonName==='早课'?'早课开始。每一拜，想一件今天要做好的事。':'晚课开始。每一拜，放下今天的一件事。',5000);
+ say(lessonName==='早课'?'早课开始。每一拜，想一件今天要做好的事。':lessonName==='晚课'?'晚课开始。每一拜，放下今天的一件事。':'静课开始。每一拜，让心静一点。',5000);
  lessonT = setInterval(() => { bowing = down = !down; if(down) return tone(196,2,.14);
   $('lesson-p').value = ++n; $('lesson-n').textContent = lessonName+' '+n+'/'+BOWS;
   if(n<BOWS) return; stopLesson(); strikeChime(); const day = d => new Date(Date.now()-d*864e5).toDateString(); let k = {}; try{ k = JSON.parse(localStorage.getItem('yuanbazi-yard-lesson'))||{}; }catch{}
