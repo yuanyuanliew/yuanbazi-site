@@ -1002,8 +1002,7 @@ const shine = [[0,3.1,2.4],[-1.2,2.6,1.3],[1.2,2.6,1.3],[0,.9,1.8]].map(([x,y,n]
 // a wish under the arch lights it, lamp by lamp from the pot up to the big lantern, with gold sparks rising
 const wishLamps = [[0,1.3,1.5],[-1.3,2.05,1.1],[1.2,2.05,1.1],[-.55,2.3,.8],[.5,2.3,.8],[-1,2.75,1.3],[1,2.75,1.3],[-1.8,2.95,1.1],[1.75,2.95,1.1],[0,3.2,2.3]].map(([x,y,n]) => { const g = glow(0xffa628,n,x,y,.55,0); arch.add(g); return g; });
 const wishSparks = Array.from({length:18},() => { const g = glow(0xffe08a,.16,0,0,.7,0); arch.add(g); return g; });
-// the lantern stand fades when it comes between the camera and the visitor (the flower field is right behind it); its own lamps are left alone
-hides.push([arch.children.filter(c => !wishLamps.includes(c) && !wishSparks.includes(c)),[-1.5,-.75,0,.75,1.5].map(u => vol(tw.x+u*.765,tw.z+u*.644,0,4.6,.5)),.12]); // narrow boxes along the arch: one big square ghosted it just for standing in front
+// the lantern stand never fades: it is an open frame, so whoever is behind it still shows through
 let wishT = 99, wishOn = false, borrowedNight = false;
 // by day the sky turns to evening while the wish is lit, so the lamps can be seen lighting; it goes back after
 const dusk = on => { const f = $('fade'); f.style.opacity = .85; setTimeout(() => { setNight(on); f.style.opacity = 0; },600); };
