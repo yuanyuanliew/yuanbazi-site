@@ -136,7 +136,7 @@ if (new URLSearchParams(location.search).has('embed')) { document.documentElemen
 <div>
 <div class="eyebrow">錦鯉池</div><h2 tabindex="-1">錦鯉祝福</h2><p class="blessing" id="wish" aria-live="polite"></p>
 <p class="note" id="card-from" hidden></p>
-<div id="card-who" role="group" aria-label="想送給誰"><span>想送給誰？</span><button type="button" data-who="" aria-pressed="true">隨緣</button><button type="button" data-who="p" aria-pressed="false">爸媽</button><button type="button" data-who="l" aria-pressed="false">另一半</button><button type="button" data-who="f" aria-pressed="false">朋友</button><button type="button" data-who="t" aria-pressed="false">辛苦的人</button><button type="button" data-who="s" aria-pressed="false">自己</button></div>
+<div id="card-who" role="group" aria-label="想送給誰"><span>想送給誰？</span><button type="button" data-who="" aria-pressed="true">好朋友</button><button type="button" data-who="p" aria-pressed="false">爸媽</button><button type="button" data-who="l" aria-pressed="false">另一半</button><button type="button" data-who="a" aria-pressed="false">單身的人</button><button type="button" data-who="s" aria-pressed="false">自己</button></div>
 <div class="names"><label>TA 的名字（選填）<input id="card-to" maxlength="8" autocomplete="off"></label><label>我是（選填）<input id="card-me" maxlength="8" autocomplete="off"></label></div>
 <div class="actions"><button type="button" class="secondary" id="next-wish">再抽一句</button><button type="button" class="primary" id="send-wish">發給TA</button><button type="button" class="secondary" id="reply-wish" hidden>回送一張</button><a class="primary" id="save-wish" download="yuanbazi-blessing.png">分享圖片字卡</a></div>
 <div class="back-row"><button type="button" class="secondary" data-return="courtyard">回小院</button></div>
@@ -327,19 +327,24 @@ for (const [a,b,who,scene] of [
  ['願你在外面再累，','回到家都能鬆一口氣。','l','h'],
  ['你說過想去的地方，','今年我們一起去。','l','g'],
  ['今年也請多多指教，','我們慢慢走，走很久。','l','r'],
- ['不常見面，','也一直把你放在心上。','f','l'],
- ['願我們各自忙碌，','見了面還是有講不完的話。','f','t'],
- ['你的好消息，','我想第一個知道。','f','k'],
- ['認識你這麼久，','還是覺得自己很幸運。','f','b'],
- ['慢一點沒關係，','你已經走了很遠。','t','g'],
- ['願壓在你心上的事，','一件一件輕下來。','t','l'],
- ['想哭就哭一會兒，','哭完我陪你吃點好的。','t','n'],
- ['願最難的那一段，','已經走在你身後。','t','r'],
+ ['不常見面，','也一直把你放在心上。','','l'],
+ ['願我們各自忙碌，','見了面還是有講不完的話。','','t'],
+ ['你的好消息，','我想第一個知道。','','k'],
+ ['認識你這麼久，','還是覺得自己很幸運。','','b'],
+ ['慢一點沒關係，','你已經走了很遠。','','g'],
+ ['願壓在你心上的事，','一件一件輕下來。','','l'],
+ ['想哭就哭一會兒，','哭完我陪你吃點好的。','','n'],
+ ['願最難的那一段，','已經走在你身後。','','r'],
  ['這一年，','你已經做得很好了。','s','l'],
  ['願你對自己說話，','像對好朋友那樣溫柔。','s','n'],
  ['今天的事沒做完，','也可以好好吃飯。','s','m'],
  ['謝謝你，','一直沒有放棄自己。','s','r'],
  ['往後的日子，','也請好好照顧自己。','s','t'],
+ ['願你眼裡有光，','心裡有愛，袋裡有糧。','','h'],
+ ['把現在過得舒舒服服，','對的人自會循光而來。','a','n'],
+ ['願你獨處時自在，','相遇時剛好。','a','g'],
+ ['不急著趕路，','屬於你的風景都在路上。','a','t'],
+ ['先把自己照顧得發光，','好運和溫柔都會靠近你。','a','k'],
 ]) wishes.push(Object.assign([a,b],{who,scene}));
 const wishOrder = wishes;
 let deck, wishIndex = 0, wishWho;
