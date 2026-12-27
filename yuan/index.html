@@ -218,7 +218,7 @@ function hipRoof(p,x,zc,hw,hd,y0,y1,color){ const tile = solidMat(color), gold =
  line(at(rings[0]).concat([at(rings[0])[0]]),.06,gold); line([[x-hw*.52,y1+.08,zc],[x,y1,zc],[x+hw*.52,y1+.08,zc]],.09,gold);
  for(const k of [-.66,-.33,0,.33,.66]) for(const e of [-1,1]){ line(rings.map(([w,d,y]) => [x+e*w,y+.03,zc+k*d]),.04,tile); line(rings.map(([w,d,y]) => [x+k*w,y+.03,zc+e*d]),.04,tile); } }
 // moon gate: one painted gate; only the round opening is see-through
-{ const k = .00745, gw = 1300*k, gh = 817*k, cy = (817-507)*k, face = add(new THREE.PlaneGeometry(gw,gh),painted('moongate-tidy2'),0,gh/2,13);
+{ const k = .00745, gw = 1300*k, gh = 817*k, cy = (817-507)*k, face = add(new THREE.PlaneGeometry(gw,gh),painted('moongate-tidy3'),0,gh/2,13);
  const cast = face.raycast.bind(face); face.raycast = (ray,hits) => { const found = []; cast(ray,found); for(const h of found) if(!(Math.hypot(h.point.x,h.point.y-cy)<255*k || (Math.abs(h.point.x)<.9 && h.point.y<cy))) hits.push(h); };
  blockers.push(face);
  const c = document.createElement('canvas'); c.width = 1024; c.height = 260; const g = c.getContext('2d'), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
