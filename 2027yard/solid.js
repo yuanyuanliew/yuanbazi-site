@@ -129,11 +129,12 @@ export function teaSet(scene,x,z){ const k = new Kit(); k.p(Y(.66,.66,.06,36),WO
  k.p(Y(.12,.09,.025,14),0xfaf0e0,0,.835,.2); for(const [dx,dz,c] of [[-.045,.2,0xf3bf4a],[.045,.2,0xf39aa8],[0,.25,0xf3bf4a],[0,.15,0xf39aa8]]) k.p(Y(.038,.038,.035,8),c,dx,.865,dz); return k.group(scene,x,0,z); }
 
 // the good fortune stand: the original painting, cut into its parts and puffed up so each has real thickness (lights-parts.js)
-export function fortune(scene,mat,x,z,turn){ const g = new THREE.Group(), k = new Kit(), Q = 4.6/1095, pos = [], uv = [], idx = [], CH = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
- const put = ([px,py,w,h,u,v,,grid],pz,flat) => { const nx = w/8+1, ny = h/8+1; for(const f of flat?[Math.sign(pz)]:[1,-1]){ const base = pos.length/3; for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){ pos.push((px+i*8-548)*Q,(1078-py-j*8)*Q,pz+f*CH.indexOf(grid[j*nx+i])*4*Q); uv.push((u+i*8)/size[0],1-(v+j*8)/size[1]); }
-   for(let j=0;j<ny-1;j++) for(let i=0;i<nx-1;i++){ const a = base+j*nx+i, b = a+nx; idx.push(a,b,a+1,a+1,b,b+1); } } };
- for(const p of parts){ const flat = !/[^0]/.test(p[7]), z = p[6]; put(p,z,flat); if(flat || z>.5) put(p,-z,flat); } // the plinth and peonies show on both sides
- const m = new THREE.BufferGeometry(); m.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); m.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); m.setIndex(idx); g.add(new THREE.Mesh(m,mat));
+export function fortune(scene,mat,x,z,turn){ const g = new THREE.Group(), k = new Kit(), Q = 4.6/1095, pos = [], uv = [], idx = [], side = [], CH = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+ const put = ([px,py,w,h,u,v,,grid],pz,flat,cross) => { const cx = (px+w/2-548)*Q, nx = w/8+1, ny = h/8+1; for(const f of flat?[Math.sign(pz)]:[1,-1]){ const base = pos.length/3; for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){ const dx = (px+i*8-548)*Q, d = f*CH.indexOf(grid[j*nx+i])*4*Q; pos.push(cross?cx+d:dx,(1078-py-j*8)*Q,cross?pz+dx-cx:pz+d); uv.push((u+i*8)/size[0],1-(v+j*8)/size[1]); }
+   for(let j=0;j<ny-1;j++) for(let i=0;i<nx-1;i++){ const a = base+j*nx+i, b = a+nx; (cross?side:idx).push(a,b,a+1,a+1,b,b+1); } } };
+ for(const p of parts){ const flat = !/[^0]/.test(p[7]), z = p[6]; put(p,z,flat); if(flat || z>.5) put(p,-z,flat); else put(p,z,flat,true); } // hanging things get a second copy turned a quarter, or the side view is a sliver // the plinth and peonies show on both sides
+ const m = new THREE.BufferGeometry(); m.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); m.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); m.setIndex(idx); const face = new THREE.Mesh(m,mat), turned = m.clone(); turned.setIndex(side); const flank = new THREE.Mesh(turned,mat), eye = new THREE.Vector3(); flank.visible = false; g.add(face,flank);
+ face.onBeforeRender = (r,s,camera) => { g.worldToLocal(eye.setFromMatrixPosition(camera.matrixWorld)); flank.visible = Math.abs(eye.x) > Math.abs(eye.z)*.7; }; // head on, the turned copies would show as a seam down each lantern
  // plinth and posts behind the painting
  k.p(B(4.42,.19,1.5),0x9c211d,0,.17); k.p(B(4.46,.05,1.54),GOLD,0,.29); k.p(B(3.3,.22,1.58),0x9c211d,0,.13); k.p(B(3.34,.05,1.59),GOLD,0,.265);
  for(const e of [-1,1]){ const px = e*1.51; k.p(Y(.135,.135,3.3,20),0xa5211d,px,1.95); for(const [y,r] of [[3.34,.17],[3.42,.155],[3.26,.155],[.36,.19]]) k.p(Y(r,r,.07,20),GOLD,px,y); }
