@@ -196,7 +196,7 @@ if (new URLSearchParams(location.search).has('embed')) { document.documentElemen
 <div id="field-stage"><b>隱藏款</b><img id="field-pic" alt="" width="220" height="220"></div>
 <div id="field-bags"></div>
 <div class="actions"><button type="button" class="primary" id="field-open" hidden>看看開了什麼</button><a class="primary" id="field-save" hidden>存成圖片</a><button type="button" class="secondary" id="field-again" hidden>再種一顆</button></div>
-<div class="actions" id="field-wait" hidden><button type="button" class="secondary" id="field-water">💧 澆澆水</button><a class="secondary" id="field-cal" target="_blank" rel="noopener">📅 加進手機日曆</a></div>
+<div class="actions" id="field-wait" hidden><button type="button" class="secondary" id="field-water">💧 澆澆水</button><a class="secondary" id="field-cal" target="_blank" rel="noopener">⏰ 明天提醒我</a></div>
   <div id="field-home" class="field-note" hidden></div>
 <p class="note" id="field-watered" hidden></p>
 <div id="field-win" hidden><p id="field-brag"></p><p class="note"><label>送出好運的是 <input id="field-name" maxlength="8" style="width:9em;border:1.5px solid #d9b896;border-radius:10px;padding:7px 10px;font:inherit;font-size:16px;text-align:center;background:#fffaf2;color:#7a3a32"></label></p></div>
@@ -783,7 +783,8 @@ byId('reply-wish').onclick=()=>{
   else say('種下了。','還要 ' + Math.ceil(HOURS - waited) + ' 小時，','' + dayMonth(state.t + HOURS * 36e5) + ' ' + clock(state.t + HOURS * 36e5) + ' 回來看開什麼花。','記在這台手機裡，','截個圖提醒自己。');
   byId('field-wait').hidden = !(state.t && !ready); byId('field-watered').hidden = true;
   if (state.t && !ready) { const cal = byId('field-cal'), stamp = t => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g,''), at = state.t + HOURS * 36e5, title = '去元氣小院看看你種出什麼花', url = 'https://yuanbazi.com/zh-hant/yuan/';
-   if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) { cal.download = 'yuanbazi-huatian.ics'; cal.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//yuanbazi//huatian//ZH','BEGIN:VEVENT','UID:' + state.t + '@yuanbazi.com','DTSTAMP:' + stamp(state.t),'DTSTART:' + stamp(at),'DTEND:' + stamp(at + 9e5),'SUMMARY:' + title,'DESCRIPTION:' + url,'URL:' + url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + title,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')); }
+   if (/Instagram|FBAN|FBAV|Line\/|MicroMessenger/i.test(navigator.userAgent)) cal.href = 'https://wa.me/?text=' + encodeURIComponent('種下的花 ' + dayMonth(at) + ' ' + clock(at) + ' 會開，記得回來看：' + url); // calendars rarely open inside these apps: a note to self does
+   else if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) cal.href = 'https://yard.yuanbazi.com/cal?t=' + at + '&l=hant'; // the yard worker sends a real calendar file
    else cal.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + stamp(at) + '/' + stamp(at + 9e5) + '&details=' + encodeURIComponent(url); }
   byId('field-share').hidden = byId('field-win').hidden = !slam; byId('field-prize').hidden = slam; if (slam) slamCard(all);
   const have = all.filter(f => n[f[0]]).length;
