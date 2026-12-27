@@ -1,7 +1,7 @@
 // Solid bodies for the courtyard: trees, pavilion, lamps, tea corner. Shared by /2027yard/ and /zh-hant/2027yard/.
 // Everything here stays put while the visitor walks around it. Each piece is merged into one or two meshes to stay light on phones.
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
-import {size,parts} from '/2027yard/lights-parts.js?v=1';
+import {size,parts} from '/2027yard/lights-parts.js?v=2';
 import {statue as statueParts} from '/2027yard/statue-model.js?v=2';
 
 const V = (x,y,z) => new THREE.Vector3(x,y,z), C = c => new THREE.Color(c), TAU = Math.PI*2;
@@ -131,7 +131,7 @@ export function teaSet(scene,x,z){ const k = new Kit(); k.p(Y(.66,.66,.06,36),WO
 // the good fortune stand: the original painting, cut into its parts and puffed up so each has real thickness (lights-parts.js)
 export function fortune(scene,mat,x,z,turn){ const g = new THREE.Group(), k = new Kit(), Q = 4.6/1095, pos = [], uv = [], idx = [], CH = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
  const put = ([px,py,w,h,u,v,,grid],pz,flat) => { const nx = w/8+1, ny = h/8+1; for(const f of flat?[Math.sign(pz)]:[1,-1]){ const base = pos.length/3; for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){ pos.push((px+i*8-548)*Q,(1078-py-j*8)*Q,pz+f*CH.indexOf(grid[j*nx+i])*4*Q); uv.push((u+i*8)/size[0],1-(v+j*8)/size[1]); }
-   for(let j=0;j<ny-1;j++) for(let i=0;i<nx-1;i++){ const a = base+j*nx+i, b = a+nx; if(!flat && !['0000'].includes(grid[a-base]+grid[a-base+1]+grid[b-base]+grid[b-base+1]) || flat) idx.push(a,b,a+1,a+1,b,b+1); } } };
+   for(let j=0;j<ny-1;j++) for(let i=0;i<nx-1;i++){ const a = base+j*nx+i, b = a+nx; idx.push(a,b,a+1,a+1,b,b+1); } } };
  for(const p of parts){ const flat = !/[^0]/.test(p[7]), z = p[6]; put(p,z,flat); if(flat || z>.5) put(p,-z,flat); } // the plinth and peonies show on both sides
  const m = new THREE.BufferGeometry(); m.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); m.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); m.setIndex(idx); g.add(new THREE.Mesh(m,mat));
  // plinth and posts behind the painting

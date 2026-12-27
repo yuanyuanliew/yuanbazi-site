@@ -752,9 +752,9 @@ byId('reply-wish').onclick=()=>{
 <style>#field-stage #field-pic.low{height:120px;object-fit:cover;object-position:bottom}#field{text-align:center}#field-pic{display:block;margin:8px auto 14px;width:220px;height:220px;object-fit:contain}#field-bags,#field .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:14px}#field-bags button{border:1.5px solid #d9b896;border-radius:14px;background:#fffaf2;color:#7a3a32;padding:8px 10px;width:92px}#field-bags img{display:block;width:100%;height:64px;object-fit:contain}#field-got{display:grid;grid-template-columns:repeat(4,64px);gap:8px 14px;justify-content:center;margin-bottom:16px}#field-got figure{margin:0;width:64px;font-size:13px}#field-got img{width:64px;height:64px;object-fit:contain}#field-got .not img{filter:brightness(0);opacity:.18}#field [hidden]{display:none}</style>
 <script>
 // flower field: one seed per phone, blooms three calendar days later; the same key is read by the courtyard (index.html)
-{const KEY = 'yuanbazi-yard-field', HOURS = 24, HID = [['gold','富貴花','今年好運整朵盛開，','連想都沒想到的也到了。'],['gold-chrys','金菊','今年好運金燦燦，','連想都沒想到的也到了。'],['gold-kumquat','金桔','今年大吉大利，','連想都沒想到的也到了。']], GOLD = ['gold'], ODDS = .1, flowers = [['camellia','山茶','願你慢慢開，','也開得很久。'],['hydrangea','繡球','願你身邊的人，','一直聚在一起。'],['iris','鳶尾','願你等的消息，','帶著好事來。'],['magnolia','玉蘭','願你心裡乾淨，','眼前明亮。'],['marigold','金盞','願你的日子，','天天有點暖。'],['daisy','雛菊','願你保持歡喜，','像第一次那樣。'],['peony','牡丹','願你值得的，','都大大方方到來。']];
+{const KEY = 'yuanbazi-yard-field', HOURS = 24, HID = [['gold','富貴花','花語：圓滿富貴。','新的一年，富貴盈門、萬事圓滿。'],['gold-chrys','金菊','花語：長壽吉祥。','新的一年，福壽安康、金運滿滿。'],['gold-kumquat','金桔','花語：大吉大利。','新的一年，大吉大利、招財進寶。']], GOLD = ['gold'], ODDS = .1, flowers = [['camellia','山茶','花語：謙遜長久。','新的一年，好運常開不謝。'],['hydrangea','繡球','花語：團圓美滿。','新的一年，闔家團團圓圓。'],['iris','鳶尾','花語：好消息。','新的一年，喜訊接連報到。'],['magnolia','玉蘭','花語：高潔清雅。','新的一年，金玉滿堂。'],['marigold','金盞','花語：光明與財氣。','新的一年，財氣日日進門。'],['daisy','雛菊','花語：純真快樂。','新的一年，天天笑口常開。'],['peony','牡丹','花語：富貴吉祥。','新的一年，花開富貴。']];
  // new year special: a seed planted from new year's eve 05/02 to the lantern festival 20/02/2027 may come up as this; it is extra, not one of the eight
- const CNY = ['cny','蝴蝶蘭','過年的好事，','一串一串開給你。'], FROM = new Date(2027,1,5).getTime(), TO = new Date(2027,1,21).getTime(), inCny = t => t >= FROM && t < TO;
+ const CNY = ['cny','蝴蝶蘭','花語：幸福飛來。','新的一年，幸福飛進家門。'], FROM = new Date(2027,1,5).getTime(), TO = new Date(2027,1,21).getTime(), inCny = t => t >= FROM && t < TO;
  const WATER = ['願你今天，心裡鬆一點。','願你今天遇到一個好人。','願你今天吃得香、睡得穩。','願你今天的忙，都有回報。','願你今天被溫柔對待。','願你今天有件小事，讓你笑出來。','願你今天說出口的話，有人聽見。'];
  const read = () => { try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch{ return {}; } };
  const write = s => { try{ localStorage.setItem(KEY,JSON.stringify(s)); return true; }catch{ return false; } };
@@ -826,7 +826,7 @@ byId('reply-wish').onclick=()=>{
    if (rare) { g.fillStyle = 'rgba(255,229,154,.14)'; for (let k = 0; k < 18; k++) { g.beginPath(); g.moveTo(540,840); g.arc(540,840,620,k*Math.PI/9,k*Math.PI/9+.13); g.fill(); } }
    g.strokeStyle = rare ? '#e9bf5a' : '#cfad93'; g.lineWidth = 2; g.strokeRect(48,48,984,1254);
    g.textAlign = 'center'; g.fillStyle = rare ? '#ffe9a3' : '#763631'; g.font = '34px "LXGW WenKai","LXGW WenKai TC",serif'; g.fillText('元氣小院・花田開出了' + (rare ? '隱藏款・' : '') + f[1],540,180);
-   g.font = 'bold 58px "LXGW WenKai","LXGW WenKai TC",serif'; g.fillText(f[2],540,320); g.fillText(f[3],540,420); if (slam) g.fillText('今年運氣大滿貫，2027 年順順遂遂！',540,1190);
+   g.font = '44px "LXGW WenKai","LXGW WenKai TC",serif'; g.fillText(f[2],540,300); g.font = 'bold 60px "LXGW WenKai","LXGW WenKai TC",serif'; g.fillText(f[3],540,420,940); if (slam) g.fillText('今年運氣大滿貫，2027 年順順遂遂！',540,1190);
    const k = Math.min(760/im.naturalWidth,700/im.naturalHeight), w = im.naturalWidth*k, h = im.naturalHeight*k; g.drawImage(im,540-w/2,490+(700-h)/2,w,h);
    g.font = '28px "LXGW WenKai","LXGW WenKai TC",serif'; g.fillText('元元・八字命理　yuanbazi.com',540,1260);
    const a = byId('field-save'); a.href = c.toDataURL('image/png'); a.download = 'yuanbazi-flower-' + f[0] + '.png';

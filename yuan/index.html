@@ -127,9 +127,9 @@ body:has(#map:not([hidden])) :is(#walkbar,#act){display:none}
 <script src="/2027yard/yard-count.js?v=3"></script>
 <script type="module">
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
-import * as solid from '/2027yard/solid.js?v=17';
+import * as solid from '/2027yard/solid.js?v=18';
 import {koiPond} from '/2027yard/pond.js?v=2';
-import {building} from '/2027yard/buildings.js?v=1';
+import {building} from '/2027yard/buildings.js?v=2';
 import {friends} from '/2027yard/friends.js?v=6';
 import {skyLanternBody} from '/2027yard/skylantern.js?v=2';
 import {flowerStage,ivy} from '/2027yard/flowerstage.js?v=10';
@@ -653,16 +653,28 @@ for(const s of [-1,1]){ add(new THREE.BoxGeometry(3.4,.26,.13),plank('wood',2,.2
 const standing = (file,x,z,h,ratio,y=0) => { const m = card(file,x,z,h,ratio); m.position.y += y; return m; };
 [['camellia',-1.2,-.55,1.5],['hydrangea',-.4,-.6,1.4],['iris',.4,-.55,1.5],['magnolia',1.2,-.6,1.55],['marigold',-1.1,.35,1.15],['daisy',1.1,.35,1.15],['peony',0,-.05,1.2]]
   .forEach(([kind,x,z,h]) => standing('field/bed-'+kind,FX+x,FZ+z,h,1,.16));
-const fieldPot = standing('field/soil',FX+1.15,FZ+1.6,1.7,600/860); // beside where the visitor stands, not behind them
-solids.push([FX+1.15,FZ+1.6,.25]);
-const butterfly = standing('field/butterfly',FX+1.5,FZ+1.75,.34,320/226,1.35); butterfly.visible = false;
+// the visitor's own pot is a real solid one (a flat picture seemed to hover when seen from above); only the plant is painted
+const PX = FX+1.15, PZ = FZ+1.75, fieldPot = new THREE.Group(); fieldPot.position.set(PX,0,PZ); scene.add(fieldPot);
+const potClay = new THREE.MeshStandardMaterial({color:0xd9784a,roughness:.8}), potRim = new THREE.MeshStandardMaterial({color:0xd9784a,roughness:.6});
+add(new THREE.LatheGeometry([[0,0],[.19,0],[.27,.4],[.31,.4],[.31,.5],[.265,.5],[.255,.44]].map(v => new THREE.Vector2(...v)),28),potClay,0,0,0,fieldPot);
+add(new THREE.TorusGeometry(.29,.024,8,28),potRim,0,.5,0,fieldPot).rotation.x = Math.PI/2;
+add(new THREE.CircleGeometry(.265,28).rotateX(-Math.PI/2),plank('earth',.5,.5),0,.455,0,fieldPot);
+{ const sh = add(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:glowTex,color:0x1a0f0a,transparent:true,opacity:.6,depthWrite:false}),PX,.076,PZ); sh.rotation.x = -Math.PI/2; sh.renderOrder = -1; }
+const fieldPlant = add(new THREE.PlaneGeometry(1,1),painted('field/sprout'),PX,.5,PZ); cards.push(fieldPlant);
+// show the part of a 600x860 field picture above its painted pot rim (row `rim`), standing in the solid pot
+function potPlant(name,rim){ const k = .00175, h = rim*k, g = new THREE.PlaneGeometry(600*k,h).translate(0,h/2,0), uv = g.attributes.uv; for(let i=0;i<uv.count;i++) uv.setY(i,1-rim/860+uv.getY(i)*rim/860);
+ fieldPlant.geometry.dispose(); fieldPlant.geometry = g; fieldPlant.material = painted('field/'+name); }
+solids.push([PX,PZ,.32]);
+const butterfly = standing('field/butterfly',FX+1.5,FZ+1.9,.34,320/226,1.35); butterfly.visible = false;
 standing('field/watercan',FX+2.2,FZ+.7,.55,420/257);
 standing('field/snail',FX-2.2,FZ+.9,.42,360/252);
 sign('花田',FX-2.35,FZ-.75,1.25);
 for(const x of [-1,0,1]) solids.push([FX+x,FZ,1.05]);
 function fieldGrow(){ let s = {}; try{ s = JSON.parse(localStorage.getItem('yuanbazi-yard-field'))||{}; }catch{}
  const waited = s.t ? (Date.now()-s.t)/36e5 : 0; // hours; same stages as tools.html
- fieldPot.material = painted('field/'+(!s.t && s.last ? (s.last==='gold' ? ['gold','gold-chrys','gold-kumquat'][s.hid||0] : s.last) : waited>=16 ? 'bud' : waited>=8 ? 'sprout' : 'soil')); butterfly.visible = waited>=24 || (!s.t && !!s.last); }
+ const kind = ((!s.t && s.last ? (s.last==='gold' ? ['gold','gold-chrys','gold-kumquat'][s.hid||0] : s.last) : waited>=16 ? 'bud' : waited>=8 ? 'sprout' : 'soil'));
+ const fine = /^(gold|cny)/.test(kind); potClay.color.set(fine?0xa9c4a6:0xd9784a); potRim.color.set(fine?0xd9b35a:0xd9784a);
+ fieldPlant.visible = kind!=='soil'; potPlant(kind, kind==='gold'?585:560); butterfly.visible = waited>=24 || (!s.t && !!s.last); }
 fieldGrow();
 const FIELD = spots.push({x:8,z:-10,r:1.6,label:'去花田看看',hit:[8,.9,-12,1.4],go(){ count('go:field'); open('field'); }}) - 1;
 stand[FIELD] = [8,-9.6];
