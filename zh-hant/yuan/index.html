@@ -662,7 +662,7 @@ words('花田',FX,2.3,FZ-.7,1.3);
 for(const x of [-1,0,1]) solids.push([FX+x,FZ,1.05]);
 function fieldGrow(){ let s = {}; try{ s = JSON.parse(localStorage.getItem('yuanbazi-yard-field'))||{}; }catch{}
  const waited = s.t ? (Date.now()-s.t)/36e5 : 0; // hours; same stages as tools.html
- fieldPot.material = painted('field/'+(!s.t && s.last ? s.last : waited>=16 ? 'bud' : waited>=8 ? 'sprout' : 'soil')); butterfly.visible = waited>=24 || (!s.t && !!s.last); }
+ fieldPot.material = painted('field/'+(!s.t && s.last ? (s.last==='gold' ? ['gold','gold-chrys','gold-kumquat'][s.hid||0] : s.last) : waited>=16 ? 'bud' : waited>=8 ? 'sprout' : 'soil')); butterfly.visible = waited>=24 || (!s.t && !!s.last); }
 fieldGrow();
 const FIELD = spots.push({x:8,z:-10,r:1.6,label:'去花田看看',hit:[8,.9,-12,1.4],go(){ count('go:field'); open('field'); }}) - 1;
 stand[FIELD] = [8,-9.6];

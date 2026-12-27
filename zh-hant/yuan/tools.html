@@ -749,16 +749,18 @@ byId('reply-wish').onclick=()=>{
 <style>#field-stage #field-pic.low{height:120px;object-fit:cover;object-position:bottom}#field{text-align:center}#field-pic{display:block;margin:8px auto 14px;width:220px;height:220px;object-fit:contain}#field-bags,#field .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:14px}#field-bags button{border:1.5px solid #d9b896;border-radius:14px;background:#fffaf2;color:#7a3a32;padding:8px 10px;width:92px}#field-bags img{display:block;width:100%;height:64px;object-fit:contain}#field-got{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}#field-got figure{margin:0;width:64px;font-size:13px}#field-got img{width:64px;height:64px;object-fit:contain}#field-got .not img{filter:brightness(0);opacity:.18}#field [hidden]{display:none}</style>
 <script>
 // flower field: one seed per phone, blooms three calendar days later; the same key is read by the courtyard (index.html)
-{const KEY = 'yuanbazi-yard-field', HOURS = 24, GOLD = ['gold','富貴花','今年好運整朵盛開，','連想都沒想到的也到了。'], ODDS = .1, flowers = [['camellia','山茶','願你慢慢開，','也開得很久。'],['hydrangea','繡球','願你身邊的人，','一直聚在一起。'],['iris','鳶尾','願你等的消息，','帶著好事來。'],['magnolia','玉蘭','願你心裡乾淨，','眼前明亮。'],['marigold','金盞','願你的日子，','天天有點暖。'],['daisy','雛菊','願你保持歡喜，','像第一次那樣。'],['peony','牡丹','願你值得的，','都大大方方到來。']];
+{const KEY = 'yuanbazi-yard-field', HOURS = 24, HID = [['gold','富貴花','今年好運整朵盛開，','連想都沒想到的也到了。'],['gold-chrys','金菊','今年好運金燦燦，','連想都沒想到的也到了。'],['gold-kumquat','金桔','今年大吉大利，','連想都沒想到的也到了。']], GOLD = ['gold'], ODDS = .1, flowers = [['camellia','山茶','願你慢慢開，','也開得很久。'],['hydrangea','繡球','願你身邊的人，','一直聚在一起。'],['iris','鳶尾','願你等的消息，','帶著好事來。'],['magnolia','玉蘭','願你心裡乾淨，','眼前明亮。'],['marigold','金盞','願你的日子，','天天有點暖。'],['daisy','雛菊','願你保持歡喜，','像第一次那樣。'],['peony','牡丹','願你值得的，','都大大方方到來。']];
  const read = () => { try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch{ return {}; } };
  const write = s => { try{ localStorage.setItem(KEY,JSON.stringify(s)); return true; }catch{ return false; } };
- const src = n => '/2027yard/field/' + n + '.webp?v=6';
+ const src = n => '/2027yard/field/' + (n === 'gold' ? HID[state.hid || 0][0] : n) + '.webp?v=6';
+ const hidden = () => GOLD.splice(1, 3, ...HID[state.hid || 0].slice(1)); // one hidden flower per person, kept in state.hid
  const midnight = t => new Date(t).setHours(0,0,0,0);
  const dayMonth = t => { const d = new Date(t); return String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0'); };
  const clock = t => new Date(t).toTimeString().slice(0,5);
  let state = read();
  const say = (...lines) => byId('field-text').replaceChildren(...lines.map(l => { const s = document.createElement('span'); s.textContent = l; s.style.display = 'inline-block'; return s; }));
  function draw() {
+  hidden();
   const n = state.n || {}, all = [...flowers,GOLD], slam = all.every(f => n[f[0]]), waited = state.t ? (Date.now() - state.t) / 36e5 : 0;   // hours since the seed went in
   const ready = !!state.t && waited >= HOURS, bloom = !state.t && all.find(f => f[0] === state.last);
   const empty = !state.t && !bloom;
@@ -821,12 +823,12 @@ byId('reply-wish').onclick=()=>{
   im.src = src(f[0]);
  }
  for (let i = 0; i < 14; i++) { const t = document.createElement('i'); t.textContent = i % 3 ? '✦' : '✧'; t.setAttribute('aria-hidden','true'); t.style.cssText = 'left:' + (4 + (i*37)%90) + '%;top:' + (8 + (i*53)%84) + '%;font-size:' + (11 + (i*7)%12) + 'px;animation-delay:' + (i%7)*.26 + 's'; byId('field-stage').append(t); }
-'綠色,朱紅,金色'.split(',').forEach((name,i) => { const b = document.createElement('button'), im = new Image(); b.type = 'button'; im.src = src('seedbag-' + ['green','red','gold'][i]); im.alt = ''; b.append(im,name + '種子'); b.onclick = () => { state = {n:state.n, since:state.since || Date.now(), done:state.done, t:Date.now()}; if (!write(state)) return say('這個瀏覽器記不住種子，換一個瀏覽器再種。'); parent.yardCount?.('do:plant'); draw(); }; byId('field-bags').append(b); });
+'綠色,朱紅,金色'.split(',').forEach((name,i) => { const b = document.createElement('button'), im = new Image(); b.type = 'button'; im.src = src('seedbag-' + ['green','red','gold'][i]); im.alt = ''; b.append(im,name + '種子'); b.onclick = () => { state = {n:state.n, hid:state.hid, since:state.since || Date.now(), done:state.done, t:Date.now()}; if (!write(state)) return say('這個瀏覽器記不住種子，換一個瀏覽器再種。'); parent.yardCount?.('do:plant'); draw(); }; byId('field-bags').append(b); });
  // the hidden one comes up one time in ten; otherwise a flower not yet collected, then any
  byId('field-open').onclick = () => { const n = state.n || {}, left = flowers.filter(f => !n[f[0]]), from = left.length ? left : flowers, f = Math.random() < ODDS ? GOLD : from[Math.random()*from.length|0];
   const m = {...n,[f[0]]:(n[f[0]]||0)+1}, done = state.done || ([...flowers,GOLD].every(x => m[x[0]]) && {times:Object.values(m).reduce((a,b) => a+b,0), days:Math.round((midnight(Date.now()) - midnight(state.since || state.t)) / 864e5)}) || undefined;
-  state = {n:m, since:state.since, done, last:f[0]}; write(state); parent.yardCount?.('do:bloom'); draw(); };
- byId('field-again').onclick = () => { state = {n:state.n, since:state.since, done:state.done}; write(state); draw(); };
+  state = {n:m, hid:f === GOLD ? state.hid ?? (n.gold ? 0 : Math.random()*HID.length|0) : state.hid, since:state.since, done, last:f[0]}; write(state); parent.yardCount?.('do:bloom'); draw(); };
+ byId('field-again').onclick = () => { state = {n:state.n, hid:state.hid, since:state.since, done:state.done}; write(state); draw(); };
  draw();
 }
 </script>
