@@ -119,7 +119,7 @@ body:has(#map:not([hidden])) :is(#walkbar,#act){display:none}
 <label for="wishin">寫一個願望 <em>0 / 6</em></label><input id="wishin" autocomplete="off" placeholder="例如：家人平安">
 <small>只存在你這臺手機，別人看不到。</small><button type="submit" class="go" disabled>寫好，掛上去</button></form></div>
 <div id="fade"></div>
-<div id="map" hidden><button type="button" id="gohall">靜心堂</button><button type="button" data-go="5.1,-2.2">富貴燈</button><button type="button" data-go="9.3,-5">花田</button><button type="button" data-go="-5.6,-1">許願樹</button><button type="button" data-go="4,2">錦鯉池</button><button type="button" data-go="-8,8">生肖花園</button><button type="button" data-go="-10,-3.6">天燈臺</button><button type="button" data-go="-6.2,-13.4">茶座</button><button type="button" id="privacy">🔒 私隱說明</button></div>
+<div id="map" hidden><button type="button" id="gohall">靜心堂</button><button type="button" data-go="5.1,-2.2">富貴燈</button><button type="button" data-go="8,-9.6">花田</button><button type="button" data-go="-5.6,-1">許願樹</button><button type="button" data-go="4,2">錦鯉池</button><button type="button" data-go="-8,8">生肖花園</button><button type="button" data-go="-10,-3.6">天燈臺</button><button type="button" data-go="-6.2,-13.4">茶座</button><button type="button" id="privacy">🔒 私隱說明</button></div>
 <div id="bar"><button id="where" type="button">🗺 去哪裡</button><button id="hands" type="button">🙏 合十</button><button id="bow" type="button">🙇 鞠躬</button><button id="sit" type="button">🧘 靜坐</button></div>
 <div id="sheet" hidden><div class="box"><button type="button" class="x" id="shut" aria-label="回小院">✕<span> 回小院</span></button><iframe title="小院功能"></iframe></div></div>
 <div id="fallback"><i></i>往小院走去…<b></b></div>
@@ -517,7 +517,7 @@ const boards = {'飛星亭':4,'八字亭':5,'鐘鼓亭':0,'許願樹':3,'生肖�
 function tapThing(){
  boardMeshes.length = 0; boardMeshes.push(...signs.filter(m => m.parent && m.userData.key in boards));
  let best = null, far = 1e9;
- const test = (p,size,go) => { const d = ray.ray.distanceToPoint(p), along = p.distanceTo(ray.ray.origin); if(d<size && along<far){ best = go; far = along; } };
+ const test = (p,size,go) => { const d = ray.ray.distanceToPoint(p), along = p.distanceTo(ray.ray.origin); if(d<size && along<far && along>size){ /* skip one the camera stands inside */ best = go; far = along; } };
  figs.forEach((f,i) => test(f.position.clone().setY(f.position.y+.4),.42,() => pickAnimal(i)));
  spots.forEach((s,i) => { if(s.hit) test(new THREE.Vector3(...s.hit.slice(0,3)),s.hit[3],() => arrive(i)); });
  const board = ray.intersectObjects(boardMeshes)[0];
@@ -526,7 +526,7 @@ function tapThing(){
  $('map').hidden = true; setPose(null); best(); return true; }
 $('where').onclick = () => $('map').hidden = !$('map').hidden;
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
- const spot = {'0,-9.5':4,'-8.6,-7':5,'8.8,-7':0,'-5.6,-1':3,'4,2':2,'-8,8':6,'8,9':7,'4,11.8':8,'-10,-3.6':9,'-6.2,3.2':10,'-6.2,-13.4':11,'-2.2,5.9':12,'5.1,-2.2':13,'9.3,-5':FIELD}[b.dataset.go];
+ const spot = {'0,-9.5':4,'-8.6,-7':5,'8.8,-7':0,'-5.6,-1':3,'4,2':2,'-8,8':6,'8,9':7,'4,11.8':8,'-10,-3.6':9,'-6.2,3.2':10,'-6.2,-13.4':11,'-2.2,5.9':12,'5.1,-2.2':13,'8,-9.6':FIELD}[b.dataset.go];
  if(spot!==undefined) return arrive(spot);
  const [x,z] = b.dataset.go.split(',').map(Number);
  say('帶你去'+b.textContent+'。',1800); walkTo(x,z); });
@@ -610,8 +610,9 @@ wishbox.onclick = e => { if(e.target===wishbox) wishbox.hidden = true; };
 wishbox.querySelector('form').onsubmit = e => { e.preventDefault(); const w = wishText().join(''); if(!w) return; count('do:wish'); wishbox.hidden = true; wishes = [...wishes,w].slice(-6); try{ localStorage.setItem('yuanbazi-yard-wishes',JSON.stringify(wishes)); }catch{} inkTags(); strikeChime(); say('掛好了。這塊牌只有你自己看得到。',4500); };
 // tea corner inside the courtyard, left of the path in front of the great hall
 const tea = {x:-7.6,z:-13.6};
-solid.teaSet(scene,tea.x-1,tea.z-.5); shade(tea.x-1,tea.z-.5,3); solids.push([tea.x-1,tea.z-.5,.9]); hides.push([[solid.pavilion(scene,tea.x-4,tea.z-1,.5)],[vol(tea.x-4,tea.z-1,2.3,4.3,1.9)]]); shade(tea.x-4,tea.z-1,6); solids.push([tea.x-4,tea.z-1,1.8]); solid.bench(scene,tea.x+.15,tea.z+1.05); shade(tea.x+.15,tea.z+1.05,2.4); solids.push([tea.x+.15,tea.z+.9,.45]); sign('茶座',tea.x-6.2,tea.z-.2,1.3);
-solid.bench(scene,tea.x-1.75,tea.z+1.05); shade(tea.x-1.75,tea.z+1.05,2.4); solids.push([tea.x-1.75,tea.z+.9,.45]); // second bench, so four can have tea together
+solid.teaSet(scene,tea.x-1,tea.z-.5); shade(tea.x-1,tea.z-.5,3); solids.push([tea.x-1,tea.z-.5,.9]); hides.push([[solid.pavilion(scene,tea.x-4,tea.z-1,.5)],[vol(tea.x-4,tea.z-1,2.3,4.3,1.9)]]); shade(tea.x-4,tea.z-1,6); solids.push([tea.x-4,tea.z-1,1.8]); solid.bench(scene,tea.x+.15,tea.z+1.05); shade(tea.x+.15,tea.z+1.05,2.4); sign('茶座',tea.x-6.2,tea.z-.2,1.3);
+for(const bx of [.15,-1.75]) for(const dx of [-.65,0,.65]) solids.push([tea.x+bx+dx,tea.z+.95,.3]); // the whole bench, or people walk through its ends
+solid.bench(scene,tea.x-1.75,tea.z+1.05); shade(tea.x-1.75,tea.z+1.05,2.4); // second bench, so four can have tea together
 const teaSeats = [tea.x-.35,tea.x+.65,tea.x-1.25,tea.x-2.25];
 const teaStand = [1.65,-3.25,2.55,-4.15,-5.05,-5.95].map(dx => [tea.x+dx,tea.z+1.19]); // one straight line with the bench; only two fit on the right before the next building's step; a room holds ten
 const teaLines = ['茶還熱着，先坐一會。','今天辛苦了。','慢一點也沒關係。','喝完這一口再想。'];
@@ -644,17 +645,29 @@ const spots = [
   {x:bench.x,z:bench.z+.9,r:1.8,label:'坐下拍照',hit:[bench.x,.8,bench.z,1],go(){ sitDown(); }},
  {x:5.1,z:-2.2,r:2.2,label:'在花開富貴燈下許個願',hit:[tw.x,2.4,tw.z,1.6],go(){ yaw = -.75; pitch = .13; dist = 5.4; strikeChime(); setPose('hands',4); lightArch(); say('燈一盞一盞亮了。你的願望，它替你照著。',6000); }},
 ];
-// ---------- flower field behind the lamps: the pot shows how far this phone's seed has grown (planted in tools.html) ----------
-const fieldPot = card('field/soil',10.4,-6,1.3,1);
-words('花田',10.4,2.1,-6,1.4);
-for(const [x,z] of [[9.1,-6.9],[11.5,-5.1]]){ card('field/soil',x,z,.8,1); solids.push([x,z,.3]); }
-solids.push([10.4,-6,.45]);
+// ---------- flower field, on the open grass past the pavilion's east corner: a small bed, this phone's pot in front (planted in tools.html) ----------
+const FX = 8, FZ = -12.4;
+const plank = (file,u,v) => new THREE.MeshStandardMaterial({map:picture('/2027yard/field/'+file+'.webp',{wrapS:THREE.RepeatWrapping,wrapT:THREE.RepeatWrapping,repeat:new THREE.Vector2(u,v)}),roughness:.9});
+add(new THREE.BoxGeometry(3.2,.16,2.2),plank('earth',2.4,1.7),FX,.08,FZ);
+for(const s of [-1,1]){ add(new THREE.BoxGeometry(3.4,.26,.13),plank('wood',2,.28),FX,.13,FZ+s*1.14); add(new THREE.BoxGeometry(.13,.26,2.2),plank('wood',1.3,.28),FX+s*1.64,.13,FZ); }
+const standing = (file,x,z,h,ratio,y=0) => { const m = card(file,x,z,h,ratio); m.position.y += y; return m; };
+[['camellia',-1.2,-.55,1.5],['hydrangea',-.4,-.6,1.4],['iris',.4,-.55,1.5],['magnolia',1.2,-.6,1.55],['marigold',-1.1,.35,1.15],['daisy',1.1,.35,1.15],['peony',0,-.05,1.2]]
+  .forEach(([kind,x,z,h]) => standing('field/bed-'+kind,FX+x,FZ+z,h,1,.16));
+const fieldPot = standing('field/soil',FX+1.15,FZ+1.6,1.7,600/860); // beside where the visitor stands, not behind them
+solids.push([FX+1.15,FZ+1.6,.25]);
+const butterfly = standing('field/butterfly',FX+1.5,FZ+1.75,.34,320/226,1.35); butterfly.visible = false;
+standing('field/watercan',FX+2.2,FZ+.7,.55,420/257);
+standing('field/snail',FX-2.2,FZ+.9,.42,360/252);
+words('花田',FX,2.3,FZ-.7,1.3);
+for(const x of [-1,0,1]) solids.push([FX+x,FZ,1.05]);
 function fieldGrow(){ let s = {}; try{ s = JSON.parse(localStorage.getItem('yuanbazi-yard-field'))||{}; }catch{}
- const day = t => new Date(t).setHours(0,0,0,0), waited = s.t ? Math.round((day(Date.now())-day(s.t))/864e5) : 0;
- fieldPot.material = painted('field/'+(!s.t && s.last ? s.last : waited>=2 ? 'bud' : waited>=1 ? 'sprout' : 'soil')); }
+ const waited = s.t ? (Date.now()-s.t)/36e5 : 0; // hours; same stages as tools.html
+ fieldPot.material = painted('field/'+(!s.t && s.last ? s.last : waited>=16 ? 'bud' : waited>=8 ? 'sprout' : 'soil')); butterfly.visible = waited>=24 || (!s.t && !!s.last); }
 fieldGrow();
-const FIELD = spots.push({x:9.6,z:-5.2,r:2.2,label:'去花田看看',hit:[10.4,.7,-6,1.1],go(){ count('go:field'); open('field'); }}) - 1;
-stand[FIELD] = [9.3,-5];
+const FIELD = spots.push({x:8,z:-10,r:1.6,label:'去花田看看',hit:[8,.9,-12,1.4],go(){ count('go:field'); open('field'); }}) - 1;
+stand[FIELD] = [8,-9.6];
+stand[spots.push({x:10.2,z:-11.2,r:1.1,label:'澆澆水',hit:[10.2,.35,-11.7,.55],go(){ strikeChime(); say('澆過了，明天再來看看。',4500); }}) - 1] = [10.2,-10.4];
+stand[spots.push({x:5.8,z:-11,r:1.1,label:'咦，有隻蝸牛',hit:[5.8,.25,-11.5,.5],go(){ say('慢慢來，花也是這樣開的。',4500); }}) - 1] = [5.8,-10.3];
 for(const i of [0,1,4,5,7,8,10,12]) Object.assign(spots[i],{r:0,hit:null}); // no longer offered: bell, fish drum, 飛星, 八字, seeds, pitch-pot, bench
 // side hall for 太歲. It shows the year-end thank-you page, so it closes itself at 立春 2027 (04/02) until the 安太歲 version is wired in
 const TAISUI = new Date() < new Date('2027-02-04T00:00:00+08:00');
@@ -696,7 +709,7 @@ if(TAISUI){
 }
 const strikeChime = () => [1046,1318,1568].forEach((n,i) => tone(n,1.6,.08,i*.14));
 let near = null;
-for(const [i,k] of [[2,'koi'],[3,'wish'],[6,'zodiac'],[9,'sky'],[10,'tag'],[11,'tea'],[13,'fortune'],[spots.length-1,'gratitude']]) for(const f of ['come','go']){ const was = spots[i][f]; if(was) spots[i][f] = function(){ count('go:'+k); return was.call(this); }; }
+for(const [i,k] of [[2,'koi'],[3,'wish'],[6,'zodiac'],[9,'sky'],[10,'tag'],[11,'tea'],[13,'fortune'],[FIELD-1,'gratitude']]) for(const f of ['come','go']){ const was = spots[i][f]; if(was) spots[i][f] = function(){ count('go:'+k); return was.call(this); }; }
 $('act').onclick = () => near?.go();
 function setPose(p,seconds=0){ stopGoing(); if(pose==='hall') standUp(); if(seated && p!=='bench'){ ({yaw,pitch,dist} = seated); seated = null; me.position.y = 0; me.position.z += .7; $('photo').hidden = true; $('lesson-go').hidden = false; } pose = p; poseEnd = now+seconds; }
 $('hands').onclick = () => { target = null; setPose('hands',3); tone(880,2,.08); say('合十，問自己一聲好。'); };
@@ -907,6 +920,7 @@ renderer.setAnimationLoop(() => {
  others.update(dt,now); shareSeats(); clearView(); spreadTags(dt);
  const gap = p => Math.hypot(me.position.x-p.x,me.position.z-p.z);
  near = spots.filter(p => gap(p)<p.r).sort((a,b) => gap(a)-gap(b))[0] || null;
+  if(butterfly.visible){ const t = performance.now()/1000; butterfly.scale.x = .35+.65*Math.abs(Math.sin(t*8)); butterfly.position.y = 1.55+Math.sin(t*2)*.1; }
  if(me.position.z<-22.4) count('go:hall');
  if(me.position.z<-22.4) near = {label:'🚶 走回院子',go(){ walkTo(0,-8.5,() => { yaw = 0; }); }};
  if(reply && (now>reply.until || !others.list.has(reply.id))) reply = null;
@@ -973,6 +987,8 @@ const shine = [[0,3.1,2.4],[-1.2,2.6,1.3],[1.2,2.6,1.3],[0,.9,1.8]].map(([x,y,n]
 // a wish under the arch lights it, lamp by lamp from the pot up to the big lantern, with gold sparks rising
 const wishLamps = [[0,1.3,1.5],[-1.3,2.05,1.1],[1.2,2.05,1.1],[-.55,2.3,.8],[.5,2.3,.8],[-1,2.75,1.3],[1,2.75,1.3],[-1.8,2.95,1.1],[1.75,2.95,1.1],[0,3.2,2.3]].map(([x,y,n]) => { const g = glow(0xffa628,n,x,y,.55,0); arch.add(g); return g; });
 const wishSparks = Array.from({length:18},() => { const g = glow(0xffe08a,.16,0,0,.7,0); arch.add(g); return g; });
+// the lantern stand fades when it comes between the camera and the visitor (the flower field is right behind it); its own lamps are left alone
+hides.push([arch.children.filter(c => !wishLamps.includes(c) && !wishSparks.includes(c)),[vol(tw.x,tw.z,0,4.6,2.3)],.12]);
 let wishT = 99, wishOn = false, borrowedNight = false;
 // by day the sky turns to evening while the wish is lit, so the lamps can be seen lighting; it goes back after
 const dusk = on => { const f = $('fade'); f.style.opacity = .85; setTimeout(() => { setNight(on); f.style.opacity = 0; },600); };
