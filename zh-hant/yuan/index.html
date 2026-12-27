@@ -76,7 +76,8 @@ body:has(#fallback){overflow:hidden}
 #card div{background:#fffaf0;color:#66302d;border-radius:20px;padding:30px 24px;max-width:340px;text-align:center}
 #card p{font:700 25px/1.7 "Songti SC","Noto Serif SC",serif;margin:0 0 22px}
 #card a.pill,#card button{background:#813d38;margin:4px;color:#fff}
-#map:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(calc(100vw - 20px - var(--vr,0px)),420px)}#map button{width:100%;min-height:46px;padding:8px 2px;border-radius:16px}
+body:has(#map:not([hidden])) :is(#walkbar,#act){display:none}
+#map:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(calc(100vw - 20px - var(--vr,0px)),420px)}#map button{width:100%;min-height:46px;padding:8px 2px;border-radius:16px}
 #walkbar{position:fixed;left:0;right:0;bottom:calc(84px + var(--vb,0px) + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:3}
 #lesson{position:fixed;bottom:calc(140px + var(--vb,0px) + env(safe-area-inset-bottom));width:min(320px,80%);text-align:center;color:#fff;text-shadow:0 1px 4px #000;z-index:3}
 #lesson progress{display:block;width:100%;height:8px;margin-top:6px;accent-color:#f0c27a}
@@ -118,7 +119,7 @@ body:has(#fallback){overflow:hidden}
 <label for="wishin">寫一個願望 <em>0 / 6</em></label><input id="wishin" autocomplete="off" placeholder="例如：家人平安">
 <small>只存在你這臺手機，別人看不到。</small><button type="submit" class="go" disabled>寫好，掛上去</button></form></div>
 <div id="fade"></div>
-<div id="map" hidden><button type="button" id="gohall">靜心堂</button><button type="button" data-go="5.1,-2.2">富貴燈</button><button type="button" data-go="-5.6,-1">許願樹</button><button type="button" data-go="4,2">錦鯉池</button><button type="button" data-go="-8,8">生肖花園</button><button type="button" data-go="-10,-3.6">天燈臺</button><button type="button" data-go="-6.2,-13.4">茶座</button><button type="button" id="privacy">🔒 私隱說明</button></div>
+<div id="map" hidden><button type="button" id="gohall">靜心堂</button><button type="button" data-go="5.1,-2.2">富貴燈</button><button type="button" data-go="9.3,-5">花田</button><button type="button" data-go="-5.6,-1">許願樹</button><button type="button" data-go="4,2">錦鯉池</button><button type="button" data-go="-8,8">生肖花園</button><button type="button" data-go="-10,-3.6">天燈臺</button><button type="button" data-go="-6.2,-13.4">茶座</button><button type="button" id="privacy">🔒 私隱說明</button></div>
 <div id="bar"><button id="where" type="button">🗺 去哪裡</button><button id="hands" type="button">🙏 合十</button><button id="bow" type="button">🙇 鞠躬</button><button id="sit" type="button">🧘 靜坐</button></div>
 <div id="sheet" hidden><div class="box"><button type="button" class="x" id="shut" aria-label="回小院">✕<span> 回小院</span></button><iframe title="小院功能"></iframe></div></div>
 <div id="fallback"><i></i>往小院走去…<b></b></div>
@@ -217,7 +218,7 @@ function hipRoof(p,x,zc,hw,hd,y0,y1,color){ const tile = solidMat(color), gold =
  line(at(rings[0]).concat([at(rings[0])[0]]),.06,gold); line([[x-hw*.52,y1+.08,zc],[x,y1,zc],[x+hw*.52,y1+.08,zc]],.09,gold);
  for(const k of [-.66,-.33,0,.33,.66]) for(const e of [-1,1]){ line(rings.map(([w,d,y]) => [x+e*w,y+.03,zc+k*d]),.04,tile); line(rings.map(([w,d,y]) => [x+k*w,y+.03,zc+e*d]),.04,tile); } }
 // moon gate: one painted gate; only the round opening is see-through
-{ const k = .00745, gw = 1300*k, gh = 817*k, cy = (817-507)*k, face = add(new THREE.PlaneGeometry(gw,gh),painted('moongate-tidy'),0,gh/2,13);
+{ const k = .00745, gw = 1300*k, gh = 817*k, cy = (817-507)*k, face = add(new THREE.PlaneGeometry(gw,gh),painted('moongate-tidy2'),0,gh/2,13);
  const cast = face.raycast.bind(face); face.raycast = (ray,hits) => { const found = []; cast(ray,found); for(const h of found) if(!(Math.hypot(h.point.x,h.point.y-cy)<255*k || (Math.abs(h.point.x)<.9 && h.point.y<cy))) hits.push(h); };
  blockers.push(face);
  const c = document.createElement('canvas'); c.width = 1024; c.height = 260; const g = c.getContext('2d'), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
@@ -228,6 +229,8 @@ for(const x of [1.7,2.8,4]) solids.push([x,13,.6],[-x,13,.6]);
 { const g = new THREE.Group(); g.position.set(0,0,13); scene.add(g); blockers.push(g);
  const k = .00745, cream = solidMat(0xe6cfae), wood = solidMat(0x9a4a34), cy = (817-507)*k, R = 290*k;
  const a0 = Math.asin(.95/R), W = new THREE.Shape(); W.moveTo(-3.95,0); W.lineTo(-.95,0); W.absarc(0,cy,R,Math.PI*1.5-a0,-Math.PI/2+a0,true); W.lineTo(.95,0); W.lineTo(3.95,0); for(const [a,b] of [[3.95,3.9],[2.6,4.15],[0,5.15],[-2.6,4.15],[-3.95,3.9]]) W.lineTo(a,b);
+ // the two painted lattice windows are real openings: cut the wall behind them (pixel corners of each pane in moongate-tidy)
+ for(const [l,r] of [[185,289],[1018,1122]]) W.holes.push(new THREE.Path([[l+16,350],[r-16,350],[r,368],[r,506],[r-16,522],[l+16,522],[l,506],[l,368]].map(([px,py]) => new THREE.Vector2((px-650)*k,(817-py)*k))));
  add(new THREE.ExtrudeGeometry(W,{depth:.5,bevelEnabled:false,curveSegments:40}),cream,0,0,-.53,g);
  const rim = add(new THREE.TorusGeometry(R+.06,.13,8,48,Math.PI*1.5),wood,0,cy,-.55,g); rim.rotation.z = -Math.PI*.25;
  for(const x of [-3.05,3.05]) hipRoof(g,x,-.8,1.25,.42,3.85,4.5,0x4a4d5a); hipRoof(g,0,-.8,2.5,.42,4.55,5.45,0x4a4d5a); }
@@ -332,7 +335,9 @@ tree(13,-13.5,1.1,true); tree(-13,4,1,true); tree(13.6,4.2,.9,false); tree(-13.6
 sign('許願樹',-7,1.5,1.3);
 const potted = (kind,x,y,z,h) => cards.push(solid.paintedPot(scene,kind,painted('plant-'+kind),x,y,z,h));
 function plant(x,z,i){ card('pot'+i%4,x,z,1.15,[269,213,246,250][i%4]/360); }
-for(const [i,[x,z]] of [[-3.3,12],[3.3,12],[-4.6,-12],[4.6,-12],[-5.4,-15],[5.4,-15],[-13,2],[-13,-4],[13,5],[13,-1],[-4,-4.5],[4.8,-3]].entries()){ if(i===4) continue; plant(x,z,i); solids.push([x,z,.4]); } // 4 was hot pink by the back wall, and the two sides need not match
+for(const [i,[x,z]] of [[-3.3,12],[3.3,12],[-4.6,-12],[4.6,-12],[-5.4,-15],[5.4,-15],[-13,2],[-13,-4],[13,5],[13,-1],[-4,-4.5],[4.8,-3]].entries()){ if(i>=2 && i<=5) continue; plant(x,z,i); solids.push([x,z,.4]); } // 4 was hot pink by the back wall, and the two sides need not match
+// New Year kumquats: a big and a small one at each corner of the great pavilion (a full line would stand on the tea seats)
+for(const s of [-1,1]) for(const [x,z,h] of [[4.7,-10.7,1.6],[5.4,-10.4,.9],[5.5,-16.3,1.45],[5.9,-16.9,.85]]){ const m = card('pot3',s*x,z,h,250/360); if(h<1) m.scale.x = -1; solids.push([s*x,z,.32]); }
 const zodiacImg = new THREE.TextureLoader().load('/2027yard/zodiac.webp',() => zodiacCells.forEach(t => t.needsUpdate = true)), zodiacCells = [];
 const figs = [];
 function zodiacCell(i){ const t = zodiacImg.clone(); t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(.25,1/3); t.offset.set((i%4)*.25,1-(Math.floor(i/4)+1)/3); zodiacCells.push(t); return t; }
@@ -521,7 +526,7 @@ function tapThing(){
  $('map').hidden = true; setPose(null); best(); return true; }
 $('where').onclick = () => $('map').hidden = !$('map').hidden;
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
- const spot = {'0,-9.5':4,'-8.6,-7':5,'8.8,-7':0,'-5.6,-1':3,'4,2':2,'-8,8':6,'8,9':7,'4,11.8':8,'-10,-3.6':9,'-6.2,3.2':10,'-6.2,-13.4':11,'-2.2,5.9':12,'5.1,-2.2':13}[b.dataset.go];
+ const spot = {'0,-9.5':4,'-8.6,-7':5,'8.8,-7':0,'-5.6,-1':3,'4,2':2,'-8,8':6,'8,9':7,'4,11.8':8,'-10,-3.6':9,'-6.2,3.2':10,'-6.2,-13.4':11,'-2.2,5.9':12,'5.1,-2.2':13,'9.3,-5':FIELD}[b.dataset.go];
  if(spot!==undefined) return arrive(spot);
  const [x,z] = b.dataset.go.split(',').map(Number);
  say('帶你去'+b.textContent+'。',1800); walkTo(x,z); });
@@ -639,6 +644,17 @@ const spots = [
   {x:bench.x,z:bench.z+.9,r:1.8,label:'坐下拍照',hit:[bench.x,.8,bench.z,1],go(){ sitDown(); }},
  {x:5.1,z:-2.2,r:2.2,label:'在花開富貴燈下許個願',hit:[tw.x,2.4,tw.z,1.6],go(){ yaw = -.75; pitch = .13; dist = 5.4; strikeChime(); setPose('hands',4); lightArch(); say('燈一盞一盞亮了。你的願望，它替你照著。',6000); }},
 ];
+// ---------- flower field behind the lamps: the pot shows how far this phone's seed has grown (planted in tools.html) ----------
+const fieldPot = card('field/soil',10.4,-6,1.3,1);
+words('花田',10.4,2.1,-6,1.4);
+for(const [x,z] of [[9.1,-6.9],[11.5,-5.1]]){ card('field/soil',x,z,.8,1); solids.push([x,z,.3]); }
+solids.push([10.4,-6,.45]);
+function fieldGrow(){ let s = {}; try{ s = JSON.parse(localStorage.getItem('yuanbazi-yard-field'))||{}; }catch{}
+ const day = t => new Date(t).setHours(0,0,0,0), waited = s.t ? Math.round((day(Date.now())-day(s.t))/864e5) : 0;
+ fieldPot.material = painted('field/'+(!s.t && s.last ? s.last : waited>=2 ? 'bud' : waited>=1 ? 'sprout' : 'soil')); }
+fieldGrow();
+const FIELD = spots.push({x:9.6,z:-5.2,r:2.2,label:'去花田看看',hit:[10.4,.7,-6,1.1],go(){ count('go:field'); open('field'); }}) - 1;
+stand[FIELD] = [9.3,-5];
 for(const i of [0,1,4,5,7,8,10,12]) Object.assign(spots[i],{r:0,hit:null}); // no longer offered: bell, fish drum, 飛星, 八字, seeds, pitch-pot, bench
 // side hall for 太歲. It shows the year-end thank-you page, so it closes itself at 立春 2027 (04/02) until the 安太歲 version is wired in
 const TAISUI = new Date() < new Date('2027-02-04T00:00:00+08:00');
@@ -695,7 +711,7 @@ function open(view){ $('map').hidden = true; frame.src = 'tools.html?embed' + (v
  // the card is as tall as what is in it
  frame.onload = () => { const d = frame.contentDocument, box = frame.parentElement; if(!d?.querySelector('.shell') || sheet.classList.contains('hall')) return; const fit = () => { if(!sheet.classList.contains('hall') && !sheet.hidden) box.style.height = Math.ceil(d.querySelector('.shell').getBoundingClientRect().height)+2+'px'; }; new frame.contentWindow.ResizeObserver(fit).observe(d.querySelector('.shell')); fit(); }; }
 setTimeout(() => fetch('tools.html?embed').catch(() => {}),6000); // popups open at once
-const shut = () => { frame.onload = null; frame.style.visibility = ''; frame.parentElement.style.height = ''; sheet.classList.remove('hall'); sheet.hidden = true; frame.src = 'about:blank'; };
+const shut = () => { frame.onload = null; frame.style.visibility = ''; frame.parentElement.style.height = ''; sheet.classList.remove('hall'); sheet.hidden = true; frame.src = 'about:blank'; fieldGrow(); };
 $('shut').onclick = shut;
 sheet.addEventListener('click',e => { if(e.target===sheet) shut(); }); // tap outside the card
 addEventListener('message',e => { if(e.origin===location.origin && e.data==='yard-close') shut(); });
@@ -771,10 +787,22 @@ $('incense').onclick = () => { if(offering || pose!=='hall') return;
   if(t>t2+1.8 && !placed){ placed = true; burnUntil = Date.now()+BURN; count('do:incense'); try{ localStorage.setItem('yuanbazi-yard-incense',burnUntil); }catch{} strikeChime(); say('香點上了。一炷清香，一份心意。',5000); }
   if(t<t5) return false; offering = false; yaw = 0; dist = 6.5; pitch = .2; me.rotation.y = Math.PI; return true; }); };
 // every trip is walked: in to the centre path, along it (gate, steps, door), then across
+// shortest way round whatever stands in the courtyard: search a half-step grid, then pull the path tight. null (outside it) = the centre path as before
+function findWay(a,b){ const walls = solids.filter(([sx,sz,r]) => ![a,b].some(([x,z]) => Math.hypot(x-sx,z-sz)<r+.3));
+ const free = (u,v) => Math.abs(u)<=14 && v<12.5 && v>-17.5 && !(Math.abs(u)<5.3 && v<-10.9 && v>-16.3) /* the great pavilion */ && !walls.some(([sx,sz,r]) => Math.hypot(u-sx,v-sz)<r+.3);
+ const line = ([px,pz],[x,z]) => { const n = Math.ceil(Math.hypot(x-px,z-pz)/.2)||1; for(let k=0;k<=n;k++) if(!free(px+(x-px)*k/n,pz+(z-pz)*k/n)) return false; return true; };
+ if(line(a,b)) return [b];
+ const key = ([x,z]) => x+','+z, start = a.map(v => Math.round(v*2)/2), from = new Map([[key(start),null]]), cost = new Map([[key(start),0]]), open = [start];
+ while(open.length){ let m = 0; const left = c => cost.get(key(c))+Math.hypot(c[0]-b[0],c[1]-b[1]); for(let i=1;i<open.length;i++) if(left(open[i])<left(open[m])) m = i; const c = open.splice(m,1)[0];
+  if(line(c,b)){ const path = [b]; for(let n=c;n;n=from.get(key(n))) path.unshift(n);
+   const out = []; let at = a; for(let j=0;j<path.length;){ let k = path.length-1; while(k>j && !line(at,path[k])) k--; out.push(at = path[k]); j = k+1; } return out; }
+  for(const [dx,dz] of [[.5,0],[-.5,0],[0,.5],[0,-.5],[.5,.5],[.5,-.5],[-.5,.5],[-.5,-.5]]){ const n = [c[0]+dx,c[1]+dz], id = key(n), d = cost.get(key(c))+Math.hypot(dx,dz); if((cost.get(id)??Infinity)>d && free(...n)){ if(!cost.has(id)) open.push(n); cost.set(id,d); from.set(id,c); } } }
+ return null; }
 function walkTo(x,z,done){ setPose(null); $('map').hidden = true; const at = me.position;
  if(Math.hypot(at.x-x,at.z-z)<.7) return done?.();
  { const o = [[0,0],[1,0],[-1,0],[0,1],[1,1],[-1,1],[0,-1]].find(([a,b]) => !others.at(x+a,z+b,.85)); if(o){ x += o[0]; z += o[1]; } } // somebody stands there: stop beside them
- route = [[0,at.z],[0,z],[x,z]].map(([a,c]) => new THREE.Vector3(a,0,c)); if(Math.abs(at.x)>1 && at.z>13) route.unshift(new THREE.Vector3(0,0,15));
+ const short = findWay([at.x,at.z],[x,z]);
+ route = (short||[[0,at.z],[0,z],[x,z]]).map(([a,c]) => new THREE.Vector3(a,0,c)); if(!short && Math.abs(at.x)>1 && at.z>13) route.unshift(new THREE.Vector3(0,0,15));
  yaw = z>at.z+3 ? Math.PI : 0; pitch = .16; dist = 6.5; target = route.shift(); going = true; onArrive = done; $('walkbar').hidden = false; $('pause').textContent = '⏸ 停下看看'; }
 const goHall = lesson => { if(pose==='hall'){ if(lesson) startLesson(); return; }
  say('往大殿走去。想看風景，隨時可以停。',4000); { const [x,z] = freeCushion(0,HZ+2); walkTo(x,z,() => sitHall(x,z)); } wantLesson = lesson; };
