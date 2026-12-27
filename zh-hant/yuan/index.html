@@ -340,7 +340,7 @@ const potted = (kind,x,y,z,h) => cards.push(solid.paintedPot(scene,kind,painted(
 function plant(x,z,i){ card('pot'+i%4,x,z,1.15,[269,213,246,250][i%4]/360); }
 for(const [i,[x,z]] of [[-3.3,12],[3.3,12],[-4.6,-12],[4.6,-12],[-5.4,-15],[5.4,-15],[-13,2],[-13,-4],[13,5],[13,-1],[-4,-4.5],[4.8,-3]].entries()){ if(i>=2 && i<=5) continue; plant(x,z,i); solids.push([x,z,.4]); } // 4 was hot pink by the back wall, and the two sides need not match
 // New Year kumquats: a big and a small one at each corner of the great pavilion (a full line would stand on the tea seats)
-for(const s of [-1,1]) for(const [x,z,h] of [[4.7,-10.7,1.6],[5.4,-10.4,.9],[5.5,-16.3,1.45],[5.9,-16.9,.85]]){ const m = card('pot3',s*x,z,h,250/360); if(h<1) m.scale.x = -1; solids.push([s*x,z,.32]); }
+for(const s of [-1,1]) for(const [x,z,h] of [[4.7,-10.7,1.6],[5.4,-10.4,.9],[5.5,-16.3,1.45],[5.9,-16.9,.85]]){ const m = card('pot3',s*x,z,h,250/360); if(h<1) m.scale.x = -1; m.position.y -= h*.03; shade(s*x,z+.04,h*.95,.9); solids.push([s*x,z,.32]); }
 const zodiacImg = new THREE.TextureLoader().load('/2027yard/zodiac.webp',() => zodiacCells.forEach(t => t.needsUpdate = true)), zodiacCells = [];
 const figs = [];
 function zodiacCell(i){ const t = zodiacImg.clone(); t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(.25,1/3); t.offset.set((i%4)*.25,1-(Math.floor(i/4)+1)/3); zodiacCells.push(t); return t; }
