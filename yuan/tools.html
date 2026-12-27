@@ -138,7 +138,7 @@ if (new URLSearchParams(location.search).has('embed')) { document.documentElemen
 <p class="note" id="card-from" hidden></p>
 <div id="card-who" role="group" aria-label="想送给谁"><span>想送给谁？</span><button type="button" data-who="" aria-pressed="true">随缘</button><button type="button" data-who="p" aria-pressed="false">爸妈</button><button type="button" data-who="l" aria-pressed="false">另一半</button><button type="button" data-who="f" aria-pressed="false">朋友</button><button type="button" data-who="t" aria-pressed="false">辛苦的人</button><button type="button" data-who="s" aria-pressed="false">自己</button></div>
 <div class="names"><label>TA 的名字（选填）<input id="card-to" maxlength="8" autocomplete="off"></label><label>我是（选填）<input id="card-me" maxlength="8" autocomplete="off"></label></div>
-<div class="actions"><button type="button" class="secondary" id="next-wish">再抽一句</button><button type="button" class="primary" id="send-wish">发给TA</button><button type="button" class="secondary" id="reply-wish" hidden>回送一张</button><a class="primary" id="save-wish" download="yuanbazi-blessing.png">下载 PNG 字卡</a></div>
+<div class="actions"><button type="button" class="secondary" id="next-wish">再抽一句</button><button type="button" class="primary" id="send-wish">发给TA</button><button type="button" class="secondary" id="reply-wish" hidden>回送一张</button><a class="primary" id="save-wish" download="yuanbazi-blessing.png">分享图片字卡</a></div>
 <div class="back-row"><button type="button" class="secondary" data-return="courtyard">回小院</button></div>
 </div>
 <canvas id="wish-art" class="blessing-art" width="1080" height="1350" role="img" aria-label="祝福字卡预览"></canvas>
@@ -368,6 +368,7 @@ const courtyardImage = new Image();
 if (!document.documentElement.classList.contains('embed')) courtyardImage.src = '/2027yard/courtyard.webp';
 const brandImage = document.querySelector('header .brand-logo');
 const wishCanvas = byId('wish-art');
+let wishBlob = null, wishFile = null, wishFileSeq = 0;
 const CARDFONT = '"LXGW WenKai","LXGW WenKai TC",serif';
 // canvases draw with whatever font has arrived: ask for these glyphs and draw again when they land
 function fontsReady(text,again) { const f = '700 40px "LXGW WenKai","LXGW WenKai TC"'; if (document.fonts && !document.fonts.check(f,text)) document.fonts.load(f,text).then(again,() => {}); }
@@ -424,9 +425,16 @@ function paintWish() {
  ctx.fillStyle = '#61674f';
  ctx.font = '23px ' + CARDFONT;
  ctx.fillText('yuanbazi.com',540,1285);
- const download = byId('save-wish');
+ const download = byId('save-wish'), fileName = 'yuanbazi-blessing-' + (cardNo() + 1) + '.png';
  download.href = wishCanvas.toDataURL('image/png');
- download.download = 'yuanbazi-blessing-' + (cardNo() + 1) + '.png';
+ download.download = fileName;
+ const seq = ++wishFileSeq;
+ wishBlob = wishFile = null;
+ wishCanvas.toBlob(b => {
+  if (seq !== wishFileSeq || !b) return;
+  wishBlob = b;
+  wishFile = new File([b], fileName, {type:'image/png'});
+ }, 'image/png');
 }
 function showWish() {
  const wish = deck[wishIndex].join('');
@@ -703,7 +711,41 @@ showTaps();
 // names travel in the #hash, which is never sent to the server
 byId('card-to').oninput=byId('card-me').oninput=paintWish;
 const count=(k,every)=>parent.yardCount?.(k,every);
-byId('save-wish').addEventListener('click',()=>count('card:save:'+cardNo(),true));
+const saveBtn = byId('save-wish'), saveLabel = saveBtn.textContent;
+let saveTimer;
+function flashSave(msg) {
+ clearTimeout(saveTimer);
+ saveBtn.textContent = msg;
+ saveTimer = setTimeout(() => saveBtn.textContent = saveLabel, 2500);
+}
+function downloadWish() {
+ const a = document.createElement('a');
+ a.href = saveBtn.href;
+ a.download = saveBtn.download;
+ a.click();
+}
+async function copyOrDownloadWish(blob) {
+ try {
+  if (blob && navigator.clipboard?.write && window.ClipboardItem) {
+   await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
+   flashSave('图片已复制，去 WhatsApp 粘贴');
+   return;
+  }
+ } catch {}
+ downloadWish();
+}
+saveBtn.addEventListener('click', e => {
+ count('card:save:'+cardNo(),true);
+ if (!wishFile || !wishBlob) return;
+ e.preventDefault();
+ if (navigator.canShare?.({files:[wishFile]})) {
+  navigator.share({files:[wishFile]}).catch(err => {
+   if (err.name !== 'AbortError') copyOrDownloadWish(wishBlob);
+  });
+  return;
+ }
+ copyOrDownloadWish(wishBlob);
+});
 byId('next-wish').addEventListener('click',()=>count('card:draw'));
 document.querySelector('#result .primary').addEventListener('click',()=>count('out:site'));
 byId('send-wish').onclick=async()=>{
