@@ -431,12 +431,14 @@ function nameTag(p,name,mine){
  const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
  const tag = p.tag = new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,sizeAttenuation:false})); tag.position.y = 2.2; tag.scale.set(mine?.27:.23,mine?.0675:.0575,1); // same size on screen however close the camera is
  tag.renderOrder = 9; p.root.add(tag); allTags.push(tag);
- tag.write = text => { g.clearRect(0,0,512,128); g.font = '700 58px "LXGW WenKai","LXGW WenKai TC","Kaiti SC",serif';
+ const draw = text => { g.clearRect(0,0,512,128); g.font = '700 58px "LXGW WenKai","LXGW WenKai TC","Kaiti SC",serif';
   const badge = mine?92:0, w = Math.min(500,g.measureText(text).width+badge+76), x = (512-w)/2;
   g.fillStyle = '#fff8eaf2'; g.beginPath(); g.roundRect(x,16,w,96,48); g.fill();
   if(mine){ g.fillStyle = '#9a453a'; g.beginPath(); g.arc(x+56,64,36,0,7); g.fill(); g.fillStyle = '#fff8ea'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 42px "LXGW WenKai","LXGW WenKai TC","Kaiti SC",serif'; g.fillText('我',x+56,67); g.font = '700 58px "LXGW WenKai","LXGW WenKai TC","Kaiti SC",serif'; }
   g.fillStyle = '#5c2f2a'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text,x+badge+(w-badge)/2,67,w-badge-50); t.needsUpdate = true; };
- tag.write(name); document.fonts?.load('700 58px "LXGW WenKai","LXGW WenKai TC"',name+'我').then(() => tag.write(tag.text||name),() => {});
+ // every new name (a visitor arriving, a rename) may need font slices not loaded yet: draw, fetch them, draw again
+ let last; tag.write = text => { last = text; draw(text); document.fonts?.load('700 58px "LXGW WenKai","LXGW WenKai TC"',text+'我').then(() => { if(last===text) draw(text); },() => {}); };
+ tag.write(name);
  return tag;
 }
 const hero = person(0xd9675a,0xfbe3ad,0x4a302a,[[0,.52,-.08]]);
